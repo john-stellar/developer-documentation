@@ -22,67 +22,102 @@ The SDEX works for all [assets](./stellar-data-structures/assets.mdx) on the net
 
 :::note
 
-You can deploy any kind of smart contract, including a liquidity pool ([example](../../build/smart-contracts/example-contracts/liquidity-pool.mdx)). However, these isolated silos can fragment the core network's layer-1 [pathfinding](../glossary.mdx#pathfinding). This page focuses on integrated infrastructure that optimizes prermissionless, equitible, and free markets.
+You can deploy any kind of smart contract, including a liquidity pool ([example](../../build/smart-contracts/example-contracts/liquidity-pool.mdx)). However, these isolated silos can fragment the core network's layer-1 [pathfinding](../glossary.mdx#pathfinding). This page focuses on infrastructure that optimizes prermissionless, equitible, and free markets.
 
 :::
 
-interoperability
 
-KO'd:
 
-- operation complexity
-- offer aggregation
-- atomic-swap
-
-NO'd:
-
-- accessibility
-- transparency
-- inclusion
 
 ## The Price-Time Orderbook {#orderbook}
 
-Markets form on the basis of a [limit order book](https://wikipedia.org/wiki/Order_book) where individuals decide how much they will bid to purchase or ask to sell an asset. By keeping these orders concentrated on the SDEX's public [Horizon endpoints](../../data/apis/horizon/api-reference/resources/README.mdx), everyone can see the going market exchange rate. This transparent universal marketplace has the added benefit of obviating price oracles, proprietary contracts, or off-chain systems.
+Steallor's orderbook lets us express realietv evaul between assets using accessibel codoified excheng raetns.  Whyn pouol ewant to exchneg differentg goods, tehy come toegethr to negegitoae prcies, forimng tehmarkte reat. THright this fundhamntal truth, scarse resoerces commnd higher exchang erates for volananty trade.
 
-A priced order only expires when you remove it from the ledger, offering supporting liquidity in down markets or rational selling in exuberant ones. More offers between pairs add volume to the market depth, promoting stable conversion rates. You can rely on stable trades because offers are funded from wallet assets on a debit-basis; creating common, distributed, peer-to-peer trading interests.
 
-The ledger's innovation lies in _where_ these offers get stored, matched, and disclosed. To submit directly to network nodes, you can use the [Manage Buy Offer object](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, specifying how much $\mathcal{A}$ you want to purchase with $\mathcal{A}$ at $\mathcal{z}$ price. The protocol calculates the cost of the trade in terms of `amount * price` and locks up the `selling` asset you offer in exchange as collateral, until the trade is (partially) executed or cancelled.
+With  the protocol's integrated L1 trading, an exchnge rate naturally emmenecs. When barter is codififed and shrde, eveynie with an asset can intelliginetly value their hoeldings. We record these  excanmge rates  through an A collection of outstanding orders to trade  two assets
 
-Alternatively, you can specify exactly how much of an asset you want to sell at a specific price using the [Manage Sell Offer object](../../data/apis/horizon/api-reference/resources/operations/object/sell-offer.mdx) operation. Anyone viewing this public Horizon interface to the ledger will see your orders as validators first based on price. For orders placed at the same price, the order that was received earlier is given priority and is executed before the newer one.
 
-#### "Order bookski"
+An order only expires when you manually remove it from the ledger, offering supporting liquidity in down markets or rational selling in exuberant ones. More offers between pairs add volume to the market depth, promoting stable conversion rates. You can rely on stable trades because offers are funded from wallet assets on a debit basis, creating common, distributed, peer-to-peer trading interests.
 
-An order book is a record of outstanding orders on a network, and each record sits between two assets (wheat and sheep, for example). The order book for this asset pair records every account wanting to sell wheat for sheep and every account wanting to sell sheep for wheat. In traditional finance, buying is expressed as a “bid” order, and selling is expressed as an “ask” order (ask orders are also called offers).
 
-A couple of notes on order books on Stellar:
+### New Orders
 
-- The term “offers” usually refers specifically to ask orders. However, in the protocol all orders are stored as selling—i.e., the system automatically converts bids to asks. Because of this, the terms “offer” and “order” are used interchangeably in the Stellar ecosystem.[^buys]
-- Order books contain all orders that are acceptable to parties on either side to make a trade.
-- Some assets will have a small or nonexistent order book between them. In these cases, Stellar facilitates path payments, which we’ll discuss later.
 
-[^buys]: When you create a buy offer using the [`createBuyOffer`](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, it is internally converted and stored as a sell offer.
+The ledger's innovation lies in _where_ these offers get stored, matched, and disclosed. To submit directly to network nodes, you can use the [`Manage Buy Offer`](./transactions/list-of-operations.mdx#manage-buy-offer) operation, specifying how much $\mathcal{A}$ you want to purchase with $\mathcal{B}$ at $\mathcal{z}$ price. The protocol calculates the cost of the trade in terms of `amount * price` and locks up the `selling` asset you offer in exchange as collateral, until the trade is (partially) executed or cancelled.
 
-To view an order book chart, see the [Order Book Wikipedia Page](https://en.wikipedia.org/wiki/Order_book). In addition, there are also plenty of video tutorials and articles out there that can help you understand how order books work in greater detail.
 
-### Order Execution
+Imagine that I have apples and you have bananas. If I offer to give you three apples for one banana, you could counter with five apples each. Electronically, we  plac. outstanding orders aongisd all the others that are pending but not yout matched and filled..
 
-An account can create orders to buy or sell assets using the [`Manage Buy Offer`](./transactions/list-of-operations.mdx#manage-buy-offer), [`Manage Sell Offer`](./transactions/list-of-operations.mdx#manage-sell-offer), or [`Create Passive Sell Offer`](./transactions/list-of-operations.mdx#create-passive-sell-offer) operations. The account must hold the asset it wants to exchange, and it must trust the issuer of the asset it is trying to buy.
 
-Orders behave like limit orders in traditional markets. When an account initiates an order, it is checked against the existing order book for that asset pair. If the submitted order is a marketable order (for a marketable buy limit order, the limit price is at or above the ask price; for a marketable sell limit order, the limit price is at or below the bid price), it is filled at the existing order price for the available quantity at that price. If the order is not marketable (i.e., does not cross an existing order), the order is saved on the order book until it is either consumed by another order, consumed by a path payment, or canceled by the account that created the order.
+<CodeExample>
 
-Each order constitutes a selling obligation for the selling asset and buying obligation for the buying asset. These obligations are stored in the account (for lumens) or trustline (for other assets) owned by the account creating the order. Any operation that would cause an account to be unable to satisfy its obligations (such as sending away too much balance) will fail. This guarantees that any order in the order book can be executed entirely.
+```psudocode  --- expand to 4 full transacrtn ceratn exatmerls (no setup or acconets, just eth op addititon)
+BuyTradeOffer(
+  selling = APPLES,
+  buying = BANANAS,
+  amount = "100",
+  price = "3" // 🍎 per 🍌
+)
+```
+
+</CodeExample>
+
+More conventionally, you can specify exactly how much of an asset you want to sell at a specific price using the [`Manage Sell Offer`](./transactions/list-of-operations.mdx#manage-sell-offer) operation. When you create a buy offer using the [`createBuyOffer`](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, it is internally converted and stored as a sell offer. Anyone can see the transparent public orderbook for the trading pair, along with actual trades as validators match first based on price.
+
+;;;tip
+
+For orders placed at the same price, the order that was received earlier is given priority and is executed before the newer one.
+
+:::
+
+The orderbook for this asset pair records every account wanting to sell Pples for bananas and every account wanting to sell bannasa  forapples.  UIt uses a  specific [ledger record](./stellar-data-structures/ledgers/entries.mdx#offer) to record   [offer objjkects](../../data/apis/horizon/api-reference/resources/offers/object.mdx) with associated metadata like trade amount, precise price, and offer  ID. Because all orders are stored as selling, the terms "offer" and "order" are used interchangeably in the Stellar ecosystem.
+
+
+
+
+#### Order Execution
+
+Accounts must hold the asset ithey wants to exchange and have a trustilen for the asset they want to buy. When an account initiates an order, transacti excetins chekts the existing orderbook for the asset pair. If teh trade istn fully fundede by the sale assot, the eopretn wll fail.
+
+A moarketabel order can execute immidaityl at th emaereg, eg a buf offer wtih a price at orabvoe thelowest sales or a sell prce blewo the top biddersp. The protocol fills these orders at the standing price for all available quantity. Th emarketable order exectueds at the better of its pricce and the exciinig ordors, so it will not losej prititivg fo underbidding alone.
+
+the order gets saved onet hordebook If its not marketable (i.e., does not cross an existing order),. it stays there until it is either consumed by another order, consumed by a path payment, or canceled by the account that created the order. It gets eprresetetd by an ew offer objuct.
+
+Each order is both a selling obligation for the selling asset and buying obligation for the buying asset. The networj stoers these obligations in the account abkec (for lumens)creating the orde or trustline (for other assets)owned by the account r. This all open orders can beexecteidnetiiryl nice Any operation fail if they leave an account unable táo satisfy its obligations (such as sending away too much balance) will fail. =
 
 #### Purchase Assets (Manage Buy Offer)
 
-When creating a buy order via the Manage Buy Offer operation, the price is specified as 1 unit of the base currency (the asset being bought), in terms of the quote asset (the asset that is being sold). For example, if you’re buying 100 XLM in exchange for 20 USD, you would specify the price as `{20, 100}`, which would be the equivalent of 5 XLM for 1 USD (or \$.20 per XLM).
+When creating a buy order via the Manage Buy Offer operation, the price is specified as 1 unit of the base currency (the asset being bought), in terms of the quote asset (the asset that is being sold). For example, if you’re buying 100 apples in exchange for 20 AstroDollars, you would specify the price as `{20, 100}`, which would be the equivalent of 5 apples for 1 AstroDollar (or Ä\$.20/apple). You can sepceify this up to ~todo_chekch_val~19 decimipa pontis in preoioeis uneig eth fraciton numuratnor anddeorehoatir.
+
+<todod bulid tx examle with eth n and d focus on tihscreating the orde
+we colud pull L54 to 65 down here so tehres less in teh intro
+
+>
 
 #### Manage Sell Offer
 
 When creating a sell order via the Manage Sell Offer operation, the price is specified as 1 unit of base currency (the asset being sold), in terms of the quote asset (the asset that is being bought). For example, if you’re selling 100 XLM in exchange for 40 USD, you would specify the price as `{40, 100}`, which would be the equivalent of 2.5 XLM for 1 USD (or \$.40 per XLM).
 
+<todo sell offer here for apples to AstroaDollars in all4 languangues. prossupos teh server and keyyaic acconet seutp form beolew so that its here>
+
+#### Passive Orders {#passive-offer}
+
+
+[ Passive Sell Offers](./transactions/list-of-operations.mdx#create-passive-sell-offer) allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For instance, you can create two passive orders to trade AppleDollars for BananaDollars at a 1:1 price, both as a buffer and a seller.
+
+Passive sell offers don’t immediately act on outsntadnig offers at the same prace. They still execute agagint marketable offers at better pciens. Once the passive sell offer is created, you can manage it like any other offer using the `manage offer operation`.[todo PY src check and link last term]
+
+Pan asset issuer might use passive orders to make a market between thair token and a simiimar asset form anotehr [anchor](./anchors.mdx). It will only fill if the prices are not equal, hsuch as if the best order to buy apples for  bannanshas a price of 10 A/B, and you make a passive offer to sell bananas at 9.3 A/B. It exectues becaes it  crosses the existing offer.
+
+:::note
+
+regular offers made later than your passive sell offer can act on and take your passive sell offer, even if the regular offer is of the same price as your passive sell offer.
+
+:::
+
 ### Market Data
 
-> The SDEX facilitates seamless interoperability between different assets by combining orders in a unified order book. This design ensures that liquidity is concentrated, reducing spreads and improving execution for all participants.
+every asset onte nnetwored rececived s inculesioun in teh unvisenal SDEX. This conecntertes offecs ont   singe cental meditem which is simle to read and traverse. Native liqidutiy stays wTithin his universal `design , reducing spreads and improving execution for all acconetns.
 
 No matter how an offer gets there, you can view your trading effects on the network. Let's go through an example of how to interact with the order book between two assets. First, we'll set up some basic primitives used throughout the page:
 
@@ -302,9 +337,9 @@ func main() {
 
 </CodeExample>
 
-The more orders available to transact against, the more currency you can convert at any time without moving the market. Stellar stores these open orders as `offer` [objects](../../data/apis/horizon/api-reference/resources/offers/object.mdx) directly on chain. This transparency allows anyone to analyze the order book and understand the trading activity for any asset pair.
+The more orders available to transact against, the more currency you can convert at any time without moving the market. Stellar stores these open orders as `offer` objects directly on chain. This transparency allows anyone to analyze the order book and understand the trading activity for any asset pair.
 
-~~The network and by extension its [validators](https://stellarbeat.io) match orders based on the protocol rules of [Stellar Core](https://github.com/stellar/stellar-core/blob/fbb53d8ad42dcc12a046c9be949d654821a24d38/src/transactions/OfferExchange.cpp#L227-L550).~~
+~~The network and by extension its validators match orders based on the protocol rules of [Stellar Core](https://github.com/stellar/stellar-core/blob/fbb53d8ad42dcc12a046c9be949d654821a24d38/src/transactions/OfferExchange.cpp#L227-L550).~~
 
 > ?
 >
@@ -394,11 +429,15 @@ func getMidpointPrice(orderbook horizon.OrderBookSummary) (*float64, error) {
 
 :::note
 
-We have now found the price of `AstroDollar` as the response item's `base` asset. We can invert `price_r` from the [Horizon response](../../data/apis/horizon/api-reference/retrieve-an-order-book.api.mdx) to find the `counter` (`AstroPeso`) exchange rate. You can also [stream](../../data/apis/horizon/api-reference/structure/streaming) server updates to keep a view of the orderbook maerket up to date.
+We have now found the price of `AstroDollar` as the response item's `base` asset. We can invert `price_r` from the [_Horizon response_](../../data/apis/horizon/api-reference/retrieve-an-order-book.api.mdx) to find the `counter` (`AstroPeso`) exchange rate. You can also [_stream_](../../data/apis/horizon/api-reference/structure/streaming) server updates to keep a view of the orderbook maerket up to date.
+
+hmm i dont like this todo 
+
+i probbably ndont even need this wnetiole entire note 
 
 :::
 
-### Recent Trades
+### View Trades
 
 A more complete understanding of market liquitiy might incldue volume analysis. To affirm the fairness of this example price, we can also check up to 25 recent trade rates:
 
@@ -648,6 +687,7 @@ The first, most basic option is when a new order crosses the price set by an out
 
 In actual queries, you can ignore the arbitrarily large simulated ID in deference to the `OfferEntry` owned by a selling account making the market with standing liquidity. This standing [ledger entry](./stellar-data-structures/ledgers/entries.mdx) will update over time until all offers are filled or deleted. Each offer can be thought of as a trade with a cumulative price which we can easily find with its ID.
 
+<todo to the extent we have noting on removing an order, I want like an H3 for deleting offers. Before the final Contra Ex>
 Both path payments and liquidity pools are constantly interacting with the DEX to check for (partial) offer execution. Comparatively, [path payments](../../build/guides/transactions/path-payments.mdx) immediately execute in full or fail to send. Indeed, every new path payment and liquidity pool operation can only occur because of existing order book offers or new user swap requests.
 
 :::important Claiming
@@ -764,51 +804,14 @@ Liquidity refers to how easily and cost-effectively one asset can be converted t
 
 :::
 
-#### Passive Orders {#passive-offer}
-
-Creation only There are plenty of MM bots deployed on the DDEX. Outside the scope of this[^mm-bots]
-
-[^mm-bots]: hrefs are https://github.com/stellar-deprecated/kelp and https://github.com/JFWooten4/trading-algos/blob/main/mm-yUSDC-USDC.py
-
-Note that regular offers made later than your passive sell offer can act on and take your passive sell offer, even if the regular offer is of the same price as your passive sell offer.
-
-Passive sell offers allow market makers to have zero spread. If you want to trade EUR for USD at 1:1 price and USD for EUR also at 1:1, you can create two passive sell offers so the two offers don’t immediately act on each other.
-
-Once the passive sell offer is created, you can manage it like any other offer using the manage offer operation — see ManageBuyOffer for more details.
-
-PY src check
-
-Passive orders allow markets to have zero spread. They come in handy if you're making a market to exchange USD from `[anchor](./anchors.mdx) A` for USD from `[anchor](./anchors.mdx) B` at a 1:1 price. A passive bid and ask let you create two sides of a book that don’t fill each other.
-
-Our example so far used assets with presumably different values, but we might use this order as an asset issuer to peg alike anchored assets.
-
-A passive order is an order that does not execute against a marketable counter order with the same price. It will only fill if the prices are not equal. For example,
-
-if the best order to buy BTC for XLM has a price of 100 XLM/BTC, and you make a passive offer to sell BTC at 100 XLM/BTC,
-
-your passive offer does not take that existing offer.
-
-If you instead make a passive offer to sell BTC at 99 XLM/BTC it would cross the existing offer and fill at 100 XLM/BTC.
-
-An account can place a passive sell order via the [Create Passive Sell Offer](./transactions/list-of-operations.mdx#create-passive-sell-offer) operation.
-
-Setup here as comp between someone who might be associated with an issuer or have an interest in market
-
-They can manually use a bot to update prices (link kelp archive and yUSD bot if repo public — dir)
-
-Example of passive sell setup as a means of setting to not cross self, otherwise natural trade intent over
-
-Parallel automation as using smart contracts on other networks. Explain here the liquidity singularity need
-
-The one page transition to native setup with 18 ref to difference between stable curves, protocol interoperability bonds
-
-The rest of this example will presume you are an individual seeking to invest on a native pool
-
 ### Liquidity Pools
 
 Stabled curve transition to industry-standard V2 pricing
 
-#### Authorization Setup \\
+#### Authorization Setuxx \\
+
+
+Emphasize obviating price oracles, proprietary contracts, or off-chain systems
 
 #### \\ Operations
 
@@ -1888,7 +1891,7 @@ When withdrawing from the AMM, the issuer will burn returned NANAs while keeping
 
 ### \\ Price and Operations
 
-Each order is quoted with an associated price and is represented as a ratio of the two assets in the order, one being the “quote asset” and the other being the “base asset.” This is to ensure there is no loss of precision when representing the price of the order (as opposed to storing the fraction as a floating-point number).
+Each order is quoted with an associated `strign` price and is represented as a ratio of the two assets in the order, one being the “quote asset” and the other being the “base asset.” This is to ensure there is no loss of precision when representing the price of the order (as opposed to storing the fraction as a floating-point number).
 
 Prices are specified as a `{numerator, denominator}` pair with both components of the fraction represented as 32-bit signed integers. The numerator is considered the base asset (like bananas), and the denominator is considered the quote asset (like dollars). When expressing a price of "Asset $\mathcal{A}$ in terms of Asset $\mathcal{B}$," the amount of $\mathcal{B}$ is the denominator (and therefore the quote asset), and $\mathcal{A}$ is the numerator (and therefore the base asset).
 

@@ -77,9 +77,11 @@ The orderbook for this asset pair records every account wanting to sell Pples fo
 
 #### Order Execution
 
-An account can create orders to buy or sell assets using the `ManageBuyOffer`, `Manage Sell Offer`, or [`Create Passive Sell Offer`](./transactions/list-of-operations.mdx#create-passive-sell-offer) operations. The account must hold the asset it wants to exchange, and it must trust the issuer of the asset it is trying to buy.
+Accounts must hold the asset ithey wants to exchange and have a trustilen for the asset they want to buy. When an account initiates an order, transacti excetins chekts the existing orderbook for the asset pair. If teh trade istn fully fundede by the sale assot, the eopretn wll fail.
 
-Orders behave like limit orders in traditional markets. When an account initiates an order, it is checked against the existing order book for that asset pair. If the submitted order is a marketable order (for a marketable buy limit order, the limit price is at or above the ask price; for a marketable sell limit order, the limit price is at or below the bid price), it is filled at the existing order price for the available quantity at that price. If the order is not marketable (i.e., does not cross an existing order), the order is saved on the order book until it is either consumed by another order, consumed by a path payment, or canceled by the account that created the order.
+A moarketabel order can execute immidaityl at th emaereg, eg a buf offer wtih a price at orabvoe thelowest sales or a sell prce blewo the top biddersp. The protocol fills these orders at the standing price for all available quantity. Th emarketable order exectueds at the better of its pricce and the exciinig ordors, so it will not losej prititivg fo underbidding alone.
+
+the order gets saved onet hordebook If its not marketable (i.e., does not cross an existing order),. it stays there until it is either consumed by another order, consumed by a path payment, or canceled by the account that created the order. It gets eprresetetd by an ew offer objuct.
 
 Each order constitutes a selling obligation for the selling asset and buying obligation for the buying asset. These obligations are stored in the account (for lumens) or trustline (for other assets) owned by the account creating the order. Any operation that would cause an account to be unable to satisfy its obligations (such as sending away too much balance) will fail. This guarantees that any order in the order book can be executed entirely.
 

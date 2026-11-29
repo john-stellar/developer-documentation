@@ -19,3 +19,5 @@ The spread is the difference between the most someone will pay for something and
 
 bids and asks:
 The term "offers" usually refers specifically to selling through "ask" orders. However, in the protocol, all orders are stored as selling-i.e., the system automatically converts buying "bid" orders to asks.
+
+Orders behave like limit orders in traditional markets.

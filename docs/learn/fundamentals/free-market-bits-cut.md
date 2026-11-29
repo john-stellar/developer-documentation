@@ -31,3 +31,6 @@ comp between someone who might be associated with an issuer or have an interest 
 
 the liquidity singularity need
 [keeps concentration]
+
+
+The rest of this example will presume you are an individual seeking to invest on a native pool

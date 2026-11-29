@@ -687,8 +687,7 @@ The first, most basic option is when a new order crosses the price set by an out
 
 In actual queries, you can ignore the arbitrarily large simulated ID in deference to the `OfferEntry` owned by a selling account making the market with standing liquidity. This standing [ledger entry](./stellar-data-structures/ledgers/entries.mdx) will update over time until all offers are filled or deleted. Each offer can be thought of as a trade with a cumulative price which we can easily find with its ID.
 
-<todo to the extetn we hane noting on remieng an order, i want like an H3 for deleting offers. befoer eth final Contra Ex>
-
+<todo to the extent we have noting on removing an order, I want like an H3 for deleting offers. Before the final Contra Ex>
 Both path payments and liquidity pools are constantly interacting with the DEX to check for (partial) offer execution. Comparatively, [path payments](../../build/guides/transactions/path-payments.mdx) immediately execute in full or fail to send. Indeed, every new path payment and liquidity pool operation can only occur because of existing order book offers or new user swap requests.
 
 :::important Claiming

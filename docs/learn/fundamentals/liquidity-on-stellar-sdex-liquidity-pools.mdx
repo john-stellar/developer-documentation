@@ -37,7 +37,7 @@ Steallor's orderbook lets us express realietv evaul between assets using accessi
 With  the protocol's integrated L1 trading, an exchnge rate naturally emmenecs. When barter is codififed and shrde, eveynie with an asset can intelliginetly value their hoeldings. We record these  excanmge rates  through an A collection of outstanding orders to trade  two assets
 
 
-An order only expires when you manully remove it from the ledger, offering supporting liquidity in down markets or rational selling in exuberant ones. More offers between pairs add volume to the market depth, promoting stable conversion rates. You can rely on stable trades because offers are funded from wallet assets on a debit basis—creating common, distributed, peer-to-peer trading interests.
+An order only expires when you manually remove it from the ledger, offering supporting liquidity in down markets or rational selling in exuberant ones. More offers between pairs add volume to the market depth, promoting stable conversion rates. You can rely on stable trades because offers are funded from wallet assets on a debit basis-creating common, distributed, peer-to-peer trading interests.
 
 
 ### New Orders
@@ -46,7 +46,7 @@ An order only expires when you manully remove it from the ledger, offering suppo
 The ledger's innovation lies in _where_ these offers get stored, matched, and disclosed. To submit directly to network nodes, you can use the [`Manage Buy Offer`](./transactions/list-of-operations.mdx#manage-buy-offer) operation, specifying how much $\mathcal{A}$ you want to purchase with $\mathcal{B}$ at $\mathcal{z}$ price. The protocol calculates the cost of the trade in terms of `amount * price` and locks up the `selling` asset you offer in exchange as collateral, until the trade is (partially) executed or cancelled.
 
 
-Imagine that I have apples and you have bananas. If I offer to give you three apples for one banana, you could counter with five apples each. Elecetrnaclly, we woeld beoteh have an outhstanedrging order in teh orderbook.
+Imagine that I have apples and you have bananas. If I offer to give you three apples for one banana, you could counter with five apples each. Electronically, we would be placing an outstanding order in the orderbook.
 
 
 <CodeExample>
@@ -62,22 +62,27 @@ BuyTradeOffer(
 
 </CodeExample>
 
-Alternatively, you can specify exactly how much of an asset you want to sell at a specific price using the [`Manage Sell Offer`](./transactions/list-of-operations.mdx#manage-sell-offer) operation. Anyone viewing this public Horizon interface to the ledger will see your orders as validators match first based on price. For orders placed at the same price, the order that was received earlier is given priority and is executed before the newer one.
+More conevotneally, you can specify exactly how much of an asset you want to sell at a specific price using the [`Manage Sell Offer`](./transactions/list-of-operations.mdx#manage-sell-offer) operation. When you create a buy offer using the [`createBuyOffer`](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, it is internally converted and stored as a sell offer. Anyone can see the transparnt public orderook for the treading pair, alongised atualy trades as validators match first based on price.
+
+;;;tip
+
+For orders placed at the same price, the order that was received earlier is given priority and is executed before the newer one.
+
+:::
+
 
 The orderbook for this asset pair records every account wanting to sell Pples for bananas and every account wanting to sell bannasa  forapples.  UIt uses a  specific [ledger record](./stellar-data-structures/ledgers/entries.mdx#offer) to record   [offer objjkects](../../data/apis/horizon/api-reference/resources/offers/object.mdx) with associated metadata like trade amount, precise price, and offer  ID.
-Develoeprs are persently hard at work migrating this  infrtreraface to communtiy RPC nodes, which aare efficiently resource-aware; and archiving searche rs  can use the [Hubble interface](../../data/analytics/hubble/analyst-guide/queries-for-horizon-like-data.mdx#offers) queries.
+
 
 
 
 :::note Terminoplogy
 
-- The term “offers” usually refers specifically to selling through "ask" orders. However, in the protocol all orders are stored as selling—i.e., the system automatically converts buying "bid" orders to asks. Because of this, the terms “offer” and “order” are used interchangeably in the Stellar ecosystem.[^buys]
-- Order books contain all orders that are acceptable to parties on either side to make a trade.
-- Some assets will have a small or nonexistent order book between them. In these cases, Stellar facilitates path payments, which we’ll discuss later.
+- The term “offers” usually refers specifically to selling through "ask" orders. However, in the protocol all orders are stored as selling—i.e., the system automatically converts buying "bid" orders to asks. Because of this, the terms “offer” and “order” are used interchangeably in the Stellar ecosystem.
+- Orderbooks contain all orders that are acceptable to parties on either side to make a trade.
+- Some assets have a small or nonexistent order book between them. In these cases, Stellar facilitates path payments, which we’ll discuss later.
 
 :::
-
-[^buys]: When you create a buy offer using the [`createBuyOffer`](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, it is internally converted and stored as a sell offer.
 
 
 

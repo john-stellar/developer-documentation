@@ -16,29 +16,3 @@ This price is more than a number, which might present a gain or loss from your c
 
 
 The spread is the difference between the most someone will pay for something and the least someone will sell it for
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
----
----
-
- i'm laenti the sheep-wheat orderobook img for teh CAP darftng

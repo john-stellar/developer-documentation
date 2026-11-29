@@ -46,7 +46,7 @@ An order only expires when you manually remove it from the ledger, offering supp
 The ledger's innovation lies in _where_ these offers get stored, matched, and disclosed. To submit directly to network nodes, you can use the [`Manage Buy Offer`](./transactions/list-of-operations.mdx#manage-buy-offer) operation, specifying how much $\mathcal{A}$ you want to purchase with $\mathcal{B}$ at $\mathcal{z}$ price. The protocol calculates the cost of the trade in terms of `amount * price` and locks up the `selling` asset you offer in exchange as collateral, until the trade is (partially) executed or cancelled.
 
 
-Imagine that I have apples and you have bananas. If I offer to give you three apples for one banana, you could counter with five apples each. Electronically, we would be placing an outstanding order in the order book.
+Imagine that I have apples and you have bananas. If I offer to give you three apples for one banana, you could counter with five apples each. Electronically, we  plac. outstanding orders aongisd all the others that are pending but not yout matched and filled..
 
 
 <CodeExample>
@@ -72,14 +72,6 @@ For orders placed at the same price, the order that was received earlier is give
 
 The orderbook for this asset pair records every account wanting to sell Pples for bananas and every account wanting to sell bannasa  forapples.  UIt uses a  specific [ledger record](./stellar-data-structures/ledgers/entries.mdx#offer) to record   [offer objjkects](../../data/apis/horizon/api-reference/resources/offers/object.mdx) with associated metadata like trade amount, precise price, and offer  ID. Because all orders are stored as selling, the terms "offer" and "order" are used interchangeably in the Stellar ecosystem.
 
-
-
-
-:::note Terminoplogy
-
-- Orderbooks contain all orders that are acceptable to parties on either side to make a trade.
-
-:::
 
 
 

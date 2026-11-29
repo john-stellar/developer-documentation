@@ -103,29 +103,16 @@ When creating a sell order via the Manage Sell Offer operation, the price is spe
 #### Passive Orders {#passive-offer}
 
 
-Passive sell offers allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For insonnce.,you can create two passive orders to trade AppleDollars for BananaDollars at a 1:1 price boeth as a bufer and a seller,.
+[ Passive Sell Offers](./transactions/list-of-operations.mdx#create-passive-sell-offer) allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For instance, you can create two passive orders to trade AppleDollars for BananaDollars at a 1:1 price, both as a buffer and a seller.
 
 Passive sell offers don’t immediately act on outsntadnig offers at the same prace. They still execute agagint marketable offers at better pciens. Once the passive sell offer is created, you can manage it like any other offer using the `manage offer operation`.[todo PY src check and link last term]
 
-Pan asset issuer might use passive orders to make a market between thair token and a simiimar asset for anotehr [anchor](./anchors.mdx).
+Pan asset issuer might use passive orders to make a market between thair token and a simiimar asset form anotehr [anchor](./anchors.mdx). It will only fill if the prices are not equal, hsuch as if the best order to buy apples for  bannanshas a price of 10 A/B, and you make a passive offer to sell bananas at 9.3 A/B. It exectues becaes it  crosses the existing offer.
 
-A passive order is an order that does not execute against a marketable counter order with the same price. It will only fill if the prices are not equal. For example,
+Offecns conetrtte on the oerderbook bececaes it
+The oredrboo is one cenectearetd and single
 
-if the best order to buy BTC for XLM has a price of 100 XLM/BTC, and you make a passive offer to sell BTC at 100 XLM/BTC,
-
-your passive offer does not take that existing offer.
-
-If you instead make a passive offer to sell BTC at 99 XLM/BTC it would cross the existing offer and fill at 100 XLM/BTC.
-
-An account can place a passive sell order via the [Create Passive Sell Offer](./transactions/list-of-operations.mdx#create-passive-sell-offer) operation.
-
-Setup here as comp between someone who might be associated with an issuer or have an interest in market
-
-They can manually use a bot to update prices (link kelp archive and yUSD bot if repo public — dir)
-
-Example of passive sell setup as a means of setting to not cross self, otherwise natural trade intent over
-
-Parallel automation as using smart contracts on other networks. Explain here the liquidity singularity need
+Parallel automation as using smart contracts on other networks
 
 The one page transition to native setup with 18 ref to difference between stable curves, protocol interoperability bonds
 

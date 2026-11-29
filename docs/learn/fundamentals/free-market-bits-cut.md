@@ -20,3 +20,14 @@ bids and asks:
 The term "offers" usually refers specifically to selling through "ask" orders. However, in the protocol, all orders are stored as selling-i.e., the system automatically converts buying "bid" orders to asks.
 
 Orders behave like limit orders in traditional markets.
+
+
+They can manually use a bot to update prices (link kelp archive and yUSD bot if repo public — dir)
+
+comp between someone who might be associated with an issuer or have an interest in market
+`[no insiders ehre so no exlorp]
+
+
+
+the liquidity singularity need
+[keeps concentration]

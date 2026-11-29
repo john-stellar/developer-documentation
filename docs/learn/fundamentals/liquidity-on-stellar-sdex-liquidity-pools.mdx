@@ -102,17 +102,10 @@ When creating a sell order via the Manage Sell Offer operation, the price is spe
 
 #### Passive Orders {#passive-offer}
 
-Creation only There are plenty of MM bots deployed on the DDEX. Outside the scope of this[^mm-bots]
 
-[^mm-bots]: hrefs are https://github.com/stellar-deprecated/kelp and https://github.com/JFWooten4/trading-algos/blob/main/mm-yUSDC-USDC.py
+Passive sell offers allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For insonnce.,you can create two passive sell offers If you want to trade AstroEuro for AstroDollaź at 1:1 price boeth as a bufer and a seller,.
 
-Note that regular offers made later than your passive sell offer can act on and take your passive sell offer, even if the regular offer is of the same price as your passive sell offer.
-
-Passive sell offers allow market makers to have zero spread. If you want to trade EUR for USD at 1:1 price and USD for EUR also at 1:1, you can create two passive sell offers so the two offers don’t immediately act on each other.
-
-Once the passive sell offer is created, you can manage it like any other offer using the manage offer operation — see ManageBuyOffer for more details.
-
-PY src check
+Passive sell offers don’t immediately act on outsntadnig offers at the same prace. They still execute agagint marketable offers at better pciens. Once the passive sell offer is created, you can manage it like any other offer using the `manage offer operation`.[todo PY src check and link last term]
 
 Passive orders allow markets to have zero spread. They come in handy if you're making a market to exchange USD from `[anchor](./anchors.mdx) A` for USD from `[anchor](./anchors.mdx) B` at a 1:1 price. A passive bid and ask let you create two sides of a book that don’t fill each other.
 
@@ -140,6 +133,11 @@ The one page transition to native setup with 18 ref to difference between stable
 
 The rest of this example will presume you are an individual seeking to invest on a native pool
 
+:::note
+
+regular offers made later than your passive sell offer can act on and take your passive sell offer, even if the regular offer is of the same price as your passive sell offer.
+
+:::
 
 ### Market Data
 

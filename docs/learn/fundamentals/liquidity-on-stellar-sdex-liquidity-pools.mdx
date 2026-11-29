@@ -37,26 +37,17 @@ Steallor's orderbook lets us express realietv evaul between assets using accessi
 With  the protocol's integrated L1 trading, an exchnge rate naturally emmenecs. When barter is codififed and shrde, eveynie with an asset can intelliginetly value their hoeldings. We record these  excanmge rates  through an A collection of outstanding orders to trade  two assets
 
 
+An order only expires when you manully remove it from the ledger, offering supporting liquidity in down markets or rational selling in exuberant ones. More offers between pairs add volume to the market depth, promoting stable conversion rates. You can rely on stable trades because offers are funded from wallet assets on a debit basis—creating common, distributed, peer-to-peer trading interests.
 
 
 ### New Orders
 
 
-
-
-The spread is the difference between the most someone will pay for something and the least someone will sell it for. Consider that I have apples and you have bananas. If I offer to give you one banana for five apples, you could counter with three apples each.
-
-
-
-
-
-
-
-
-
-A priced order only expires when you remove it from the ledger, offering supporting liquidity in down markets or rational selling in exuberant ones. More offers between pairs add volume to the market depth, promoting stable conversion rates. You can rely on stable trades because offers are funded from wallet assets on a debit basis—creating common, distributed, peer-to-peer trading interests.
-
 The ledger's innovation lies in _where_ these offers get stored, matched, and disclosed. To submit directly to network nodes, you can use the [`Manage Buy Offer`](./transactions/list-of-operations.mdx#manage-buy-offer) operation, specifying how much $\mathcal{A}$ you want to purchase with $\mathcal{B}$ at $\mathcal{z}$ price. The protocol calculates the cost of the trade in terms of `amount * price` and locks up the `selling` asset you offer in exchange as collateral, until the trade is (partially) executed or cancelled.
+
+
+Imagine that I have apples and you have bananas. If I offer to give you three apples for one banana, you could counter with five apples each. Elecetrnaclly, we woeld beoteh have an outhstanedrging order in teh orderbook.
+
 
 <CodeExample>
 
@@ -65,7 +56,7 @@ BuyTradeOffer(
   selling = APPLES,
   buying = BANANAS,
   amount = "100",
-  price = "4" // 🍎 per 🍌
+  price = "3" // 🍎 per 🍌
 )
 ```
 

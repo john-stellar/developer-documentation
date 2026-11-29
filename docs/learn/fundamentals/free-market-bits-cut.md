@@ -14,6 +14,30 @@ This barter back and forth happens billions of times a day in the limit order bo
 This price is more than a number, which might present a gain or loss from your cost. It's a tool for social organization that lets society organize efforts autonomously. And you can influence it (maybe even a lot!) with your own trades of value into network assets.
 
 
+
+The spread is the difference between the most someone will pay for something and the least someone will sell it for
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
 ---
 

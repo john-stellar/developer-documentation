@@ -103,13 +103,11 @@ When creating a sell order via the Manage Sell Offer operation, the price is spe
 #### Passive Orders {#passive-offer}
 
 
-Passive sell offers allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For insonnce.,you can create two passive sell offers If you want to trade AstroEuro for AstroDollaź at 1:1 price boeth as a bufer and a seller,.
+Passive sell offers allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For insonnce.,you can create two passive orders to trade AppleDollars for BananaDollars at a 1:1 price boeth as a bufer and a seller,.
 
 Passive sell offers don’t immediately act on outsntadnig offers at the same prace. They still execute agagint marketable offers at better pciens. Once the passive sell offer is created, you can manage it like any other offer using the `manage offer operation`.[todo PY src check and link last term]
 
-Passive orders allow markets to have zero spread. They come in handy if you're making a market to exchange USD from `[anchor](./anchors.mdx) A` for USD from `[anchor](./anchors.mdx) B` at a 1:1 price. A passive bid and ask let you create two sides of a book that don’t fill each other.
-
-Our example so far used assets with presumably different values, but we might use this order as an asset issuer to peg alike anchored assets.
+Pan asset issuer might use passive orders to make a market between thair token and a simiimar asset for anotehr [anchor](./anchors.mdx).
 
 A passive order is an order that does not execute against a marketable counter order with the same price. It will only fill if the prices are not equal. For example,
 

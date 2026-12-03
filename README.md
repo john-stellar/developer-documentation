@@ -12,31 +12,18 @@ Welcome to the official home repository for [Documentation](https://developers.s
   - [Prerequisites](#prerequisites)
   - [Development](#development)
 - [Repository Structure](#repository-structure)
-- [Writing Content](#writing-content)
-  - [Markdown Basics](#markdown-basics)
+- [Writing Basics](#writing-basics)
 
 ## Contributing
 
 Contributions are more than welcome! Thank you! 🎉
 
-Before diving in, please read our [Stellar Contribution Guide](https://github.com/stellar/.github/blob/master/CONTRIBUTING.md) for
-details on contributing to Stellar's various repositories. Please take special
-note of the [code of conduct](https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md). Then read this repo's
-[CONTRIBUTING.md](CONTRIBUTING.md) for how we work and the conventions we hold
-the content to.
+Before diving in, please read our [Stellar Contribution Guide](https://github.com/stellar/.github/blob/master/CONTRIBUTING.md) for details on contributing to Stellar's various repositories. Please take special note of the [code of conduct](https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md). Then read this repo's [CONTRIBUTING.md](CONTRIBUTING.md) for how we work and the conventions we hold the content to.
 
-Our documentation site is built with [Mintlify](https://www.mintlify.com/docs). The content is
-written in [MDX](https://mdxjs.com), which is Markdown with components mixed in. Even if
-you're unfamiliar with Markdown, do not fear! It's easy to learn, and you can
-always help fix typos, spelling, and broken links, too.
+Our documentation site is built with [Mintlify](https://www.mintlify.com/docs). The content is written in [MDX](https://mdxjs.com), which is Markdown with components mixed in. Even if you're unfamiliar with Markdown, do not fear! It's easy to learn, and you can always help fix typos, spelling, and broken links, too.
 
 > [!IMPORTANT]
-> **Contributed here before October 2026?** The site moved from Docusaurus to
-> Mintlify, and a few long-standing habits changed. The one you'll notice most:
-> we now write internal links as root-relative paths with no extension
-> (`[fees](/docs/learn/fundamentals/fees-resource-limits-metering)`), not
-> relative `.mdx` paths. [MIGRATING.md](MIGRATING.md)
-> has the full "we used to do X, now do Y" list.
+> **Contributed here before October 2026?** The site moved from Docusaurus to Mintlify, and a few long-standing habits changed. The one you'll notice most: we now write internal links as root-relative paths with no extension (`[fees](/docs/learn/fundamentals/fees-resource-limits-metering)`), not relative `.mdx` paths. [MIGRATING.md](MIGRATING.md) has the full "we used to do X, now do Y" list.
 
 You can contribute to the docs in several ways:
 
@@ -82,9 +69,7 @@ pnpm install
 pnpm start
 ```
 
-`pnpm start` runs the Mintlify development server ([`mint dev`](https://www.mintlify.com/docs/cli/commands)) at
-`http://localhost:3000`, and reloads as you save changes. The first run takes a
-little longer, because it downloads Mintlify's preview client.
+`pnpm start` runs the Mintlify development server ([`mint dev`](https://www.mintlify.com/docs/cli/commands)) at `http://localhost:3000`, and reloads as you save changes. The first run takes a little longer, because it downloads Mintlify's preview client.
 
 Before you open a PR, fix formatting and run the checks CI runs:
 
@@ -94,49 +79,26 @@ pnpm check        # formatting, component padding, `mint validate`, and links
 pnpm check:links  # broken links, anchors, redirects, and snippets
 ```
 
-A pre-commit hook runs the formatting checks for you. Mintlify also builds a
-preview deployment for PRs to `main`, and a bot comments on the PR with the
-link. For PRs from forks, a maintainer approves the preview first.
+A pre-commit hook runs the formatting checks for you. Mintlify also builds a preview deployment for PRs to `main`, and a bot comments on the PR with the link. For PRs from forks, a maintainer approves the preview first.
 
 ## Repository Structure
 
-- `docs/` contains the documentation pages. If you're contributing to the
-  content, rather than the site itself, this is where you want to be.
-  - A page's URL is its path: `docs/learn/fundamentals/lumens.mdx` is served at
-    `/docs/learn/fundamentals/lumens`. A folder's landing page is its
-    `index.mdx`.
+- `docs/` contains the documentation pages. If you're contributing to the content, rather than the site itself, this is where you want to be.
+  - A page's URL is its path: `docs/learn/fundamentals/lumens.mdx` is served at `/docs/learn/fundamentals/lumens`. A folder's landing page is its `index.mdx`.
   - **All filenames use dashes for spaces**, not spaces or underscores.
-- `meetings/` contains the developer meeting notes, laid out as
-  `meetings/YYYY/MM/DD.mdx`, and the changelog-style index page
-  (`meetings/index.mdx`).
-- `docs.json` is the site configuration: theme, navigation (the sidebar and
-  tabs), SEO, integrations, and so on. **Every page needs an entry in
-  `navigation`** to appear in the sidebar.
-- `config/redirects.json` holds the redirect rules (referenced from `docs.json`). If you
-  find a broken link out in the wilds of the internet, and there's no way for it
-  to be changed, a redirect could be a useful tool. (Note our aim isn't to
-  _completely_ avoid 404 pages for a user. That would be impossible and
-  impractical. Redirects are evaluated on a case-by-case basis.)
-- `snippets/` contains reusable content (`.mdx`) and custom components (`.jsx`)
-  that pages import. Snippets are never published as pages.
-- `assets/` and `img/` contain images and other static files. Files are served
-  from their path in the repo, so `assets/guestbook/foo.png` is at
-  `/assets/guestbook/foo.png`.
-- `openapi/` and `openrpc/` contain the API specifications that the Horizon,
-  Anchor Platform, Stellar Disbursement Platform, and Stellar RPC reference
-  pages are built from. See [CONTRIBUTING.md](CONTRIBUTING.md#site-code-and-infrastructure).
-- `style.css`, `sds-*.css`, and the `.js` files at the root are site-wide
-  styling and scripts. Mintlify loads every `.css` and `.js` file in the repo on
-  every page.
-- `.mintignore` lists files Mintlify should never publish (drafts, tooling,
-  and contributor docs).
+- `meetings/` contains the developer meeting notes, laid out as `meetings/YYYY/MM/DD.mdx`, and the changelog-style index page (`meetings/index.mdx`).
+- `docs.json` is the site configuration: theme, navigation (the sidebar and tabs), SEO, integrations, and so on. **Every page needs an entry in `navigation`** to appear in the sidebar.
+- `config/redirects.json` holds the redirect rules (referenced from `docs.json`). If you find a broken link out in the wilds of the internet, and there's no way for it to be changed, a redirect could be a useful tool. (Note our aim isn't to _completely_ avoid 404 pages for a user. That would be impossible and impractical. Redirects are evaluated on a case-by-case basis.)
+- `snippets/` contains reusable content (`.mdx`) and custom components (`.jsx`) that pages import. Snippets are never published as pages.
+- `assets/` and `img/` contain images and other static files. Files are served from their path in the repo, so `assets/guestbook/foo.png` is at `/assets/guestbook/foo.png`.
+- `openapi/` and `openrpc/` contain the API specifications that the Horizon, Anchor Platform, Stellar Disbursement Platform, and Stellar RPC reference pages are built from. See [CONTRIBUTING.md](CONTRIBUTING.md#site-code-and-infrastructure).
+- `style.css`, `sds-*.css`, and the `.js` files at the root are site-wide styling and scripts. Mintlify loads every `.css` and `.js` file in the repo on every page.
+- `.mintignore` lists files Mintlify should never publish (drafts, tooling, and contributor docs).
 - `scripts/` and `tools/` contain repository tooling.
 
 ## Writing Basics
 
-This documentation uses Markdown. If you're unfamiliar with Markdown, there are **loads** of good tutorials and
-cheat sheets out there. Check out some of these resources to get a handle on the
-basics:
+This documentation uses Markdown. If you're unfamiliar with Markdown, there are **loads** of good tutorials and cheat sheets out there. Check out some of these resources to get a handle on the basics:
 
 - [CommonMark cheat sheet and tutorial](https://commonmark.org/help/)
 - [Interactive markdown tutorial](https://www.markdowntutorial.com/)

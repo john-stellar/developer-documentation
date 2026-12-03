@@ -14,8 +14,6 @@ Welcome to the official home repository for [Documentation][docs] for the [Stell
 - [Repository Structure](#repository-structure)
 - [Writing Content](#writing-content)
   - [Markdown Basics](#markdown-basics)
-  - [Mintlify Components](#mintlify-components)
-    - [Code Groups](#code-groups)
 
 ## Contributing
 
@@ -136,6 +134,8 @@ link. For PRs from forks, a maintainer approves the preview first.
 
 ## Writing Content
 
+See the contributing guide for [components and code examples](CONTRIBUTING.md#components-and-code-examples).
+
 ### Markdown Basics
 
 If you're unfamiliar with Markdown, there are **loads** of good tutorials and
@@ -146,67 +146,6 @@ basics:
 - [Interactive markdown tutorial][tutorial]
 - [The markdown guide][guide]
 
-### Mintlify Components
-
-Pages use Mintlify's built-in components, such as callouts (`<Note>`, `<Tip>`,
-`<Warning>`), `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, and
-`<Card>`. No imports are needed. The [Mintlify components
-documentation][mintlify-components] covers every component and its options.
-
-**Leave a blank line after every opening component tag and before every closing
-one.** Without it, a closing tag right after a list can get swallowed into the
-last list item, and the build fails. `pnpm format:mdx` adds the blank lines for
-you. For example,
-
-```markdown
-<Note>
-
-Callouts don't take a title. Put a **bold first line** in the body instead.
-
-</Note>
-```
-
-#### Code Groups
-
-When you want the same example in more than one language, use `<CodeGroup>`.
-Each fenced code block gets a title right after its language, which becomes the
-tab label. If you're only showing a _single language_, stick with a normal
-fenced code block.
-
-````markdown
-<CodeGroup>
-
-```js JavaScript
-// create a completely new and unique pair of keys
-// see more about KeyPair objects: https://stellar.github.io/js-stellar-sdk/Keypair.html
-const pair = StellarSdk.Keypair.random();
-
-pair.secret();
-// SAV76USXIJOBMEQXPANUOQM6F5LIOTLPDIDVRJBFFE2MDJXG24TAPUU7
-pair.publicKey();
-// GCFXHS4GXL6BVUCXBWXGTITROWLVYXQKQLF4YH5O5JT3YZXCYPAFBJZB
-```
-
-```python Python
-# stellar-sdk >= 2.0.0 required
-# create a completely new and unique pair of keys
-# see more about KeyPair objects: https://stellar-sdk.readthedocs.io/en/latest/api.html#keypair
-from stellar_sdk import Keypair
-
-pair = Keypair.random()
-print(f"Secret: {pair.secret}")
-# Secret: SCMDRX7A7OVRPAGXLUVRNIYTWBLCS54OV7UH2TF5URSG4B4JQMUADCYU
-print(f"Public Key: {pair.public_key}")
-# Public Key: GAG7SXULMNWCW6LX42JKZOZRA2JJXQT23LYY32OXA6XECUQG7RZTQJHO
-```
-
-</CodeGroup>
-````
-
-Code groups with the same tab titles stay in sync across a page, so a reader
-who picks Python sees Python everywhere. See Mintlify's [code block
-documentation][mintlify-code] for titles, line highlighting, and other options.
-
 **Remember that this is a community; we build together! 🫱🏻‍🫲🏽 Our code of conduct is [here](https://stellar.org/community/code-of-conduct) and our Privacy Policy is [here](https://stellar.org/privacy-policy).**
 
 [docs]: https://developers.stellar.org/docs
@@ -215,8 +154,6 @@ documentation][mintlify-code] for titles, line highlighting, and other options.
 [coc]: https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md
 [mintlify]: https://www.mintlify.com/docs
 [mint-cli]: https://www.mintlify.com/docs/cli/commands
-[mintlify-components]: https://www.mintlify.com/docs/components/callouts
-[mintlify-code]: https://www.mintlify.com/docs/create/code
 [mdx]: https://mdxjs.com
 [commonmark]: https://commonmark.org/help/
 [tutorial]: https://www.markdowntutorial.com/

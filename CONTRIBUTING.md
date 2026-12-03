@@ -2,7 +2,7 @@
 
 Thank you for helping make the [Stellar developer docs](https://developers.stellar.org) better! 🎉
 
-This document covers how we work: what makes a PR easy to merge, the conventions we hold the content to, and the policies we apply to changes to the site itself. For environment setup, repository structure, and Mintlify components, see the [README](README.md).
+This document covers how we work: what makes a PR easy to merge, the conventions we hold the content to, and the policies we apply to changes to the site itself. For environment setup and repository structure, see the [README](README.md).
 
 Before diving in, please read the org-wide [Stellar Contribution Guide](https://github.com/stellar/.github/blob/master/CONTRIBUTING.md) and [Code of Conduct](https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md).
 
@@ -94,10 +94,45 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Use Mintlify's [built-in components](https://www.mintlify.com/docs/components/callouts) (callouts, `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, `<Card>`, and so on). They need no imports.
 - **Leave a blank line after every opening component tag and before every closing one.** `pnpm format:mdx` adds them, and the pre-commit hook checks.
 - Callouts (`<Note>`, `<Tip>`, `<Info>`, `<Warning>`, `<Danger>`) take no title. Make the first line bold instead.
-- Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks. See the [README](README.md#code-groups) for an example.
+- Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks.
 - Reusable content goes in `snippets/` and is imported with a root path: `import Security from "/snippets/anchor-platform/security.mdx";`.
 - In multi-part guides, show imports and shared setup in the first snippet; later snippets on the same page may assume them.
 - Generic example assets are `astroDollar` (and use a second clearly named non-native asset when you need two).
+
+This `<Note>` shows the spacing and bold first line.
+
+```markdown
+<Note>
+
+Callouts don't take a title. Put a **bold first line** in the body instead.
+
+</Note>
+```
+
+This `<CodeGroup>` shows how to generate a keypair and display its public key in JavaScript and Python.
+
+````markdown
+<CodeGroup>
+
+```js JavaScript
+const pair = StellarSdk.Keypair.random();
+console.log(pair.publicKey());
+```
+
+```python Python
+from stellar_sdk import Keypair
+
+pair = Keypair.random()
+print(pair.public_key)
+```
+
+</CodeGroup>
+````
+
+Code groups with the same tab titles stay in sync across a page, so a reader
+who picks Python sees Python everywhere. See Mintlify's [code block
+documentation](https://www.mintlify.com/docs/create/code) for titles, line
+highlighting, and other options.
 
 ### Meeting notes
 

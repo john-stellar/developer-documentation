@@ -666,7 +666,7 @@ Principally, channel account groups use two states for effective rotation:
 2. **Available**: These are channel accounts that are ready to be assigned new transactions. They have either completed their previous transactions or are idle.
    - **Assignment**: Distribute new transactions to these available accounts to maintain high throughput and avoid delays.
 
-These examples retry once by [resubmitting the same signed transaction](/docs/data/apis/horizon/api-reference/submit-a-transaction). If the second attempt also errors, rotation stops with that channel still active. Before releasing it, confirm the original transaction's outcome by hash and reload the channel account's sequence number. Build a replacement only after confirming the original did not succeed.
+These examples retry once by [resubmitting the same signed transaction](/docs/data/apis/horizon/api-reference/submit-a-transaction). They reload the channel account after the final attempt so the next build uses the sequence number reported by Horizon. A channel becomes available only after both submission and reload succeed. If submission remains uncertain, confirm the original transaction's outcome by hash and reload the account again before resuming. Build a replacement only after confirming the original did not succeed.
 
 <CodeGroup>
 
@@ -718,9 +718,12 @@ while recipientIndex < len(allRecipients):
 
   for bundle, channelData in txOutput:
     try:
-      response = server.submit_transaction(bundle)
-    except Exception:
-      response = server.submit_transaction(bundle)
+      try:
+        response = server.submit_transaction(bundle)
+      except Exception:
+        response = server.submit_transaction(bundle)
+    finally:
+      channelData["account"] = server.load_account(channelData["keypair"].public_key)
 
     print(f"Transaction succeeded with hash: {response['hash']}")
     channelData["state"] = "available"
@@ -778,9 +781,13 @@ while (recipientIndex < allRecipients.length) {
     txOutput.map(async ({transaction, channelData}) => {
       let response;
       try {
-        response = await server.submitTransaction(transaction);
-      } catch {
-        response = await server.submitTransaction(transaction);
+        try {
+          response = await server.submitTransaction(transaction);
+        } catch {
+          response = await server.submitTransaction(transaction);
+        }
+      } finally {
+        channelData.account = await server.loadAccount(channelData.keypair.publicKey());
       }
 
       console.log(`Transaction succeeded with hash: ${response.hash}`);
@@ -846,9 +853,13 @@ public static void main(String[] args) throws Exception {
     for (TransactionBundle txBundle : txOutput) {
       TransactionResponse response;
       try {
-        response = server.submitTransaction(txBundle.transaction);
-      } catch (Exception e) {
-        response = server.submitTransaction(txBundle.transaction);
+        try {
+          response = server.submitTransaction(txBundle.transaction);
+        } catch (Exception e) {
+          response = server.submitTransaction(txBundle.transaction);
+        }
+      } finally {
+        txBundle.channelData.accountResp = server.accounts().account(txBundle.channelData.keypair.getAccountId());
       }
 
       System.out.println("Transaction succeeded with hash: " + response.getHash());
@@ -967,12 +978,20 @@ func rotateChannels(
     }
 
     for _, output := range txOutput {
-      resp, err := server.SubmitTransaction(output.transaction)
-      if err != nil {
-        resp, err = server.SubmitTransaction(output.transaction)
-        if err != nil {
-          return fmt.Errorf("submission failed after retry: %w", err)
-        }
+      resp, submitErr := server.SubmitTransaction(output.transaction)
+      if submitErr != nil {
+        resp, submitErr = server.SubmitTransaction(output.transaction)
+      }
+
+      channelKeypair := output.channelData["keypair"].(*keypair.Full)
+      account, reloadErr := server.AccountDetail(horizonclient.AccountRequest{AccountID: channelKeypair.Address()})
+      if reloadErr != nil {
+        return fmt.Errorf("could not reload channel account: %w", reloadErr)
+      }
+      refreshedAccount := txnbuild.NewSimpleAccount(account.AccountID, account.Sequence)
+      output.channelData["account"] = &refreshedAccount
+      if submitErr != nil {
+        return fmt.Errorf("submission failed after retry: %w", submitErr)
       }
 
       fmt.Printf("Transaction succeeded with hash: %s\n", resp.Hash)

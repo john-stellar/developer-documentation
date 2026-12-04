@@ -1059,7 +1059,7 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 - feat: soroban init command ([#1156](https://github.com/stellar/stellar-cli/pull/1156))
 - Bump dependencies for pubnet release ([#1189](https://github.com/stellar/stellar-cli/pull/1189))
 - Upgrade Ubuntu to 22.04 from 20.04 ([`852ed2af`](https://github.com/stellar/stellar-cli/commit/852ed2af93e5788fd854f1a987fcc07e81cbd03e))
-- Bump Go, Rust and Core dependencies ([#1160](https://github.com/stellar/stellar-cli/pull/1160))
+- Bump Go, Rust, and Core dependencies ([#1160](https://github.com/stellar/stellar-cli/pull/1160))
 - feat/cli: Move config commands to top level ([#1086](https://github.com/stellar/stellar-cli/pull/1086))
 - bindings-ts: update to latest SDK & TypeScript, add CI test
 - TypeScript bindings have been updated to use the latest stellar-sdk
@@ -1158,14 +1158,14 @@ This release also includes the changes listed in the [Preview 11 changelog](#20-
 - Attach the auth in recording mode to any valid tracker. ([#1075](https://github.com/stellar/rs-soroban-env/pull/1075))
 - Improve storage error reporting for token contract. ([#1071](https://github.com/stellar/rs-soroban-env/pull/1071))
 - Env-common cleanups and dead code removal ([#1077](https://github.com/stellar/rs-soroban-env/pull/1077))
-- More cleanups, comments and fixes from code review. ([#1080](https://github.com/stellar/rs-soroban-env/pull/1080))
+- More cleanups, comments, and fixes from code review. ([#1080](https://github.com/stellar/rs-soroban-env/pull/1080))
 - Make the 'unknown' wasmi error to be `InvalidAction` instead of `InternalError` ([#1081](https://github.com/stellar/rs-soroban-env/pull/1081))
 - Error improvements ([#1082](https://github.com/stellar/rs-soroban-env/pull/1082))
 - Small update for the default budget limits. ([#1083](https://github.com/stellar/rs-soroban-env/pull/1083))
 - Calibration for PRNG and charge budget ([#1079](https://github.com/stellar/rs-soroban-env/pull/1079))
 - Code review, cleanup, removal of dead/dangerous host functions ([#1085](https://github.com/stellar/rs-soroban-env/pull/1085))
 - Add redundant "next" dependencies ([#1078](https://github.com/stellar/rs-soroban-env/pull/1078))
-- Host code review, minor cleanups and code reorganization ([#1086](https://github.com/stellar/rs-soroban-env/pull/1086))
+- Host code review, minor cleanups, and code reorganization ([#1086](https://github.com/stellar/rs-soroban-env/pull/1086))
 - Fix the instance storage update logic. ([#1090](https://github.com/stellar/rs-soroban-env/pull/1090))
 - Feature: Expose `rem_euclid` functions on 256 bit numbers ([#1091](https://github.com/stellar/rs-soroban-env/pull/1091))
 - Replace address bytes conversions with strkey conversions. ([#1094](https://github.com/stellar/rs-soroban-env/pull/1094))
@@ -1831,7 +1831,7 @@ This release includes a major overhaul of the value representation at the XDR le
 - Removed the object/value split at the XDR level
 - Expanded size of value tag from 8 to 128 cases
 - Removed types: `U63`, `Static`, `Bitset`
-- Added `U256`, `I256` and special case u64 subtypes `Timepoint` and `Duration`
+- Added `U256`, `I256`, and special case u64 subtypes `Timepoint` and `Duration`
 - Added `String` which is a `Bytes`-like object but displays as text
 - Enhanced `Symbol` to have a maximum size of 32 bytes (no more 10-char limit)
 

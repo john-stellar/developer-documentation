@@ -19,6 +19,37 @@ html[data-theme="dark"] {
   --stellar-accent-border: rgba(255, 218, 0, 0.24);
 }
 
+.stellar-meeting-audio {
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 20px auto;
+  padding: 12px 14px;
+  border: 2px solid #dedbe6;
+  border-radius: 14px;
+  background-color: #f7f6fa;
+  color: #5746af;
+  color-scheme: light;
+}
+
+html.dark .stellar-meeting-audio,
+html[data-theme="dark"] .stellar-meeting-audio {
+  border-color: #494454;
+  background-color: #232127;
+  color: #b6a8ff;
+  color-scheme: dark;
+}
+
+.stellar-meeting-audio-label {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.stellar-meeting-audio audio {
+  display: block;
+  width: 100%;
+}
+
 .stellar-hero-base {
   background:
     radial-gradient(circle at 16% 52%, rgba(125, 115, 178, 0.18) 0%, rgba(125, 115, 178, 0.08) 24%, rgba(255, 255, 255, 0) 56%),
@@ -605,4 +636,3 @@ html.dark body:has(.stellar-hero-base) #navbar .nav-tabs-item[aria-current="loca
 body:has(.stellar-hero-base) #navbar .nav-tabs-item[aria-current="location"] > div.bg-primary {
   display: none;
 }
-

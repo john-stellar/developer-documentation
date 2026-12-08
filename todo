@@ -1,0 +1,12 @@
+a few of them are like this with imprecise refs
+
+`total_coins` and `fee_pool` use the same names in Horizon and Stellar RPC, but their location and units differ. I verified this against a live RPC `getLedgers` response with `xdrFormat: "json"`.
+
+| Field | Horizon | Stellar RPC |
+|---|---|---|
+| Total coins | `total_coins`, in XLM | `headerJson.header.total_coins`, in stroops |
+| Fee pool | `fee_pool`, in XLM | `headerJson.header.fee_pool`, in stroops |
+| Transaction set result hash | Inside `header_xdr` | `headerJson.header.tx_set_result_hash` |
+| Encoded header | `header_xdr` contains a `LedgerHeader` | `headerXdr` contains a `LedgerHeaderHistoryEntry` wrapper |
+
+[Horizon ledger object](https://developers.stellar.org/docs/data/apis/horizon/api-reference/resources/ledgers/object) · [RPC `getLedgers`](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getLedgers)

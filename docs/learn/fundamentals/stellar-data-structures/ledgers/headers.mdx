@@ -93,7 +93,7 @@ Hashes of ledgers in the past. Intended to accelerate access to past ledgers wit
 
 ### Transaction Set Result Hash
 
-Hash of the results of applying the transaction set, stored as `txSetResultHash`. This data is not necessary for validating the results of the transactions. However, it makes it easier for entities to validate the result of a given transaction without having to apply the transaction set to the previous ledger.
+The ledger header stores the SHA-256 hash of the XDR-encoded [`TransactionResultSet`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L266-L269) as [`txSetResultHash`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L105). If you have the result set, you can hash it and compare it with this field to verify that it matches the recorded results without reapplying the transactions. Horizon includes this field in [`header_xdr`](/docs/data/apis/horizon/api-reference/resources/ledgers/object), the Base64-encoded ledger header.
 
 ### Extension
 
@@ -120,6 +120,17 @@ Transaction time bounds, `minSeqAge`, claimable balance predicates, and the ledg
 ### Upgrades
 
 How the network adjusts overall values (like the base fee) and agrees to network-wide changes (like switching to a new protocol version). This field is usually empty. When there is a network-wide upgrade, the SDF will inform and help coordinate participants using the `#validator` channel on the Dev Discord and the Stellar Validators Google Group. Stored as `scpValue.upgrades`.
+
+## Horizon and RPC Field Names
+
+Horizon returns some ledger fields directly. Stellar RPC's [`getLedgers`](/docs/data/apis/rpc/api-reference/methods/getLedgers) returns the header in `headerXdr`. Request `xdrFormat: "json"` to also read its decoded fields in `headerJson.header`.
+
+| Field | Horizon | Stellar RPC |
+| --- | --- | --- |
+| Total coins | `total_coins` in lumens | `headerJson.header.total_coins` in stroops |
+| Fee pool | `fee_pool` in lumens | `headerJson.header.fee_pool` in stroops |
+| Transaction set result hash | Inside `header_xdr` | `headerJson.header.tx_set_result_hash` |
+| Encoded header | `header_xdr` contains a `LedgerHeader` | `headerXdr` contains a `LedgerHeaderHistoryEntry` |
 
 ## Network Flags
 

@@ -97,6 +97,8 @@ impl SimpleAccount {
 
 `__check_auth` runs whenever another contract invokes `require_auth` on this contract address. The implementation loads the stored key, verifies the signature, and panics on failure so the upstream `require_auth` call rejects. Once you need multiple keys or policy logic, follow the same pattern shown in Complex Account.
 
+The Soroban host constructs the signature payload during its authorization flow. That guarantee comes from the host-managed `__check_auth` invocation, not from the parameter type. For a regular contract function, a `Hash<N>` parameter accepts the same wire representation as `BytesN<N>` and does not establish where those bytes came from.
+
 ## Tests
 
 Open `simple_account/src/test.rs`. `__check_auth` is not exposed as a regular entry point, so tests call `env.try_invoke_contract_check_auth` to emulate the Soroban host and exercise the same path Soroban runs during `require_auth`.

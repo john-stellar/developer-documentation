@@ -46,6 +46,10 @@ Byte arrays and strings can be passed to contracts and stores using the `Bytes` 
 
 For byte arrays of fixed length, `BytesN` can be used. For example, contract IDs are fixed 32-byte byte arrays, and are represented as `BytesN<32>`.
 
+Use [`to_array()` or `Into`](/docs/build/guides/conversions/bytes-conversions#bytesn-to-fixed-size-array) when a Rust API needs a native `[u8; N]`.
+
+`soroban_sdk::crypto::Hash<N>` values returned by SDK cryptographic functions are hashes, but the type is represented as `BytesN<N>` at contract boundaries. A caller can supply arbitrary bytes to a regular contract function with a `Hash<N>` parameter. Recompute the hash from trusted input, or verify it through the relevant protocol, if your contract depends on its provenance.
+
 Note that the bytes contained in `String`s do not necessarily conform to any standard text encoding such as ASCII or Unicode UTF-8. They are plain uninterpreted bytes, and users expecting a particular encoding need to enforce that encoding manually.
 
 ## Vec (`Vec`)

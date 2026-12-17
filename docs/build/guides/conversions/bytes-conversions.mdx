@@ -212,6 +212,8 @@ pub fn bytes_to_val(bytes: Bytes) -> Val {
 
 `BytesN<N>` is a fixed-length byte buffer used for values like hashes and public keys. It can be converted to a native Rust `[u8; N]` array using the `to_array()` method or the standard `Into` trait.
 
+Prefer `to_array()` over manually iterating and collecting when another Rust API needs the complete fixed-size array. The SDK transfers the bytes in one operation rather than fetching them one at a time. If subsequent code accepts `BytesN<N>`, keep that type and avoid the conversion entirely.
+
 <CodeGroup>
 
 ```rust Rust

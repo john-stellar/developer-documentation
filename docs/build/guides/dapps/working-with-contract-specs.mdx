@@ -91,6 +91,16 @@ The JSON examples on the rest of this page use the simplified format of the olde
 
 </Note>
 
+### Spec shaking and the `export` argument
+
+Starting in SDK 26.1.0, when building with the SDK feature `experimental_spec_shaking_v2`, `export = ...` on `#[contracttype]`, `#[contracterror]`, or `#[contractevent]` is ignored and emits a deprecation warning. Reachability from a public contract boundary determines what survives in the final spec. Remove `export = false` from internal types and let the build discard unreachable entries. Don't use `export = true` to retain entries that the contract does not expose. After migrating, regenerate client bindings from the built Wasm and confirm the expected entries remain.
+
+### Conditional compilation
+
+Starting in SDK 26.1.0, use direct Rust `#[cfg(...)]` on methods in `#[contractimpl]` to omit them from a build. Generated argument helpers and test registration follow the same condition. A directly gated override in `#[contractimpl(contracttrait)]` uses the trait's default when the condition is false. Multiple direct `cfg` attributes on the override are combined with logical AND.
+
+Do not put `cfg` or `cfg_attr` on a default method in `#[contracttrait]`, or `cfg_attr` on a trait override in `#[contractimpl(contracttrait)]`. For example, define an unconditional trait default and gate its implementation override with `#[cfg(feature = "custom-policy")]`. If a feature changes the public methods exposed by a contract, regenerate the client bindings for the corresponding Wasm build.
+
 ## Understanding the contract specification
 
 The ABI (Application Binary Interface) specification for Stellar smart contracts includes several key components that define how to interact with the contract. Let's examine these in detail with examples:

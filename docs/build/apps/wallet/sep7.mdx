@@ -9,6 +9,24 @@ import Header from "/snippets/wallet/header.mdx";
 
 The [Sep-7] standard defines a way for a non-wallet application to construct a URI scheme that represents a specific transaction for an account to sign. The scheme used is `web+stellar`, followed by a colon. Example: `web+stellar:<operation>?<param1>=<value1>&<param2>=<value2>`
 
+## Before you approve a signing request
+
+A signature authorizes what the wallet displays, not what the website says will happen. If the request differs from what you intended, reject it.
+
+- **Check the origin, network, and signing account.** Compare the exact site domain with one you already trust and verify the selected network and account. A valid [SEP-7 request signature](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0007.md#request-signing) authenticates the claimed origin; it does not establish that the site or transaction is safe.
+- **Read every operation.** Check the destination, amount, asset code and issuer, memo if required, and transaction fee. Check which account each operation acts on if it differs from the transaction source.
+- **Watch for account control changes.** [Set Options](/docs/data/apis/horizon/api-reference/resources/operations/object/set-options) can change signers, weights, or thresholds and affect who controls the account. [Account Merge](/docs/data/apis/horizon/api-reference/resources/operations/object/account-merge) closes the source account and transfers its remaining XLM. Reject unexpected changes.
+- **Inspect contract authorizations.** Check the contract address, function, arguments, and any authorized nested calls. Reject opaque hashes or other requests the wallet cannot explain. A warning is a reason to stop and investigate; no warning is not proof of safety.
+- **Keep credentials private.** Never give a website your secret key or recovery phrase to approve a wallet request. Use your trusted wallet to review and sign. See [SDF’s scam prevention guidance](https://stellar.org/blog/foundation-news/how-to-protect-yourself-from-scammers).
+
+Wallet developers should display these details before approval and distinguish an unverified origin or an undecodable request from a verified, readable one.
+
+## Unsolicited assets and claimable balances
+
+A sender can name your account as a claimant in a [claimable balance](/docs/build/guides/transactions/claimable-balances) without your approval. This is not the same as receiving funds, and seeing a claimable balance in your wallet does not require you to act. The asset name, code, and logo do not establish who issued it. Verify a classic asset’s issuer account through a source you already trust; for a contract token, verify the contract address independently.
+
+To hold an issued classic asset other than XLM, you generally need a trustline. Adding one normally increases your account’s minimum XLM balance unless the reserve is sponsored. Ignore unsolicited assets you cannot verify. Do not visit URLs in associated memos or descriptions, add a trustline, or sign a transaction merely because a message tells you to claim a reward.
+
 ## Tx Operation
 
 The tx operation represents a request to sign a specific transaction envelope, with [some configurable parameters].

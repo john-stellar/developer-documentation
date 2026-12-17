@@ -167,12 +167,12 @@ Artifacts:
 - Generated outputs (never hand-edit): `stellar-rpc.openrpc.json` (repo root) is the
   committed artifact; `openrpc/stellar-rpc.openrpc.json` and
   `openrpc/stellar-rpc.refs-openrpc.json` are gitignored build intermediates.
-- Regenerate with `pnpm rpcspec:build`; build **and** validate with
-  `pnpm rpcspec:validate`. Always finish on a clean validate.
+- Build and validate the spec with `pnpm rpcspec:validate`, then regenerate
+  the method pages with `pnpm rpcspec:docs`.
 - The method pages in `docs/data/apis/rpc/api-reference/methods/` are generated
   MDX built from the spec (the part between the `rpc-method` comments). Never
   hand-edit that part. If a spec change alters a method's params, results, or
-  examples, say in the report that the affected pages need regenerating.
+  examples, regenerate and review the affected pages before completing the change.
 
 Steps when in scope:
 
@@ -212,10 +212,10 @@ Steps when in scope:
    tens of KB — truncate an oversized base64 value with an explicit
    `…(truncated …)` marker instead of inlining it (validation still passes; it's
    a string). Validate strkeys/consistency where cheap.
-4. **Regenerate and commit together.** Run `pnpm rpcspec:build`, confirm
-   `pnpm rpcspec:validate` passes (it validates every example against its
-   schema), and commit the edited sources **and** the regenerated
-   `stellar-rpc.openrpc.json` (repo root) on the same branch
+4. **Regenerate and commit together.** Run `pnpm rpcspec:validate` to build and
+   validate every example against its schema, then run `pnpm rpcspec:docs`.
+   Commit the edited sources, the regenerated `stellar-rpc.openrpc.json`
+   (repo root), and any changed generated method pages on the same branch
    (`chore/openrpc-<version>`, or fold into the run's branch). Do NOT push —
    same review-then-push rule as the SDK branches.
 

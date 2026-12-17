@@ -1,0 +1,143 @@
+---
+title: Launch a Tiny Rocket
+sidebarTitle: Launch a Tiny Rocket
+description: Learn smart contract storage with a pretend rocket that launches on the third call.
+---
+
+Tap the fuel button once: one out of three. Tap it again: two out of three. On the third call, **liftoff**. A second reader can check the same mission and see that it has launched.
+
+This is a standalone alternative to [Hello World](./hello-world). You’ll write and test a contract in Rust, then optionally try it on Testnet. Follow [Setup](./setup) first.
+
+## Create the project
+
+```sh
+stellar contract init --name tiny-rocket soroban-tiny-rocket
+cd soroban-tiny-rocket
+```
+
+Set `soroban-sdk = "30"` under `[workspace.dependencies]` in the root `Cargo.toml`. Use Stellar CLI 30 or newer.
+
+## Give the mission a memory
+
+Replace `contracts/tiny-rocket/src/lib.rs` with this contract:
+
+```rust title="contracts/tiny-rocket/src/lib.rs"
+#![no_std]
+
+use soroban_sdk::{contract, contractimpl, contracttype, symbol_short, Env};
+
+const FUEL_TO_LAUNCH: u32 = 3;
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Mission {
+    Fueling(u32),
+    Launched,
+}
+
+#[contract]
+pub struct TinyRocket;
+
+#[contractimpl]
+impl TinyRocket {
+    pub fn fuel(env: Env) -> Mission {
+        let key = symbol_short!("fuel");
+        let fuel: u32 = env.storage().instance().get(&key).unwrap_or(0);
+
+        if fuel < FUEL_TO_LAUNCH {
+            env.storage().instance().set(&key, &(fuel + 1));
+        }
+
+        Self::status(env)
+    }
+
+    pub fn status(env: Env) -> Mission {
+        let fuel: u32 = env
+            .storage()
+            .instance()
+            .get(&symbol_short!("fuel"))
+            .unwrap_or(0);
+
+        if fuel == FUEL_TO_LAUNCH {
+            Mission::Launched
+        } else {
+            Mission::Fueling(fuel)
+        }
+    }
+}
+
+#[cfg(test)]
+mod test;
+```
+
+`fuel()` adds one unit of pretend fuel, up to three. The value is shared by everyone calling this contract and stored in this deployment’s instance storage. `status()` only reads it, so checking the mission never adds fuel. Once launched, additional calls leave the state unchanged.
+
+The rocket is only a state change. There is no token, payout, or privileged operator. Anyone can fuel it. For persistence beyond a short demo, learn how [storage expiry works](./storing-data).
+
+## Test the launch
+
+Replace `contracts/tiny-rocket/src/test.rs` with these tests:
+
+```rust title="contracts/tiny-rocket/src/test.rs"
+use super::{Mission, TinyRocket, TinyRocketClient};
+use soroban_sdk::Env;
+
+#[test]
+fn launches_on_the_third_call() {
+    let env = Env::default();
+    let id = env.register(TinyRocket, ());
+    let rocket = TinyRocketClient::new(&env, &id);
+
+    assert_eq!(rocket.status(), Mission::Fueling(0));
+    assert_eq!(rocket.fuel(), Mission::Fueling(1));
+    assert_eq!(rocket.fuel(), Mission::Fueling(2));
+    assert_eq!(rocket.fuel(), Mission::Launched);
+
+    let another_reader = TinyRocketClient::new(&env, &id);
+    assert_eq!(another_reader.status(), Mission::Launched);
+    assert_eq!(another_reader.fuel(), Mission::Launched);
+}
+
+#[test]
+fn separate_deployments_have_separate_missions() {
+    let env = Env::default();
+    let first_id = env.register(TinyRocket, ());
+    let second_id = env.register(TinyRocket, ());
+    let first = TinyRocketClient::new(&env, &first_id);
+    let second = TinyRocketClient::new(&env, &second_id);
+
+    assert_eq!(first.fuel(), Mission::Fueling(1));
+    assert_eq!(second.status(), Mission::Fueling(0));
+}
+```
+
+```sh
+cargo test -p tiny-rocket
+stellar contract build
+```
+
+The tests check that the third call launches the rocket, a new reader sees the result, and a separate deployment starts at zero.
+
+## Try it on Testnet
+
+If you want to try the same mission from the CLI, [set up a funded Testnet account](./deploy-to-testnet#configure-a-source-account). The commands below use the example identity `alice`. Choose an unused alias if you already have a `tiny_rocket` alias, and use that name throughout. Deploy your own instance using the contract you just built:
+
+```sh
+stellar contract deploy \
+  --wasm target/wasm32v1-none/release/tiny_rocket.wasm \
+  --source alice \
+  --network testnet \
+  --alias tiny_rocket
+```
+
+Run this command **three times**, waiting for each invocation to finish. The first two calls return a fueling state. The third returns `Launched`.
+
+```sh
+stellar contract invoke --id tiny_rocket --source alice --network testnet --send=yes -- fuel
+```
+
+From a second terminal, check the same mission without submitting a transaction. If that terminal uses a different Stellar configuration, replace `tiny_rocket` with the contract ID printed at deployment.
+
+```sh
+stellar contract invoke --id tiny_rocket --source alice --network testnet --send=no -- status
+```

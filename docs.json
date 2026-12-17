@@ -74,7 +74,8 @@
                       "docs/build/smart-contracts/getting-started/deploy-to-testnet",
                       "docs/build/smart-contracts/getting-started/storing-data",
                       "docs/build/smart-contracts/getting-started/deploy-increment-contract",
-                      "docs/build/smart-contracts/getting-started/hello-world-frontend"
+                      "docs/build/smart-contracts/getting-started/hello-world-frontend",
+                      "docs/build/smart-contracts/getting-started/tiny-rocket"
                     ]
                   },
                   {

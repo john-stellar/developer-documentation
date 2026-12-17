@@ -141,3 +141,17 @@ Hashes of ledgers in the past. Intended to accelerate access to past ledgers wit
 ### Extension
 
 A union reserved for extending the ledger header. Its discriminant is `0` when the header has no extension, or `1` when it holds a `LedgerHeaderExtensionV1`, which carries a `flags` bit mask. Validators can vote to set these flags to disable liquidity pool trading, deposits, or withdrawals in an emergency.
+
+
+## Verify transaction inclusion {#verify-transaction-inclusion}
+
+An RPC, Horizon, or indexer response can help you find a transaction and its ledger. It does not by itself prove inclusion. Stellar does not expose a standard compact per-transaction Merkle branch through those APIs. The ledger’s `bucketListHash` commits to ledger state, not to a transaction history.
+
+To check inclusion against a trusted ledger header, use the full transaction set and, if you also need to verify the result, the full transaction result set for that ledger. Retrieve the matching XDR from history archives or an equivalent source. Keep the ledger sequence and the network fixed throughout the check.
+
+1. **Authenticate the header.** If you already trust the target header hash, compare it with SHA-256 of the XDR-encoded header. If starting from a trusted later checkpoint, verify each previous-header link down to the target ledger. A chain obtained entirely from an untrusted source is not proof of finality: independently verifying SCP requires verifying externalization evidence under the relevant quorum assumptions.
+2. **Recompute the transaction-set commitment.** For a generalized transaction set, compute SHA-256 of the `GeneralizedTransactionSet` XDR itself. For a legacy transaction set, initialize SHA-256 with the raw previous-ledger hash, then append each `TransactionEnvelope` in stored order as XDR; do not hash the enclosing legacy set or its array length. Compare the digest with `scpValue.txSetHash`. See [Stellar Core’s set constructors](https://github.com/stellar/stellar-core/blob/c4e35bff4335adde8cffa817db2cce77d7e9319a/src/herder/TxSetFrame.cpp#L772-L785) and [legacy hashing implementation](https://github.com/stellar/stellar-core/blob/c4e35bff4335adde8cffa817db2cce77d7e9319a/src/herder/TxSetFrame.cpp#L216-L226).
+3. **Check that your transaction appears in the verified set.** Compare the exact transaction envelope, or compute and compare the Stellar transaction hash using the intended network passphrase and envelope type. Do not use JSON field order or a hash of the Base64 text as a substitute for XDR.
+4. **Verify the result separately if needed.** Compute SHA-256 of the XDR-encoded `TransactionResultSet` and compare it with the header’s `txSetResultHash`. Then locate the result pair with the matching transaction hash. Inclusion does not imply execution success. See [Stellar Core’s result commitment](https://github.com/stellar/stellar-core/blob/c4e35bff4335adde8cffa817db2cce77d7e9319a/src/ledger/LedgerManagerImpl.cpp#L1878-L1883).
+
+This procedure checks full-set commitments. A trusted header remains a prerequisite, and verifying the committed result set does not independently replay execution or verify arbitrary data in `LedgerCloseMeta`.

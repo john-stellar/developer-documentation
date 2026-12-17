@@ -85,162 +85,15 @@ stellar contract fetch --network-passphrase 'Test SDF Network ; September 2015' 
 stellar contract info interface --wasm contract.wasm --output json-formatted > abi.json
 ```
 
-<Note>
+The JSON output contains the contract's XDR spec entries. Each entry is keyed by its variant, such as `function_v0` for a function. Use the resulting `abi.json` to inspect function names and their inputs and outputs, and to look up the types referenced by those arguments.
 
-The JSON examples on the rest of this page use the simplified format of the older `stellar contract bindings json` command, which current CLI releases don't have. The file you just generated holds the same information in a different shape. For example, a function is under a `function_v0` key instead of having `"type": "function"`, so code that parses the examples needs changes to read it.
+For a human-readable view, use the default Rust output instead:
 
-</Note>
+```bash
+stellar contract info interface --wasm contract.wasm
+```
 
-## Understanding the contract specification
-
-The ABI (Application Binary Interface) specification for Stellar smart contracts includes several key components that define how to interact with the contract. Let's examine these in detail with examples:
-
-1. **Functions:** Functions are defined with their name, inputs, and outputs. They represent the callable methods of the contract. They can be used for writing data to the contract and reading data from the contract.
-
-   Example:
-
-   ```json
-   {
-     "type": "function",
-     "name": "mint",
-     "inputs": [
-       {
-         "name": "contract",
-         "value": { "type": "address" }
-       },
-       {
-         "name": "minter",
-         "value": { "type": "address" }
-       },
-       {
-         "name": "to",
-         "value": { "type": "address" }
-       },
-       {
-         "name": "amount",
-         "value": { "type": "i128" }
-       }
-     ],
-     "outputs": [
-       {
-         "type": "result",
-         "value": { "type": "tuple", "elements": [] },
-         "error": { "type": "error" }
-       }
-     ]
-   }
-   ```
-
-   This defines a `mint` function that takes four parameters and returns either an empty tuple or an error. Notice the type of each parameter: `address` for Stellar account addresses, `i128` for 128-bit integers, etc.
-
-2. **Structs:** Structs define complex data types with multiple fields.
-
-   Example:
-
-   ```json
-   {
-     "type": "struct",
-     "name": "ClaimableBalance",
-     "fields": [
-       {
-         "name": "amount",
-         "value": { "type": "i128" }
-       },
-       {
-         "name": "claimants",
-         "value": {
-           "type": "vec",
-           "element": { "type": "address" }
-         }
-       },
-       {
-         "name": "time_bound",
-         "value": {
-           "type": "custom",
-           "name": "TimeBound"
-         }
-       },
-       {
-         "name": "token",
-         "value": { "type": "address" }
-       }
-     ]
-   }
-   ```
-
-   This defines a `ClaimableBalance` struct with four fields.
-
-3. **Unions:** Unions represent variables that can be one of several types.
-
-   Example:
-
-   ```json
-   {
-     "type": "union",
-     "name": "DataKey",
-     "cases": [
-       {
-         "name": "Init",
-         "values": []
-       },
-       {
-         "name": "Balance",
-         "values": []
-       }
-     ]
-   }
-   ```
-
-   This defines a `DataKey` union that can be either `Init` or `Balance`.
-
-4. **Custom Types:** Custom types refer to other defined types in the ABI.
-
-   Example:
-
-   ```json
-   {
-     "name": "time_bound",
-     "value": {
-       "type": "custom",
-       "name": "TimeBound"
-     }
-   }
-   ```
-
-   This refers to a custom `TimeBound` type defined elsewhere in the ABI.
-
-5. **Vector Types:** Vectors represent arrays of a specific type.
-
-   Example:
-
-   ```json
-   {
-     "name": "claimants",
-     "value": {
-       "type": "vec",
-       "element": { "type": "address" }
-     }
-   }
-   ```
-
-   This defines a vector of addresses.
-
-6. **Primitive Types:** These include basic types like `i128` (128-bit integer), `u64` (64-bit unsigned integer), `address`, etc.
-
-   Example:
-
-   ```json
-   {
-     "name": "amount",
-     "value": { "type": "i128" }
-   }
-   ```
-
-These specifications are crucial for encoding and decoding data when interacting with the contract. For example:
-
-- When calling the `mint` function, you must provide four parameters: three addresses and a 128-bit integer.
-- If a function returns a `ClaimableBalance`, you would expect to receive a struct with an amount (i128), a vector of addresses (claimants), a TimeBound object, and an address (token).
-- If a function could return an `Error`, it will most likely fail at simulation and you won't need to decode the result.
+The examples below show the contract declarations and how to pass corresponding values with each SDK. They do not define a separate JSON schema.
 
 ## Soroban types
 
@@ -269,12 +122,6 @@ One of the most common tasks when working with Stellar smart contracts is conver
 
 In most SDKs, the `ScVal` class or function is used to convert between Soroban types and native types.
 
-<Note>
-
-The JSON code block shows the contract spec, while RUST code blocks show the contract for each example.
-
-</Note>
-
 ### 1. Invoking a contract function with no parameters
 
 We will be using the `increment` function of the sample [increment contract](https://github.com/stellar/soroban-examples/tree/main/increment) to exemplify this. The `increment` function takes no parameters and increments the counter by 1.
@@ -302,22 +149,6 @@ impl IncrementContract {
         count
     }
 }
-```
-
-```json JSON
-[
-  {
-    "type": "function",
-    "doc": "Increment increments an internal counter, and returns the value.",
-    "name": "increment",
-    "inputs": [],
-    "outputs": [
-      {
-        "type": "u32"
-      }
-    ]
-  }
-]
 ```
 
 ```python Python
@@ -497,8 +328,6 @@ class Invoker
 
 <Info>
 
-Subsequent examples will show code blocks for using the contract spec only to reduce redundancy.
-
 </Info>
 
 ### 2. Invoking a contract function with one or more parameters
@@ -523,33 +352,6 @@ impl HelloContract {
         vec![&env, String::from_str(&env, "Hello"), to]
     }
 }
-```
-
-```json JSON
-[
-  {
-    "type": "function",
-    "doc": "",
-    "name": "hello",
-    "inputs": [
-      {
-        "doc": "",
-        "name": "to",
-        "value": {
-          "type": "string"
-        }
-      }
-    ],
-    "outputs": [
-      {
-        "type": "vec",
-        "element": {
-          "type": "string"
-        }
-      }
-    ]
-  }
-]
 ```
 
 ```python Python
@@ -628,33 +430,6 @@ impl HelloContract {
         vec![&env, String::from_str(&env, "Hello"), to]
     }
 }
-```
-
-```json JSON
-[
-  {
-    "type": "function",
-    "doc": "",
-    "name": "hello",
-    "inputs": [
-      {
-        "doc": "",
-        "name": "to",
-        "value": {
-          "type": "string"
-        }
-      }
-    ],
-    "outputs": [
-      {
-        "type": "vec",
-        "element": {
-          "type": "string"
-        }
-      }
-    ]
-  }
-]
 ```
 
 ```python Python
@@ -760,7 +535,7 @@ As described in [this guide](../../../learn/fundamentals/contract-development/ty
 - `Enum` (Unit and Tuple Variants)
 - `Enum` (Integer Variants)
 
-We would be looking at how these variants translate to the spec and how to construct them in the different SDKs.
+The examples show how to construct these variants with each SDK.
 
 ### Struct with named fields
 
@@ -775,32 +550,6 @@ pub struct State {
     pub count: u32,
     pub last_incr: u32,
 }
-```
-
-```json JSON
-[
-  {
-    "type": "struct",
-    "doc": "",
-    "name": "State",
-    "fields": [
-      {
-        "doc": "",
-        "name": "count",
-        "value": {
-          "type": "u32"
-        }
-      },
-      {
-        "doc": "",
-        "name": "last_incr",
-        "value": {
-          "type": "u32"
-        }
-      }
-    ]
-  }
-]
 ```
 
 ```python Python
@@ -848,30 +597,6 @@ Structs with unnamed values when converted to ABI or spec are represented as a `
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct State(pub u32, pub u32);
-```
-
-```json JSON
-[
-  {
-    "type": "struct",
-    "doc": "",
-    "name": "State",
-    "fields": [
-      {
-        "doc": "",
-        "value": {
-          "type": "u32"
-        }
-      },
-      {
-        "doc": "",
-        "value": {
-          "type": "u32"
-        }
-      }
-    ]
-  }
-]
 ```
 
 ```python Python
@@ -922,32 +647,6 @@ pub enum Enum {
     A,
     B(u32),
 }
-```
-
-```json JSON
-[
-  {
-    "type": "union",
-    "doc": "",
-    "name": "Enum",
-    "cases": [
-      {
-        "doc": "",
-        "name": "A",
-        "values": []
-      },
-      {
-        "doc": "",
-        "name": "B",
-        "values": [
-          {
-            "type": "u32"
-          }
-        ]
-      }
-    ]
-  }
-]
 ```
 
 ```python Python
@@ -1025,28 +724,6 @@ pub enum Enum {
 }
 ```
 
-```json JSON
-[
-  {
-    "type": "enum",
-    "doc": "",
-    "name": "Enum",
-    "cases": [
-      {
-        "doc": "",
-        "name": "A",
-        "value": 1
-      },
-      {
-        "doc": "",
-        "name": "B",
-        "value": 2
-      }
-    ]
-  }
-]
-```
-
 ```python Python
 from stellar_sdk import scval
 
@@ -1107,97 +784,6 @@ impl ClaimableBalanceContract {
         time_bound: TimeBound,
     )  {}
 }
-```
-
-```json JSON
-[
-  {
-    "type": "union",
-    "doc": "",
-    "name": "TimeBoundKind",
-    "cases": [
-      {
-        "doc": "",
-        "name": "Before",
-        "values": []
-      },
-      {
-        "doc": "",
-        "name": "After",
-        "values": []
-      }
-    ]
-  },
-  {
-    "type": "struct",
-    "doc": "",
-    "name": "TimeBound",
-    "fields": [
-      {
-        "doc": "",
-        "name": "kind",
-        "value": {
-          "type": "custom",
-          "name": "TimeBoundKind"
-        }
-      },
-      {
-        "doc": "",
-        "name": "timestamp",
-        "value": {
-          "type": "u64"
-        }
-      }
-    ]
-  },
-  {
-    "type": "function",
-    "doc": "",
-    "name": "deposit",
-    "inputs": [
-      {
-        "doc": "",
-        "name": "from",
-        "value": {
-          "type": "address"
-        }
-      },
-      {
-        "doc": "",
-        "name": "token",
-        "value": {
-          "type": "address"
-        }
-      },
-      {
-        "doc": "",
-        "name": "amount",
-        "value": {
-          "type": "i128"
-        }
-      },
-      {
-        "doc": "",
-        "name": "claimants",
-        "value": {
-          "type": "vec",
-          "element": {
-            "type": "address"
-          }
-        }
-      },
-      {
-        "doc": "",
-        "name": "time_bound",
-        "value": {
-          "type": "custom",
-          "name": "TimeBound"
-        }
-      }
-    ],
-    "outputs": []
-  }
-]
 ```
 
 ```python Python

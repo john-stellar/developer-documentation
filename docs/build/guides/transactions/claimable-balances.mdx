@@ -636,7 +636,7 @@ public final class CreateClaimableBalance {
 
 </CodeGroup>
 
-At this point, the `ClaimableBalanceEntry` exists in the ledger, but we’ll need its Balance ID to claim it. You can call the RPC's [`getLedgerEntries`](../../../data/apis/rpc/api-reference/methods/getLedgerEntries) endpoint to do this.
+Use the Balance ID from the creation transaction or its operation result, as shown above. If you already know the Balance ID, you can use RPC [`getLedgerEntries`](/docs/data/apis/rpc/api-reference/methods/getLedgerEntries) to read the corresponding `ClaimableBalanceEntry`. The method does not discover a Balance ID or search by claimant.
 
 <CodeGroup>
 

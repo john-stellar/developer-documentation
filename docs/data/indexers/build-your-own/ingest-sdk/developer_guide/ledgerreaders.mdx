@@ -10,3 +10,10 @@ These readers are designed to extract data from the Stellar ledger in a structur
 - [LedgerChangeReader](https://github.com/stellar/go-stellar-sdk/blob/main/ingest/ledger_change_reader.go): Provides a complete record of all ledger entry changes within a ledger, including those from transactions, fees, upgrades, and other network-level operations. It processes `LedgerCloseMeta` to extract `LedgerEntryChanges`.
 
 - [CheckpointChangeReader](https://github.com/stellar/go-stellar-sdk/blob/main/ingest/checkpoint_change_reader.go): Reads ledger entries from history archive buckets at a checkpoint ledger, enabling developers to reconstruct the state (accounts, trust lines etc.) at a specific point in time.
+
+## Use ledger metadata to derive changes
+
+An envelope describes the operations a transaction requests, not the changes that actually reached the ledger. Use the result to record the transaction outcome and the ledger metadata to build a record of the effects. For example, a transaction that fails can still incur a fee, so neither the envelope's list of operations nor a success-only filter is enough to reconstruct account balances.
+
+- To inspect the changes associated with an individual transaction, use [`LedgerTransaction.GetChanges()`](https://github.com/stellar/go-stellar-sdk/blob/main/ingest/ledger_transaction.go). Fee deductions and fee refunds are exposed separately as `GetFeeChanges()` and `GetPostApplyFeeChanges()`; do not treat the fee bid in the envelope as the account's final debit.
+- To replay the effects of a closed ledger in order, use [`LedgerChangeReader`](https://github.com/stellar/go-stellar-sdk/blob/main/ingest/ledger_change_reader.go). It includes fee processing, transaction changes, post-apply refunds, and ledger upgrades. Do not group every change under an operation: some changes apply to the transaction or ledger as a whole.

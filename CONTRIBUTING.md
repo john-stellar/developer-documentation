@@ -104,8 +104,11 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Each meeting is a page at `meetings/YYYY/MM/DD.mdx`, titled with its date (`2026-05-07`), uniformly across the series. Copy an existing note for the layout, including the video embed.
 - Each note also needs an `<Update>` entry on `meetings/index.mdx` (newest first) with `rss={{ date: "YYYY-MM-DD" }}`, so the RSS feed carries the meeting date, and an entry in `docs.json` navigation.
 
+- Link to the published note at `/meetings/YYYY/MM/DD` (for example, `/meetings/2026/11/19`), not a `/direct` path or the source filename. If a meeting recording has its own external URL, label that separately as the recording rather than using it as the note link.
+
 ### Terminology and style
 
+- Use US English in original prose and put a comma before the final conjunction in lists of three or more items (for example, “accounts, assets, and transactions”). Keep verbatim quotations, official names, code, and URLs unchanged.
 - "Stellar network": lowercase _network_. Likewise _asset_ and _anchor_ are not capitalized.
 - Write SEP and CAP references without zero-padding (for example, `SEP-1` and `CAP-1`, not `SEP-0001` and `CAP-0001`). Keep canonical filenames and URLs unchanged (for example, `sep-0001.md` and `cap-0001.md`).
 

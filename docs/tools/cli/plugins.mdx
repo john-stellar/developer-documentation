@@ -9,21 +9,30 @@ Plugins extend the functionality of the Stellar CLI by adding custom commands. T
 
 Plugins are executables (scripts or binaries) that follow a simple naming convention: they must start with `stellar-`. When you run a command like `stellar hello`, the CLI first checks for a built-in command. If none is found, it searches for a plugin named `stellar-hello` in your `PATH` and executes it if found.
 
+## What a Plugin Receives
+
+In Stellar CLI v28.1.0 and [v30.1.0](https://github.com/stellar/stellar-cli/blob/v30.1.0/cmd/soroban-cli/src/cli.rs), the CLI loads these saved defaults into the process environment when the corresponding variable has not already been set:
+
+| Environment variable | Saved default |
+| --- | --- |
+| `STELLAR_ACCOUNT` | Identity name |
+| `STELLAR_NETWORK` | Network name |
+| `STELLAR_INCLUSION_FEE` | Inclusion fee |
+| `STELLAR_CONTAINER_ENGINE` | Container engine |
+
+When the CLI supplies a value from saved configuration, its corresponding `_SOURCE` variable is set to `use`, for example `STELLAR_NETWORK_SOURCE=use`. Exported values take precedence over saved defaults. The CLI does not resolve a network name into an RPC URL or passphrase for the plugin. If you exported those values, the plugin still inherits them like any other environment variable.
+
+[The plugin process](https://github.com/stellar/stellar-cli/blob/v30.1.0/cmd/soroban-cli/src/commands/plugin/default.rs) receives arguments after the matched plugin name. For example, `stellar hello --network testnet` passes `--network` and `testnet` to `stellar-hello`; the plugin parses those arguments. Use `stellar env` to inspect the CLI's `STELLAR_*` settings, and review its output before sharing. For changes to configuration precedence, see [stellar/stellar-cli#2343](https://github.com/stellar/stellar-cli/issues/2343).
+
 ## Installing Plugins
 
-You can install plugins that are made available publicly. For example, you can install [rs-stellar-strkey](https://github.com/stellar/rs-stellar-strkey) using Rust's cargo:
-
-```sh
-cargo install --locked stellar-strkey --features cli
-```
-
-This installs the `stellar-strkey` binary in your `~/.cargo/bin` directory. Make sure this directory is in your `$PATH` for the CLI to detect it.
+Install an executable with a `stellar-` prefix in a directory on your `PATH`. For a local example that needs no third-party download, see [Create a plugin](#creating-a-new-plugin). Choose a name that does not match a built-in command; a built-in takes precedence even if the plugin appears in `stellar plugin ls`.
 
 <Danger>
 
 **Security Warning**
 
-Be careful! Plugins have the same access to your system as the Stellar CLI itself. Only install plugins from sources you trust.
+Plugins run as child processes with your user permissions and inherit your environment. This includes any secrets you exported, such as `STELLAR_SECRET_KEY`. The CLI does not sandbox plugins or remove those secrets. Only run plugins you trust, and do not print or log the full environment.
 
 </Danger>
 
@@ -34,7 +43,7 @@ To list available plugins on your system, use the command `stellar plugin ls`:
 ```console
 $ stellar plugin ls
 Installed Plugins:
-    strkey
+    hello
 ```
 
 ## Creating a New Plugin
@@ -46,7 +55,9 @@ To create a plugin, you need an executable file in your `PATH` that starts with 
 Create a new file named `stellar-hello` in a directory that's in your `PATH` (for example, `~/.bin`):
 
 ```sh
+mkdir -p ~/.bin
 touch ~/.bin/stellar-hello
+export PATH="$HOME/.bin:$PATH"
 ```
 
 ### Step 2: Add the Plugin Code
@@ -75,7 +86,6 @@ If everything is set up correctly (the directory is in your `PATH` and the file 
 $ stellar plugin ls
 Installed Plugins:
     hello
-    strkey
 ```
 
 ### Step 5: Use Your Plugin

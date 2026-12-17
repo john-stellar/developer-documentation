@@ -107,6 +107,7 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 ### Terminology and style
 
 - "Stellar network": lowercase _network_. Likewise _asset_ and _anchor_ are not capitalized.
+- Use **Mainnet**, **Testnet**, and **Futurenet** as the network names in prose. When readers might encounter **Pubnet**, explain that it is another name for Mainnet. Keep literal API or CLI values, configuration keys, URLs, and network passphrases exactly as defined.
 - Write SEP and CAP references without zero-padding (for example, `SEP-1` and `CAP-1`, not `SEP-0001` and `CAP-0001`). Keep canonical filenames and URLs unchanged (for example, `sep-0001.md` and `cap-0001.md`).
 
 ### Promotional and third-party content

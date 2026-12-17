@@ -14,7 +14,7 @@ Building our own template will be a great way to learn how they work. They're no
 
 ## Search GitHub for other Soroban templates
 
-The official template maintained by Stellar Development Foundation (SDF), as used in [Build a Dapp Frontend](../../apps/dapp-frontend), lives on GitHub at [stellar/soroban-template-astro](https://github.com/stellar/soroban-astro-template). It uses the [Astro](https://astro.build) web framework. While Astro works with React, Vue, Svelte, and any other UI library, the template opts not to use them, preferring Astro's own templating language, which uses vanilla JavaScript with no UI library.
+The official template maintained by Stellar Development Foundation (SDF), as used in [Build a Dapp Frontend](../../apps/dapp-frontend), lives on GitHub at [stellar/soroban-template-astro](https://github.com/stellar/soroban-template-astro). It uses the [Astro](https://astro.build) web framework. While Astro works with React, Vue, Svelte, and any other UI library, the template opts not to use them, preferring Astro's own templating language, which uses vanilla JavaScript with no UI library.
 
 (You may wonder why it makes this unpopular choice. A fair question! The team wanted to balance actual utility with broad approachability. Not everyone learning Stellar and Soroban is familiar with React, or any other UI library. It also demonstrates that core Soroban libraries all work with any JavaScript project.)
 
@@ -74,7 +74,7 @@ git commit -m "init from solid ts template"
 
 ### 3. Copy in the `initialize.js` script {#3-copy-in-the-initializejs-script}
 
-The SDF-maintained `soroban-template-astro` has [an `initialize.js` script](https://github.com/stellar/soroban-astro-template/blob/main/initialize.js) in its project root. Copy-paste it into your project.
+The SDF-maintained `soroban-template-astro` has [an `initialize.js` script](https://github.com/stellar/soroban-template-astro/blob/main/initialize.js) in its project root. Copy it into your project. If its `bind()` function still uses the deprecated Stellar CLI generator, update the copied script using the [binding and import helpers in Build a Dapp Frontend](../../apps/dapp-frontend). Use both helpers: the SDK generator normalizes package names (for example, `hello_world` becomes `hello-world`). Running the SDK v17 generator gives the generated packages an SDK v17 dependency.
 
 If you're familiar with Node scripting, you should be able to figure out what it's doing. If not, it's a great way to learn! Tip: start at the bottom, where it does the `generateAccount(); buildAll(); deployAll();` stuff.
 
@@ -85,7 +85,7 @@ So this script:
 1. generates a Soroban/Stellar account
 2. builds all contracts
 3. deploys all contracts (to a locally-running Soroban network; we'll recap this soon)
-4. _binds_ contracts — that is, it creates NPM projects for each deployed contract by running `stellar contract bindings typescript`
+4. _binds_ contracts — that is, it creates NPM projects for each deployed contract using the JavaScript Stellar SDK's bindings generator
 5. imports the contracts for straightforward use in the rest of your project
 
 Remember that it needs to do this all _in a contract-agnostic way_. The frontend template doesn't know what contracts it might find! But it needs to build, deploy, bind, and import whatever's there.
@@ -104,7 +104,7 @@ npm install --save-dev dotenv glob
 
 #### B. `.env`
 
-The [`dotenv` package](https://www.npmjs.com/package/dotenv) installed above parses environment variables from a `.env` file. The official template includes [a `.env.example`](https://github.com/stellar/soroban-astro-template/blob/main/.env.example). Go ahead and copy it into your own project. To set you up for testing it all out, you can also copy it to a local `.env`.
+The [`dotenv` package](https://www.npmjs.com/package/dotenv) installed above parses environment variables from a `.env` file. The official template includes [a `.env.example`](https://github.com/stellar/soroban-template-astro/blob/main/.env.example). Go ahead and copy it into your own project. To set you up for testing it all out, you can also copy it to a local `.env`.
 
 ```bash
 cp .env.example .env
@@ -112,7 +112,7 @@ cp .env.example .env
 
 #### C. `.gitignore`
 
-You'll want to ignore the `.env` file you created above, as well as some other build artifacts created by the `initialize.js` script. Paste the bottom of [the official template's `.gitignore`](https://github.com/stellar/soroban-astro-template/blob/main/.gitignore) into your template's `.gitignore`:
+You'll want to ignore the `.env` file you created above, as well as some other build artifacts created by the `initialize.js` script. Paste the bottom of [the official template's `.gitignore`](https://github.com/stellar/soroban-template-astro/blob/main/.gitignore) into your template's `.gitignore`:
 
 ```gitignore
 # environment variables
@@ -172,13 +172,13 @@ While you're here, you can also update the `name` (maybe `"soroban-template-soli
 
 #### E. `src/contracts/util.ts` {#e-srccontractsutilts}
 
-In the `.gitignore` above, you may have noticed that this file is explicitly included. Copy it in from [the official template](https://github.com/stellar/soroban-astro-template/blob/main/src/contracts/util.ts). You'll need to create the `src/contracts` folder.
+In the `.gitignore` above, you may have noticed that this file is explicitly included. Copy it in from [the official template](https://github.com/stellar/soroban-template-astro/blob/main/src/contracts/util.ts). You'll need to create the `src/contracts` folder.
 
 As you can see, it just makes it easy to `import { rpcUrl, networkPassphrase } from 'util'` in the files generated in the `importAll` step.
 
 #### F. README
 
-You might want to start by copying [the official template's README](https://github.com/stellar/soroban-astro-template/blob/main/README.md) to explain how to `cp .env.example .env`. From there, this might also be a good time to explain anything else that makes your template unique! Why might people want to use it?
+You might want to start by copying [the official template's README](https://github.com/stellar/soroban-template-astro/blob/main/README.md) to explain how to `cp .env.example .env`. From there, this might also be a good time to explain anything else that makes your template unique! Why might people want to use it?
 
 ### 4. `git commit`
 

@@ -77,6 +77,25 @@ That is still narrower than Horizon's effects. Anything CAP-67 does not model, s
 
 </Warning>
 
+## Rebuild Horizon-style views with RPC
+
+The endpoints below are read models, not interchangeable RPC calls. Use one network consistently, persist your own paging checkpoint, and use an archive or indexer for ledgers outside your RPC provider's retention window.
+
+### Look up an account or a transaction
+
+- For [`GET /accounts/{address}`], batch the account key and the keys for the trustlines you already know. For example, a native XLM balance plus two issued-asset balances requires three keys. To list every trustline without already knowing the assets, query an indexer or maintain your own trustline index. See [Example: Account Balances](#example-account-balances).
+- For [`GET /transactions/{hash}`], use [`getTransaction`] with the transaction hash. A response with `SUCCESS` or `FAILED` gives the outcome. Decode `envelopeXdr` for submitted fields, `resultXdr` for the protocol outcome, and `resultMetaXdr` for applied changes. `NOT_FOUND` does not prove failure: the transaction might not have reached the RPC or might predate the retained history.
+
+### Project effects or payments
+
+For [`GET /ledgers/{seq}/effects`], start [`getTransactions`] at the requested ledger and stop once the returned transaction's ledger is greater than it. For [`GET /effects`], continue across ledgers and persist the returned pagination cursor. Decode the envelope, result, and transaction metadata to determine which operation caused each change. For example, to index signer changes, compare the account's signer lists before and after each applied operation. Use the ledger sequence, transaction position, and operation index as application ordering keys. If an operation generates several rows, include a deterministic row order. These keys are not Horizon paging tokens.
+
+For [`GET /payments`], select successful classic payment-like operations from the transaction envelope and result. For example, in a successful strict-receive path payment, the envelope's destination amount is the requested receive amount, and the result carries the final payment details and claimed offers. Use [CAP-67] asset events if you need balance movement, but do not turn every transfer event into a Horizon payment: one operation can produce multiple asset events, and fees or contract transfers are not classic payment operations.
+
+### Maintain a live offers view
+
+For [`GET /offers`], start from an offer snapshot or replay from genesis, then consume [`getLedgers`] in ledger order. Decode the ledger close metadata and match changes to offer keys, which include both seller and offer ID. Upsert created and updated entries and delete entries at removed keys. For example, a partially filled offer remains in the view with its new amount; a fully consumed offer disappears when its entry is removed. Commit the ledger checkpoint with its offer updates so a retry cannot skip a ledger. Do not assume a map initialized partway through the ledger history contains all open offers.
+
 ## Response Differences
 
 The [endpoint mapping](#endpoint-mapping) above pairs each Horizon endpoint with an RPC method, but the two responses do not have the same shape. Horizon curates the ledger for you. RPC hands you the ledger entry as the protocol stores it. This section compares one pair, [`GET /accounts/{address}`] and [`getLedgerEntries`], because most migrations hit it first. The rows about missing keys, the 200-key limit, and paging describe `getLedgerEntries` only. [`getTransactions`], [`getLedgers`], and [`getEvents`] page with a cursor and a limit. Plan for these differences before you swap one call for the other.

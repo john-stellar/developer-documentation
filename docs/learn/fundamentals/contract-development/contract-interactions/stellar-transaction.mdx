@@ -637,7 +637,7 @@ The `hostFunction` in `InvokeHostFunctionOp` will be executed by the Soroban hos
    ```
 
 4. `HOST_FUNCTION_TYPE_CREATE_CONTRACT_V2`
-   - This will deploy a contract instance in the same way as `HOST_FUNCTION_TYPE_CREATE_CONTRACT`, and pass arguments to the contract's constructor.
+   - Available since Protocol 22, this deploys a contract instance like `HOST_FUNCTION_TYPE_CREATE_CONTRACT` and passes `constructorArgs` to the constructor during creation.
 
    ```cpp
    struct CreateContractArgsV2
@@ -660,7 +660,7 @@ Each of these variations of host function invocation has convenience methods in 
 
 #### Contract ID derivation
 
-Contract ID derivation is deterministic. The network computes the 32-byte contract ID from the `contractIDPreimage` in `CreateContractArgs` and the network ID. You can compute a contract ID before you deploy the contract.
+Contract ID derivation is deterministic. The network computes the 32-byte contract ID from the `contractIDPreimage` in `CreateContractArgs` or `CreateContractArgsV2` and the network ID. You can compute a contract ID before you deploy the contract.
 
 `ContractIDPreimage` is defined as follows:
 
@@ -753,14 +753,55 @@ case SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES:
   };
   ```
   The fields of this structure have the following semantics:
-  - When `address` is the address that authorizes invocation.
+  - `address` is the address that authorizes the invocation.
   - `signatureExpirationLedger` the ledger sequence number on which the signature expires. Signature is still considered valid on `signatureExpirationLedger`, but it is no longer valid on `signatureExpirationLedger + 1`. It is recommended to keep this as small as viable, as it makes the transaction cheaper.
   - `nonce` is an arbitrary value that is unique for all the signatures performed by `address` until `signatureExpirationLedger`. A good approach to generating this is to just use a random value.
   - `signature` is a structure containing the signature (or multiple signatures) that signed the 32-byte, SHA-256 hash of the `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION` preimage ([XDR][envelope-xdr]). The signature structure is defined by the account contract corresponding to the `Address` (see below for the Stellar account signature structure).
 - `SOROBAN_CREDENTIALS_ADDRESS_V2` - contains the same `SorobanAddressCredentials` structure, but `signature` signs the hash of the `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS` preimage, which also contains the address.
-- `SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES` - contains `SorobanAddressCredentials` and a list of delegate signatures. It uses the same preimage as `SOROBAN_CREDENTIALS_ADDRESS_V2`.
+- `SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES` - wraps the top-level `SorobanAddressCredentials` and a tree of delegate signatures. A custom account's `__check_auth` decides whether delegated signatures satisfy its policy. The top-level signer and delegates sign the same address-bound payload, which contains the top-level address, not each delegate's address.
 
-Simulation can return either kind of address credentials. By default, Stellar RPC returns `SOROBAN_CREDENTIALS_ADDRESS`, but the JavaScript SDK's `simulateTransaction` requests `SOROBAN_CREDENTIALS_ADDRESS_V2`. If your code builds the preimage itself, choose the preimage from each entry's credential type. A signature over the wrong preimage fails with `Error(Auth, InvalidAction)`.
+  ```cpp
+  struct SorobanDelegateSignature
+  {
+      SCAddress address;
+      SCVal signature;
+      SorobanDelegateSignature nestedDelegates<>;
+  };
+
+  struct SorobanAddressCredentialsWithDelegates
+  {
+      SorobanAddressCredentials addressCredentials;
+      SorobanDelegateSignature delegates<>;
+  };
+  ```
+
+The credential type selects the variant of [`HashIDPreimage`][envelope-xdr] to hash. Both have the network ID, nonce, expiration ledger, and the authorized invocation tree. Only the upgraded variant also includes the authorizing address:
+
+```cpp
+union HashIDPreimage switch (EnvelopeType type)
+{
+    // Other variants omitted.
+case ENVELOPE_TYPE_SOROBAN_AUTHORIZATION:
+    struct
+    {
+        Hash networkID;
+        int64 nonce;
+        uint32 signatureExpirationLedger;
+        SorobanAuthorizedInvocation invocation;
+    } sorobanAuthorization;
+case ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS:
+    struct
+    {
+        Hash networkID;
+        int64 nonce;
+        uint32 signatureExpirationLedger;
+        SCAddress address;
+        SorobanAuthorizedInvocation invocation;
+    } sorobanAuthorizationWithAddress;
+};
+```
+
+Simulation can return legacy or upgraded address credentials, but does not build delegate entries. By default, Stellar RPC returns `SOROBAN_CREDENTIALS_ADDRESS`, but the JavaScript SDK's `simulateTransaction` requests `SOROBAN_CREDENTIALS_ADDRESS_V2`. If your code builds the preimage itself, choose the preimage from each entry's credential type. A signature over the wrong preimage fails with `Error(Auth, InvalidAction)`.
 
 `SorobanAuthorizedInvocation` defines a node in the authorized invocation tree:
 
@@ -798,7 +839,7 @@ struct InvokeContractArgs {
 
 Building `SorobanAuthorizedInvocation` trees may be simplified by using the recording auth mode in Soroban's `simulateTransaction` mechanism (see the [docs][simulate-transaction-doc] for more details).
 
-[envelope-xdr]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L745-L761
+[envelope-xdr]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L721-L762
 [simulate-transaction-doc]: transaction-simulation#authorization
 
 #### Stellar Account Signatures {#stellar-account-signatures}

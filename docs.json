@@ -468,6 +468,7 @@
                       "docs/learn/fundamentals/contract-development/overview",
                       "docs/learn/fundamentals/contract-development/rust-dialect",
                       "docs/learn/fundamentals/contract-development/environment-concepts",
+                      "docs/learn/fundamentals/contract-development/host-functions",
                       {
                         "group": "Contract Interactions",
                         "root": "docs/learn/fundamentals/contract-development/contract-interactions/index",

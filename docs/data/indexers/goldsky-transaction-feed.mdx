@@ -1,0 +1,102 @@
+---
+title: Display indexed Stellar transactions with Goldsky
+sidebarTitle: Goldsky transaction feed
+description: Send Stellar transaction data to PostgreSQL and display a bounded sample in a browser.
+---
+
+An indexer reads ledger data and writes it in a form your app can query. Goldsky Turbo can stream Stellar ledgers, transactions, operations, and events. In this guide, a transaction pipeline writes to PostgreSQL, a read-only server exposes a small JSON response, and the browser renders only transaction hashes. The browser never connects directly to the indexer or the database.
+
+## 1. Stream transactions into PostgreSQL
+
+Start with [Goldsky's Stellar transaction quick config](https://docs.goldsky.com/chains/stellar#quick-config). Follow its setup instructions to configure a PostgreSQL sink secret and apply the pipeline. This guide uses the config's `public.stellar_transactions` table and `transaction_hash` column. If you change the destination, update the server query accordingly. Use a separate sink for each network so the frontend never mixes Mainnet and Testnet records.
+
+The example pipeline starts at `latest`. It is not a historical backfill. An empty result may mean the pipeline has just started, and a successful query does not mean it is caught up. Inspect pipeline status before interpreting missing data. The UI below sorts hashes for a deterministic sample; it is not a feed ordered by ledger close time and does not show transaction success or finality.
+
+## 2. Expose a small read-only API
+
+Save the following as `server.mjs`. With no `DATABASE_URL`, it serves a synthetic fixture from memory so you can test the frontend without setting up Goldsky or PostgreSQL. To connect your sink, install `pg` with `npm install pg` and supply a server-only `DATABASE_URL` for a separate login that can only read the destination. Keep the sink's write credentials out of the application.
+
+```js
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("./index.html", import.meta.url));
+const databaseUrl = process.env.DATABASE_URL;
+const pool = databaseUrl
+  ? new (await import("pg")).default.Pool({
+      connectionString: databaseUrl,
+      connectionTimeoutMillis: 3000,
+      statement_timeout: 3000,
+    })
+  : null;
+pool?.on("error", () => console.error("Database connection unavailable"));
+
+async function listHashes() {
+  if (!pool) return ["a".repeat(64)];
+  const { rows } = await pool.query(
+    "SELECT transaction_hash FROM public.stellar_transactions " +
+      "WHERE transaction_hash IS NOT NULL ORDER BY transaction_hash LIMIT 20",
+  );
+  return rows.map(row => row.transaction_hash);
+}
+
+createServer(async (request, response) => {
+  if (request.method !== "GET" || !["/", "/api/transactions"].includes(request.url)) {
+    response.writeHead(404).end();
+    return;
+  }
+  if (request.url === "/") {
+    response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(html);
+    return;
+  }
+  response.setHeader("Content-Type", "application/json; charset=utf-8");
+  response.setHeader("Cache-Control", "no-store");
+  try {
+    const hashes = await listHashes();
+    response.end(JSON.stringify({ source: pool ? "indexed" : "fixture", hashes }));
+  } catch {
+    response.writeHead(503).end(JSON.stringify({ error: "Index data unavailable" }));
+  }
+}).listen(3000, "127.0.0.1");
+```
+
+## 3. Render the result in a browser
+
+Save this file next to the server as `index.html`. The browser uses a same-origin request and treats each hash as text, not HTML.
+
+```html
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indexed Stellar transactions</title>
+  <h1>Indexed Stellar transactions</h1>
+  <p id="status" role="status">Loading transactions…</p>
+  <ul id="transactions"></ul>
+  <script type="module">
+    const status = document.querySelector("#status");
+    const list = document.querySelector("#transactions");
+
+    try {
+      const response = await fetch("/api/transactions");
+      if (!response.ok) throw new Error("Could not load transactions");
+      const { source, hashes } = await response.json();
+      for (const hash of hashes) {
+        const item = document.createElement("li");
+        item.style.overflowWrap = "anywhere";
+        item.textContent = hash;
+        list.append(item);
+      }
+      status.textContent = source === "fixture"
+        ? "Showing synthetic data."
+        : hashes.length ? "Showing a sample from the index." : "No transactions indexed yet.";
+    } catch {
+      status.textContent = "Index data is unavailable. Try again later.";
+    }
+  </script>
+</html>
+```
+
+Run `node server.mjs` and open `http://127.0.0.1:3000`. In fixture mode, the page labels its single synthetic hash. With your sink connected, compare the displayed hashes with the same query in PostgreSQL. If data is missing, check the chosen network, sink table, pipeline status, and read-only role rather than treating an unavailable index as an empty ledger.
+
+Before adapting this local example for a deployed app, decide which indexed fields to expose, verify your coverage and freshness requirements, and use a bounded query with a stable cursor if you add pagination.

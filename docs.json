@@ -1099,6 +1099,7 @@
                 "group": "Indexers",
                 "root": "docs/data/indexers/index",
                 "pages": [
+                  "docs/data/indexers/goldsky-transaction-feed",
                   {
                     "group": "Build Your Own",
                     "root": "docs/data/indexers/build-your-own/index",

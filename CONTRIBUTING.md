@@ -25,6 +25,7 @@ Before diving in, please read the org-wide [Stellar Contribution Guide](https://
     - [Promotional and third-party content](#promotional-and-third-party-content)
   - [Site Code and Infrastructure](#site-code-and-infrastructure)
     - [API reference pages are generated](#api-reference-pages-are-generated)
+    - [Anchor Platform contribution paths](#anchor-platform-contribution-paths)
     - [CLI pages come from the `stellar-cli` repo](#cli-pages-come-from-the-stellar-cli-repo)
     - [URLs are forever](#urls-are-forever)
     - [Custom code is a last resort](#custom-code-is-a-last-resort)
@@ -122,7 +123,23 @@ The bar for changes to the site itself (components, styling, `docs.json`, script
 
 The Horizon, Anchor Platform, and Stellar Disbursement Platform API reference pages are rendered by Mintlify from the bundled OpenAPI specs in `openapi/`. **Edit the spec sources, then run `pnpm api:bundle`**, and commit the sources and the updated bundles together. Each endpoint page is a small `.mdx` file whose frontmatter names the spec and the endpoint (`openapi: "openapi/horizon/bundled.yml GET /accounts"`); adding an endpoint means adding one of those pages and a `docs.json` entry.
 
+For Horizon, use the source YAML in `openapi/horizon/` for parameters, responses, and examples. Edit Horizon guides and landing pages, and prose outside generated RPC sections, directly in `docs/data/`.
+
 Stellar RPC and the Anchor Platform's JSON-RPC API are specified in `openrpc/`. **Edit the spec sources, then run `pnpm rpcspec:build`** (or `pnpm rpcspec:validate`) and commit the sources and the rebuilt `*.openrpc.json` files together. Their method pages are generated MDX: don't hand-edit the generated part of a method page (between the `rpc-method` comments). **Run `pnpm rpcspec:docs`** after the build to regenerate the pages, and commit them too. CI fails if the built specs or the pages are out of date with the sources. See [`openrpc/README.md`](openrpc/README.md).
+
+### Anchor Platform contribution paths
+
+Edit guides and landing pages under `docs/platforms/anchor-platform/`. This includes the overview, `admin-guide/`, and `sep-guide/`. In `api-reference/`, edit the MDX landing pages and any prose outside generated sections directly. For generated content, use these source paths:
+
+| Content | Where to edit |
+| --- | --- |
+| Platform REST and callbacks | `openapi/anchor-platform/main-platform.yaml` or `main-callbacks.yaml`, with shared schemas and examples beside them. |
+| Platform RPC | `openrpc/src/anchor-platform/`, including the relevant method, schema, example, or content descriptor. |
+| Sidebar and moved pages | Anchor Platform navigation in `docs.json`, and `config/redirects.json` when a published URL changes. |
+
+For REST, run `pnpm api:bundle` and commit the matching `openapi/anchor-platform/bundled-*.yaml` changes with the sources. A new endpoint needs an MDX wrapper with a spec, method, and path in its `openapi:` key (for example, `openapi: "openapi/anchor-platform/bundled-callbacks.yaml GET /rate"`), and a navigation entry. For removed operations, remove the wrapper and navigation entry and redirect the old URL.
+
+For RPC, run `pnpm rpcspec:validate`, then `pnpm rpcspec:docs`. Commit the generated Anchor Platform OpenRPC document and method pages along with the source changes. When you add or remove a method, update navigation and the method index. Run the formatting and link checks for the changed pages, and review generated files for unrelated changes.
 
 ### CLI pages come from the `stellar-cli` repo
 

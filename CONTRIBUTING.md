@@ -67,6 +67,7 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 
 ### Links
 
+- **Write new links inline**, for example `[SEP-10](https://stellar.org/protocol/sep-10)`. Do not add a separate reference definition such as `[SEP-10]: …` for a new link. Keep the label descriptive and write the destination immediately after the closing bracket, without a space. This applies to both Markdown and MDX.
 - **Internal links are root-relative URL paths with no file extension**: `[fees](/docs/learn/fundamentals/fees-resource-limits-metering#inclusion-fee)`. This is a change from what we asked for under Docusaurus. Use a path from the site root rather than a relative one (`../`), and leave off the `.mdx` or `.md` extension.
 - A section's landing page is its URL: link to `/docs/build`, not to `index.mdx` or `README.mdx`.
 - Run `pnpm check:links` before opening a PR. It catches broken links and anchors, which `mint validate` doesn't, and CI fails on them. It checks site pages with `mint broken-links` and the agent skills in `.mintlify/skills/` with `scripts/check-skill-links.mjs`, since Mintlify serves those as raw Markdown, not pages.

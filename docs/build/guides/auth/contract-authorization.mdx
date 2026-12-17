@@ -13,6 +13,17 @@ For a deeper understanding of how authorization works, see the [Security](../../
 
 Stellar smart contracts use addresses as identifiers for authorization. There are two different types of addresses: account addresses (G-addresses) and contract addresses (C-addresses), but they provide the same interface. This means that developers do not need to consider the type of address used for authorization; the authorization methods treat the two address types the same, from a developer's point of view.
 
+### Access control for privileged functions
+
+Address authorization and permission checks serve different purposes. `require_auth()` verifies that an address authorized an invocation; it does not check whether that address has permission to perform an administrative action.
+
+The OpenZeppelin [`stellar-access` library](https://docs.openzeppelin.com/stellar-contracts/access/access-control) provides two patterns for Stellar smart contracts:
+
+- [Ownable](https://docs.openzeppelin.com/stellar-contracts/access/ownable): Restrict privileged functions to a single owner. Use this when the same address should manage every administrative operation.
+- [Role-based Access Control](https://docs.openzeppelin.com/stellar-contracts/access/access-control): Assign separate permissions to different addresses. For example, a token contract can allow one role to mint tokens and another to pause operations.
+
+Initialize the owner or administrator when deploying the contract. When implementing role checks, use `#[only_role]` to enforce both role membership and authorization. `#[has_role]` checks membership only; if you use it to protect a privileged function, you must also require the caller’s authorization.
+
 ## 1. Basic authorization
 
 Stellar smart contracts have authorization methods built-in, `require_auth()` and `require_auth_for_args()`. These two methods provide an easy way to authenticate and authorize users in contract functions.

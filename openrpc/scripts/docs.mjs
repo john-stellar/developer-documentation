@@ -22,11 +22,13 @@ const TARGETS = [
     spec: "stellar-rpc.openrpc.json",
     dir: "docs/data/apis/rpc/api-reference/methods",
     url: "https://soroban-testnet.stellar.org",
+    stellarRpc: true,
   },
   {
     spec: "stellar-rpc-beta.openrpc.json",
     dir: "docs/data/apis/rpc/api-reference/methods",
     url: "https://soroban-testnet.stellar.org",
+    stellarRpc: true,
   },
   {
     spec: "docs/platforms/anchor-platform/api-reference/platform/rpc/anchor-platform.openrpc.json",
@@ -198,10 +200,45 @@ function requestBody(method, ex) {
   return body;
 }
 
-function renderExample(method, ex, url) {
+// Prefer SDK methods where the Python SDK supports this request directly.
+const PYTHON_STELLAR_NO_PARAM_METHODS = new Map([
+  ["getFeeStats", "get_fee_stats"],
+  ["getHealth", "get_health"],
+  ["getLatestLedger", "get_latest_ledger"],
+  ["getNetwork", "get_network"],
+  ["getVersionInfo", "get_version_info"],
+]);
+
+function renderPython(method, body, target, url) {
+  const sdkMethod =
+    target.stellarRpc && PYTHON_STELLAR_NO_PARAM_METHODS.get(method.name);
+  if (sdkMethod && !body.params) {
+    return [
+      "from stellar_sdk import SorobanServer",
+      "",
+      `with SorobanServer("${url}") as server:`,
+      `    result = server.${sdkMethod}()`,
+      "",
+      "# The SDK returns the result, not the JSON-RPC envelope.",
+      "print(result.model_dump_json(by_alias=True, exclude_none=True, indent=2))",
+    ];
+  }
+  return [
+    "import json, requests",
+    `res = requests.post("${url}", json=${JSON.stringify(body, null, 4)})`,
+    "print(json.dumps(res.json(), indent=4))",
+  ];
+}
+
+function renderExample(method, ex, target) {
+  const url =
+    target.stellarRpc &&
+    method.name === "getNetwork" &&
+    ex.name === "Futurenet Network Configuration"
+      ? "https://rpc-futurenet.stellar.org"
+      : target.url;
   const body = requestBody(method, ex);
   const j2 = JSON.stringify(body, null, 2);
-  const j4 = JSON.stringify(body, null, 4);
   const out = [];
   if (ex.description) out.push(ex.description);
   out.push("**Request**");
@@ -230,9 +267,7 @@ function renderExample(method, ex, url) {
       "```",
       "",
       "```python Python",
-      "import json, requests",
-      `res = requests.post("${url}", json=${j4})`,
-      "print(json.dumps(res.json(), indent=4))",
+      ...renderPython(method, body, target, url),
       "```",
       "",
       "```json JSON",
@@ -250,19 +285,19 @@ function renderExample(method, ex, url) {
   return out.join("\n\n");
 }
 
-function renderExamples(method, url) {
+function renderExamples(method, target) {
   const exs = method.examples || [];
   if (!exs.length) return null;
   if (exs.length === 1)
-    return `## Example\n\n${renderExample(method, exs[0], url)}`;
+    return `## Example\n\n${renderExample(method, exs[0], target)}`;
   const tabs = exs.map(
     (ex) =>
-      `<Tab title="${ex.name}">\n\n${renderExample(method, ex, url)}\n\n</Tab>`,
+      `<Tab title="${ex.name}">\n\n${renderExample(method, ex, target)}\n\n</Tab>`,
   );
   return `## Examples\n\n<Tabs>\n${tabs.join("\n")}\n</Tabs>`;
 }
 
-function renderBlock(method, url) {
+function renderBlock(method, target) {
   const out = [OPEN];
   if (method.tags?.length)
     out.push(method.tags.map((t) => `\`${t.name}\``).join(" "));
@@ -277,7 +312,7 @@ function renderBlock(method, url) {
     out.push("## Result");
     out.push(renderResult(method.result));
   }
-  const ex = renderExamples(method, url);
+  const ex = renderExamples(method, target);
   if (ex) out.push(ex);
   out.push(CLOSE);
   return out.join("\n\n");
@@ -348,7 +383,7 @@ for (const target of TARGETS) {
   for (const method of spec.methods) {
     names.add(method.name);
     const file = path.join(target.dir, `${method.name}.mdx`);
-    const block = renderBlock(method, target.url);
+    const block = renderBlock(method, target);
     const exists = fs.existsSync(file);
     const src = exists ? fs.readFileSync(file, "utf8") : null;
     const out = await format(

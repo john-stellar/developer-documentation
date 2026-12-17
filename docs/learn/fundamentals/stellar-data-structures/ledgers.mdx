@@ -136,7 +136,9 @@ The reserve the network uses when calculating an account’s minimum balance. Ca
 
 ### Skip list
 
-Hashes of ledgers in the past. Intended to accelerate access to past ledgers without walking back ledger by ledger. Currently unused.
+The four slots hold historical [bucket list hashes](#bucket-list-hash), not ledger header hashes. During ledger close, Stellar Core records the current bucket list hash in the first slot every 50 ledgers and propagates older hashes into the other slots at longer intervals.
+
+The [2015 design proposal](https://github.com/stellar/stellar-core/issues/458) described using links to older ledger headers to verify history faster and maintain trust across gaps in the history archive. The [original implementation](https://github.com/stellar/stellar-core/pull/519) instead stored hashes of ledger state. A bucket list hash can verify a matching state snapshot, but it cannot authenticate a particular ledger header on its own. The [Stellar Core v30 catchup verifier](https://github.com/stellar/stellar-core/blob/v30.0.0/src/catchup/VerifyLedgerChainWork.cpp#L29-L58) checks consecutive `previousLedgerHash` links rather than using the skip list for traversal.
 
 ### Extension
 

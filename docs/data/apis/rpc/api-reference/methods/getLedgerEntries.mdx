@@ -482,6 +482,8 @@ A trustline is a balance entry for any non-native asset (such as [Circle's USDC]
 <CodeGroup>
 
 ```typescript TypeScript
+import { Asset } from "@stellar/stellar-sdk";
+
 const trustlineLedgerKey = xdr.LedgerKey.trustline(
   new xdr.LedgerKeyTrustLine({
     accountId: Keypair.fromPublicKey(publicKey).xdrAccountId(),
@@ -767,6 +769,9 @@ Once we've learned to _build_ and _parse_ these (which we've done above at lengt
 <CodeGroup>
 
 ```typescript TypeScript
+import { xdr } from "@stellar/stellar-sdk";
+import { Server } from "@stellar/stellar-sdk/rpc";
+
 const s = new Server("https://soroban-testnet.stellar.org");
 
 // assume key1 is an account, key2 is a trustline, and key3 is contract data

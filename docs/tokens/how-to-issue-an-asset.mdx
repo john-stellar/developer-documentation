@@ -31,6 +31,8 @@ First, you must generate a unique keypair. The public key will act as your [issu
 <CodeGroup>
 
 ```js JavaScript
+import * as StellarSdk from "@stellar/stellar-sdk";
+
 const issuerKeypair = StellarSdk.Keypair.random();
 
 console.log("Issuer Public Key:", issuerKeypair.publicKey());
@@ -89,6 +91,8 @@ Your asset can be issued and transferred between accounts through a payment, con
 <CodeGroup>
 
 ```js JavaScript
+import * as StellarSdk from "@stellar/stellar-sdk";
+
 const distributorKeypair = StellarSdk.Keypair.random();
 ```
 
@@ -111,7 +115,9 @@ distributorKeypair := keypair.MustRandom()
 <CodeGroup>
 
 ```js JavaScript
-const distributorKeypair = StellarSdk.Keypair.fromSecret(‘SCZANGBA5YHTNYVVV4C3U252E2B6P6F5T3U6MM63WBSBZATAQI3EBTQ4’)
+import * as StellarSdk from "@stellar/stellar-sdk";
+
+const distributorKeypair = StellarSdk.Keypair.fromSecret(process.env.DISTRIBUTOR_SECRET)
 ```
 
 ```python Python
@@ -314,7 +320,10 @@ Payments are the most popular operation to actually issue (or mint) your asset, 
 ```js JavaScript
 // We're using TransactionBuilder(...) as a short-hand here
 // to show that these operations can be "chained" together.
-const transaction = new StellarSdk.TransactionBuilder(...)
+const transaction = new StellarSdk.TransactionBuilder(issuingAccount, {
+  fee,
+  networkPassphrase: StellarSdk.Networks.TESTNET,
+})
   // The `payment` operation sends the `amount` of the specified
   // `asset` to our distributor account
   .addOperation(StellarSdk.Operation.payment({
@@ -400,7 +409,10 @@ Locking the issuer also doesn't limit the supply if the asset's [Stellar Asset C
 <CodeGroup>
 
 ```js JavaScript
-const lockAccountTransaction = new StellarSdk.TransactionBuilder(...)
+const lockAccountTransaction = new StellarSdk.TransactionBuilder(issuingAccount, {
+  fee,
+  networkPassphrase: StellarSdk.Networks.TESTNET,
+})
   // With no other signers on the issuer, this `setOptions`
   // operation locks the issuer account so there can never
   // be any more of the asset minted
@@ -455,7 +467,10 @@ If you enable the [authorization flag](./control-asset-access#authorization-requ
 
 ```js JavaScript
 const issuingAccount = await server.getAccount(issuerKeypair.publicKey());
-const transaction = new StellarSdk.TransactionBuilder(...)
+const transaction = new StellarSdk.TransactionBuilder(issuingAccount, {
+  fee,
+  networkPassphrase: StellarSdk.Networks.TESTNET,
+})
   .addOperation(
     StellarSdk.Operation.setTrustLineFlags({
       trustor: distributorKeypair.publicKey(),

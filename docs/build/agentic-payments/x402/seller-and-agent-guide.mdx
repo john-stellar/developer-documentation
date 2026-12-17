@@ -215,6 +215,17 @@ When `extra.areFeesSponsored` is `true`, the facilitator pays the network fee fo
 - **Accounts.** The buyer and any `G…` `payTo` account need a trustline to mainnet USDC (issuer `GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN`), plus enough XLM for their reserves.
 - **Keys and limits.** Keep secret keys out of your code, give agents a separate low-balance account, and set `spendControls` to the most you're willing to lose on a single payment.
 
+## Retry delivery without charging again
+
+A payment can settle even if the client never receives the response. Treat the paid operation and delivery of its result as separate events. x402's payment replay protection does not make the seller's HTTP operation idempotent.
+
+- **Bind retries to one logical operation.** Give clients an idempotency key to reuse on retry. In a durable store, scope it to the authenticated requester or a seller-issued job credential, and bind it to the route, a digest of the request input, and the quoted terms (network, asset, amount, and payee). Reject a reused key with different input or terms. A request ID or a transaction hash alone does not prove the caller is entitled to the result.
+- **Record settlement separately from delivery.** Reserve the operation atomically before submitting settlement so concurrent requests cannot both charge it. Persist the facilitator's verified settlement identifier and paid state before sending the response. Persist the result or a reference you can use to recover it. Keep the payment and delivery records across restarts.
+- **Redeliver a known paid result.** For an authorized retry of the same operation, return the stored result or resume the delivery step without asking for payment again. Do not submit a second payment payload for an already-paid operation. If the same key is reused with a different request or a new payment, reject it as a conflict.
+- **Reconcile an unknown settlement outcome.** If settlement times out or the seller crashes before recording the result, do not assume the payment failed. Keep the operation pending while you check the existing attempt against the facilitator or authoritative settlement record. If you cannot establish the outcome, require reconciliation before accepting a replacement payment.
+
+This is application-level state; it applies regardless of the network or facilitator. For the related pattern of deduplicating retried work, see [Idempotency considerations](/docs/build/guides/events/consume#idempotency-considerations).
+
 ## Troubleshooting
 
 | Symptom | Cause |

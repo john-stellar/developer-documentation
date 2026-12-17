@@ -158,9 +158,13 @@ The unix timestamp (as a string) of the close time of the oldest ledger kept in 
     </ResponseField>
     <ResponseField name="id" type="string">
 
-      Unique identifier for this event, based on the [TOID](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md#specification) format. It combines a 19-character TOID and a 10-character, zero-padded event index, separated by a hyphen.
+      Identifies this event’s position in the RPC event stream on the same Stellar network. The ID combines a 19-character, zero-padded [TOID](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md#specification) and a 10-character, zero-padded event index separated by a hyphen, for example `0000000000000123456-0000000001`.
 
-      - For example: `0000000000000123456-0000000001`
+      For IDs returned by `getEvents` on the same network, ascending lexicographic order matches ledger sequence, transaction index, operation index, and event index. This describes recorded ledger order, not wall-clock execution order for transactions that run in parallel. See the [RPC cursor serialization and comparison](https://github.com/stellar/go-stellar-sdk/blob/8b59a3507b69e6a5e0d5cd151227dfc3c90fe8aa/protocols/rpc/cursor.go#L17-L47).
+
+      Use the top-level response `cursor` as the next request’s `pagination.cursor`. It can represent the end of the scanned ledger range, even when no events match, rather than the ID of the last returned event. See the [getEvents cursor logic](https://github.com/stellar/stellar-rpc/blob/c5b039d9c3606ea8dd032cad0493a950103a4873/cmd/stellar-rpc/internal/methods/get_events.go#L251-L267).
+
+      The ID contains no network identifier. Do not use it as a globally unique identifier or assume that the encoding or event indexes are guaranteed to stay unchanged across protocol versions.
 
     </ResponseField>
     <ResponseField name="transactionIndex" type="number">

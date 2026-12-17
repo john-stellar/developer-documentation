@@ -1,15 +1,19 @@
 ---
 title: simulateTransaction RPC method guide
-description: simulateTransaction examples and tutorials guide.
+description: Simulate a Soroban transaction, interpret the result, and prepare it for signing.
 ---
 
 ## Overview
 
-The `simulateTransaction` endpoint in Stellar RPC allows you to submit a trial contract invocation to simulate how it would be executed by the Stellar network. This simulation calculates the effective transaction data, required authorizations, and minimal resource fee. It provides a way to test and analyze the potential outcomes of a transaction without actually submitting it to the network. It can be a nice way to get contract data as well sometimes.
+Use Stellar RPC’s `simulateTransaction` method to evaluate a Soroban transaction against a recent ledger state without submitting it or changing ledger state. Simulation estimates resource fees, identifies ledger entries the transaction reads or writes, and can record required authorization entries. The result is not a guarantee that the network will accept the transaction later.
 
-While calling the method on the rpc server is not the ONLY way to simulate a transaction, it will likely be the most common and easiest way.
+### Prepare the input
 
-Here we will look at the objects involved and their definitions.
+- Use the RPC endpoint and account sequence for the same network.
+- Send a Base64-encoded `TransactionEnvelope` with exactly one operation and no memo. Stellar RPC supports `InvokeHostFunction`, `ExtendFootprintTTL`, and `RestoreFootprint`. The last two require Soroban transaction data with the relevant footprint in the request.
+- For `InvokeHostFunction`, omitting `authMode` records required authorization if the operation has no authorization entries, and enforces supplied authorization if it does. Do not request a recording mode when the operation already contains authorization entries. Do not set `authMode` for footprint extension or restoration operations. Recording identifies what must be authorized; it does not provide signatures.
+
+See the [RPC request validation](https://github.com/stellar/stellar-rpc/blob/c5b039d9c3606ea8dd032cad0493a950103a4873/cmd/stellar-rpc/internal/methods/simulate_transaction.go#L105-L136) and [authorization mode handling](https://github.com/stellar/stellar-rpc/blob/c5b039d9c3606ea8dd032cad0493a950103a4873/cmd/stellar-rpc/internal/methods/simulate_transaction.go#L176-L225).
 
 ## RPC Services
 
@@ -33,7 +37,7 @@ interface SimulateTransactionParams {
 }
 ```
 
-**SimulateTransactionResult** is the return result from the call. It includes [many useful things](../../../data/apis/rpc/api-reference/methods/simulateTransaction)!
+**SimulateTransactionResult** is the return result from the call. It includes [transaction data, fees, results, and diagnostics](/docs/data/apis/rpc/api-reference/methods/simulateTransaction)!
 
 ## Things `simulateTransaction` is used for:
 
@@ -514,9 +518,14 @@ Soroban smart contracts on Stellar use a multidimensional resource fee model, ch
 
 Fees are calculated based on the resource consumption declared in the transaction. Refundable fees are charged before execution and refunded based on actual usage, while non-refundable fees are calculated from CPU instructions, ledger entries read from disk and written, bytes read from disk and written, and transaction size (for bandwidth and historical storage). [Check out this document for a more in depth understanding of fees and metering.](/docs/learn/fundamentals/fees-resource-limits-metering)
 
-## Error Handling
+## Interpret the response before signing
 
-The transaction simulation mechanism provides an estimation of CPU and memory consumption of a contract invocation during a transaction. It also highlights [potential errors](/docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors#1-transaction-simulation) of the invocation before actual submission. The simulation fails if the invocation exceeds the network limit for CPU instructions or memory. It does not check the other network limits, such as the number of ledger entries or bytes, so a transaction that exceeds one of those can simulate without an error and then be rejected when you submit it.
+1. Check for a top-level JSON-RPC `error` first. A valid JSON-RPC response can still report a failed simulation in `result.error`. Inspect diagnostic events when supplied, fix the input or invocation, and simulate again before assembling.
+2. For a successful invocation, review `results` (including the return value and recorded authorization), `transactionData` (including the footprint and budgets), and `minResourceFee`. The suggested minimum resource fee is not the inclusion fee. If you are only reading a return value, you do not need to submit the transaction.
+3. When submitting, assemble from the reviewed simulation, including any restoration information, then collect the required authorizations and sign the final envelope. Re-simulate if the intended operation, relevant ledger state, or transaction inputs change. Do not reuse signatures after editing a signed envelope.
+4. Submit the signed transaction separately and query [`getTransaction`](/docs/data/apis/rpc/api-reference/methods/getTransaction) for the outcome. `latestLedger` reports RPC’s latest ledger for the simulation; it is not an inclusion confirmation.
+
+See [debugging simulation failures](/docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors#1-transaction-simulation) and the [fees and limits guide](/docs/learn/fundamentals/fees-resource-limits-metering) for additional checks.
 
 ## Backend Code and Workflow
 
@@ -544,7 +553,7 @@ These functions are defined in the [`rs-soroban-env`](https://github.com/stellar
 
 For more information and examples, check out the code and other documentation:
 
-- [openRpc Documentation](../../../data/apis/rpc/api-reference/methods/simulateTransaction)
+- [RPC method reference](/docs/data/apis/rpc/api-reference/methods/simulateTransaction)
 - [openRpc json Specification](https://github.com/stellar/stellar-docs/tree/main/openrpc)
 - [preflight.go](https://github.com/stellar/stellar-rpc/blob/release/v22.1.2/cmd/stellar-rpc/internal/preflight/preflight.go)
 - [Soroban Example Code](https://github.com/stellar/soroban-examples)

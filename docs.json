@@ -417,7 +417,8 @@
                       "docs/build/security-docs/monitoring/monitoring-template-users"
                     ]
                   },
-                  "docs/build/security-docs/securing-web-based-projects"
+                  "docs/build/security-docs/securing-web-based-projects",
+                  "docs/build/security-docs/soroban-randomness"
                 ]
               }
             ]

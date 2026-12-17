@@ -1,0 +1,20 @@
+---
+title: Randomness in Soroban contracts
+description: Choose a randomness source based on who can influence the result and what happens if it arrives late.
+---
+
+Use [`Env::prng()`](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Env.html#method.prng) for deterministic pseudorandom draws when no one needs the result to be unpredictable. Validators must agree on the result of contract execution. The [Soroban PRNG](https://docs.rs/soroban-sdk/latest/soroban_sdk/prng/index.html) does not provide an independently verifiable, unbiasable draw for applications that allocate value or rights. Hashing public ledger data, such as the sequence or close time, does not make it private or independently unpredictable.
+
+## Choose an external source or a multiparty protocol
+
+| Option | What you trust | What it costs |
+| --- | --- | --- |
+| **Public beacon via a relay**, such as [drand](https://docs.drand.love/docs/specification/) | A trusted relay can attest to a result. If the contract checks the beacon's proof against the expected chain, public key, and round, the relay is needed for delivery but not for correctness. The beacon's threshold and availability assumptions still apply. | An offchain service submits a transaction. Verifying proofs onchain adds computation and may require a compatible verifier. |
+| **Verifiable random function (VRF)** | A prover generates an output and proof for an agreed input. A contract can check the proof against a fixed public key. The key holder can still withhold the output, so define a timeout. | Offchain proof generation and an onchain verification transaction. Benchmark the verifier against the network's resource limits. |
+| **Commit and reveal** | Participants commit to hidden inputs and reveal them after the commitment period. Security depends on at least one honest contribution staying secret until commitments close, and on how missing reveals are handled. A participant can withhold a reveal. | At least two phases, with transactions, temporary storage, and a settlement step. |
+
+Before requesting a draw, fix the eligible inputs, the source, and the specific round or request identifier. Accept each verified result only once. Decide in advance what happens if the source is late or unavailable, such as cancellation and refunds. Avoid a fallback that lets an interested party choose between outcomes after seeing one. Test late or duplicate results, missing reveals, and the no-result path.
+
+## Protocol proposals
+
+For draws that allocate money or rights, use one of the approaches above today. Stellar’s [protocol-level randomness discussion](https://github.com/orgs/stellar/discussions/2012) explores a stronger source for Soroban, but it is not a feature you can deploy against. Before switching to a future protocol feature, check that it is active on your [target network](/docs/networks/software-versions). [CAP-0089](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0089.md) concerns authorization, not randomness.

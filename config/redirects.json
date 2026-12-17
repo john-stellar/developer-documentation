@@ -2820,6 +2820,510 @@
     "destination": "/docs/build/apps/example-application-tutorial/anchor-integration"
   },
   {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.10/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.11/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.8/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/2.9/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.0/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/3.1/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep10",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep10"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24/example",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/example"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24/faq",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/faq"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep24/setting-up-production-server",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep24/setting-up-production-server"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep31",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep31/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep31/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep31/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep31/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep6",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep6/configuration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/configuration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep6/getting-started",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/getting-started"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/admin-guide/sep6/integration",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep6/integration"
+  },
+  {
+    "source": "/docs/platforms/anchor-platform/next/sep-guide/sep1",
+    "destination": "/docs/platforms/anchor-platform/sep-guide/sep1"
+  },
+  {
     "source": "/docs/platforms/anchor-platform/2.8/:slug*",
     "destination": "/docs/platforms/anchor-platform/:slug*"
   },

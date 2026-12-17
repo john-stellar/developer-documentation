@@ -24,9 +24,8 @@ If you're here to add a new method to one of the specfiles, you'll want to:
    OpenRPC specification concerning [method objects] for defining this file.
 2. Feel free to use any existing (or create new) `$ref` objects along the way.
    More about them [later on](#json-refs).
-3. Once your method is defined the way you want it, run the [build](#building)
-   and [validate](#testing) scripts to generate updated "bundled" specfiles.
-4. Run `pnpm rpcspec:docs` to generate the method's page. Method pages are MDX
+3. From the repository root, run `pnpm rpcspec` to build and validate the bundled
+   specfiles and regenerate the method pages. Method pages are MDX
    generated from the bundled specfile (between `{/* rpc-method ... */}` and
    `{/* /rpc-method */}` comments), with any hand-written prose before or after
    the generated part. The script rewrites only the generated part, and creates

@@ -23,6 +23,7 @@
     "check:pad": "node scripts/pad-component-tags.mjs --check $(git ls-files 'docs/*.md*' 'meetings/*.md*' 'snippets/*.md*')",
     "format:mdx": "pnpm pad:mdx && prettier --config .prettierrc.js --write \"{docs,meetings,snippets}/**/*.{md,mdx}\"",
     "prepare": "husky",
+    "rpcspec": "pnpm rpcspec:validate && pnpm rpcspec:docs",
     "rpcspec:build": "node openrpc/scripts/build.mjs",
     "rpcspec:docs": "node openrpc/scripts/docs.mjs",
     "rpcspec:check": "node openrpc/scripts/build.mjs && git diff --exit-code -- \"*.openrpc.json\" && node openrpc/scripts/docs.mjs --check",

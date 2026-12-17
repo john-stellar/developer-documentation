@@ -332,6 +332,39 @@ Older versions of the Stellar CLI provided a standalone `stellar contract optimi
 
 </Note>
 
+## Join strings for an NFT metadata URI
+
+The Hello World contract returns a vector of separate strings. An NFT metadata URI needs one string. With Soroban SDK 30, convert the parts to [`Bytes`](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Bytes.html), append them, and convert the result back to a [`String`](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.String.html). This does not need a Rust heap allocator.
+
+```rust
+use soroban_sdk::String;
+
+fn join_uri(base: &String, suffix: &String) -> String {
+    let mut uri = base.to_bytes();
+    uri.append(&suffix.to_bytes());
+    uri.into()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use soroban_sdk::Env;
+
+    #[test]
+    fn joins_metadata_uri() {
+        let env = Env::default();
+        let base = String::from_str(&env, "https://example.com/metadata/");
+        let suffix = String::from_str(&env, "42.json");
+        let expected = String::from_str(&env, "https://example.com/metadata/42.json");
+
+        assert_eq!(join_uri(&base, &suffix), expected);
+        assert_eq!(join_uri(&base, &String::from_str(&env, "")), base);
+    }
+}
+```
+
+This joins the bytes as-is. Supply the separator and a URL-ready path segment yourself; it does not format a numeric token ID or percent-encode input. If the complete URI is known when the contract is compiled, use one `String::from_str` call instead.
+
 ## Summary
 
 In this section, we wrote a simple contract that can be deployed to a Soroban network.

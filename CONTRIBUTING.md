@@ -98,6 +98,8 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Reusable content goes in `snippets/` and is imported with a root path: `import Security from "/snippets/anchor-platform/security.mdx";`.
 - In multi-part guides, show imports and shared setup in the first snippet; later snippets on the same page may assume them.
 - Generic example assets are `astroDollar` (and use a second clearly named non-native asset when you need two).
+- Refer to the private signing credential as a **secret key**. In prose, use `S...` to indicate its prefix; don't show a complete secret key. Call the corresponding public identifier an **account ID** (`G...`).
+- In runnable examples, generate a fresh keypair for temporary Testnet accounts, or load an existing Testnet secret key from an environment variable such as `STELLAR_SECRET_KEY`. In non-runnable examples that need a placeholder, use `YOUR_TESTNET_SECRET_KEY` and say what to substitute. Never hard-code, print, or commit a secret key, even one for Testnet.
 
 ### Meeting notes
 

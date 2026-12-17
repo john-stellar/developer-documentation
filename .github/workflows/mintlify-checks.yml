@@ -63,6 +63,9 @@ jobs:
         # so the existing links can be converted section by section.
         run: node scripts/check-link-style.mjs --base HEAD^1
 
+      - name: Check the OpenAPI bundles are up to date
+        run: pnpm api:bundle && git diff --exit-code -- openapi/
+
       - name: Check the OpenRPC specs and method pages are up to date
         run: pnpm rpcspec:check
 

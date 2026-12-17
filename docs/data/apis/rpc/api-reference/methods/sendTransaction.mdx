@@ -3,6 +3,8 @@ title: sendTransaction
 description: Submits a transaction
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 {/* rpc-method: generated from the OpenRPC spec */}
 
 Submit a real transaction to the Stellar network. This is the only way to make changes on-chain.
@@ -422,6 +424,8 @@ print(json.dumps(res.json(), indent=4))
 ### SDK Guide
 
 The example above is sending a transaction using RPC methods directly. If you are using the Stellar SDK to build applications, you can use the native functions to get the same information.
+
+<SdkDocsLink pages="reference/network-rpc" />
 
 <CodeGroup>
 

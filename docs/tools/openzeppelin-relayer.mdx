@@ -3,6 +3,8 @@ title: OpenZeppelin Relayer
 description: OpenZeppelin Relayer is an open source framework for submitting transactions to the Stellar network, and Stellar Channels is the managed service OpenZeppelin runs on top of it.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Launchtube, which served as an experimental service for fee sponsorship and contract invocations, has been instrumental in early-stage deployments and developer experimentation. However, while functional for testing and early use cases, Launchtube does not have the same maturity or scalability as OpenZeppelin’s Relayer, which is why the Stellar Development Foundation has discontinued the Launchtube service and points developers to OpenZeppelin’s managed Stellar Channels service as the replacement.
 
 OpenZeppelin Relayer is an open source (AGPL-3.0) framework for submitting Stellar transactions, including Soroban contract invocations. If you [run your own instance](https://github.com/OpenZeppelin/openzeppelin-relayer), you control the signer and you fund the accounts that pay the fees. The signer can be a local keystore, Google Cloud KMS, or Turnkey. Parallel submission and automatic fee bumping come from the [Channels plugin](https://docs.openzeppelin.com/relayer/plugins/channels), which you can also run yourself.
@@ -38,6 +40,8 @@ In this simple application we only have one function server side, and that’s a
 #### 1. Initialize the Channels client
 
 First the two necessary SDKs are imported, and the Channels client is initialized. In this tutorial we use testnet, so the Channels endpoint for testnet is used as the base URL. The API key can be generated [here](https://channels.openzeppelin.com/testnet/gen).
+
+<SdkDocsLink pages="guides/02-send-a-payment" />
 
 ```js
 "use server";

@@ -3,6 +3,8 @@ title: XDR
 description: Understand Stellar's XDR binary format, why it exists, and how to inspect or parse it safely.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Stellar stores and communicates ledger data, transactions, results, history, and messages in a binary format called External Data Representation (XDR). XDR is defined in [RFC4506]. XDR is optimized for network performance but is not human-readable. The Stellar SDKs convert XDRs into friendlier formats.
 
 ## .X files
@@ -42,6 +44,8 @@ In the Stellar Protocol, XDR takes a handful of different forms that are importa
 These are the easiest to understand for anyone familiar with a programming language and includes things like integers, strings, and arrays of bytes. These are fairly straightforward to interact with, though things can get more complicated when you have aliases.
 
 For example, you have the `Uint64` alias in the Stellar Protocol (defined [Stellar-types.x](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-types.x#L14)), defined for readability instead of XDR's native "unsigned hyper" value. In the JavaScript SDK (v17 and later), a `Uint64` is a native [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt). The `xdr.Uint64` helper is a function, not a class: call it without `new`, and it checks the range and returns a `bigint`:
+
+<SdkDocsLink pages="reference/core-xdr" />
 
 ```typescript
 import { xdr } from "@stellar/stellar-sdk";

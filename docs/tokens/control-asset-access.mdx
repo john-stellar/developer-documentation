@@ -3,6 +3,8 @@ title: Asset Design Considerations
 description: "It is best practice on the Stellar network to create two accounts when issuing an asset: 1) the issuing account and 2) the distribution account."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 ## Issuing and distribution accounts
 
 It is best practice on the Stellar network to create two accounts when issuing an asset: 1) the issuing account and 2) the distribution account.
@@ -109,6 +111,8 @@ The authorization sandwich allows the issuer to inspect the specific payment and
 In the following code samples, proper error checking is omitted. However, you should always validate your results, as there are many ways that requests can fail. Refer to the [Error Handling](../data/apis/horizon/api-reference/errors/error-handling) page for tips on error management strategies.
 
 The following example sets authorization to be both required and revocable:
+
+<SdkDocsLink pages="guides/03-issue-an-asset" />
 
 <CodeGroup>
 

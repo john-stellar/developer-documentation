@@ -3,6 +3,8 @@ title: "Pooled accounts: muxed accounts and memos"
 description: Use muxed accounts to differentiate between individual accounts in a pooled account.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 When building an application or service on Stellar, one of the first things you have to decide is how to handle user accounts.
 
 You can create a Stellar account for each user, but most custodial services, including cryptocurrency exchanges, choose to use a single pooled Stellar account to handle transactions on behalf of their users. In these cases, an internal customer database maps transactions to individual accounts, using either the muxed account feature or transaction memos.
@@ -100,6 +102,8 @@ The account balance decreases only by the transaction fee. You may want to detec
 ## Code Implementation
 
 _The following code demonstrates all three examples using Stellar RPC. You can run all examples sequentially with `runAllMuxedExamples()` (`run_all_muxed_examples()` in Python; the same name in Go and Java) or execute individual examples using their respective functions._
+
+<SdkDocsLink pages="reference/core-transactions" />
 
 <CodeGroup>
 

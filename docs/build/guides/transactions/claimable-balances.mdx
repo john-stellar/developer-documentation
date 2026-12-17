@@ -3,6 +3,8 @@ title: Claimable balances
 description: Split a payment into two parts by creating a claimable balance.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Claimable balances were introduced in [CAP-23](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0023.md) and are used to split a payment into two parts.
 
 - Part 1: sending account creates a payment, or ClaimableBalanceEntry, using the Create Claimable Balance operation
@@ -127,6 +129,8 @@ private static void fundAccount(SorobanServer rpcClient, String address) throws 
 </CodeGroup>
 
 </Accordion>
+
+<SdkDocsLink pages="reference/core-transactions" />
 
 <CodeGroup>
 

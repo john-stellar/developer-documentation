@@ -3,6 +3,8 @@ title: Setup Passkeys
 description: "With the relayer key in place, we're ready to put Smart Account Kit to work and get our users connected."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 With the relayer key in place, we're ready to put Smart Account Kit to work and get our users connected. This takes two files:
 
 - `src/lib/smartAccountClient.ts` is the browser-facing piece. It configures the kit and exports an `account` that the rest of the app uses for everything.
@@ -15,6 +17,8 @@ That's genuinely it. A _lot_ of the scaffolding a passkey dapp needs lives insid
 The `account` export is the **primary** point of interaction between the dapp and the user's passkey. Users sign up with `account.createWallet()`, log in with `account.connectWallet()`, sign and submit with `account.signAndSubmit()`, and log out with `account.disconnect()`. This `account` is a pretty tough workhorse.
 
 We're creating it in `src/lib/smartAccountClient.ts` so it's available throughout the frontend. The [`#lib` import alias](https://svelte.dev/docs/kit/$lib) is a SvelteKit thing, but the important part is that this file and its exports need to be reachable from anywhere in your app. How you arrange that in another framework is an exercise left to the reader.
+
+<SdkDocsLink pages="guides/07-contract-auth" />
 
 ```ts title="src/lib/smartAccountClient.ts"
 import { Server, Api } from "@stellar/stellar-sdk/rpc";

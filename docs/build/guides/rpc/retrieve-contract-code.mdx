@@ -3,6 +3,8 @@ title: Retrieve a contract code ledger entry
 description: Retrieve a contract code ledger entry using the Stellar SDKs
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 When you deploy a contract, first the code is "installed" (i.e., it is uploaded onto the blockchain). This creates a `LedgerEntry` containing the Wasm byte-code, which is uniquely identified by its hash (that is, the hash of the uploaded code itself). Then, when the contract is "deployed," we create a `LedgerEntry` with a reference to that code's hash. So fetching the contract code is a two-step process:
 
 1. First, we look up the contract itself, to see which code hash it is referencing.
@@ -18,6 +20,8 @@ These steps apply to a contract whose instance holds a Wasm hash. Two other kind
 The `stellar contract fetch --id <contract-id>` command retrieves the Wasm of both a contract with a Wasm hash and a contract with an executable reference.
 
 </Note>
+
+<SdkDocsLink pages="reference/core-xdr" />
 
 <CodeGroup>
 

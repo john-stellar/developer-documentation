@@ -5,6 +5,8 @@ og:description: "This guide will walk you through installing the wasm of the con
 description: Upload the Wasm of the contract using js-stellar-sdk.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 ## Install WebAssembly (Wasm) bytecode using code
 
 This process uploads the contract code to the Stellar Testnet in a transaction, the uploaded Wasm blob is a [contract source](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-02.md#contract-source), which can be thought of as a 'class' of a contract. Multiple [instances of a contract can be deployed](../conventions/deploy-contract) which share the same source, but have their own state.
@@ -65,6 +67,8 @@ npm install @stellar/stellar-sdk
 ```
 
 Run the script with `node index.js`, it reads the Wasm file, gets account details, and uploads the contract in a transaction:
+
+<SdkDocsLink pages="guides/06-invoke-a-contract" />
 
 ```javascript
 // Import necessary modules in your JavaScript file:

@@ -3,6 +3,8 @@ title: Channel accounts
 description: Create channel accounts to submit transactions to the network at a high rate.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Channel accounts provide a method for submitting transactions to the network at a high rate.
 
 An account’s transactions always need to be submitted to the network in increments of one sequence number (unless minimum sequence number preconditions are set). This can cause problems if you are submitting transactions at a high rate, as they can potentially reach Stellar Core out of order and will then bounce with a bad sequence error.
@@ -14,6 +16,8 @@ Channels take advantage of the fact that the source account of a transaction can
 You will, of course, have to sign the transaction with both the base account key and the channel account key.
 
 For example:
+
+<SdkDocsLink pages="reference/core-transactions" />
 
 <CodeGroup>
 

@@ -3,11 +3,15 @@ title: Convert from bytes to other types
 description: Convert from bytes to other types
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Bytes is a contiguous growable array type containing u8s. They may represent various types of data including strings, addresses, or other information. Converting any data type to bytes ensures that the data be consistently handled by the Soroban runtime and interacting systems.
 
 ## Bytes to Address
 
 When retrieving data stored on the blockchain, addresses might be stored in byte representation for compactness and efficiency. Off-chain systems, such as APIs, databases, or user interfaces, usually expect addresses in a human-readable format. In such cases, you need to convert the bytes to an address format to ensure compatibility.
+
+<SdkDocsLink pages="reference/core-soroban-primitives" />
 
 <CodeGroup>
 

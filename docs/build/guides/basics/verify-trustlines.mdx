@@ -3,6 +3,8 @@ title: Verify Trustlines
 description: Learn to verify trustlines before sending transactions to Stellar.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 When performing payments on Stellar for [Stellar Assets](/docs/tokens) other than XLM, it is important to ensure that the receiving account has a trustline established for the asset being sent. This one-pager provides a quick overview of how to verify trustlines before sending transactions, ensuring that payments are processed smoothly and allowing for application to appropriately handle cases where trustlines are not established or invalid.
 
 ## Why Verify Trustlines?
@@ -25,6 +27,8 @@ Most applications only need the first. Reach for the second when a large payment
 ### Existence and authorization
 
 The following snippet checks that the destination account exists, that it trusts the asset, and that the trustline is authorized to receive it:
+
+<SdkDocsLink pages="reference/network-horizon" />
 
 <CodeGroup>
 

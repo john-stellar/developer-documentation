@@ -5,6 +5,8 @@ sidebarTitle: "Extend a deployed contract's TTL with code"
 description: How to extend the TTL of a deployed contract's Wasm code
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 When a smart contract is deployed on the Stellar network, two ledger entries are created. A contract instance ledger entry is created that defines the contract address, which WebAssembly (WASM) code it uses, and any additional storage the contract utilizes. The WebAssembly (WASM) code also has its own ledger entry that can be shared by multiple contract instances. Each ledger entry has a [Time To Live (TTL)](/docs/learn/fundamentals/contract-development/storage/state-archival#ttl) that determines how long it remains accessible.
 
 The TTL is the number of ledgers between the current ledger and the final ledger for which the data can still be accessed. If the TTL expires, the data becomes archived and inaccessible. To prevent this, you need to periodically extend the TTL of the contract's Wasm code and instance entry.
@@ -113,6 +115,8 @@ stellar contract extend \
 <Tab title="SDK">
 
 The JavaScript code below uses a Node.js environment, but the same concept can also be applied in the browser using Varial wallet or using any other [Stellar SDK](/docs/tools/sdks/client-sdks).
+
+<SdkDocsLink pages="reference/network-rpc" />
 
 <CodeGroup>
 

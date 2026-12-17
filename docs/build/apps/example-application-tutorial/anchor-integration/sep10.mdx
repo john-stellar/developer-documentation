@@ -3,6 +3,8 @@ title: "SEP-10: Stellar Web Authentication"
 description: "Similar to the SEP-1 information, both SEP-6 and SEP-24 protocols make use of SEP-10 for authentication with the user."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Similar to the SEP-1 information, both SEP-6 and SEP-24 protocols make use of SEP-10 for authentication with the user. The user must prove they own the account before they can withdraw or deposit any assets as part of SEP-10: Stellar Web Authentication.
 
 Since we have the `stellar.toml` file information already, we can use that to display some interactive elements to the user.
@@ -110,6 +112,8 @@ Now, when the user clicks the "authenticate" button, it triggers the `auth` func
 **Source:** https://github.com/stellar/basic-payment-app/blob/main/src/routes/dashboard/transfers/+page.svelte
 
 As part of the `auth` function, BasicPay makes a `GET` request with an `account` param (the public key of the user) to the anchor, which sends back a Stellar transaction signed by the server's signing key (called a challenge transaction) with an invalid sequence number so it couldn't actually do anything if it were accidentally submitted to the network.
+
+<SdkDocsLink pages="reference/seps-webauth" />
 
 ```js title=/src/lib/stellar/sep10.js
 import { WebAuth } from "@stellar/stellar-sdk";

@@ -3,6 +3,8 @@ title: "Signing Soroban contract invocations"
 description: "Learn two methods to sign Soroban smart contract invocations: full transaction signing for G-accounts and auth-entry signing for G or C-accounts with sponsored fees."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 When invoking Soroban smart contracts that require authorization, there are two distinct signing approaches. Understanding when to use each method is essential for building powerful applications that interact with smart contracts.
 
 ## Overview
@@ -35,6 +37,8 @@ Full transaction signing is the simpler approach where the same account acts as 
 When the source account of the operation (the transaction source account, unless the operation sets its own) is the same as the address being authorized, the signature on the transaction itself implicitly authorizes the invocation—no separate auth entry signature is needed. This is called "source account authorization" and uses the `sorobanCredentialsSourceAccount` credential type.
 
 ### Code example
+
+<SdkDocsLink pages="guides/07-contract-auth" />
 
 <CodeGroup>
 

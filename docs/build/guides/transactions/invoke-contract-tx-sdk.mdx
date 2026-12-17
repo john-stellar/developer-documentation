@@ -3,6 +3,8 @@ title: Invoke a contract function in a transaction using SDKs
 description: Use the Stellar SDK to create, simulate, and assemble a transaction.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 This is a simple example using the Stellar SDK to create, simulate, and then assemble a Stellar transaction which invokes an `increment` function of the [auth example contract](../../smart-contracts/example-contracts/auth).
 
 <Tabs>
@@ -24,6 +26,8 @@ stellar contract upload --wasm target/wasm32v1-none/release/soroban_auth_contrac
 This will return a hash; save that, you'll use it soon. For this example, we will use `bc7d436bab44815c03956b344dc814fac3ef60e9aca34c3a0dfe358fcef7527f`.
 
 No contract has yet been deployed with this hash. In Soroban, you can have many Smart Contracts which all reference the same Wasm hash, defining their behavior. We'll do that from the following JavaScript code itself.
+
+<SdkDocsLink pages="guides/06-invoke-a-contract" />
 
 ```ts
 import { Keypair } from "@stellar/stellar-sdk"

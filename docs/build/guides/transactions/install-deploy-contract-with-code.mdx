@@ -5,6 +5,8 @@ og:description: "This guide will walk you through the process of installing and 
 description: Install and deploy a smart contract with code.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 This guide will walk you through the process of installing and deploying a smart contract using [js-stellar-sdk](https://github.com/stellar/js-stellar-sdk), the [Python SDK](https://github.com/StellarCN/py-stellar-base), the [Go SDK](https://github.com/stellar/go-stellar-sdk), or the [Java SDK](https://github.com/lightsail-network/java-stellar-sdk). We will cover the setup of a sample Rust contract, creating a Node.js project to manage the deployment, and finally, installing the Wasm of the contract and deploying it to the network
 
 ## Prerequisites
@@ -69,6 +71,8 @@ For Java, create a Maven project and add the SDK to the `<dependencies>` section
 ### Imports
 
 Import necessary modules in your script. In JavaScript, save the file as `deploy.mjs` to enable ES module imports. In Go, save it as `main.go`. In Java, save it as `src/main/java/DeployContract.java`:
+
+<SdkDocsLink pages="guides/06-invoke-a-contract" />
 
 <CodeGroup>
 
@@ -618,7 +622,7 @@ static SCVal getReturnValue(GetTransactionResponse response) {
 
 </CodeGroup>
 
-This function constructs a transaction, signs it, and submits it to the network. It checks the `sendTransaction` status first: `TRY_AGAIN_LATER` and `ERROR` mean the network did not accept the transaction, so the function stops with an error. Then `server.pollTransaction` waits for the result and stops after 30 attempts, so the script never hangs. If the attempts run out, the status is still `NOT_FOUND`. That means the result is unknown, not that the transaction failed, so check again before you resend it. [Submit a transaction and wait](/docs/build/guides/transactions/submit-transaction-wait) shows the full handling. For the SDK's own flow, read its [Invoke a Contract guide](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/).
+This function constructs a transaction, signs it, and submits it to the network. It checks the `sendTransaction` status first: `TRY_AGAIN_LATER` and `ERROR` mean the network did not accept the transaction, so the function stops with an error. Then `server.pollTransaction` waits for the result and stops after 30 attempts, so the script never hangs. If the attempts run out, the status is still `NOT_FOUND`. That means the result is unknown, not that the transaction failed, so check again before you resend it. [Submit a transaction and wait](/docs/build/guides/transactions/submit-transaction-wait) shows the full handling.
 
 The Python version also defines `get_return_value`. The Python SDK's response has no return value field, so the helper reads it from the transaction meta in `result_meta_xdr`. The Go version does the same with `getReturnValue` and `ResultMetaXDR`. The Go SDK has no `prepareTransaction`, so the Go version defines one: it simulates the transaction, then adds the simulated resources, resource fee, and authorization entries. The Java SDK has `prepareTransaction`, but its response has no return value field either, so the Java version reads it from the transaction meta with `getReturnValue`.
 

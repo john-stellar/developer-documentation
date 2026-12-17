@@ -3,6 +3,8 @@ title: Convert an address to other types
 description: Convert an address to other types
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 The `Address` is an opaque type that represents either a 'default' externally owned account on the Stellar network, or a contract (that may also provide logic for custom externally owned accounts, see [authorization docs](../../../learn/fundamentals/contract-development/authorization#account-abstraction) for details). For the smart contracts it normally doesn't matter which kind of `Address` is used. However, in some contexts it's useful to convert `Address` to/from different data types, such as string or XDR. The conversions have distinctly different purpose depending on whether they happen in the smart contract itself, or in the client code.
 
 ## String conversions
@@ -16,6 +18,8 @@ Older SDK releases reject a `W` address. JavaScript SDK v17.3.0, Go SDK v0.8.0, 
 ### String Conversions in Client SDKs
 
 Outside of the smart contracts, it is convenient to represent `Address` as string most of the time. It can be stored in string serialization formats such as JSON and XML. Storing addresses as strings in databases can simplify database schema design and queries. Strings are easier to manipulate and are more compatible with user interfaces and APIs. Thus
+
+<SdkDocsLink pages="reference/core-soroban-primitives" />
 
 <CodeGroup>
 

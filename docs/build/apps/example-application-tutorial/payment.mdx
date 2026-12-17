@@ -3,6 +3,8 @@ title: Payment
 description: "A payment operation sends an amount in a specific asset (XLM or non-XLM) to a destination account."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 A payment operation sends an amount in a specific asset (XLM or non-XLM) to a destination account. With a basic payment operation, the asset sent is the same as the asset received. BasicPay also allows for path payments (where the asset sent is different than the asset received), which we’ll talk about in the next section.
 
 ## User experience
@@ -168,6 +170,8 @@ For now, we'll focus on regular payments, and we'll dig into the path payments i
 In the above section, we used the `createPaymentTransaction` function. This function can be used to send a payment of any asset from one Stellar address to another.
 
 We also used the `createCreateAccountTransaction` function. This is used when the destination account is not currently funded and active on the Stellar network. The only asset possible in this scenario is native XLM.
+
+<SdkDocsLink pages="guides/02-send-a-payment" />
 
 ```js title="/src/lib/stellar/transactions.js"
 import {

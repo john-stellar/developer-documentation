@@ -3,6 +3,8 @@ title: Pagination
 description: "To make it possible to explore the millions of records for resources like transactions and operations, Horizon paginates the data it returns for collection-based endpoints."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Each individual transaction, operation, ledger, etc. is returned as a record, and a group of records is called a collection. Records are returned as an array under the `_embedded` attribute.
 
 To move between pages of a collection of records, use the links in the `next` and `prev` attributes nested under the top-level `_links` attribute.
@@ -48,6 +50,8 @@ An `href` key with a link to the next page for this endpoint as the value.
 </ResponseField>
 
 ### Example Request
+
+<SdkDocsLink pages="guides/04-query-and-stream" />
 
 <CodeGroup>
 

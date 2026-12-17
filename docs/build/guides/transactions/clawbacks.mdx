@@ -3,6 +3,8 @@ title: Clawbacks
 description: Use clawbacks to burn a specific amount of a clawback-enabled asset from a trustline or claimable balance.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Clawbacks were introduced in [CAP-35: Asset Clawback](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0035.md) and allow an asset issuer to burn a specific amount of a clawback-enabled asset from a trustline or claimable balance, effectively destroying it and removing it from a recipient's balance.
 
 They were designed to allow asset issuers to meet securities regulations, which in many jurisdictions require asset issuers (or designated transfer agents) to have the ability to revoke assets in the event of a mistaken or fraudulent transaction or other regulatory action regarding a specific person or asset.
@@ -50,6 +52,8 @@ Properly issuing an asset (with separate issuing and distribution accounts) is a
 Also, note that we first need to enable clawbacks and then establish trustlines since you cannot retroactively enable clawback on existing trustlines.
 
 The following code snippet contains helper functions that will be used in the following examples.
+
+<SdkDocsLink pages="reference/core-transactions" />
 
 <CodeGroup>
 

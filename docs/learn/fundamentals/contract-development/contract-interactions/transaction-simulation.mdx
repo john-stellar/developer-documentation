@@ -3,6 +3,8 @@ title: Transaction Simulation
 description: Simulate a contract interaction contained in a Stellar transaction.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 ## Footprint
 
 As mentioned in the [persisting data](/docs/learn/fundamentals/contract-development/storage/persisting-data) section, a contract can only load or store ledger entries that are declared in a _footprint_ associated with its invocation. These include `CONTRACT_DATA` entries, contract code, accounts, and trustlines.
@@ -86,6 +88,8 @@ We'll cover three types of invocations:
 #### Example 1: source account authorization.
 
 In this variant, we will leverage the "source account authorization" variant: this is when the source account on the transaction is the only one that needs to sign for the invocation (see the "source account" variant of [`SorobanCredentials`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L593-L603)). In this scenario, the signature on the transaction itself directly implies signing the invocation.
+
+<SdkDocsLink pages="guides/07-contract-auth" />
 
 <CodeGroup>
 

@@ -3,6 +3,8 @@ title: Error Handling
 description: "It’s important to anticipate errors your users may encounter as you develop on Stellar."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 It’s important to anticipate errors your users may encounter as you develop on Stellar. In many tutorials throughout our developer documentation, we leave out error handling code to focus on the example. In this section, we will do the opposite and talk specifically about the errors. By the end of this section, you should be able to categorize errors and understand the best way to handle them in your application.
 
 Many actions interact with the Stellar network through the Horizon API, and these possible actions fall into two main categories:
@@ -63,6 +65,8 @@ Submissions using the `/transactions_async` endpoint return an immediate respons
 4. `TRY_AGAIN_LATER`: This indicates that the Stellar-Core instance is currently unable to process submission of this particular transaction. Clients should wait for sometime before resubmitting the transaction. This could happen due to different reasons:
    - There is another transaction from same source account in memory
    - It has been rejected due to too low inclusion fee and has been resubmitted too soon
+
+<SdkDocsLink pages="guides/05-handle-errors" />
 
 <CodeGroup>
 

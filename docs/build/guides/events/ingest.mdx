@@ -3,6 +3,8 @@ title: Ingest events published from a contract
 description: Use Stellar RPC's getEvents method to query contract events and store them beyond the RPC retention window
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Stellar RPC provides a [`getEvents` method] which allows you to query events from a smart contract. However, an RPC keeps events only for a limited window of recent ledgers. Each RPC operator sets this window with the `history-retention-window` setting. The default is 120960 ledgers, about 7 days. The [`getHealth` method] returns the window and the oldest ledger that a given RPC serves. If you need access to a longer-lived record of these events you'll want to "ingest" the events as they are published, maintaining your own record or database as events are ingested.
 
 There are many strategies you can use to ingest and keep the events published by a smart contract. Among the simplest might be using a community-developed tool such as [Mercury](https://mercurydata.app) which will take all the infrastructure work off your plate for a low subscription fee. Or, [indexers](/docs/data/indexers) can provide ingested event data for affordable prices.
@@ -245,6 +247,8 @@ We are making some assumptions here. We'll assume that your contract sees enough
 <Tab title="JavaScript">
 
 We use the `@stellar/stellar-sdk` library. We start from the latest ingested ledger. If the database is empty, or if that ledger is no longer in the RPC's window, we start near the oldest ledger the RPC still keeps, which `getHealth()` returns. The window moves forward with every new ledger, and `getEvents` rejects a start ledger outside it, so we add a small margin.
+
+<SdkDocsLink pages="guides/04-query-and-stream" />
 
 ```javascript
 import { Server } from "@stellar/stellar-sdk/rpc";

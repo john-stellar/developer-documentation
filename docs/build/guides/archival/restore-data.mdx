@@ -3,6 +3,8 @@ title: Restore archived contract data
 description: Restore archived persistent contract data using the Stellar SDKs
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 <Info>
 
 The manual operation (`RestoreFootprintOp`) is, for the most part, no longer needed starting in Protocol 23, as archived entries are automatically restored during `InvokeHostFunctionOp` when simulation includes them in the transaction's [restore list](/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration). `RestoreFootprintOp` can be used in rare use cases [described in this section](/docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop).
@@ -29,6 +31,8 @@ Here's a function called `submitOrRestoreAndRetry()` (`submit_or_restore_and_ret
 This guide makes use of the (aptly named) `submitTx` function (`submit_tx` in Python) we created in [another guide](/docs/build/guides/transactions/submit-transaction-wait).
 
 </Info>
+
+<SdkDocsLink pages="reference/network-rpc" />
 
 <CodeGroup>
 

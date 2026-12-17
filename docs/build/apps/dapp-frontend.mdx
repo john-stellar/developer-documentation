@@ -4,6 +4,8 @@ title: Develop a Contract with Frontend Templates
 description: "Build a SolidJS frontend template for a Stellar smart contract: initialize the project, deploy the hello-world contract, and generate TypeScript bindings."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 This guide picks up where [Getting Started tutorial](/docs/build/smart-contracts/getting-started) left off. From there, we'll build our own simple frontend template.
 
 Building our own template will be a great way to learn how they work. They're not that complicated!
@@ -88,6 +90,8 @@ The goal is to have a script that will handle everything smart contract-related,
 #### Definitions
 
 Before diving into the functions in the `initialize.js` script, a few constants and variables are defined. The most noteworthy here is `execAsync()`, which will let us execute CLI commands and wait for the command responses.
+
+<SdkDocsLink pages="reference/contracts-client" />
 
 ```javascript
 // Get directory names

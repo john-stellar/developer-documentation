@@ -3,6 +3,8 @@ title: Fee-bump transactions
 description: Use fee-bump transactions to pay for transaction fees on behalf of another account without re-signing the transaction.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Fee-bump transactions were introduced in [CAP-15](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0015.md) and enable an account to pay the transaction fees for an existing transaction without having to re-sign the transaction or manage sequence numbers.
 
 A fee-bump transaction is made of two parts:
@@ -79,6 +81,8 @@ Every fee-bump transaction result contains a complete inner transaction result. 
 ## Example: implementing a fee-bump transaction
 
 This example shows how to create and submit a fee-bump transaction on the Stellar network. Replace secret key values, `SECREY_KEY_1` and `SECREY_KEY_2` of keypairs of your choosing. This is not a production example, and you should take care to never expose your secret keys on the web.
+
+<SdkDocsLink pages="reference/core-transactions" />
 
 <CodeGroup>
 

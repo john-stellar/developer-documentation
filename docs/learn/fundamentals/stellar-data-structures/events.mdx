@@ -3,6 +3,8 @@ title: Events
 description: Monitor off-chain movement of value and smart contract changes.
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 Events are the mechanism that applications off-chain can use to monitor movement of value of any Stellar operation, as well as custom events in contracts on-chain.
 
 ## How are events emitted?
@@ -188,6 +190,8 @@ Events are ephemeral: RPC providers typically only keep short chunks (less than 
 To learn more about working with events, take a look at the [events guides](/docs/build/guides/events) and [this example contract](../../../build/smart-contracts/example-contracts/events).
 
 For a quick high-level demonstration, though, we'll use the [JavaScript, Python, Go, or Java SDK](/docs/tools/sdks) to infinitely fetch all `transfer` events (defined by the [Soroban Token Interface](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md#interface)) involving the [XLM contract](https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC) and display them in a human-friendly format.
+
+<SdkDocsLink pages="guides/04-query-and-stream" />
 
 <CodeGroup>
 

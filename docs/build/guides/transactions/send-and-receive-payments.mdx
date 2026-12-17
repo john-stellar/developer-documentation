@@ -3,6 +3,8 @@ title: "Send and receive payments"
 description: "Learn to send payments and watch for received payments on the Stellar network."
 ---
 
+import { SdkDocsLink } from "/snippets/sdk-docs-link.jsx";
+
 ## Payments Overview
 
 A payment constitutes the transfer of a token from one account to another. On Stellar network a token can be either a Stellar asset or a custom contract token which follows the [SEP-41 token standard](../../../tokens/stellar-asset-contract#overview).
@@ -42,6 +44,9 @@ Lets demonstrate a payment of an asset on Stellar. We will build a transaction w
   - To learn its result, call `getTransaction` with the transaction hash. If the transaction is already in a ledger, sending it again returns `TRY_AGAIN_LATER` for about 10 ledgers, then `ERROR` (`txBAD_SEQ`).
 
 <Accordion title="Click to view payment sending code">
+
+<SdkDocsLink pages="guides/02-send-a-payment" />
+
 <CodeGroup>
 
 ```js JavaScript

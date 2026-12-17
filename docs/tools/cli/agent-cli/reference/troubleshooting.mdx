@@ -330,12 +330,7 @@ Concealed variables print nothing at all unless `--reveal` is passed, so a scrip
 
 An identity created with `--secure-store` only supports seed phrases, and the CLI refuses to export the raw secret from one. This surfaces whenever something outside the CLI needs the raw secret string, for example a JavaScript library that takes a private key directly.
 
-Fix: that key cannot be exported. Create a separate, file-backed identity for any flow that needs the raw secret, and keep it out of `--secure-store`.
-
-```bash
-stellar keys generate <NAME> --network testnet --fund
-stellar keys secret <NAME>
-```
+Use a client that delegates signing instead of taking a private key, if one is available. For a local Testnet example that specifically requires a raw secret, use a separate, disposable Testnet identity in an isolated session that the agent cannot access. Do not switch a production identity to file-backed storage or let an agent read, print, or log the secret. See [the x402 guide](/docs/tools/cli/agent-cli/guides/pay-for-apis-x402) for the local example and [Quickstart](/docs/tools/cli/agent-cli/quickstart) for isolation requirements.
 
 ## Related pages
 

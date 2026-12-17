@@ -44,7 +44,11 @@ Give the agent its own identity rather than sharing yours, so its transactions c
 
 <Warning>
 
-Keys are stored locally on your device, and nothing stops your agent from reaching them. It runs as your user, so it can read `~/.config/stellar/identity/`, run `stellar keys secret` to print a secret key or seed phrase, or sign with any identity on the machine, including yours. `--secure-store` keeps the seed out of a plaintext file, but the agent can still use it through the CLI. Keep only what you are willing to lose in any identity on a machine your agent runs on.
+Before giving an agent an identity, run it under a separate OS account, container, or VM. Mount only its workspace, give it a dedicated home and Stellar configuration, and do not expose your personal Stellar identity directory, OS keychain or credential sockets, or exported secrets.
+
+Allow only the CLI commands the task needs. Block `stellar keys secret` and its alias `stellar keys show`, and enforce the filesystem and credential restrictions outside the agent: command rules alone do not block reads from files or other tools. Require human approval for signing and submitting transactions unless the task explicitly delegates that authority.
+
+`--secure-store` keeps the seed out of a plaintext file, but it does not prevent an agent from signing with a key the agent can access. Use a dedicated, low-balance Testnet identity for development. On Mainnet, keep treasury keys outside the agent's environment and delegate only the spending required for the task.
 
 </Warning>
 

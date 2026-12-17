@@ -90,9 +90,17 @@ Use Node 22 or later. On Node 18, `npm install` prints `EBADENGINE` for `@x402/s
 
 `npm install` alone will not run that file. Save it as `pay.mjs`, drop the `!` non-null assertion, and run `node pay.mjs`, or keep the TypeScript and add a runner such as `tsx`. Pass the key in through the environment and never write it into the file:
 
+This example uses `createEd25519Signer`, which needs a raw secret for local signing. Run this example yourself in a trusted, isolated Bash session that the agent cannot read or control, using only a disposable, low-balance Testnet identity. Do not put the secret in agent settings, shell history, files, or logs.
+
 ```bash
-STELLAR_SECRET="$(stellar keys secret <IDENTITY>)" node pay.mjs
+(
+  read -r -s -p "Disposable Testnet secret: " secret
+  printf '\n'
+  STELLAR_SECRET="$secret" node pay.mjs
+)
 ```
+
+The secret is passed only to the Node.js process instead of being exported to the surrounding shell. It remains accessible to that process, its child processes, and tools with access to its environment. Do not run this example in an agent session or with a treasury key. For an unattended deployment, use a separately isolated signer that enforces a payment policy rather than giving the agent a raw key. See [Quickstart](/docs/tools/cli/agent-cli/quickstart) for isolation guidance.
 
 `createEd25519Signer` implements `SignAuthEntry` and `SignTransaction` per SEP-43. The wrapped `fetch` makes the request, reads the `402`, builds the payment header, and retries, so you do not drive that loop yourself. If you need to control it, `new x402Client().register("stellar:*", new ExactStellarScheme(signer))` from `@x402/core/client` is the lower-level equivalent.
 

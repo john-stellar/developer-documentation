@@ -419,6 +419,37 @@ print(json.dumps(res.json(), indent=4))
 
 {/* /rpc-method */}
 
+## Transaction result codes
+
+The RPC submission `status` and the XDR transaction result code are different. If `sendTransaction` returns `ERROR` with `errorResultXdr`, decode the Base64 value as `TransactionResult` and inspect the discriminant of its `result` union. A `PENDING` submission does not mean a transaction succeeded: poll [`getTransaction`](/docs/data/apis/rpc/api-reference/methods/getTransaction) for its ledger result. See [how RPC returns submission errors](https://github.com/stellar/stellar-rpc/blob/c5b039d9c3606ea8dd032cad0493a950103a4873/cmd/stellar-rpc/internal/methods/send_transaction.go#L87-L155).
+
+The codes below are from the [Stellar XDR definition](https://github.com/stellar/stellar-xdr/blob/4f524bbac80c781c06e4fb5fc93a2d0d331d6705/Stellar-transaction.x#L2014-L2040). Which codes can occur depends on the deployed protocol version and whether you are decoding a submission response or a ledger result.
+
+| Code | Value | Meaning |
+| --- | ---: | --- |
+| `txFEE_BUMP_INNER_SUCCESS` | 1 | The inner transaction succeeded. |
+| `txSUCCESS` | 0 | All operations succeeded. |
+| `txFAILED` | -1 | An operation failed. None of the transaction’s operations were applied. Inspect the operation results. |
+| `txTOO_EARLY` | -2 | The ledger close time or sequence was before the transaction’s lower bound. |
+| `txTOO_LATE` | -3 | The ledger close time or sequence was outside the transaction’s upper bound. |
+| `txMISSING_OPERATION` | -4 | The transaction contains no operations. |
+| `txBAD_SEQ` | -5 | The source account’s sequence number does not meet the transaction’s sequence requirements. |
+| `txBAD_AUTH` | -6 | Authorization failed. Check the required signatures and network passphrase. |
+| `txINSUFFICIENT_BALANCE` | -7 | Paying the fee would leave the paying account below its required reserve. |
+| `txNO_ACCOUNT` | -8 | A required transaction source account does not exist. |
+| `txINSUFFICIENT_FEE` | -9 | The fee is below the required amount. |
+| `txBAD_AUTH_EXTRA` | -10 | The envelope contains unused signatures. |
+| `txINTERNAL_ERROR` | -11 | An internal error prevented processing. |
+| `txNOT_SUPPORTED` | -12 | The transaction type is not supported. |
+| `txFEE_BUMP_INNER_FAILED` | -13 | The inner transaction failed. Inspect its inner result code. |
+| `txBAD_SPONSORSHIP` | -14 | Sponsorship was not correctly completed. |
+| `txBAD_MIN_SEQ_AGE_OR_GAP` | -15 | The minimum sequence age or ledger gap precondition was not met. |
+| `txMALFORMED` | -16 | A transaction precondition is invalid. |
+| `txSOROBAN_INVALID` | -17 | A Soroban-specific validation condition failed. |
+| `txFROZEN_KEY_ACCESSED` | -18 | An operation accessed a frozen ledger key. |
+
+For fee-bump transactions, inspect `innerResultPair.result.result` inside the outer result union to find the inner code. For `txFAILED`, inspect the operation result array for the operation-specific reason instead of guessing from the transaction code alone.
+
 ### SDK Guide
 
 The example above is sending a transaction using RPC methods directly. If you are using the Stellar SDK to build applications, you can use the native functions to get the same information.

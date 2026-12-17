@@ -5,37 +5,27 @@ og:description: "Automating Testnet and Futurenet Reset Data in Stellar"
 description: Learn how to automate Testnet and Futurenet reset data on Stellar
 ---
 
-## Overview
+## What a reset removes
 
-Stellar operates two primary testing environments: the [Testnet and the Futurenet](/docs/networks). These networks allow developers to experiment with Stellar features without risking real assets. Periodically, these networks are reset to ensure they remain clean and manageable.
+[Testnet and Futurenet](/docs/networks) are public testing networks. A reset returns the network to its genesis ledger and clears accounts, balances, trustlines, offers, liquidity pools, deployed contracts, and transaction history. It does not change the network passphrase or invalidate your off-chain keypairs. Funding the same public key after a reset recreates the account, but it does not restore its old state.
 
-## What is the Testnet and Futurenet reset?
+Use the [reset guidance](/docs/networks#testnet-and-futurenet-data-reset) and the [Stellar Dashboard](https://dashboard.stellar.org/) to check announcements. Futurenet has no fixed schedule. Don't make your automation depend on a predicted reset date.
 
-Testnet and Futurenet are reset periodically to the genesis ledger to declutter the network, remove spam, reduce the time needed to catch up on the latest ledger, and help maintain the system. These resets take place approximately quarterly. Resets clear all ledger entries (accounts, trustlines, offers, smart contract data, etc.), transactions, and historical data from Stellar Core, Horizon, and the Stellar RPC, which is why developers should not rely on the persistence of accounts or the state of any balances when using Testnet or Futurenet.
+## Rebuild your test data
 
-You can check current reset dates [here](/docs/networks#testnet-and-futurenet-data-reset).
+1. Store your fixture definitions off-chain: the test accounts you need, asset codes and amounts, pool pairs, contract Wasm, and initialization parameters. Keep test-only signing keys in your secret store, not in the fixture file or repository. Back up any data you need before a reset.
+2. After the reset, wait for ingestion to resume. Check that your [RPC's health](/docs/data/apis/rpc/api-reference/methods/getHealth) is OK and [verify its passphrase](/docs/data/apis/rpc/api-reference/methods/getNetwork) before writing. A healthy RPC alone does not tell you whether a reset happened. Check whether your expected fixture accounts and contracts still exist before deciding to reseed; an unavailable RPC is not evidence they were deleted.
+3. Fund test accounts, then create trustlines before sending issued assets or depositing into pools. Upload, deploy, and initialize contracts, and publish the returned contract IDs and other fixture identifiers to your test configuration only after verification succeeds.
+4. Make your own seed job safe to retry: skip accounts and trustlines that already exist, check current balances and pool state before making payments or deposits, and record successful deployments. If transaction confirmation is ambiguous, look up the original transaction hash before submitting another transaction. Serialize runs for each environment to avoid duplicate writes.
 
-## Why resets are important
+### Run the examples
 
-1. **Clean Slate:** Regular resets ensure that both Testnet and Futurenet provide a clean environment for testing. This helps in avoiding complications arising from old data or configurations.
-2. **Performance:** Over time, test environments can accumulate a lot of data, which can slow down performance. Resets help in maintaining optimal performance.
-3. **Protocol Updates:** Introducing new features or protocol changes often requires a reset to ensure compatibility and stability.
-4. **Development Cycles:** Aligning with development cycles allows developers to plan their testing phases and ensures they have a reliable environment for their work.
+The examples default to Testnet and illustrate the operations on a fresh fixture set. They create new state and are not safe to rerun unchanged against a populated network. They do not detect resets, back up data, or recreate historical transactions. To use Futurenet, switch the RPC URL, Friendbot URL, and signing passphrase together using the [network comparison table](/docs/networks#network-comparison). Do not use these examples on Mainnet.
 
-## Data automation on Testnet and Futurenet
-
-Automating blockchain state on Stellar's Testnet and Futurenet can streamline development workflows, ensuring that you can consistently test and validate your applications in these environments.
-
-### Code walkthrough
-
-### Prerequisites:
-
-- [Node.js](https://nodejs.org/en) and `npm` installed.
-- Stellar SDK for [JavaScript](https://www.npmjs.com/package/@stellar/stellar-sdk) installed
-- For the Python example: the [Python SDK](https://pypi.org/project/stellar-sdk/) and `requests` installed. It defines its own `submit_tx` helper.
-- For the Go example: [Go](https://go.dev/doc/install) 1.25 or later and the [Go SDK](https://github.com/stellar/go-stellar-sdk). It defines its own `submitTx` and `prepareTransaction` helpers.
-- For the Java example: Java 17 or later and the [Java SDK](https://github.com/lightsail-network/java-stellar-sdk) (`network.lightsail:stellar-sdk:6.0.0`). It defines its own `submitTx` helper.
-- An understanding of the rudimentary, retry-enabled transaction polling function `submitTx` which we outlined in [another guide](/docs/build/guides/transactions/submit-transaction-wait)
+- Install the SDK for your example: [JavaScript](https://www.npmjs.com/package/@stellar/stellar-sdk) with Node.js and npm, [Python](https://pypi.org/project/stellar-sdk/) with `requests`, [Go](https://github.com/stellar/go-stellar-sdk) with Go 1.25 or later, or [Java](https://github.com/lightsail-network/java-stellar-sdk) with Java 17 or later and `network.lightsail:stellar-sdk:6.0.0`.
+- Build the sample contract referenced by the code and check that its Wasm path matches your build output.
+- Set `STELLAR_TEST_ISSUER_SECRET` to a dedicated test-only issuer key if you need to preserve the issuer address across resets. Without it, the example generates a new issuer key. Never use a Mainnet key.
+- The JavaScript example uses the `submitTx` helper from [Submit a transaction and wait](/docs/build/guides/transactions/submit-transaction-wait). Include that helper before running the example. The other examples define their own submission helpers.
 
 ### Code
 
@@ -58,20 +48,20 @@ import {
 import { Server, Api } from "@stellar/stellar-sdk/rpc";
 import fs from "fs";
 
-// const networkRPC = "USE EITHER FUTERNET OR TESTNET RPC"
+// const networkRPC = "USE EITHER FUTURENET OR TESTNET RPC"
 const networkRPC = "https://soroban-testnet.stellar.org";
 // Example
 // FOR FUTERENET - https://rpc-futurenet.stellar.org
 // FOR TESTNET - https://soroban-testnet.stellar.org
 const server = new Server(networkRPC);
 
-// const networkURL = "USE EITHER FUTERNET OR TESTNET URL"
+// const networkURL = "USE EITHER FUTURENET OR TESTNET URL"
 const networkURL = "https://friendbot.stellar.org";
 // Example
 // FOR FUTURENET - https://friendbot-futurenet.stellar.org
 // FOR TESTNET - https://friendbot.stellar.org
 
-const networkPassphrase = Networks.TESTNET; // or Networks.FUTURENET, PUBLIC
+const networkPassphrase = Networks.TESTNET; // or Networks.FUTURENET
 
 // Each transaction below bids what recent transactions paid, capped at MAX_FEE.
 // BASE_FEE is the network minimum and gets outbid when the network is busy.
@@ -316,9 +306,7 @@ async function automateSetup() {
     const health = await server.getHealth();
     console.log("Network health:", health);
 
-    // Flexible Account Configuration
-    const secretkey =
-      "SBGGNMUPVF2SDN4KZOJQFVFX7VDR4Q4NK3FMEFRQC64D3UBMFELKF5GC"; // This is an example of a user's secret key
+    const secretkey = process.env.STELLAR_TEST_ISSUER_SECRET;
 
     const accountOne = await createAccount(networkURL, secretkey);
     const accountTwo = await createAccount(networkURL);
@@ -355,6 +343,8 @@ automateSetup();
 ```
 
 ```python Python
+import os
+
 import requests
 from stellar_sdk import (
     Asset,
@@ -381,7 +371,7 @@ network_url = "https://friendbot.stellar.org"
 # FOR FUTURENET - https://friendbot-futurenet.stellar.org
 # FOR TESTNET - https://friendbot.stellar.org
 
-# or Network.FUTURENET_NETWORK_PASSPHRASE, Network.PUBLIC_NETWORK_PASSPHRASE
+# or Network.FUTURENET_NETWORK_PASSPHRASE
 network_passphrase = Network.TESTNET_NETWORK_PASSPHRASE
 
 # Each transaction below bids what recent transactions paid, capped at MAX_FEE.
@@ -554,9 +544,7 @@ def automate_setup():
     health = server.get_health()
     print("Network health:", health.status)
 
-    # Flexible Account Configuration
-    # This is an example of a user's secret key
-    secret_key = "SBGGNMUPVF2SDN4KZOJQFVFX7VDR4Q4NK3FMEFRQC64D3UBMFELKF5GC"
+    secret_key = os.getenv("STELLAR_TEST_ISSUER_SECRET")
 
     account_one = create_account(network_url, secret_key)
     account_two = create_account(network_url)
@@ -631,7 +619,7 @@ const networkURL = "https://friendbot.stellar.org"
 // FOR FUTURENET - https://friendbot-futurenet.stellar.org
 // FOR TESTNET - https://friendbot.stellar.org
 
-const networkPassphrase = network.TestNetworkPassphrase // or network.FutureNetworkPassphrase, network.PublicNetworkPassphrase
+const networkPassphrase = network.TestNetworkPassphrase // or network.FutureNetworkPassphrase
 
 // Each transaction below bids what recent transactions paid, capped at maxFee.
 // txnbuild.MinBaseFee is the network minimum and gets outbid when the network is busy.
@@ -1010,9 +998,7 @@ func automateSetup() error {
   }
   fmt.Println("Network health:", health.Status)
 
-  // Flexible Account Configuration
-  // This is an example of a user's secret key
-  secretKey := "SBGGNMUPVF2SDN4KZOJQFVFX7VDR4Q4NK3FMEFRQC64D3UBMFELKF5GC"
+  secretKey := os.Getenv("STELLAR_TEST_ISSUER_SECRET")
 
   accountOne, err := createAccount(networkURL, secretKey)
   if err != nil {
@@ -1313,9 +1299,7 @@ public final class AutomateResetData {
     System.out.println("Checking network health...");
     System.out.println("Network health: " + server.getHealth().getStatus());
 
-    // Flexible Account Configuration
-    // This is an example of a user's secret key
-    String secretKey = "SBGGNMUPVF2SDN4KZOJQFVFX7VDR4Q4NK3FMEFRQC64D3UBMFELKF5GC";
+    String secretKey = System.getenv("STELLAR_TEST_ISSUER_SECRET");
 
     KeyPair accountOne = createAccount(networkURL, secretKey);
     KeyPair accountTwo = createAccount(networkURL, "");

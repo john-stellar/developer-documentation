@@ -2493,6 +2493,7 @@ components:
                     type: string
                   result_meta_xdr:
                     type: string
+                    description: Optional base64-encoded TransactionMeta XDR. SDF-hosted Horizon does not return this field.
                   fee_meta_xdr:
                     type: string
                   memo_type:
@@ -2520,7 +2521,6 @@ components:
                   - operation_count
                   - envelope_xdr
                   - result_xdr
-                  - result_meta_xdr
                   - memo_type
                   - signatures
     CreateAccount:
@@ -4010,6 +4010,7 @@ components:
           type: string
         result_meta_xdr:
           type: string
+          description: Optional base64-encoded TransactionMeta XDR. SDF-hosted Horizon does not return this field.
         fee_meta_xdr:
           type: string
         memo_type:
@@ -4099,6 +4100,7 @@ components:
                     type: string
                   result_meta_xdr:
                     type: string
+                    description: Optional base64-encoded TransactionMeta XDR. SDF-hosted Horizon does not return this field.
                   fee_meta_xdr:
                     type: string
                   memo_type:
@@ -4126,7 +4128,6 @@ components:
                   - operation_count
                   - envelope_xdr
                   - result_xdr
-                  - result_meta_xdr
                   - memo_type
                   - signatures
     AsyncTransactionSubmissionResponse:

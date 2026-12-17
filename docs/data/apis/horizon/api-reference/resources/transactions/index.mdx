@@ -5,7 +5,7 @@ description: "Horizon endpoints for transactions, the commands that modify ledge
 
 <Info>
 
-Transaction meta `result_meta_xdr` will be removed from the SDF hosted Horizon API (`horizon.stellar.org`) in Q3 2024. Instead of using Horizon to access transaction metadata, developers could access it with the [`getTransactions`](/docs/data/apis/rpc/api-reference/methods/getTransactions) endpoint in the Stellar RPC.
+SDF-hosted Horizon (`horizon.stellar.org`) no longer returns `result_meta_xdr`. Use Stellar RPC’s [`getTransactions`](/docs/data/apis/rpc/api-reference/methods/getTransactions) method to retrieve transaction metadata.
 
 </Info>
 

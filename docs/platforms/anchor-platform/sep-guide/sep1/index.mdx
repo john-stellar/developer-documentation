@@ -39,16 +39,22 @@ ORG_DESCRIPTION = "A description of your organization"
 For a complete list of all available `stellar.toml` attributes, see the [SEP-1 specification][sep-1]. You'll need to add additional sections like `[[CURRENCIES]]`, `TRANSFER_SERVER`, `TRANSFER_SERVER_SEP0024`, `WEB_AUTH_ENDPOINT`, `WEB_AUTH_FOR_CONTRACTS_ENDPOINT`, `DIRECT_PAYMENT_SERVER` etc., as you configure the supported assets and other SEPs.
 
 </Tip>
-<Warning>
+## Host separate Testnet and Mainnet files {#host-separate-testnet-and-mainnet-files}
 
-**Production vs. Development**: You'll need separate `stellar.toml` files for testnet and mainnet:
+SEP-1 looks up a domain at `https://DOMAIN/.well-known/stellar.toml`. It does not define a Testnet filename or automatically rewrite a domain when you switch networks. Use a different hostname for each environment if you want both files to be discoverable.
 
-- **Testnet**: Use `NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"`
-- **Mainnet**: Use `NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"`
+| Network | Example SEP-1 URL | `NETWORK_PASSPHRASE` |
+| --- | --- | --- |
+| Mainnet | `https://example.com/.well-known/stellar.toml` | `Public Global Stellar Network ; September 2015` |
+| Testnet | `https://testnet.example.com/.well-known/stellar.toml` | `Test SDF Network ; September 2015` |
 
-Make sure your production file includes your actual Mainnet distribution accounts, signing keys, and production service URLs.
+For asset discovery, set the issuing account’s home domain on each network to the corresponding hostname (without a scheme or path). Keep each file’s issuer and distribution accounts, public signing keys, and advertised service URLs aligned with that environment. Never put secret keys in either file. When a wallet or anchor client prompts for a domain, supply the hostname for the network you are testing. Discovery and asset-display support vary by client.
 
-</Warning>
+For an issuance exercise, you can use Testnet without publishing a file. To test discovery itself:
+
+1. Fetch the Testnet URL directly and confirm it serves the expected TOML over HTTPS with `Access-Control-Allow-Origin: *`.
+2. Select Testnet in [Stellar Lab](https://lab.stellar.org/) and use the Horizon API explorer to inspect the issuing account. Confirm its `home_domain` is the Testnet hostname. Selecting Testnet in Lab does not create or discover an alternate SEP-1 URL for your production domain.
+3. Use the Testnet hostname or Testnet-issued asset in the wallet or anchor client you intend to support. Verify it shows the expected issuer and calls only Testnet services.
 
 ## Configuration
 

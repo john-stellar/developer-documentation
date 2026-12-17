@@ -1,17 +1,49 @@
 ---
 title: Querying Data
-description: "Your application will be querying data from Horizon (one of Stellar's APIs) throughout its functionality."
+description: "Query current Stellar account data with RPC, and see where BasicPay still uses Horizon."
 ---
 
-Your application will be querying data from Horizon (one of Stellar's APIs) throughout its functionality. Information such as account balances, transaction history, sequence numbers for transactions, asset availability, and more are stored in Horizon’s database.
-
-Here is a list of some common queries that you'll make.
+This guide shows how to query current account data with Stellar RPC and which BasicPay queries still depend on Horizon.
 
 <Note>
 
 In other places in this tutorial, we have omitted the JSDoc descriptions and typing for the sake of clean presentation. Here, we're including those to make these functions more copy/paste-able.
 
 </Note>
+
+## Query current account and trustline data with RPC
+
+Use the [Stellar RPC API](/docs/data/apis/rpc) for current ledger state. The examples below use the v17 JavaScript SDK and can live in a separate module from the Horizon helpers used by BasicPay.
+
+```js title="/src/lib/stellar/rpcQueries.js"
+import { Asset } from "@stellar/stellar-sdk";
+import { Server } from "@stellar/stellar-sdk/rpc";
+
+const rpc = new Server("https://soroban-testnet.stellar.org");
+
+export function loadAccountForTransaction(publicKey) {
+  // Returns an SDK Account with the account's current sequence number.
+  return rpc.getAccount(publicKey);
+}
+
+export async function loadNativeBalance(publicKey) {
+  const account = await rpc.getAccountEntry(publicKey);
+  return account.balance.toString(); // integer stroops
+}
+
+export async function loadTrustlineBalance(publicKey, assetCode, issuer) {
+  const trustline = await rpc.getTrustline(publicKey, new Asset(assetCode, issuer));
+  return trustline.balance.toString(); // integer units of 0.0000001 of the asset
+}
+```
+
+`getAccountEntry` also exposes the account's current `homeDomain`. The SDK helpers read a specific ledger entry, and a failed lookup should not be treated as a zero balance. Unlike the Horizon account response, they don't return a list of all trustlines: you must already know the asset code and issuer to request an issued-asset trustline.
+
+For submission with RPC, call [`sendTransaction`](/docs/data/apis/rpc/api-reference/methods/sendTransaction), then check the [`getTransaction`](/docs/data/apis/rpc/api-reference/methods/getTransaction) status by hash. A `PENDING` submission does not mean the transaction succeeded.
+
+## Horizon helpers used by BasicPay
+
+Keep the following helpers when following the linked BasicPay source. RPC does not provide the account-scoped payment history, complete balance list, or strict-send and strict-receive path searches used by this app. Moving those calls off Horizon requires a separate index or path-finding service, not just a different server constructor.
 
 ## Imports and types
 

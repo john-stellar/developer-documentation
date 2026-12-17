@@ -63,8 +63,10 @@ async function invokeWithFullSigning(
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   const transaction = new TransactionBuilder(sourceAccount, {
     fee,
@@ -115,8 +117,8 @@ def invoke_with_full_signing(
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     transaction = (
         TransactionBuilder(
@@ -189,8 +191,8 @@ func invokeWithFullSigning(
   if err != nil {
     return none, err
   }
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   // prepareTransaction simulates and assembles in one step
   preparedTx, err := prepareTransaction(ctx, txnbuild.TransactionParams{
@@ -331,8 +333,8 @@ public final class FullSigning {
 
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     Transaction transaction = new TransactionBuilder(sourceAccount, Network.TESTNET)
       .setBaseFee(fee)
@@ -903,8 +905,10 @@ async function submitWithSignedAuth(
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // assembleTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   const rebuiltTx = new TransactionBuilder(feePayerAccount, {
     fee,
@@ -979,8 +983,8 @@ def submit_with_signed_auth(transaction_xdr: str) -> SendTransactionResponse:
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     rebuilt_tx = (
         TransactionBuilder(
@@ -1081,8 +1085,8 @@ func submitWithSignedAuth(
   if err != nil {
     return none, err
   }
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   // 📌 prepareTransaction simulates before submitting to catch errors without
   // paying fees (Enforcing Mode), then applies the simulation's footprint and
@@ -1164,8 +1168,8 @@ public final class FeePayer {
 
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // assembleTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     Transaction rebuiltTx = new TransactionBuilder(feePayerAccount, network)
       .setBaseFee(fee)

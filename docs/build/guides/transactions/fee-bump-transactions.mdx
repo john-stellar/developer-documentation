@@ -448,7 +448,7 @@ public final class FeeBump {
 To pay the fees of a contract call, change two parts of the example above:
 
 1. **The inner transaction:** build and prepare the contract call as in [Call a contract from a client](/docs/build/guides/transactions/invoke-contract-tx-sdk#call). The user signs the prepared transaction.
-2. **The bid:** use `sorobanInclusionFee` from [`getFeeStats`](/docs/data/apis/rpc/api-reference/methods/getFeeStats) in place of `inclusionFee`. Contract calls compete for space in the ledger separately from other transactions.
+2. **The bid:** use `sorobanInclusionFee` from [`getFeeStats`](/docs/data/apis/rpc/api-reference/methods/getFeeStats) in place of `inclusionFee`. Contract calls compete for space in the ledger separately from other transactions. If the Soroban fee window is empty, the percentile is zero. Keep the inclusion bid at or above 100 stroops per operation, and set any cap at or above that floor.
 
 You still bid per operation, and the SDK adds the resource fee of the inner transaction to the total. For example, if you bid 100 stroops per operation for a contract call with a resource fee of 8,244 stroops, the fee of the fee-bump transaction is 100 × 2 + 8,244 = 8,444 stroops.
 

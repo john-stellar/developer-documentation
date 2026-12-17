@@ -215,8 +215,10 @@ async function submitOrRestoreAndRetry(contractId, method, ...args) {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
     const { sorobanInclusionFee } = await server.getFeeStats();
-    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-    const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    const fee = String(
+      Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+    );
 
     const transaction = new StellarSdk.TransactionBuilder(account, {
       fee,
@@ -341,8 +343,10 @@ async function restoreContractInstance(contractId) {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
     const { sorobanInclusionFee } = await server.getFeeStats();
-    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-    const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    const fee = String(
+      Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+    );
 
     const contract = new StellarSdk.Contract(contractId);
     const instance = contract.getFootprint();

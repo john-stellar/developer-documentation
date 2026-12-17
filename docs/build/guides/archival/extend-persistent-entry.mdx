@@ -54,8 +54,10 @@ async function extendPersistentEntryTTL(
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   // Create an identifier for the persistent entry
   const persistentEntry = StellarSdk.xdr.LedgerKey.contractData(
@@ -119,8 +121,8 @@ def extend_persistent_entry_ttl(
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     # Create an identifier for the persistent entry
     persistent_entry = xdr.LedgerKey(
@@ -224,8 +226,8 @@ func extendFootprintTTL(
   if err != nil {
     return none, err
   }
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   // Build the operation and attach the Soroban transaction data
   operation := &txnbuild.ExtendFootprintTtl{
@@ -355,8 +357,8 @@ public class ExtendTtl {
 
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     // Build the transaction and attach the Soroban transaction data
     Transaction transaction = new TransactionBuilder(account, Network.TESTNET)
@@ -405,8 +407,10 @@ async function extendContractInstanceTTL(
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   // Get the ledger key for the contract instance
   const contract = new StellarSdk.Contract(contractId);
@@ -473,8 +477,8 @@ def extend_contract_instance_ttl(
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     # Get the ledger key for the contract instance
     footprint = contract_instance_key(contract_id)
@@ -609,8 +613,10 @@ async function extendContractCodeTTL(
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   // Create an identifier for the Wasm code entry
   const codeEntry = StellarSdk.xdr.LedgerKey.contractCode(
@@ -688,8 +694,8 @@ def extend_contract_code_ttl(
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     # Create an identifier for the Wasm code entry
     code_entry = xdr.LedgerKey(
@@ -861,8 +867,10 @@ async function extendContractAndPersistentEntry(
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   // Ledger key for the persistent entry...
   const persistentEntry = StellarSdk.xdr.LedgerKey.contractData(
@@ -935,8 +943,8 @@ def extend_contract_and_persistent_entry(
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     # Ledger key for the persistent entry...
     persistent_entry = xdr.LedgerKey(

@@ -56,8 +56,10 @@ npm install --save @stellar/stellar-sdk
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // BASE_FEE is the network minimum and gets outbid when the network is busy.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   // The transaction begins as pretty standard. The source account, inclusion
   // fee, and network passphrase are provided.
@@ -192,9 +194,9 @@ contract_address = os.environ["CONTRACT_ID"]
 
 # The generated client bids 100 stroops, the network minimum, unless you pass base_fee.
 # Bid what recent transactions paid, capped at what you're willing to spend.
-MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
+MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
 fee_stats = SorobanServer(rpc_server_url).get_fee_stats()
-fee = min(fee_stats.soroban_inclusion_fee.p90, MAX_FEE)
+fee = max(100, min(fee_stats.soroban_inclusion_fee.p90, MAX_FEE))
 
 client = IncrementContractClient(contract_address, rpc_server_url, network_passphrase)
 result = client.increment(source_keypair.public_key, base_fee=fee).sign_and_submit(source_keypair)
@@ -258,8 +260,8 @@ func main() {
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   feeStats, err := server.GetFeeStats(ctx)
   check(err)
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   // The invocation of the `increment` function of our contract. Note:
   // `increment` doesn't require any parameters, but many contract functions
@@ -460,8 +462,8 @@ public class SorobanExample {
 
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(sorobanServer.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(sorobanServer.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     // Create a transaction with the source account and the operation we want to invoke.
     Transaction transaction =

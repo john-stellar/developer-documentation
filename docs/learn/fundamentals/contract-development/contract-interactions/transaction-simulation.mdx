@@ -110,8 +110,10 @@ async function main() {
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await s.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   const tx = new TransactionBuilder(await s.getAccount(signer.publicKey()), {
     networkPassphrase: Networks.TESTNET,
@@ -150,8 +152,8 @@ xlm_contract = Asset.native().contract_id(Network.TESTNET_NETWORK_PASSPHRASE)
 def main():
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(s.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(s.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     tx = (
         TransactionBuilder(
@@ -212,8 +214,8 @@ func main() {
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   feeStats, err := s.GetFeeStats(ctx)
   check(err)
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   account, err := s.LoadAccount(ctx, signer.Address())
   check(err)
@@ -395,8 +397,8 @@ public final class SourceAccountAuth {
   public static void main(String[] args) throws InterruptedException {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(s.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(s.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     Transaction tx = new TransactionBuilder(s.getAccount(signer.getAccountId()), Network.TESTNET)
       .setBaseFee(fee)
@@ -468,8 +470,10 @@ async function main() {
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // assembleTransaction adds the resource fee on top of this inclusion fee.
   const { sorobanInclusionFee } = await s.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = String(
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+  );
 
   // Notice that the source account is the first keypair, but the transfer
   // occurs *from* the second keypair, which means the second keypair will
@@ -567,8 +571,8 @@ xlm_contract = Asset.native().contract_id(Network.TESTNET_NETWORK_PASSPHRASE)
 def main():
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(s.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(s.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     # Notice that the source account is the first keypair, but the transfer
     # occurs *from* the second keypair, which means the second keypair will
@@ -676,8 +680,8 @@ func main() {
   // assembleTransaction adds the resource fee on top of this inclusion fee.
   feeStats, err := s.GetFeeStats(ctx)
   check(err)
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   // Notice that the source account is the first keypair, but the transfer
   // occurs *from* the second keypair, which means the second keypair will
@@ -890,8 +894,8 @@ public final class MultiPartyAuth {
   public static void main(String[] args) throws IOException, InterruptedException {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // assembleTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(s.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(s.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     // Notice that the source account is the first keypair, but the transfer
     // occurs _from_ the second keypair, which means the second keypair will

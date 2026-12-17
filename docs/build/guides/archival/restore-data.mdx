@@ -75,8 +75,8 @@ async function submitOrRestoreAndRetry(
   // build() adds the resource fee from the restore preamble's transaction data
   // on top of this inclusion fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-  const fee = Math.min(Number(sorobanInclusionFee.p90), MAX_FEE);
+  const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  const fee = Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
 
   const restoreTx = new TransactionBuilder(account, { fee: fee.toString() })
     .setNetworkPassphrase(Networks.TESTNET)
@@ -139,8 +139,8 @@ def submit_or_restore_and_retry(
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # build() adds the resource fee from the restore preamble's transaction data
     # on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     restore_tx = (
         TransactionBuilder(
@@ -231,8 +231,8 @@ func submitOrRestoreAndRetry(
   if err != nil {
     return none, err
   }
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   var restoreData xdr.SorobanTransactionData
   if err := xdr.SafeUnmarshalBase64(sim.RestorePreamble.TransactionDataXDR, &restoreData); err != nil {
@@ -359,8 +359,8 @@ public static GetTransactionResponse submitOrRestoreAndRetry(KeyPair signer, Tra
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // build() adds the resource fee from the restore preamble's transaction data
   // on top of this inclusion fee.
-  long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-  long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+  long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
   Transaction restoreTx = new TransactionBuilder(account, Network.TESTNET)
     .setBaseFee(fee)

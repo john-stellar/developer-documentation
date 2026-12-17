@@ -334,8 +334,8 @@ def send_transaction() -> soroban_rpc.SendTransactionResponse:
 
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
     transaction = (
         TransactionBuilder(
@@ -409,8 +409,8 @@ public class SendTransactionExample {
 
             // Bid what recent transactions paid, capped at what you're willing to spend.
             // prepareTransaction adds the resource fee on top of this inclusion fee.
-            long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-            long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+            long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+            long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
             Transaction unpreparedTransaction =
                 new TransactionBuilder(account, Network.TESTNET)
@@ -555,8 +555,8 @@ impl HelloContract {
 from stellar_sdk import Keypair, Network, SorobanServer, TransactionBuilder, scval
 .....
 # Bid what recent transactions paid, capped at what you're willing to spend.
-MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
 tx = (
   TransactionBuilder(source, network_passphrase, base_fee=fee)
@@ -579,8 +579,8 @@ contractArgs.add(Scv.toString("John"));
 InvokeHostFunctionOperation operation = InvokeHostFunctionOperation
                 .invokeContractFunctionOperationBuilder(contractId, "hello", contractArgs).build();
 // Bid what recent transactions paid, capped at what you're willing to spend.
-long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 TransactionBuilder transaction = new TransactionBuilder(source, Network.TESTNET);
 Transaction tx = transaction.addOperation(operation).setBaseFee(fee).setTimeout(300).build();
 ```
@@ -1213,8 +1213,8 @@ soroban_server = SorobanServer(rpc_server_url)
 source = soroban_server.load_account(kp.public_key)
 
 # Bid what recent transactions paid, capped at what you're willing to spend.
-MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-fee = min(soroban_server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+fee = max(100, min(soroban_server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
 # Let's build a transaction that invokes the `deposit` function.
 tx = (

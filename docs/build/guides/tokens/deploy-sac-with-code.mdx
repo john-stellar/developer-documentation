@@ -43,8 +43,10 @@ const deployStellarAssetContract = async () => {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
     const { sorobanInclusionFee } = await server.getFeeStats();
-    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-    const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    const fee = String(
+      Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+    );
 
     const transaction = new StellarSdk.TransactionBuilder(sourceAccount, {
       fee,
@@ -99,8 +101,8 @@ def deploy_stellar_asset_contract():
 
         # Bid what recent transactions paid, capped at what you're willing to spend.
         # prepare_transaction adds the resource fee on top of this inclusion fee.
-        MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-        fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+        MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+        fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
         transaction = (
             TransactionBuilder(
@@ -178,8 +180,8 @@ func deployStellarAssetContract(ctx context.Context) error {
   if err != nil {
     return err
   }
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   operation := &txnbuild.InvokeHostFunction{
     HostFunction: xdr.HostFunction{
@@ -323,8 +325,8 @@ public class DeploySac {
 
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
-    long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-    long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+    long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
     Transaction transaction = new TransactionBuilder(sourceAccount, network)
       .setBaseFee(fee)
@@ -427,8 +429,10 @@ const deployStellarAssetContract = async () => {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
     const { sorobanInclusionFee } = await server.getFeeStats();
-    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
-    const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+    const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
+    const fee = String(
+      Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+    );
 
     const transaction = new StellarSdk.TransactionBuilder(sourceAccount, {
       fee,
@@ -473,8 +477,8 @@ def deploy_stellar_asset_contract():
 
         # Bid what recent transactions paid, capped at what you're willing to spend.
         # prepare_transaction adds the resource fee on top of this inclusion fee.
-        MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
-        fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+        MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
+        fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
 
         transaction = (
             TransactionBuilder(
@@ -523,8 +527,8 @@ func deployStellarAssetContract(ctx context.Context) error {
   if err != nil {
     return err
   }
-  const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxFee)
+  const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee))
 
   operation := &txnbuild.InvokeHostFunction{
     HostFunction: xdr.HostFunction{
@@ -597,8 +601,8 @@ static void deployStellarAssetContract() throws Exception {
 
   // Bid what recent transactions paid, capped at what you're willing to spend.
   // prepareTransaction adds the resource fee on top of this inclusion fee.
-  long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
-  long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee);
+  long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
+  long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxFee));
 
   Transaction transaction = new TransactionBuilder(sourceAccount, network)
     .setBaseFee(fee)
@@ -623,7 +627,7 @@ This function is designed to deploy a Stellar Asset Contract (SAC) on the Soroba
 - **Secret Key**: It starts by defining the secret key for the source account (`sourceSecrets`), which you must replace with your own.
 - **Keypair and Account**: Generates the keypair from the secret key and fetches the account details from the Soroban server.
 - **Custom Asset**: Defines a custom asset with the code `JOEBOY` and the issuer's public key.
-- **Fee**: Bids the 90th percentile of recent Soroban inclusion fees (from `getFeeStats()`), capped at `MAX_FEE`. Do not bid `BASE_FEE`: it is the network minimum and gets outbid when the network is busy.
+- **Fee**: Bids the 90th percentile of recent Soroban inclusion fees (from `getFeeStats()`), capped at `MAX_FEE` and floored at 100 stroops per operation. An empty Soroban fee window reports zero; the floor is the minimum bid, not a guarantee of inclusion when the network is busy.
 - **Transaction Building**: A transaction is built using the `TransactionBuilder`, which includes the `createStellarAssetContract` operation for the custom asset. The transaction is then prepared and signed. The Go SDK has no `prepareTransaction`, so the Go version defines one: it simulates the transaction, then adds the simulated resources, resource fee, and authorization entries. The Java SDK has `prepareTransaction` and `createStellarAssetContractOperationBuilder`, so the Java version needs no helper for this step.
 - **Send Transaction**: The signed transaction is sent to the network using `server.sendTransaction`.
 - **Feedback Handling**: It waits for the transaction feedback using the `submitTx` function to ensure it has succeeded. Then, it extracts the return value and converts it to a contract ID using `StellarSdk.Address`. Finally, it logs the contract ID for the deployed asset. The Java SDK's response has no return value field, so the Java version reads it from the transaction meta with `getReturnValue` and converts it with `Address.fromSCVal`.

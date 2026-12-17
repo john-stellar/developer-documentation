@@ -187,9 +187,9 @@ async function invoke(contractId: string, method: string, args: xdr.ScVal[]) {
   // prepareTransaction adds the resource fee on top of this inclusion fee.
   // This Stellar network fee is paid in XLM, apart from Circle's max_fee.
   const { sorobanInclusionFee } = await server.getFeeStats();
-  const MAX_INCLUSION_FEE = 100_000; // stroops (0.01 XLM): pick your own cap
+  const MAX_INCLUSION_FEE = 100_000; // stroops (0.01 XLM): choose a cap of at least 100
   const fee = String(
-    Math.min(Number(sorobanInclusionFee.p90), MAX_INCLUSION_FEE),
+    Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_INCLUSION_FEE)),
   );
 
   const tx = new TransactionBuilder(account, {
@@ -322,8 +322,8 @@ def invoke(contract_id, method, args):
     # Bid what recent transactions paid, capped at what you're willing to spend.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
     # This Stellar network fee is paid in XLM, apart from Circle's max_fee.
-    MAX_INCLUSION_FEE = 100_000  # stroops (0.01 XLM): pick your own cap
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_INCLUSION_FEE)
+    MAX_INCLUSION_FEE = 100_000  # stroops (0.01 XLM): choose a cap of at least 100
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_INCLUSION_FEE))
 
     tx = (
         TransactionBuilder(account, Network.TESTNET_NETWORK_PASSPHRASE, base_fee=fee)
@@ -525,8 +525,8 @@ func invoke(ctx context.Context, contractID, method string, args []xdr.ScVal) (s
   if err != nil {
     return "", err
   }
-  const maxInclusionFee = 100_000 // stroops (0.01 XLM): pick your own cap
-  fee := min(int64(feeStats.SorobanInclusionFee.P90), maxInclusionFee)
+  const maxInclusionFee = 100_000 // stroops (0.01 XLM): choose a cap of at least 100
+  fee := max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxInclusionFee))
 
   tx, err := prepareTransaction(ctx, txnbuild.TransactionParams{
     SourceAccount:        account,
@@ -820,8 +820,8 @@ public final class CctpBridge {
     // Bid what recent transactions paid, capped at what you're willing to spend.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
     // This Stellar network fee is paid in XLM, apart from Circle's max_fee.
-    long maxInclusionFee = 100_000L; // stroops (0.01 XLM): pick your own cap
-    long fee = Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxInclusionFee);
+    long maxInclusionFee = 100_000L; // stroops (0.01 XLM): choose a cap of at least 100
+    long fee = Math.max(100, Math.min(server.getFeeStats().getSorobanInclusionFee().getP90(), maxInclusionFee));
 
     Transaction tx = new TransactionBuilder(account, Network.TESTNET)
       .setBaseFee(fee)

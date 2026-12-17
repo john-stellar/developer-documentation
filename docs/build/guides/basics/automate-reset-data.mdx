@@ -80,7 +80,7 @@ const networkPassphrase = Networks.TESTNET; // or Networks.FUTURENET, PUBLIC
 
 // Each transaction below bids what recent transactions paid, capped at MAX_FEE.
 // BASE_FEE is the network minimum and gets outbid when the network is busy.
-const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): pick your own cap
+const MAX_FEE = 100_000; // stroops per operation (0.01 XLM): choose a cap of at least 100
 
 // The same deployer and salt give the same contract address after every reset
 const CONTRACT_SALT = hash(Buffer.from("hello-world"));
@@ -332,7 +332,9 @@ async function deployAndInvokeContract(deployer, contractWasmFilePath) {
     // Bid what recent transactions paid, capped at MAX_FEE.
     // prepareTransaction adds the resource fee on top of this inclusion fee.
     const { sorobanInclusionFee } = await server.getFeeStats();
-    const fee = String(Math.min(Number(sorobanInclusionFee.p90), MAX_FEE));
+    const fee = String(
+      Math.max(100, Math.min(Number(sorobanInclusionFee.p90), MAX_FEE)),
+    );
 
     const contractId = contractAddressFor(deployer.publicKey(), CONTRACT_SALT);
     const contract = new Contract(contractId);
@@ -461,7 +463,7 @@ network_passphrase = Network.TESTNET_NETWORK_PASSPHRASE
 
 # Each transaction below bids what recent transactions paid, capped at MAX_FEE.
 # The minimum base fee gets outbid when the network is busy.
-MAX_FEE = 100_000  # stroops per operation (0.01 XLM): pick your own cap
+MAX_FEE = 100_000  # stroops per operation (0.01 XLM): choose a cap of at least 100
 
 # The same deployer and salt give the same contract address after every reset
 CONTRACT_SALT = hashlib.sha256(b"hello-world").digest()
@@ -623,7 +625,7 @@ def deploy_contract(deployer, account, fee, contract_wasm_file_path):
 def deploy_and_invoke_contract(deployer, contract_wasm_file_path):
     # Bid what recent transactions paid, capped at MAX_FEE.
     # prepare_transaction adds the resource fee on top of this inclusion fee.
-    fee = min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE)
+    fee = max(100, min(server.get_fee_stats().soroban_inclusion_fee.p90, MAX_FEE))
     account = server.load_account(deployer.public_key)
 
     contract_id = contract_address_for(deployer.public_key, CONTRACT_SALT)
@@ -743,7 +745,7 @@ const networkPassphrase = network.TestNetworkPassphrase // or network.FutureNetw
 
 // Each transaction below bids what recent transactions paid, capped at maxFee.
 // txnbuild.MinBaseFee is the network minimum and gets outbid when the network is busy.
-const maxFee = 100_000 // stroops per operation (0.01 XLM): pick your own cap
+const maxFee = 100_000 // stroops per operation (0.01 XLM): choose a cap of at least 100
 
 // The same deployer and salt give the same contract address after every reset
 var contractSalt = xdr.Uint256(sha256.Sum256([]byte("hello-world")))
@@ -842,7 +844,7 @@ func bid(soroban bool) (int64, error) {
     return 0, err
   }
   if soroban {
-    return min(int64(feeStats.SorobanInclusionFee.P90), maxFee), nil
+    return max(100, min(int64(feeStats.SorobanInclusionFee.P90), maxFee)), nil
   }
   return min(int64(feeStats.InclusionFee.P90), maxFee), nil
 }
@@ -1292,7 +1294,7 @@ public final class AutomateResetData {
 
   // Each transaction below bids what recent transactions paid, capped at maxFee.
   // Transaction.MIN_BASE_FEE is the network minimum and gets outbid when the network is busy.
-  private static final long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
+  private static final long maxFee = 100_000L; // stroops per operation (0.01 XLM): choose a cap of at least 100
 
   // The same deployer and salt give the same contract address after every reset
   private static final byte[] contractSalt = Util.hash("hello-world".getBytes(StandardCharsets.UTF_8));
@@ -1332,7 +1334,7 @@ public final class AutomateResetData {
   private static long bid(boolean soroban) {
     GetFeeStatsResponse feeStats = server.getFeeStats();
     if (soroban) {
-      return Math.min(feeStats.getSorobanInclusionFee().getP90(), maxFee);
+      return Math.max(100, Math.min(feeStats.getSorobanInclusionFee().getP90(), maxFee));
     }
     return Math.min(feeStats.getInclusionFee().getP90(), maxFee);
   }

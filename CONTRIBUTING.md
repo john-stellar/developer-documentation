@@ -122,6 +122,14 @@ The bar for changes to the site itself (components, styling, `docs.json`, script
 
 The Horizon, Anchor Platform, and Stellar Disbursement Platform API reference pages are rendered by Mintlify from the bundled OpenAPI specs in `openapi/`. **Edit the spec sources, then run `pnpm api:bundle`**, and commit the sources and the updated bundles together. Each endpoint page is a small `.mdx` file whose frontmatter names the spec and the endpoint (`openapi: "openapi/horizon/bundled.yml GET /accounts"`); adding an endpoint means adding one of those pages and a `docs.json` entry.
 
+For example, [Retrieve an Order Book](docs/data/apis/horizon/api-reference/retrieve-an-order-book.mdx) shows how an endpoint is published:
+
+1. The `openapi:` key in the page's YAML frontmatter binds the page to a **repository-relative bundle path, HTTP method, and literal OpenAPI path**: `openapi: "openapi/horizon/bundled.yml GET /order_book"`. The current key is `openapi:`, not the legacy `api:` field. The `/order_book` part is the API path, not the public documentation URL.
+2. In [the Horizon source spec](openapi/horizon/main.yml), `paths./order_book` points to [the order book operation](openapi/horizon/components/endpoints/orderBooks.yml). Change parameters, schemas, examples, and generated endpoint text in their source files. Keep page-specific prose in the MDX wrapper below the frontmatter.
+3. Run `pnpm api:bundle` to regenerate the checked-in bundle, then preview with `pnpm start`. Open the endpoint from the Horizon navigation in the preview and check that it shows the intended method, path, and changed fields. A successful bundle alone does not check that the MDX page points to the intended operation.
+
+See [Mintlify's OpenAPI setup guide](https://www.mintlify.com/docs/api-playground/openapi-setup) for the frontmatter format.
+
 Stellar RPC and the Anchor Platform's JSON-RPC API are specified in `openrpc/`. **Edit the spec sources, then run `pnpm rpcspec:build`** (or `pnpm rpcspec:validate`) and commit the sources and the rebuilt `*.openrpc.json` files together. Their method pages are generated MDX: don't hand-edit the generated part of a method page (between the `rpc-method` comments). **Run `pnpm rpcspec:docs`** after the build to regenerate the pages, and commit them too. CI fails if the built specs or the pages are out of date with the sources. See [`openrpc/README.md`](openrpc/README.md).
 
 ### CLI pages come from the `stellar-cli` repo

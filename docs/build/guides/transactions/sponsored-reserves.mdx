@@ -88,7 +88,7 @@ For brevity in the Golang examples, we’ll assume the existence of a `SignAndSe
 
 ### Preamble
 
-We’ll start by including the boilerplate of account and asset creation.
+The examples use three accounts: the first sponsor (`S1`), the sponsored account (`A`), and the second sponsor (`S2`). These identifiers refer to keypairs in the code. The examples begin by creating and funding these accounts and defining the example assets.
 
 <CodeGroup>
 
@@ -296,7 +296,7 @@ public final class SponsoredReserves {
 
 ### 1. Sponsoring trustlines
 
-Now, let’s sponsor trustlines for Account A. Notice how the `CHANGE_TRUST` operation is sandwiched between the begin and end sponsoring operations and that all relevant accounts need to sign the transaction.
+Now, let’s sponsor trustlines for the sponsored account (`A`). Notice how the `CHANGE_TRUST` operation is sandwiched between the begin and end sponsoring operations and that all relevant accounts need to sign the transaction.
 
 <AccordionGroup>
 <Accordion title="Sponsoring a single trustline">
@@ -590,7 +590,7 @@ print("Sponsored two trustlines of", A.public_key)
 
 ### 2. Transferring sponsorship
 
-Suppose that now Signer 1 wants to transfer the responsibility of sponsoring reserves for the trustline to Sponsor 2. This is accomplished by sandwiching the transfer between the `BEGIN/END_SPONSORING_FUTURE_RESERVES` operations. Both of the participants must sign the transaction, though either can submit it.
+The first sponsor (`S1`) transfers responsibility for the second trustline to the second sponsor (`S2`). Put the transfer between the `BEGIN_SPONSORING_FUTURE_RESERVES` and `END_SPONSORING_FUTURE_RESERVES` operations. Both sponsors must authorize the transaction.
 
 An intuitive way to think of a sponsorship transfer is that the very act of sponsorship is being sponsored by a new account. That is, the new sponsor takes over the responsibilities of the old sponsor by sponsoring a revocation.
 
@@ -598,7 +598,7 @@ An intuitive way to think of a sponsorship transfer is that the very act of spon
 
 ```js JavaScript
 //
-// 3. Transfer sponsorship of B's second trustline from S1 to S2.
+// 3. Transfer sponsorship of A's second trustline from S1 to S2.
 //
 tx = new TransactionBuilder(s1Account, { fee })
   .addOperation(
@@ -631,7 +631,7 @@ console.log("Transferred sponsorship for", A.publicKey());
 
 ```python Python
 #
-# 3. Transfer sponsorship of B's second trustline from S1 to S2.
+# 3. Transfer sponsorship of A's second trustline from S1 to S2.
 #
 tx = (
     TransactionBuilder(
@@ -663,7 +663,7 @@ print("Transferred sponsorship for", A.public_key)
 
 ```go Go
   //
-  // 3. Transfer sponsorship of B's second trustline from S1 to S2.
+  // 3. Transfer sponsorship of A's second trustline from S1 to S2.
   //
   transferOps := []txnbuild.Operation{
     &txnbuild.BeginSponsoringFutureReserves{
@@ -689,7 +689,7 @@ print("Transferred sponsorship for", A.public_key)
 
 ```java Java
     //
-    // 3. Transfer sponsorship of B's second trustline from S1 to S2.
+    // 3. Transfer sponsorship of A's second trustline from S1 to S2.
     //
     tx = new TransactionBuilder(s1Account, Network.TESTNET)
       .setBaseFee(fee)
@@ -718,17 +718,17 @@ print("Transferred sponsorship for", A.public_key)
 
 </CodeGroup>
 
-At this point, Signer 1 is only sponsoring the first asset (arbitrarily coded as ABCD), while Signer 2 is sponsoring the other two assets. (Recall that initially Signer 1 was also sponsoring EFGH.)
+After the transfer, the first sponsor (`S1`) pays the reserve for the `ABCD` trustline. The second sponsor (`S2`) pays the reserves for the `EFGH` and `IJKL` trustlines.
 
 ### 3. Sponsorship revocation
 
-Finally, we can demonstrate complete revocation of sponsorships. Below, Signer 2 removes themselves from all responsibility over the two asset trustlines. Notice that Account A is not involved at all, since revocation should be performable purely at the sponsor’s discretion.
+Finally, the second sponsor (`S2`) revokes sponsorship for the `EFGH` and `IJKL` trustlines. The sponsored account (`A`) does not sign these revocations, but it needs enough XLM to cover the resulting reserve requirement.
 
 <CodeGroup>
 
 ```js JavaScript
   //
-  // 4. S2 revokes sponsorship of B's trustlines entirely.
+  // 4. S2 revokes sponsorship of the two trustlines it sponsors for A.
   //
   let s2Account = await server.getAccount(S2.publicKey()).catch(accountFail);
   tx = new TransactionBuilder(s2Account, { fee })
@@ -760,7 +760,7 @@ Finally, we can demonstrate complete revocation of sponsorships. Below, Signer 2
 
 ```python Python
 #
-# 4. S2 revokes sponsorship of B's trustlines entirely.
+# 4. S2 revokes sponsorship of the two trustlines it sponsors for A.
 #
 s2_account = server.load_account(S2.public_key)
 tx = (
@@ -791,7 +791,7 @@ print("Revoked sponsorship for", A.public_key)
 
 ```go Go
   //
-  // 4. S2 revokes sponsorship of B's trustlines entirely.
+  // 4. S2 revokes sponsorship of the two trustlines it sponsors for A.
   //
   revokeOps := []txnbuild.Operation{
     &txnbuild.RevokeSponsorship{
@@ -819,7 +819,7 @@ print("Revoked sponsorship for", A.public_key)
 
 ```java Java
     //
-    // 4. S2 revokes sponsorship of B's trustlines entirely.
+    // 4. S2 revokes sponsorship of the two trustlines it sponsors for A.
     //
     TransactionBuilderAccount s2Account = server.getAccount(S2.getAccountId());
     tx = new TransactionBuilder(s2Account, Network.TESTNET)

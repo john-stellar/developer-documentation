@@ -9,6 +9,14 @@ description: Upgrade Wasm bytecode for a deployed contract
 
 Upgrading a smart contract allows you to improve or modify your contract without changing its address. This guide will walk you through the process of upgrading a WebAssembly (Wasm) bytecode contract using the Soroban SDK.
 
+### Deploy a non-upgradeable contract
+
+Deploying a contract does not give the deploying account an automatic right to replace its executable. The replacement must be requested by code executing in the contract itself. The example below is upgradeable because it implements that path and authorizes an administrator to invoke it. See [CAP-46-02](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-02.md) and [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md).
+
+For a contract whose executable must stay fixed, deploy it with its own uploaded Wasm and omit every path that can replace its executable. This includes indirect calls through helper functions or libraries and both Wasm and executable-reference updates exposed by the SDK's [`Deployer` API](https://docs.rs/soroban-sdk/latest/soroban_sdk/deploy/struct.Deployer.html). For a starting point, the [Hello World contract](../../smart-contracts/getting-started/hello-world) has no upgrade path. No extra deployment flag or separate deployer key is required to disable upgrades.
+
+Before advertising a contract as non-upgradeable, verify that the executable at the deployed address matches the reviewed Wasm and check any external contracts it depends on. Fixed Wasm does not make state immutable or remove admin permissions: configuration, minting, and the behavior of external dependencies can still change if those paths exist. If you need to fix a bug in a non-upgradeable contract, deploy a new instance at a new address and plan for migration; you cannot replace the old instance's executable in place.
+
 ### Prerequisites:
 
 - Basic understanding of the [Rust programming language]. To brush up on Rust, check out [Rustlings](https://github.com/rust-lang/rustlings) or [The Rust book](https://doc.rust-lang.org/book).

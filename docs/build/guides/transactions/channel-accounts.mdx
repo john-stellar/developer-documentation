@@ -5,15 +5,25 @@ description: Create channel accounts to submit transactions to the network at a 
 
 Channel accounts provide a method for submitting transactions to the network at a high rate.
 
-An account’s transactions always need to be submitted to the network in increments of one sequence number (unless minimum sequence number preconditions are set). This can cause problems if you are submitting transactions at a high rate, as they can potentially reach Stellar Core out of order and will then bounce with a bad sequence error.
+By default, the transaction's sequence number must be one greater than the transaction source account's current sequence number. If several transactions use the same source, a later sequence can arrive first and fail with `tx_bad_seq`.
 
-To avoid this, you can create separate channel accounts that can be used as the source account for the transaction and use the account holding the assets as the base account or the source account for the individual operations in the transaction. In this scenario, the assets will come out of the base account, and the sequence number and fees will be consumed by the channel account.
+A channel account is a separate transaction source. Set the operation's source explicitly to the account that holds the assets. In the payment example below:
 
-Channels take advantage of the fact that the source account of a transaction can be different than the source account of the operations inside the transaction. With this setup, you can make as many channels as you need to maintain your desired transaction rate.
+- The channel account supplies the sequence number and pays the fee for an ordinary transaction. If you wrap the transaction in a fee-bump transaction, the outer fee source pays instead.
+- The payment operation's source supplies the assets. That account's sequence number is not consumed by the payment.
+- The envelope needs enough signatures to authorize both sources. The example uses one key for each account.
 
-You will, of course, have to sign the transaction with both the base account key and the channel account key.
+Each channel needs its own account reserve and enough XLM for the fees it pays. More channels provide independent sequences; they do not change network capacity or avoid fee competition.
 
-For example:
+## Coordinate submissions per channel
+
+- Keep a separate queue for each channel. Start with one transaction in flight per channel, and let other channels submit independently.
+- Set time bounds and track each signed transaction's hash. If a submission times out, check that transaction's status before building a replacement with a new sequence number. Otherwise, both transactions can succeed and repeat the payment. See [Horizon error handling](/docs/data/apis/horizon/api-reference/errors/error-handling) for retry guidance.
+- Reconcile a channel's sequence with the ledger after a sequence error or uncertain submission before assigning it to another payment.
+
+## Build and sign a payment
+
+These examples assume the channel accounts are funded and loaded from Testnet, the asset-holding account can authorize the payment, and the destination account exists. They build and sign the envelope without submitting it.
 
 <CodeGroup>
 
@@ -50,7 +60,7 @@ transaction.sign(channelKeys[channelIndex]); // channel must sign to approve it 
 ```
 
 ```python Python
-# channelAccounts[] is an array of accounts loaded with server.load_account(), one for each channel
+# channelAccounts is a list of accounts loaded with server.load_account(), one for each channel
 # channelKeys[] is an array of keypairs, one for each channel
 # baseAccountKey is the keypair of the account that holds the assets
 # channelIndex is the channel you want to send this transaction over

@@ -1249,7 +1249,7 @@ public final class MuxedAccounts {
 
 ### More Examples
 
-As is the case for most protocol-level features, you can find more usage examples and inspiration in the relevant test suite for your favorite SDK. For example, [here](https://github.com/stellar/js-stellar-base/blob/master/test/unit/muxed_account_test.js) are some of the JavaScript test cases.
+For more JavaScript examples, see the muxed-account tests in the [Stellar JavaScript SDK repository](https://github.com/stellar/js-stellar-sdk/blob/v17.4.0/test/unit/base/muxed_account.test.ts).
 
 ### FAQs
 
@@ -1339,5 +1339,5 @@ To learn about what other purposes memos can be used for, see our [Memos section
 Muxed accounts are a better approach to differentiating between individuals in a pooled account because they have better:
 
 - Shareability — rather than worrying about error-prone things like copy-pasting memo IDs, you can just share your M... address.
-- SDK support — the various SDKs support this abstraction natively, letting you create, manage, and work with muxed accounts easily. This means that you may see muxed addresses appear when parsing any of the fields that support them, so you should be ready to handle them. Refer to your SDK’s documentation for details; for example, [v7.0.0](https://github.com/stellar/js-stellar-base/releases/tag/v7.0.0) of the JavaScript SDK library stellar-base describes all of the fields and functions that relate to muxed accounts.
+- SDK support — the various SDKs support this abstraction natively, letting you create, manage, and work with muxed accounts easily. This means that you may see muxed addresses appear when parsing any of the fields that support them, so you should be ready to handle them. Refer to the [Stellar JavaScript SDK documentation](https://stellar.github.io/js-stellar-sdk/) or the documentation for your SDK for details.
 - Efficiency — by combining related virtual accounts under a single account’s umbrella, you can avoid holding reserves and paying fees for all of them to exist in the ledger individually. You can also combine multiple payments to multiple destinations within a single transaction since you do not need the per-transaction memo field anymore.

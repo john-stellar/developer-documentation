@@ -65,7 +65,7 @@ SDK v16 and earlier wrap 64-bit integers in classes, so older code calls `new xd
 
 </Note>
 
-For the other XDR types, see the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/). It shows the v17 shapes of unions, enums, integers, and bytes, so it should be your primary guide to navigating the XDR if you're using JavaScript.
+For the other XDR types, see the [JavaScript SDK XDR reference](https://stellar.github.io/js-stellar-sdk/reference/core-xdr/). For examples of how their JavaScript representation changed, see the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/). It shows the v17 shapes of unions, enums, integers, and bytes, so you can update existing JavaScript code to use those types.
 
 Python, Go, and Java have no such variations. Python (see `stellar-sdk`'s [uint64.html](https://stellar-sdk.readthedocs.io/en/stable/_modules/stellar_sdk/xdr/uint64.html) documentation) supports arbitrarily-sized integers by default. In Go, `xdr.Uint64` is a named `uint64` type, so a plain conversion works. In Java, `Uint64` wraps an `XdrUnsignedHyperInteger`, which takes a `Long` or, for values above `Long.MAX_VALUE`, a `BigInteger`:
 

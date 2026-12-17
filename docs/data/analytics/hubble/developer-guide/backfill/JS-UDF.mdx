@@ -11,49 +11,80 @@ Use Cases:
 - Backfix for a new column added
 - Temporary extraction of fields not parsed by stellar-etl
 
-We'll take the example of extracting the `fee_account_muxed` field from a transaction envelope (`tx_meta` XDR). However, this method can be adapted to other fields as well. It is worth noting that most users will not need to standup and run their own Hubble. The Stellar Development Foundation provides public access to the data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting](/docs/data/analytics/hubble/developer-guide/connecting-to-bigquery) section.
+We'll take the example of extracting the `fee_account_muxed` field from a transaction envelope (`tx_envelope` XDR). However, this method can be adapted to other fields as well. It is worth noting that most users will not need to stand up and run their own Hubble. The Stellar Development Foundation provides public access to the data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting](/docs/data/analytics/hubble/developer-guide/connecting-to-bigquery) section.
 
-We will use the [js-stellar-base](https://github.com/stellar/js-stellar-base) library to parse the XDR and employ JavaScript UDFs (User Defined Functions) in BigQuery to apply the transformation to the dataset.
+We'll use the [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/) to parse the XDR in a BigQuery JavaScript user-defined function (UDF).
 
 For a deeper understanding, check out the [Medium article](https://medium.com/analytics-vidhya/using-npm-library-in-google-bigquery-udf-8aef01b868f4) on using NPM libraries in Google BigQuery UDFs.
 
 ## Step 1: Setting Up JS UDF in BigQuery
 
-To set up the JS UDF in BigQuery, follow these steps:
+### 1. Build the SDK bundle
 
-### 1. Clone the `js-stellar-base` repository
-
-First, clone the repository to your local machine and install the dependencies:
+Use the SDK's `/base` entry point to bundle only the core SDK. BigQuery isn't a browser or a Node.js process, so this example supplies text encoding and Base64 decoding without relying on browser APIs. Run the following in a new directory with Node.js 22 or later:
 
 ```bash
-git clone https://github.com/stellar/js-stellar-base.git
-cd js-stellar-base
-yarn
-yarn build:prod
+npm init -y
+npm install --save-exact @stellar/stellar-sdk@17.4.0 @zxing/text-encoding@0.9.0 base64-js@1.5.1 esbuild@0.28.0
 ```
 
-This process will generate the following file in the js-stellar-base/dist/ directory:
+The SDK initializes a Latin-1 decoder when it loads. Generate the index required by the encoding polyfill rather than including its full encoding table:
 
-- stellar-base.min.js
+```bash
+node --input-type=commonjs - <<'JS' > encoding-index.mjs
+const { encodingIndexes } = require("@zxing/text-encoding/cjs/encoding-indexes.js");
+const index = { "windows-1252": encodingIndexes["windows-1252"] };
+console.log("globalThis.TextEncodingIndexes = { encodingIndexes: " + JSON.stringify(index) + " };");
+JS
+```
 
-### 2. Upload the JS file to Google Cloud Storage (GCS)
+Create `encoding.mjs`. Importing the generated index first makes it available when the polyfill initializes:
 
-Once the build process is completed, upload the stellar-base.min.js file to a Google Cloud Storage bucket to be used in the UDF.
+```js
+import "./encoding-index.mjs";
+import { TextDecoder, TextEncoder } from "@zxing/text-encoding";
+
+globalThis.TextDecoder ??= TextDecoder;
+globalThis.TextEncoder ??= TextEncoder;
+```
+
+Create `sdk-udf.mjs`:
+
+```js
+import "./encoding.mjs";
+import { toByteArray } from "base64-js";
+import { encodeMuxedAccountToAddress, xdr } from "@stellar/stellar-sdk/base";
+
+export function feeBumpSource(envelopeXdr) {
+  if (envelopeXdr == null) return null;
+  const envelope = xdr.TransactionEnvelope.fromXdr(toByteArray(envelopeXdr));
+  if (envelope.type !== "envelopeTypeTxFeeBump") return null;
+  return encodeMuxedAccountToAddress(envelope.value.tx.feeSource);
+}
+```
+
+Build a script that exposes the helper as `StellarSdkUdf.feeBumpSource`:
+
+```bash
+npx esbuild sdk-udf.mjs --bundle --minify --format=iife --global-name=StellarSdkUdf --outfile=stellar-sdk-udf.js
+wc -c stellar-sdk-udf.js
+```
+
+BigQuery limits each external JavaScript resource to [1 MB](https://docs.cloud.google.com/bigquery/quotas#udf_limits). Check the size again if you change the SDK version or add exports.
+
+### 2. Upload the bundle to Google Cloud Storage (GCS)
+
+Upload `stellar-sdk-udf.js` to a bucket your BigQuery job can read. Replace `YOUR_BUCKET` in both SQL examples with your bucket name.
 
 ## Step 2: Writing the JavaScript Function
 
-Here is an example JavaScript function to extract the fee_account_muxed field from the transaction envelope (tx_meta):
+With the bundle loaded, use this sample fee-bump envelope to extract its fee source account:
 
 ```JavaScript
 let tx_meta =
   "AAAABQAAAQAAABYMYQ4r9W/uB9X6q6VU6feQhS2kQoRy9CjvwtYXdPRSih2hZeSSAAAAAAAAAZAAAAACAAAAAJwLL0Ul/CyRZdXuenmdXrzVyX9X56m4kYPYmgppVIj8AAAAZAAF9PwAAAABAAAAAAAAAAAAAAABAAAAAQAAAQAAAFj7+8N85JwLL0Ul/CyRZdXuenmdXrzVyX9X56m4kYPYmgppVIj8AAAAAAAAAADN5igtu93OKhkj2NrSHuPEJktU+0gJ0LiNavJirLAmRwAAAAAF9eEAAAAAAAAAAAFpVIj8AAAAQElnt70S4sGicHyhsN1S29DEREZ7i2HU96+8DfyshlFLCoQudDIxThnVEg2KQDrW61R19M7Ms9IAsznURc5y3wIAAAAAAAAAAaFl5JIAAABAIf9/ecA3id1mbHzJ2S9W5bRVqrjQr/c2+jHEuDNZevt3LDVSc+DmRMYie0eQ+vE7B3D+fRPb9yFzpfx4meTfBg==";
 
-let txe = StellarBase.xdr.TransactionEnvelope.fromXDR(tx_meta, "base64");
-let tx = txe.feeBump();
-let sourceAccount = StellarBase.encodeMuxedAccountToAddress(
-  tx.tx().feeSource(),
-);
-console.log(sourceAccount);
+console.log(StellarSdkUdf.feeBumpSource(tx_meta));
 ```
 
 This script will output the `fee_account_muxed` value: `MBX64B6V7KV2KVHJ66IIKLNEIKCHF5BI57BNMF3U6RJIUHNBMXSJEAAACYGGCDRL6UFO2`
@@ -65,15 +96,10 @@ CREATE TEMP FUNCTION getFeeBumpAccountIfExists(tx_meta STRING)
 RETURNS STRING
 LANGUAGE js
 OPTIONS (
-  library=["gs://stellar-test-js-udf/stellar-base.min.js"]  -- Path to JS library in GCS
+  library=["gs://YOUR_BUCKET/stellar-sdk-udf.js"]  -- Path to JS library in GCS
 )
 AS r"""
-    return StellarBase.encodeMuxedAccountToAddress(
-        StellarBase.xdr.TransactionEnvelope.fromXDR(tx_meta, 'base64')
-          .feeBump()
-          .tx()
-          .feeSource()
-    );
+    return StellarSdkUdf.feeBumpSource(tx_meta);
 """;
 
 WITH fee_bump_transactions AS (
@@ -115,13 +141,10 @@ CREATE TEMP FUNCTION getFeeBumpAccountIfExists(tx_meta STRING)
 RETURNS STRING
 LANGUAGE js
 OPTIONS (
-  library=["gs://stellar-test-js-udf/stellar-base.min.js"]
+  library=["gs://YOUR_BUCKET/stellar-sdk-udf.js"]
 )
 AS r"""
-    let txe = StellarBase.xdr.TransactionEnvelope.fromXDR(tx_meta, 'base64');
-    let tx = txe.feeBump();
-    let sourceAccount = StellarBase.encodeMuxedAccountToAddress(tx.tx().feeSource());
-    return sourceAccount
+    return StellarSdkUdf.feeBumpSource(tx_meta);
 """;
 
 MERGE `crypto_stellar.history_transactions` AS target

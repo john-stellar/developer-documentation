@@ -807,7 +807,7 @@ Now, finally we have a `LedgerKey` that correspond to the Wasm byte-code that ha
 }
 ```
 
-Then you can inspect them accordingly. Each of the above entries follows the XDR for that `LedgerEntryData` structure precisely. For example, the `AccountEntry` is in [`Stellar-ledger-entries.x#L190`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L190) and you can read its `seqNum` field to get its current sequence number, as we've shown. In JavaScript, XDR fields are plain properties and unions expose `.type` and `.value`; the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/) shows these shapes.
+Then you can inspect them accordingly. Each of the above entries follows the XDR for that `LedgerEntryData` structure precisely. For example, the `AccountEntry` is in [`Stellar-ledger-entries.x#L190`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L190) and you can read its `seqNum` field to get its current sequence number, as we've shown. In JavaScript, XDR fields are plain properties and unions expose `.type` and `.value`; the [JavaScript SDK XDR reference](https://stellar.github.io/js-stellar-sdk/reference/core-xdr/) documents these types, and the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/) shows these shapes.
 
 ## Viewing and understanding XDR
 

@@ -22,12 +22,15 @@ Each SDK has its own source code and documentation. Learn how to use a specific 
 
 **The JavaScript SDK is maintained by SDF.**
 
-`stellar-sdk` is the JavaScript library for communicating with Stellar RPC and Horizon. It supports building transactions on the Stellar network. It is used for building Stellar apps either in the browser or a Node.js environment.
+The JavaScript SDK (`@stellar/stellar-sdk`) is written in TypeScript and works in Node.js and browsers. Use it to build, sign, and submit transactions and to query Stellar RPC and Horizon. As of v16, the SDK includes the primitives previously provided by `@stellar/stellar-base`, so you only need to install `@stellar/stellar-sdk`.
 
-It provides:
+The SDK provides:
 
-- A networking layer API for Stellar RPC methods and the Horizon API.
-- Facilities for building and signing transactions, for communicating with an RPC instance, for communicating with a Horizon instance, and for submitting transactions or querying network state.
+- Clients for Stellar RPC and Horizon.
+- Tools for building and signing transactions and querying network state.
+- A CLI that generates typed TypeScript bindings for a deployed smart contract. Run `npx @stellar/stellar-sdk generate --help` to see the available options.
+
+The [SDK documentation](https://stellar.github.io/js-stellar-sdk/) includes task guides and a full API reference.
 
 For a list of SDK helpers that replace code apps often write by hand, see [JavaScript SDK helpers](/docs/tools/sdks/js-sdk-helpers).
 

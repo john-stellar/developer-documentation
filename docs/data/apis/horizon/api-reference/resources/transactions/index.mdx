@@ -21,3 +21,40 @@ Learn more about [transactions](/docs/learn/glossary#transaction).
 | GET | [/transactions](/docs/data/apis/horizon/api-reference/list-all-transactions) |
 | POST | [/transactions](/docs/data/apis/horizon/api-reference/submit-a-transaction) |
 | POST | [/transactions_async](/docs/data/apis/horizon/api-reference/submit-async-transaction) |
+
+## Retrieve and decode a transaction with a Stellar SDK
+
+Use the transaction hash and a Horizon server for the network where the transaction ran. These examples use Mainnet; replace the hash and, for a different network, the Horizon URL. The SDK sends a read-only request and decodes the returned `result_xdr` into a typed transaction result. No account keys are needed.
+
+### JavaScript
+
+Install the SDK with `npm install @stellar/stellar-sdk`. Run this example as an ES module with version 17 or later.
+
+```javascript
+import { Horizon, xdr } from "@stellar/stellar-sdk";
+
+const server = new Horizon.Server("https://horizon.stellar.org");
+const hash = "YOUR_TRANSACTION_HASH";
+const transaction = await server.transactions().transaction(hash).call();
+const result = xdr.TransactionResult.fromXdr(transaction.result_xdr, "base64");
+
+console.log(result);
+```
+
+### Python
+
+Install the SDK with `pip install stellar-sdk`.
+
+```python
+from stellar_sdk import Server
+from stellar_sdk.xdr import TransactionResult
+
+server = Server(horizon_url="https://horizon.stellar.org")
+transaction_hash = "YOUR_TRANSACTION_HASH"
+transaction = server.transactions().transaction(transaction_hash).call()
+result = TransactionResult.from_xdr(transaction["result_xdr"])
+
+print(result)
+```
+
+`result_xdr` describes the transaction outcome. It is not the signed transaction envelope (`envelope_xdr`) or the ledger changes recorded by transaction metadata (`result_meta_xdr`).

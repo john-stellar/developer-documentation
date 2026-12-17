@@ -5,26 +5,26 @@ description: "To make it possible to explore the millions of records for resourc
 
 Each individual transaction, operation, ledger, etc. is returned as a record, and a group of records is called a collection. Records are returned as an array under the `_embedded` attribute.
 
-To move between pages of a collection of records, use the links in the `next` and `prev` attributes nested under the top-level `_links` attribute.
+To move between pages, follow the `href` in the top-level `_links.next` or `_links.prev` object. Follow the returned URL as provided, including its cursor and order. These are HTTP links, not the `result.cursor` string used by [Stellar RPC pagination](/docs/data/apis/rpc/api-reference/structure/pagination).
 
-<ResponseField name="_links" type="array">
+<ResponseField name="_links" type="object">
 
 Provides links for navigating to other pages.
 
   <Expandable title="_links properties">
-    <ResponseField name="_links.self" type="array">
+    <ResponseField name="_links.self" type="object">
 
       An `href` key with a link to the response itself as the value.
 
     </ResponseField>
 
-    <ResponseField name="_links.next" type="array">
+    <ResponseField name="_links.next" type="object">
 
       An `href` key with a link to the next page for this endpoint as the value.
 
     </ResponseField>
 
-    <ResponseField name="_links.prev" type="array">
+    <ResponseField name="_links.prev" type="object">
 
       An `href` key with a link to the next page for this endpoint as the value.
 
@@ -33,9 +33,9 @@ Provides links for navigating to other pages.
   </Expandable>
 </ResponseField>
 
-<ResponseField name="_embedded" type="array">
+<ResponseField name="_embedded" type="object">
 
-An `href` key with a link to the next page for this endpoint as the value.
+Contains the collection returned for this page.
 
   <Expandable title="_embedded properties">
     <ResponseField name="_embedded.records" type="array">

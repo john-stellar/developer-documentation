@@ -141,3 +141,13 @@ Hashes of ledgers in the past. Intended to accelerate access to past ledgers wit
 ### Extension
 
 A union reserved for extending the ledger header. Its discriminant is `0` when the header has no extension, or `1` when it holds a `LedgerHeaderExtensionV1`, which carries a `flags` bit mask. Validators can vote to set these flags to disable liquidity pool trading, deposits, or withdrawals in an emergency.
+
+[CAP-38](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0038.md) defines `LEDGER_UPGRADE_FLAGS` and the pool controls. The bits are independent: a `flags` value of `0` disables none of these activities, and more than one bit can be set at once.
+
+| Flag | Bit | Disables |
+| --- | --- | --- |
+| `DISABLE_LIQUIDITY_POOL_TRADING_FLAG` | `0x1` | Trading through liquidity pools |
+| `DISABLE_LIQUIDITY_POOL_DEPOSIT_FLAG` | `0x2` | Depositing assets into liquidity pools |
+| `DISABLE_LIQUIDITY_POOL_WITHDRAWAL_FLAG` | `0x4` | Withdrawing assets from liquidity pools |
+
+The [CAP-38 trading flag change](https://github.com/stellar/stellar-protocol/pull/959) introduced the first switch, and the [follow-up change](https://github.com/stellar/stellar-protocol/pull/971) added separate deposit and withdrawal switches.

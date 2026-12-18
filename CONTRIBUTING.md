@@ -93,7 +93,8 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 
 - Use Mintlify's [built-in components](https://www.mintlify.com/docs/components/callouts) (callouts, `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, `<Card>`, and so on). They need no imports.
 - **Leave a blank line after every opening component tag and before every closing one.** `pnpm format:mdx` adds them, and the pre-commit hook checks.
-- Callouts (`<Note>`, `<Tip>`, `<Info>`, `<Warning>`, `<Danger>`) take no title. Make the first line bold instead.
+- In published MDX pages, use Mintlify callouts. Use `<Info>` for a fact or prerequisite readers need to notice, `<Note>` for additional context, `<Tip>` for an optional improvement, `<Warning>` for a risk, and `<Danger>` for a serious or irreversible consequence. Don't choose a component just for its color. If a callout needs a label, make its first line bold.
+- In GitHub-rendered Markdown (for example, a repository README), use [GitHub alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts). GitHub has no `[!INFO]` alert: use `[!NOTE]` for information, or `[!IMPORTANT]` when it is essential. In published MDX, use the corresponding Mintlify component instead of GitHub alert syntax or Docusaurus `:::note` blocks.
 - Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks. See the [README](README.md#code-groups) for an example.
 - Reusable content goes in `snippets/` and is imported with a root path: `import Security from "/snippets/anchor-platform/security.mdx";`.
 - In multi-part guides, show imports and shared setup in the first snippet; later snippets on the same page may assume them.

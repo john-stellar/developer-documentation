@@ -25,6 +25,14 @@ However:
 
 If possible, we recommend issuing a Stellar asset and using the SAC to interact with that asset in smart contracts or to send to contract addresses. More on why below.
 
+## Find and verify an existing asset {#find-and-verify-an-existing-asset}
+
+For Mainnet discovery, open [Stellar Lab’s contract list](https://lab.stellar.org/smart-contracts/contract-list), select **Mainnet**, and open **Known assets**. You can also browse asset lists published by independent maintainers in the [SEP-42 format](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0042.md). These are discovery sources, not endorsements or proof of eligibility.
+
+1. **Confirm the identity.** For an issued Stellar asset, verify both the asset code and issuing account on the intended network. The same code can be used by unrelated issuers, and a Testnet listing does not identify the Mainnet asset. Compare the listing with the issuer's own documentation and, when available, its [SEP-1 metadata](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md). For use in a smart contract, verify the matching [Stellar Asset Contract (SAC)](/docs/tokens/stellar-asset-contract) on that network. For a standalone contract token, verify the contract address and network instead.
+2. **Check on-chain authorization.** For an issued asset, [retrieve the issuing account](/docs/data/apis/horizon/api-reference/retrieve-an-account) and inspect its `flags`. If `auth_required` is enabled, the issuer must authorize trustlines before holders can receive the asset. Also check any revocation or clawback settings in [asset access controls](/docs/tokens/control-asset-access#controlling-access-to-an-asset-with-flags). For a standalone contract token, inspect the contract and issuer documentation instead of inferring restrictions from Stellar account flags.
+3. **Check the issuer's terms separately.** A listing, contract address, or lack of an on-chain holder allowlist does not establish that the issuer permits you to acquire or redeem the asset. Eligibility, verification, and availability may differ by issuer and product.
+
 ## Issuing assets on Stellar
 
 Stellar has first-class support for asset tokenization — issuing an asset can be done using a [built-in transaction](/docs/tokens/quickstart) without the development of a smart contract.

@@ -104,6 +104,8 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Each meeting is a page at `meetings/YYYY/MM/DD.mdx`, titled with its date (`2026-05-07`), uniformly across the series. Copy an existing note for the layout, including the video embed.
 - Each note also needs an `<Update>` entry on `meetings/index.mdx` (newest first) with `rss={{ date: "YYYY-MM-DD" }}`, so the RSS feed carries the meeting date, and an entry in `docs.json` navigation.
 
+- Use the meeting year as an archive tag. Do not restore the old generic `protocol` tag: it was applied only to some protocol discussions and did not distinguish the proposals discussed. Put specific CAP and SEP numbers in headings or linked agenda entries so readers can find those discussions.
+
 ### Terminology and style
 
 - "Stellar network": lowercase _network_. Likewise _asset_ and _anchor_ are not capitalized.

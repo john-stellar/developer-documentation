@@ -272,7 +272,18 @@ bun add --dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modul
 
 The install commands use the npm package `@creit.tech/stellar-wallets-kit` to match [BasicPay](https://github.com/stellar/basic-payment-app). Keep the npm package name in Vite's `ssr.noExternal` list. The [Kit installation guide](https://stellarwalletskit.dev/installation.html) also documents its JSR distribution under the different scope `@creit-tech`.
 
-Use the v2 API shown in [BasicPay's application layout](https://github.com/stellar/basic-payment-app/blob/1a91deefb5a20a70ce3db70b8f42167490c1ac81/src/routes/%2Blayout.svelte): import `StellarWalletsKit` from `@creit.tech/stellar-wallets-kit/sdk` and `defaultModules` from `@creit.tech/stellar-wallets-kit/modules/utils`, then initialize the Kit once with `StellarWalletsKit.init({ modules: defaultModules() })`.
+Use the v2 API shown in [BasicPay's application layout](https://github.com/stellar/basic-payment-app/blob/1a91deefb5a20a70ce3db70b8f42167490c1ac81/src/routes/%2Blayout.svelte). Initialize the Kit once and explicitly select Testnet. If you omit the network, the Kit defaults to Mainnet.
+
+```js
+import { StellarWalletsKit } from "@creit.tech/stellar-wallets-kit/sdk";
+import { defaultModules } from "@creit.tech/stellar-wallets-kit/modules/utils";
+import { Networks } from "@creit.tech/stellar-wallets-kit/types";
+
+StellarWalletsKit.init({
+  modules: defaultModules(),
+  network: Networks.TESTNET,
+});
+```
 
 </Info>
 

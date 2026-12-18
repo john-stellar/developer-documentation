@@ -228,7 +228,7 @@ To work with the Stellar network, datastructures, and locally stored keypairs, w
 # Stellar SDKs
 npm install @stellar/stellar-sdk @stellar/typescript-wallet-sdk-km
 # Wallet integration packages (required for vite.config.js SSR bundling)
-npm install @creit.tech/stellar-wallets-kit@^1 @stellar/freighter-api @lobstrco/signer-extension-api
+npm install @creit.tech/stellar-wallets-kit@^2.7.0 @stellar/freighter-api @lobstrco/signer-extension-api
 # We will need some polyfills to make things available client-side
 npm install --save-dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modules-polyfill \
     path @rollup/plugin-inject buffer svelte-local-storage-store uuid
@@ -238,7 +238,7 @@ npm install --save-dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/n
 # Stellar SDKs
 yarn add @stellar/stellar-sdk @stellar/typescript-wallet-sdk-km
 # Wallet integration packages (required for vite.config.js SSR bundling)
-yarn add @creit.tech/stellar-wallets-kit@^1 @stellar/freighter-api @lobstrco/signer-extension-api
+yarn add @creit.tech/stellar-wallets-kit@^2.7.0 @stellar/freighter-api @lobstrco/signer-extension-api
 # We will need some polyfills to make things available client-side
 yarn add --dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modules-polyfill \
     path @rollup/plugin-inject buffer svelte-local-storage-store uuid
@@ -248,7 +248,7 @@ yarn add --dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modu
 # Stellar SDKs
 pnpm add @stellar/stellar-sdk @stellar/typescript-wallet-sdk-km
 # Wallet integration packages (required for vite.config.js SSR bundling)
-pnpm add @creit.tech/stellar-wallets-kit@^1 @stellar/freighter-api @lobstrco/signer-extension-api
+pnpm add @creit.tech/stellar-wallets-kit@^2.7.0 @stellar/freighter-api @lobstrco/signer-extension-api
 # We will need some polyfills to make things available client-side
 pnpm add --save-dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modules-polyfill \
     path @rollup/plugin-inject buffer svelte-local-storage-store uuid
@@ -258,7 +258,7 @@ pnpm add --save-dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node
 # Stellar SDKs
 bun add @stellar/stellar-sdk @stellar/typescript-wallet-sdk-km
 # Wallet integration packages (required for vite.config.js SSR bundling)
-bun add @creit.tech/stellar-wallets-kit@^1 @stellar/freighter-api @lobstrco/signer-extension-api
+bun add @creit.tech/stellar-wallets-kit@^2.7.0 @stellar/freighter-api @lobstrco/signer-extension-api
 # We will need some polyfills to make things available client-side
 bun add --dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modules-polyfill \
     path @rollup/plugin-inject buffer svelte-local-storage-store uuid
@@ -268,9 +268,11 @@ bun add --dev @esbuild-plugins/node-globals-polyfill @esbuild-plugins/node-modul
 
 <Info>
 
-**Stellar Wallets Kit v1**
+**Stellar Wallets Kit v2**
 
-The Stellar Wallets Kit dependency is pinned to `@^1` on purpose. This tutorial and its companion [`stellar/basic-payment-app`](https://github.com/stellar/basic-payment-app) are written against the Kit v1 API (`new StellarWalletsKit(...)`). Installing the package unpinned now resolves to v2.x, whose initialization API is incompatible. This pin keeps the tutorial working until it and BasicPay are migrated to v2 together.
+The install commands use the npm package `@creit.tech/stellar-wallets-kit` to match [BasicPay](https://github.com/stellar/basic-payment-app). Keep the npm package name in Vite's `ssr.noExternal` list. The [Kit installation guide](https://stellarwalletskit.dev/installation.html) also documents its JSR distribution under the different scope `@creit-tech`.
+
+Use the v2 API shown in [BasicPay's application layout](https://github.com/stellar/basic-payment-app/blob/1a91deefb5a20a70ce3db70b8f42167490c1ac81/src/routes/%2Blayout.svelte): import `StellarWalletsKit` from `@creit.tech/stellar-wallets-kit/sdk` and `defaultModules` from `@creit.tech/stellar-wallets-kit/modules/utils`, then initialize the Kit once with `StellarWalletsKit.init({ modules: defaultModules() })`.
 
 </Info>
 

@@ -92,6 +92,7 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 ### Components and code examples
 
 - Use Mintlify's [built-in components](https://www.mintlify.com/docs/components/callouts) (callouts, `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, `<Card>`, and so on). They need no imports.
+- For navigation cards, keep `file-lines` for pages and `box-archive` for categories by default. To opt in to a topic-specific emoji, put one at the start of the [Card title](https://www.mintlify.com/docs/components/cards) and omit the generic `icon` on that card. Keep a descriptive text label; do not use an emoji alone or strip an existing title emoji. This does not change the destination page title or sidebar label.
 - **Leave a blank line after every opening component tag and before every closing one.** `pnpm format:mdx` adds them, and the pre-commit hook checks.
 - Callouts (`<Note>`, `<Tip>`, `<Info>`, `<Warning>`, `<Danger>`) take no title. Make the first line bold instead.
 - Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks. See the [README](README.md#code-groups) for an example.

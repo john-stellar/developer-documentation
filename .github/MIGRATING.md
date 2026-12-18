@@ -2,7 +2,7 @@
 
 The docs moved from Docusaurus to [Mintlify](https://www.mintlify.com/docs) in
 October 2026. This is the short "we used to do X, now do Y" list.
-[CONTRIBUTING.md](CONTRIBUTING.md) has the full conventions, and the
+[CONTRIBUTING.md](../CONTRIBUTING.md) has the full conventions, and the
 [Mintlify docs](https://www.mintlify.com/docs) are the reference for everything
 else. When in doubt, do it the way Mintlify's docs say.
 

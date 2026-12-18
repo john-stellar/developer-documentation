@@ -3,13 +3,13 @@ telemetry: off
 
 apis:
   horizon:
-    root: ./openapi/horizon/main.yml
+    root: ../openapi/horizon/main.yml
   ap-platform:
-    root: ./openapi/anchor-platform/main-platform.yaml
+    root: ../openapi/anchor-platform/main-platform.yaml
   ap-callbacks:
-    root: ./openapi/anchor-platform/main-callbacks.yaml
+    root: ../openapi/anchor-platform/main-callbacks.yaml
   stellar-disbursement-platform:
-    root: ./openapi/stellar-disbursement-platform/main.yaml
+    root: ../openapi/stellar-disbursement-platform/main.yaml
 
 extends:
   - recommended

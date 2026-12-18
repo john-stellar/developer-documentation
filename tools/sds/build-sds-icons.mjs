@@ -1,6 +1,6 @@
 // Swaps Mintlify's icons for SDS icons without touching pages. Mintlify draws every library icon as a
 // mask-image box whose inline style names the source file, so a CSS rule matching that file name can
-// replace the mask. Copies the mapped SDS SVGs to img/sds-icons/ and writes sds-icons.css at the docs root.
+// replace the mask. Copies the mapped SDS SVGs to img/sds-icons/ and writes site/styles/sds-icons.css.
 // Add a row when a page starts using a new icon name; unmapped icons keep Mintlify's default.
 // Language logos on code tabs (Mintlify's devicon set) stay as they are: SDS has no language logos.
 import fs from "node:fs";
@@ -46,5 +46,5 @@ const rules = Object.entries(MAP).map(([fa, sds]) => {
 
 const header = `/* Generated from @stellar/design-system@${version} build/assets. Do not edit by hand.
    Regenerate: cd tools/sds && npm install && npm run build */\n`;
-fs.writeFileSync(new URL("../../sds-icons.css", import.meta.url), header + rules.join("\n") + "\n");
+fs.writeFileSync(new URL("../../site/styles/sds-icons.css", import.meta.url), header + rules.join("\n") + "\n");
 console.log(`sds-icons.css: ${rules.length} icons from @stellar/design-system@${version}`);

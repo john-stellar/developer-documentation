@@ -12,7 +12,7 @@ than guessing.
 
 ## 1. Mechanics
 The site is built with Mintlify. Hold PRs to Mintlify's conventions and this repo's
-`CONTRIBUTING.md`; `MIGRATING.md` lists the old Docusaurus habits to flag.
+`CONTRIBUTING.md`; `.github/MIGRATING.md` lists the old Docusaurus habits to flag.
 - Internal links in `docs/**` and `meetings/**` should be **root-relative with no file
   extension**: `/docs/learn/fundamentals/lumens#lumen-supply-metrics`. Flag new relative links
   (`./`, `../`), any `.mdx` in a link, links to `README.mdx` or `index.mdx` files, and

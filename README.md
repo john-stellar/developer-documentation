@@ -37,7 +37,7 @@ always help fix typos, spelling, and broken links, too.
 > Mintlify, and a few long-standing habits changed. The one you'll notice most:
 > we now write internal links as root-relative paths with no extension
 > (`[fees](/docs/learn/fundamentals/fees-resource-limits-metering)`), not
-> relative `.mdx` paths. [MIGRATING.md](MIGRATING.md)
+> relative `.mdx` paths. [MIGRATING.md](.github/MIGRATING.md)
 > has the full "we used to do X, now do Y" list.
 
 You can contribute to the docs in several ways:
@@ -125,9 +125,12 @@ link. For PRs from forks, a maintainer approves the preview first.
 - `openapi/` and `openrpc/` contain the API specifications that the Horizon,
   Anchor Platform, Stellar Disbursement Platform, and Stellar RPC reference
   pages are built from. See [CONTRIBUTING.md](CONTRIBUTING.md#site-code-and-infrastructure).
-- `style.css`, `sds-*.css`, and the `.js` files at the root are site-wide
-  styling and scripts. Mintlify loads every `.css` and `.js` file in the repo on
-  every page.
+- `site/styles/` and `site/scripts/` hold the site-wide CSS and JavaScript that
+  Mintlify loads automatically. `site/sds-preview.mdx` is the unlisted design
+  system preview. `img/brand/` holds the light and dark logos and favicons,
+  beside the shared icons in `img/sds-icons/`.
+- `config/redocly.yaml` configures the OpenAPI bundles. The generated public
+  OpenRPC specs stay at the root to preserve their published URLs.
 - `.mintignore` lists files Mintlify should never publish (drafts, tooling,
   and contributor docs).
 - `scripts/` and `tools/` contain repository tooling.

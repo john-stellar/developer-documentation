@@ -1,5 +1,25 @@
 [
   {
+    "source": "/sds-preview",
+    "destination": "/site/sds-preview"
+  },
+  {
+    "source": "/favicon.png",
+    "destination": "/img/brand/favicon.png"
+  },
+  {
+    "source": "/favicon-dark.png",
+    "destination": "/img/brand/favicon-dark.png"
+  },
+  {
+    "source": "/logo/light.svg",
+    "destination": "/img/brand/light.svg"
+  },
+  {
+    "source": "/logo/dark.svg",
+    "destination": "/img/brand/dark.svg"
+  },
+  {
     "source": "/es/:slug*",
     "destination": "/:slug*"
   },

@@ -7,7 +7,7 @@ This document covers how we work: what makes a PR easy to merge, the conventions
 Before diving in, please read the org-wide [Stellar Contribution Guide](https://github.com/stellar/.github/blob/master/CONTRIBUTING.md) and [Code of Conduct](https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md).
 
 > [!IMPORTANT]
-> The site moved from Docusaurus to [Mintlify](https://www.mintlify.com/docs) in October 2026. If you contributed before then, skim [MIGRATING.md](MIGRATING.md) first. The change you'll notice most: we now write **internal links as root-relative paths with no extension**.
+> The site moved from Docusaurus to [Mintlify](https://www.mintlify.com/docs) in October 2026. If you contributed before then, skim [MIGRATING.md](.github/MIGRATING.md) first. The change you'll notice most: we now write **internal links as root-relative paths with no extension**.
 
 ## Table of Contents <!-- omit in toc -->
 

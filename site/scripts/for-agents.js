@@ -1,6 +1,6 @@
 /* "For agents" panel, ported from developers.stellar.org.
    Opens from any link whose href ends with "#for-agents" (see navbar.primary in docs.json).
-   Styles live in style.css under "For agents panel". */
+   Styles live in site/styles/style.css under "For agents panel". */
 (function () {
   if (window.__forAgentsPanelLoaded) return;
   window.__forAgentsPanelLoaded = true;

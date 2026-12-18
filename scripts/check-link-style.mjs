@@ -20,7 +20,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
-const SCOPE = ["docs", "meetings", "snippets", "launch", "index.mdx", "sds-preview.mdx"];
+const SCOPE = ["docs", "meetings", "snippets", "launch", "index.mdx", "site/sds-preview.mdx"];
 const IS_DOC = /\.mdx?$/;
 const FENCE = /^\s*(```|~~~)/;
 

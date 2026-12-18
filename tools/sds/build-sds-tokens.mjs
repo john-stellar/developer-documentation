@@ -1,4 +1,4 @@
-// Generates sds-tokens.css at the docs root from the pinned @stellar/design-system in package.json.
+// Generates sds-tokens.css in site/styles/ from the pinned @stellar/design-system in package.json.
 // Keeps only --sds-* custom properties. Light and shared tokens go on :root, dark tokens on html.dark.
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -23,5 +23,5 @@ postcss.parse(src).walkRules((rule) => {
 
 const header = `/* Generated from @stellar/design-system@${version} build/styles.min.css. Do not edit by hand.
    Regenerate: cd tools/sds && npm install && npm run build */\n`;
-fs.writeFileSync(new URL("../../sds-tokens.css", import.meta.url), header + out.toString() + "\n");
+fs.writeFileSync(new URL("../../site/styles/sds-tokens.css", import.meta.url), header + out.toString() + "\n");
 console.log(`sds-tokens.css written from @stellar/design-system@${version}`);

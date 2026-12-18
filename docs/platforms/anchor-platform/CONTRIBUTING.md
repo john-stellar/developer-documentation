@@ -73,7 +73,7 @@ openapi: "openapi/anchor-platform/bundled-callbacks.yaml GET /rate"
    specifications together. Investigate unrelated changes in the bundles instead
    of including them automatically.
 
-The Redocly entry points live in `redocly.yaml`.
+The Redocly entry points live in `config/redocly.yaml`.
 
 ### Update the Platform RPC Reference
 

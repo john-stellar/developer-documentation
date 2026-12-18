@@ -104,6 +104,8 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Each meeting is a page at `meetings/YYYY/MM/DD.mdx`, titled with its date (`2026-05-07`), uniformly across the series. Copy an existing note for the layout, including the video embed.
 - Each note also needs an `<Update>` entry on `meetings/index.mdx` (newest first) with `rss={{ date: "YYYY-MM-DD" }}`, so the RSS feed carries the meeting date, and an entry in `docs.json` navigation.
 
+- For draft notes with optional media, use a native Mintlify `<Accordion title="Recording">` rather than adding custom player styling. Keep the summary and any material needed to understand the meeting visible outside it, and include a descriptive direct link as a fallback. If the archive grows into a standalone page, link to that page from the notes instead of duplicating the embed.
+
 ### Terminology and style
 
 - "Stellar network": lowercase _network_. Likewise _asset_ and _anchor_ are not capitalized.

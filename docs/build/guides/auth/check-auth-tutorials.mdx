@@ -187,9 +187,11 @@ impl CustomAccountInterface for AccountContract {
 
 #### Authorization policy verification
 
-1. Checks if the function being called is a transfer or approve function
-2. Enforces the time-based restriction by comparing the current time with the last transfer time
-3. Updates the last transfer time if the transfer is allowed
+1. Applies the interval to `transfer`, `approve`, and `burn` calls
+2. Compares the current ledger timestamp with the timestamp of the last allowed call for that token
+3. Updates the stored timestamp after allowing a call
+
+This example illustrates the timing check, not a complete authorization policy. A production account should validate every authorization context against explicitly supported contract addresses, functions, and arguments, and reject unrecognized contexts.
 
 ```rust
 fn verify_authorization_policy(
@@ -213,6 +215,7 @@ fn verify_authorization_policy(
 
         if contract_context.fn_name != TRANSFER_FN
             && contract_context.fn_name != Symbol::new(env, "approve")
+            && contract_context.fn_name != Symbol::new(env, "burn")
         {
             return Ok(());
         }
@@ -243,7 +246,7 @@ fn verify_authorization_policy(
 
 #### Summary
 
-The contract begins by initializing with a set of authorized signers. It allows setting a time limit for token transfers, which controls how frequently a token can be transferred. The \_\_check_auth function is the core of the authorization process, ensuring that all necessary signatures are valid and checking the time-based restriction for token transfers. If the required time has not passed since the last transfer, the contract will deny the operation, enforcing the desired rate limiting. By tracking the last transfer time and enforcing a minimum time interval between transfers, the contract effectively limits the frequency of token transfers, resolving the issue of potential abuse through rapid consecutive transactions.
+The contract initializes with a set of authorized signers. Its `__check_auth` function verifies signatures and checks the configured interval for `transfer`, `approve`, and `burn` calls. These calls share a per-token timestamp, so the interval must pass before the next covered call for that token.
 
 #### Complete code
 
@@ -395,6 +398,7 @@ fn verify_authorization_policy(
 
     if contract_context.fn_name != TRANSFER_FN
         && contract_context.fn_name != Symbol::new(env, "approve")
+        && contract_context.fn_name != Symbol::new(env, "burn")
     {
         return Ok(());
     }

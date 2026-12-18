@@ -93,7 +93,7 @@ Hashes of ledgers in the past. Intended to accelerate access to past ledgers wit
 
 ### Transaction Set Result Hash
 
-The ledger header stores the SHA-256 hash of the XDR-encoded [`TransactionResultSet`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L266-L269) as [`txSetResultHash`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L105). If you have the result set, you can hash it and compare it with this field to verify that it matches the recorded results without reapplying the transactions. Horizon includes this field in [`header_xdr`](/docs/data/apis/horizon/api-reference/resources/ledgers/object), the Base64-encoded ledger header.
+The ledger header stores the SHA-256 hash of the XDR-encoded [`TransactionResultSet`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L266-L269) as [`txSetResultHash`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L105). If you have the result set, you can hash it and compare it with this field to verify that it matches the recorded results without reapplying the transactions. To locate the hash in each API, see [Horizon and RPC Field Names](#horizon-and-rpc-field-names).
 
 ### Extension
 
@@ -123,14 +123,14 @@ How the network adjusts overall values (like the base fee) and agrees to network
 
 ## Horizon and RPC Field Names
 
-Horizon returns some ledger fields directly. Stellar RPC's [`getLedgers`](/docs/data/apis/rpc/api-reference/methods/getLedgers) returns the header in `headerXdr`. Request `xdrFormat: "json"` to also read its decoded fields in `headerJson.header`.
+[Horizon's ledger object](/docs/data/apis/horizon/api-reference/resources/ledgers/object) returns the two amounts as decimal strings in XLM. Stellar RPC's [`getLedgers`](/docs/data/apis/rpc/api-reference/methods/getLedgers) instead returns a ledger header history entry for each item in `ledgers`. With the default Base64 format, decode `headerXdr` and read the wrapper's `header` member. With `xdrFormat: "json"`, read `headerJson.header` instead of `headerXdr`.
 
-| Field | Horizon | Stellar RPC |
+| Field | Horizon ledger object | Stellar RPC ledger item |
 | --- | --- | --- |
-| Total coins | `total_coins` in lumens | `headerJson.header.total_coins` in stroops |
-| Fee pool | `fee_pool` in lumens | `headerJson.header.fee_pool` in stroops |
-| Transaction set result hash | Inside `header_xdr` | `headerJson.header.tx_set_result_hash` |
-| Encoded header | `header_xdr` contains a `LedgerHeader` | `headerXdr` contains a `LedgerHeaderHistoryEntry` |
+| [Total coins](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L110) | `total_coins`, in XLM | `headerJson.header.total_coins`, in stroops |
+| [Fee pool](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L113) | `fee_pool`, in XLM | `headerJson.header.fee_pool`, in stroops |
+| [Transaction set result hash](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L105) | `txSetResultHash` inside decoded `header_xdr`, when available | `headerJson.header.tx_set_result_hash` |
+| Base64 header | `header_xdr` encodes a [`LedgerHeader`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L100-L120) | `headerXdr` encodes a [`LedgerHeaderHistoryEntry`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L303-L308) |
 
 ## Network Flags
 

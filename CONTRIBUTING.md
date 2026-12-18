@@ -97,6 +97,7 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks. See the [README](README.md#code-groups) for an example.
 - Reusable content goes in `snippets/` and is imported with a root path: `import Security from "/snippets/anchor-platform/security.mdx";`.
 - In multi-part guides, show imports and shared setup in the first snippet; later snippets on the same page may assume them.
+- Give variables and helpers names that describe their role, such as `sourceAccount` or `submitTransaction`. In new examples, follow the language’s naming conventions: for example, `sourceAccount` in JavaScript and `source_account` in Python. When referencing an existing SDK identifier, command, or response field, copy its exact spelling and capitalization.
 - Generic example assets are `astroDollar` (and use a second clearly named non-native asset when you need two).
 
 ### Meeting notes

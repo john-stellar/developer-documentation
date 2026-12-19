@@ -36,7 +36,13 @@ In some cases, a transaction may need more than one signature:
 - If the transaction has operations with multiple source accounts, it requires the source account signature for each operation
 - Additional signatures are required if the account associated with the transaction has multiple public keys
 
-Each additional signer beyond the master key increases the account’s minimum balance by one base reserve. Up to 20 signatures can be attached to one transaction. Once a signature threshold is met, if there are leftover signatures, the transaction will fail. For example, if your transaction requires three signatures, providing more than three signatures, even if they are all valid, will result in a failed transaction error: `TX_BAD_AUTH_EXTRA`. This design is because unnecessary signature verification has a large effect on performance before accepting transactions in consensus.
+Each additional signer beyond the master key increases the account’s minimum balance by one base reserve. Up to 20 signatures can be attached to one transaction.
+
+### Unused signatures
+
+Stellar checks authorization for the transaction source, its operations, and any [extra signer preconditions](/docs/learn/fundamentals/transactions/operations-and-transactions#extra-signers). After those checks, an unused signature in the envelope causes `TX_BAD_AUTH_EXTRA` (`txBAD_AUTH_EXTRA` in XDR). A signature can be valid for the transaction but still unused. For example, if one source account needs two signatures and there are no other signing requirements, a third attached signature causes this error if the first two already satisfy authorization.
+
+This check is not a fixed limit based on one account's threshold. A signature unused by that account may still be required by another operation source or by an extra signer precondition. Before submitting a multisig transaction, collect only the signatures the final transaction requires.
 
 ### Alternate signature types
 

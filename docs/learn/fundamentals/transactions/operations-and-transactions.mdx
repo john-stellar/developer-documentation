@@ -128,9 +128,9 @@ This is similar to the minimum sequence age, except it is expressed as a number 
 
 #### Extra signers
 
-Valid if submitted with signatures that fulfill each of the extra signers
+A transaction can name up to two extra signers in its preconditions. It must satisfy every listed signer in addition to the normal authorization requirements for the transaction source and operations. For example, a transaction can require an approver who is not listed as a signer on any source account.
 
-A transaction can specify up to two extra signers as a precondition, meaning it must have signatures that correspond to those extra signers, even if those signatures would not otherwise be required to authorize the transaction (i.e., for its sources account or operations).
+An unsatisfied extra signer precondition results in `txBAD_AUTH` if the other preconditions pass. This is different from [`txBAD_AUTH_EXTRA`](/docs/learn/fundamentals/transactions/signatures-multisig#unused-signatures), which means a signature was attached but not used. See [CAP-21](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0021.md) for the precondition rules.
 
 The additional signers can be of any type besides the pre-authorized transaction signer since to pre-authorize a transaction, you need to know its hash, but be hash must include the extra signers. This Catch-22 relationship means including this type of extra signer will return an error.
 

@@ -102,7 +102,8 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 ### Meeting notes
 
 - Each meeting is a page at `meetings/YYYY/MM/DD.mdx`, titled with its date (`2026-05-07`), uniformly across the series. Copy an existing note for the layout, including the video embed.
-- Each note also needs an `<Update>` entry on `meetings/index.mdx` (newest first) with `rss={{ date: "YYYY-MM-DD" }}`, so the RSS feed carries the meeting date, and an entry in `docs.json` navigation.
+- Add the note to the Meetings tab in `docs.json`. Run `pnpm meetings:build` and commit the generated `meetings/index.mdx`; don’t edit the index by hand. The generator uses the note’s title and description from frontmatter and the published date from its title (or from its route for undated titles). Same-day notes can use `meetings/YYYY/MM/DD/topic.mdx` with distinct titles.
+- Mintlify publishes the index as a page and [an RSS feed](https://developers.stellar.org/meetings/rss.xml). Each entry links to the meeting page and its Markdown export. The build regenerates the index locally, and CI checks that the committed copy is current for Mintlify’s Git-based deployment.
 
 ### Terminology and style
 

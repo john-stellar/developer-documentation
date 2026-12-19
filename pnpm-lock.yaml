@@ -36,6 +36,9 @@ importers:
       husky:
         specifier: ^9.1.7
         version: 9.1.7
+      js-yaml:
+        specifier: 4.3.2
+        version: 4.3.2
       mint:
         specifier: ^4.3.155
         version: 4.3.155
@@ -1147,8 +1150,7 @@ snapshots:
 
   ansi-styles@6.2.3: {}
 
-  argparse@2.0.1:
-    optional: true
+  argparse@2.0.1: {}
 
   base64-js@1.5.1:
     optional: true
@@ -1343,7 +1345,6 @@ snapshots:
   js-yaml@4.3.2:
     dependencies:
       argparse: 2.0.1
-    optional: true
 
   json-schema-compare@0.2.2:
     dependencies:

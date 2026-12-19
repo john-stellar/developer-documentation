@@ -25,6 +25,16 @@ Allows a user to specify the amount of the asset to send. The amount received wi
 
 Allows a user to specify the amount of the asset received. The amount sent will vary based on the offers in the order books/liquidity pools.
 
+## Find a route and verify its execution
+
+Route discovery and execution are separate. Before building the operation, query Horizon for candidate routes: [strict send](/docs/data/apis/horizon/api-reference/list-strict-send-payment-paths) when you know the amount to send, or [strict receive](/docs/data/apis/horizon/api-reference/list-strict-receive-payment-paths) when you know the amount to deliver. Use the chosen route's intermediate assets as the operation's `path`. For example, for XLM → ETH → BTC → USDC, supply ETH and BTC in order. An empty path specifies a direct conversion, not a request for validators to find intermediate assets.
+
+Horizon reports candidates from the ledger it knows about. A quote neither reserves liquidity nor guarantees execution. Set `destMin` for strict send or `sendMax` for strict receive so the operation fails if the conversion falls outside your limit when it executes.
+
+For each conversion step, Stellar Core can cross available offers in the order book or use an eligible liquidity pool. It does not split a single step between the order book and the pool, but different steps can use different venues. This is not a guarantee of the best price across all possible routes. See [CAP-38's per-step execution rules](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0038.md#no-interleaved-execution).
+
+To see what actually traded, read the successful operation result in the transaction result XDR. Its `offers` array holds `ClaimAtom` entries identifying the offers crossed or the liquidity pool used, along with the assets and amounts exchanged. Unlike the route quote, these entries report executed trades.
+
 ## Path payments - more info {#path-payments---more-info}
 
 - Path payments don’t allow intermediate offers to be from the source account as this would yield a worse exchange rate. You’ll need to either split the path payment into two smaller path payments or ensure that the source account’s offers are not at the top of the order book.

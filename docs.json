@@ -1257,9 +1257,9 @@
                   "docs/tools/cli/plugins-list",
                   {
                     "group": "Cookbook",
-                    "root": "docs/tools/cli/cookbook/index",
                     "expanded": true,
                     "pages": [
+                      "docs/tools/cli/cookbook/index",
                       "docs/tools/cli/cookbook/asset-management",
                       "docs/tools/cli/cookbook/contract-build-meta",
                       "docs/tools/cli/cookbook/contract-invoke-arguments",
@@ -1286,8 +1286,8 @@
               },
               {
                 "group": "Lab",
-                "root": "docs/tools/lab/index",
                 "pages": [
+                  "docs/tools/lab/index",
                   {
                     "group": "View XDR",
                     "root": "docs/tools/lab/view-xdr/index",

@@ -58,7 +58,7 @@ Learn more about clawbacks in our [Clawback Guide](./clawbacks).
 
 The below code demonstrates via the JavaScript, Python, Go, and Java SDKs how an account (Account A) creates a ClaimableBalanceEntry with two claimants: Account A (itself) and Account B (another recipient).
 
-Each of these accounts can only claim the balance under unique conditions. Account B has a full minute to claim the balance before Account A can reclaim the balance back for itself.
+The 60-second window starts at the close time of the ledger that creates the balance. While the balance remains unclaimed, Account B can claim it in any ledger whose close time is strictly before that deadline. At or after the deadline, only Account A can reclaim it. Both predicates use the same ledger-relative cutoff, so the sender's local clock and delays in transaction submission do not change when the permissions switch.
 
 **Note:** there is no recovery mechanism for a claimable balance in general — if none of the predicates can be fulfilled, the balance cannot be recovered. The reclaim example below acts as a safety net for this situation.
 
@@ -163,12 +163,9 @@ async function createClaimableBalance() {
     const aAccount = await server.getAccount(A.publicKey());
     console.log(`Account sequence: ${aAccount.sequenceNumber()}`);
 
-    // Create a claimable balance with our two above-described conditions.
-    let soon = Math.ceil(Date.now() / 1000 + 60); // .now() is in ms
-    let bCanClaim = StellarSdk.Claimant.predicateBeforeRelativeTime("60");
-    let aCanReclaim = StellarSdk.Claimant.predicateNot(
-      StellarSdk.Claimant.predicateBeforeAbsoluteTime(soon.toString()),
-    );
+    // Use opposite predicates for one ledger-relative deadline.
+    const bCanClaim = StellarSdk.Claimant.predicateBeforeRelativeTime("60");
+    const aCanReclaim = StellarSdk.Claimant.predicateNot(bCanClaim);
 
     // Create claimable balance operation
     const claimableBalanceOp = StellarSdk.Operation.createClaimableBalance({
@@ -242,8 +239,6 @@ createClaimableBalance();
 ```
 
 ```python Python
-import math
-import time
 
 import requests
 from stellar_sdk import (
@@ -287,12 +282,9 @@ def create_claimable_balance():
         a_account = server.load_account(A.public_key)
         print(f"Account sequence: {a_account.sequence}")
 
-        # Create a claimable balance with our two above-described conditions.
-        soon = math.ceil(time.time() + 60)
+        # Use opposite predicates for one ledger-relative deadline.
         b_can_claim = ClaimPredicate.predicate_before_relative_time(60)
-        a_can_reclaim = ClaimPredicate.predicate_not(
-            ClaimPredicate.predicate_before_absolute_time(soon)
-        )
+        a_can_reclaim = ClaimPredicate.predicate_not(b_can_claim)
 
         # Create claimable balance operation
         claimable_balance_op = CreateClaimableBalance(
@@ -407,12 +399,9 @@ func main() {
 	sourceAccount, err := rpcClient.LoadAccount(ctx, A.Address())
 	panicIf(err)
 
-	// Create a claimable balance with our two above-described conditions.
-	soon := time.Now().Add(time.Second * 60)
+	// Use opposite predicates for one ledger-relative deadline.
 	bCanClaim := txnbuild.BeforeRelativeTimePredicate(60)
-	aCanReclaim := txnbuild.NotPredicate(
-		txnbuild.BeforeAbsoluteTimePredicate(soon.Unix()),
-	)
+	aCanReclaim := txnbuild.NotPredicate(bCanClaim)
 
 	// Create claimable balance operation
 	claimableBalanceOp := txnbuild.CreateClaimableBalance{
@@ -519,7 +508,6 @@ func extractBalanceID(resp *protocol.GetTransactionResponse) (string, error) {
 
 ```java Java
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.List;
 
 import org.stellar.sdk.AssetTypeNative;
@@ -564,10 +552,9 @@ public final class CreateClaimableBalance {
     // Use getAccount method from the client
     TransactionBuilderAccount sourceAccount = rpcClient.getAccount(A.getAccountId());
 
-    // Create a claimable balance with our two above-described conditions.
-    long soon = Instant.now().plusSeconds(60).getEpochSecond();
+    // Use opposite predicates for one ledger-relative deadline.
     Predicate bCanClaim = new Predicate.RelBefore(60);
-    Predicate aCanReclaim = new Predicate.Not(new Predicate.AbsBefore(soon));
+    Predicate aCanReclaim = new Predicate.Not(bCanClaim);
 
     // Create claimable balance operation
     CreateClaimableBalanceOperation claimableBalanceOp = CreateClaimableBalanceOperation.builder()

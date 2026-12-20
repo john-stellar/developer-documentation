@@ -2,7 +2,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { themes as prismThemes } from 'prism-react-renderer';
 
-import { makeEditUrl, DEFAULT_LOCALE } from './config/constants';
+// import { makeEditUrl, DEFAULT_LOCALE, GOOGLE_TRANSLATE_ELEMENT } from './config/constants';
 import navbarItems from './config/theme/navbar';
 import footerColumns from './config/theme/footer';
 import { headTags } from './config/theme/headTags';
@@ -24,13 +24,19 @@ const config: Config = {
   trailingSlash: false,
   onBrokenAnchors: "ignore",
   onBrokenLinks: "throw",
-  favicon: "img/docusaurus/favicon-96x96.png",
+  favicon: "icons/docusaurus/favicon-96x96.png",
   organizationName: "stellar",
   projectName: "stellar-docs",
-  i18n: {
-    defaultLocale: DEFAULT_LOCALE,
-    locales: ["en", "es"],
-  },
+  // i18n: {
+  //   defaultLocale: DEFAULT_LOCALE,
+  //   locales: ["en", "es"],
+  // },
+  scripts: [
+    {
+      src: 'https://translate.google.com/translate_a/element.js',
+      async: true,
+    },
+  ],
   plugins: [
     "docusaurus-plugin-sass",
     [
@@ -94,7 +100,7 @@ const config: Config = {
       "classic",
       {
         blog: {
-          path: 'meeting-notes',
+          path: 'meetings',
           blogTitle: 'Meeting Notes',
           blogDescription: 'Notes and recordings from the Stellar protocol & developers meetings',
           blogSidebarTitle: 'All meetings',
@@ -102,6 +108,9 @@ const config: Config = {
           postsPerPage: 12,
           routeBasePath: 'meetings',
           onUntruncatedBlogPosts: 'ignore',
+          showReadingTime: false,
+          authorsMapPath: 'authors.yml',
+          exclude: ['**/README.md'],
         },
         docs: {
           showLastUpdateTime: true,
@@ -115,7 +124,8 @@ const config: Config = {
           rehypePlugins: [rehypeKatex],
           sidebarPath: "config/sidebars.ts",
           sidebarItemsGenerator: require("./src/sidebar-generator"),
-          editUrl: makeEditUrl,
+          // editUrl: makeEditUrl,
+          editUrl: "https://github.com/stellar/stellar-docs/edit/main",
           exclude: ['**/component/**', '**/CONTRIBUTING.md'],
         },
         theme: {
@@ -150,15 +160,15 @@ const config: Config = {
         autoCollapseCategories: false,
       },
     },
-    image: 'img/docusaurus/dev-docs-preview.png',
+    image: 'icons/docusaurus/social-card.png',
     metadata: [
       { name: 'facebook-domain-verification', content: 'd0o7hha86jfxvtqyxz3d9i5wtfanmy' }
     ],
     navbar: {
       logo: {
         width: 100,
-        src: "img/docusaurus/stellar-logo.svg",
-        srcDark: "img/docusaurus/stellar-logo-dark.svg",
+        src: "icons/docusaurus/stellar-logo.svg",
+        srcDark: "icons/docusaurus/stellar-logo-dark.svg",
         href: "/",
       },
       items: [
@@ -169,10 +179,7 @@ const config: Config = {
         navbarItems.tools,
         navbarItems.networks,
         navbarItems.validators,
-        {
-          type: 'localeDropdown',
-          position: 'right',
-        },
+        ...navbarItems.translation,
         {
           href: "https://github.com/stellar/stellar-docs",
           position: "right",

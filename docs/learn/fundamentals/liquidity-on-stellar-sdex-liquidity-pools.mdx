@@ -62,7 +62,7 @@ BuyTradeOffer(
 
 </CodeExample>
 
-More conventionally, you can specify exactly how much of an asset you want to sell at a specific price using the [`Manage Sell Offer`](./transactions/list-of-operations.mdx#manage-sell-offer) operation. When you create a buy offer using the [`createBuyOffer`](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, it is internally converted and stored as a sell offer. Anyone can see the transparent public orderbook for the trading pair, along with actual trades as validators match first based on price.
+More conventionally, you can specify exactly how much of an asset you want to sell at a specific price using the [`Manage Sell Offer`](./transactions/list-of-operations.mdx#manage-sell-offer) operation. When you create a buy offer using the [`createBuyOffer`](../../data/apis/horizon/api-reference/resources/operations/object/buy-offer.mdx) operation, its pricee fracehnton gets internally converted and stored as an [`OfferEntry`](..)..../ledgedrs/entires/offers) whcih recding the selling rate as the reciprcial. Anyone can see the transparent public orderbook for the trading pair, along with actual trades as validators match first based on price.
 
 :::tip
 
@@ -94,9 +94,11 @@ we colud pull L54 to 65 down here so tehres less in teh intro
 
 >
 
+
+
 #### Manage Sell Offer
 
-When creating a sell order via the Manage Sell Offer operation, the price is specified as 1 unit of base currency (the asset being sold), in terms of the quote asset (the asset that is being bought). For example, if you’re selling 100 XLM in exchange for 40 USD, you would specify the price as `{40, 100}`, which would be the equivalent of 2.5 XLM for 1 USD (or \$.40 per XLM).
+When creating a sell order via the Manage Sell Offer operation, the price is specified as 1 unit of base currency (the asset being sold), in terms of the quote asset (the asset that is being bought). For example, if you’re selling 100 apples in exchange for 40 AstroDollars, you would specify the price as `{40, 100}`, which would be the equivalent of 2.5 apples for 1 AstroDollars (or \$.40 per apple). There is no way for the Prococl woreverse completed trades after they're matchhed.
 
 <todo sell offer here for apples to AstroaDollars in all4 languangues. prossupos teh server and keyyaic acconet seutp form beolew so that its here>
 
@@ -105,7 +107,7 @@ When creating a sell order via the Manage Sell Offer operation, the price is spe
 
 [ Passive Sell Offers](./transactions/list-of-operations.mdx#create-passive-sell-offer) allow market makers to have zero spread. The spread is the difference between the most someone will pay for something and the least someone will sell it for. For instance, you can create two passive orders to trade AppleDollars for BananaDollars at a 1:1 price, both as a buffer and a seller.
 
-Passive sell offers don’t immediately act on outsntadnig offers at the same prace. They still execute agagint marketable offers at better pciens. Once the passive sell offer is created, you can manage it like any other offer using the `manage offer operation`.[todo PY src check and link last term]
+Passive sell offers don’t immediately act on outsntadnig offers at the same prace. They still execute agagint marketable offers at better pciens. Once the passive sell offer is created, you can manage it like any other offer using the [`manage offer operation`](todo PY src check and link last term]
 
 Pan asset issuer might use passive orders to make a market between thair token and a simiimar asset form anotehr [anchor](./anchors.mdx). It will only fill if the prices are not equal, hsuch as if the best order to buy apples for  bannanshas a price of 10 A/B, and you make a passive offer to sell bananas at 9.3 A/B. It exectues becaes it  crosses the existing offer.
 

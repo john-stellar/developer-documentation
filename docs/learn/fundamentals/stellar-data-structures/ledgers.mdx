@@ -16,10 +16,10 @@ In every Stellar Consensus Protocol round, the network reaches consensus on whic
 
 Data is stored on the ledger as ledger entries. Possible ledger entries include:
 
-- [Accounts](./accounts)
-- [Claimable balances](../../../build/guides/transactions/claimable-balances)
-- [Liquidity pools](../../fundamentals/liquidity-on-stellar-sdex-liquidity-pools)
-- [Contract data](../../fundamentals/contract-development/storage/persisting-data#ledger-entries)
+- [Accounts][accounts-2]
+- [Claimable balances][claimable-balances]
+- [Liquidity pools][liquidity-pools]
+- [Contract data][contract-data]
 
 ## Ledger headers
 
@@ -76,7 +76,7 @@ Hash of the previous ledger.
 
 During consensus, all the validating nodes in the network run SCP and agree on a particular value, which is a transaction set they will apply to a ledger. The header stores this value in its `scpValue` field, which has the type `StellarValue`. The three fields below (transaction set hash, close time, and upgrades) are members of `StellarValue`, not direct header fields.
 
-`StellarValue` also has its own extension, `scpValue.ext`. It can hold the signature of the validator that proposed the value. From Protocol 30 ([CAP-88](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md)), it can also hold the close time in milliseconds.
+`StellarValue` also has its own extension, `scpValue.ext`. It can hold the signature of the validator that proposed the value. From Protocol 30 ([CAP-88][cap-88-2]), it can also hold the close time in milliseconds.
 
 #### Transaction set hash
 
@@ -86,7 +86,7 @@ Hash of the transaction set applied to the previous ledger. Stored as `scpValue.
 
 The close time is a UNIX timestamp indicating when the ledger closes. Its accuracy depends on the system clock of the validator proposing the block. Consequently, SCP may confirm a close time that lags a few seconds behind or up to 60 seconds ahead. Stored as `scpValue.closeTime`, in whole seconds.
 
-From Protocol 30 ([CAP-88](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md)), each ledger also carries its close time in milliseconds, as `closeTimeMs` in `scpValue.ext`. The millisecond close time is strictly monotonic: it is always greater than the millisecond close time of the previous ledger. `closeTime` is the millisecond value rounded down to a whole second, so two consecutive ledgers can have the same `closeTime`. Before Protocol 30, `closeTime` itself is strictly monotonic.
+From Protocol 30 ([CAP-88][cap-88-2]), each ledger also carries its close time in milliseconds, as `closeTimeMs` in `scpValue.ext`. The millisecond close time is strictly monotonic: it is always greater than the millisecond close time of the previous ledger. `closeTime` is the millisecond value rounded down to a whole second, so two consecutive ledgers can have the same `closeTime`. Before Protocol 30, `closeTime` itself is strictly monotonic.
 
 Transaction time bounds, `minSeqAge`, claimable balance predicates, and the ledger timestamp that a contract reads (`env.ledger().timestamp()`) all use the whole-second `closeTime`.
 
@@ -124,11 +124,11 @@ The last used global ID. These IDs are used for generating objects.
 
 ### Maximum number of transactions
 
-The maximum number of operations validators have agreed to process in a given ledger. If more transactions are submitted than this number, the network will enter into surge pricing mode. For more about surge pricing and fee strategies, see our [Fees section](../../fundamentals/fees-resource-limits-metering).
+The maximum number of operations validators have agreed to process in a given ledger. If more transactions are submitted than this number, the network will enter into surge pricing mode. For more about surge pricing and fee strategies, see our [Fees section][fees-section].
 
 ### Base fee
 
-The fee the network charges per operation in a transaction. Calculated in stroops. See the [Fees section](../../fundamentals/fees-resource-limits-metering) for more information.
+The fee the network charges per operation in a transaction. Calculated in stroops. See the [Fees section][fees-section] for more information.
 
 ### Base reserve
 
@@ -141,3 +141,10 @@ Hashes of ledgers in the past. Intended to accelerate access to past ledgers wit
 ### Extension
 
 A union reserved for extending the ledger header. Its discriminant is `0` when the header has no extension, or `1` when it holds a `LedgerHeaderExtensionV1`, which carries a `flags` bit mask. Validators can vote to set these flags to disable liquidity pool trading, deposits, or withdrawals in an emergency.
+
+[accounts-2]: /docs/learn/fundamentals/stellar-data-structures/accounts
+[claimable-balances]: /docs/build/guides/transactions/claimable-balances
+[liquidity-pools]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools
+[contract-data]: /docs/learn/fundamentals/contract-development/storage/persisting-data#ledger-entries
+[cap-88-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md
+[fees-section]: /docs/learn/fundamentals/fees-resource-limits-metering

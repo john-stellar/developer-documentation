@@ -16,7 +16,7 @@ Once enabled, the page is available to the Owner, Financial Controller, Business
 The Reports page includes:
 
 - Account Statement: A statement for one distribution account over a period. It is not available for Circle accounts or for organizations on the shared host distribution account.
-  - Account: The statement covers the account selected in the [account picker](/docs/platforms/stellar-disbursement-platform/admin-guide/user-interface/account-picker). If "All accounts" is selected, you choose the account in the card instead. Archived accounts can also be selected.
+  - Account: The statement covers the account selected in the [account picker][account-picker]. If "All accounts" is selected, you choose the account in the card instead. Archived accounts can also be selected.
   - Period: This month, Last month, QTD or YTD, or a custom range set with From date and To date (both inclusive).
   - Download Statement: Saves a PDF named after the account and the period, for example `statement_main_20261001-20261031.pdf`.
 - Individual Transaction Notice: A notice for a single payment.
@@ -25,4 +25,8 @@ The Reports page includes:
   - Notes: Optional text, up to 500 characters, printed in a marked box on the PDF.
   - Download Notice: Saves the notice as `transaction_notice_<payment id>.pdf`.
 
-Reports can also be downloaded through the API with [Download Account Statement](/docs/platforms/stellar-disbursement-platform/api-reference/get-account-statement) and [Download Transaction Notice](/docs/platforms/stellar-disbursement-platform/api-reference/get-transaction-notice).
+Reports can also be downloaded through the API with [Download Account Statement][download-account-statement] and [Download Transaction Notice][download-transaction-notice].
+
+[account-picker]: /docs/platforms/stellar-disbursement-platform/admin-guide/user-interface/account-picker
+[download-account-statement]: /docs/platforms/stellar-disbursement-platform/api-reference/get-account-statement
+[download-transaction-notice]: /docs/platforms/stellar-disbursement-platform/api-reference/get-transaction-notice

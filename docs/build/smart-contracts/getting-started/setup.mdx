@@ -28,20 +28,20 @@ Then restart the terminal.
 </Tab>
 <Tab title="Windows">
 
-On Windows, download and run [rustup-init.exe](https://static.rust-lang.org/rustup/dist/i686-pc-windows-gnu/rustup-init.exe). By default, it installs the MSVC toolchain, which needs the Microsoft C++ build tools. If they're missing, the installer tells you before it installs Rust:
+On Windows, download and run [rustup-init.exe][rustup-init-exe]. By default, it installs the MSVC toolchain, which needs the Microsoft C++ build tools. If they're missing, the installer tells you before it installs Rust:
 
 - If it offers three options, type `1` to install the build tools with the Visual Studio Community installer, or `2` to install them yourself, and press Enter. Visual Studio Community is free for individuals, academic use, and open source.
-- If it asks `Continue? (y/N)`, install the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the **Desktop development with C++** workload first, then answer `y`.
+- If it asks `Continue? (y/N)`, install the [Microsoft C++ Build Tools][microsoft-c-build-tools] with the **Desktop development with C++** workload first, then answer `y`.
 
 After that, you can continue with the default settings by pressing Enter.
 
 <Tip>
 
-The Stellar CLI uses emojis in its output. To properly render them on Windows, it is recommended to use the [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal). See [how to install Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/install) on Microsoft Learn. If the CLI is used in the built in Windows Command Prompt or Windows PowerShell the CLI will function as expected but the emojis will appear as question marks.
+The Stellar CLI uses emojis in its output. To properly render them on Windows, it is recommended to use the [Windows Terminal][windows-terminal]. See [how to install Windows Terminal][how-to-install-windows-terminal] on Microsoft Learn. If the CLI is used in the built in Windows Command Prompt or Windows PowerShell the CLI will function as expected but the emojis will appear as question marks.
 
 </Tip>
 
-If you're already using [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), you can also follow the instructions for Linux.
+If you're already using [WSL][wsl-2], you can also follow the instructions for Linux.
 
 </Tab>
 <Tab title="Other">
@@ -79,7 +79,7 @@ The WebAssembly target is installed per toolchain. `rustup update stable` keeps 
 
 </Note>
 
-You can learn more about the finer points of what this target brings to the table, in our page all about the [Stellar Rust dialect](../../../learn/fundamentals/contract-development/rust-dialect#limited-webassembly-features). This page describes the subset of Rust functionality that is available to you within Stellar smart contract environment.
+You can learn more about the finer points of what this target brings to the table, in our page all about the [Stellar Rust dialect][stellar-rust-dialect]. This page describes the subset of Rust functionality that is available to you within Stellar smart contract environment.
 
 ## Configure an editor
 
@@ -87,13 +87,13 @@ Many editors have support for Rust. Visit the following link to find out how to 
 
 Here are the tools to you need to configure your editor:
 
-1. [Visual Studio Code](https://code.visualstudio.com) as code editor (or another code editor that supports Rust)
-2. [Rust Analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) for Rust language support
-3. [CodeLLDB](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb) for step-through-debugging
+1. [Visual Studio Code][visual-studio-code] as code editor (or another code editor that supports Rust)
+2. [Rust Analyzer][rust-analyzer] for Rust language support
+3. [CodeLLDB][codelldb-2] for step-through-debugging
 
 ## Versions that go together {#versions-that-go-together}
 
-Your contract depends on the `soroban-sdk` crate. Each major release of `soroban-sdk` carries the number of the protocol version it was released for, starting with version 20. Use the `soroban-sdk` release that [Software Versions](/docs/networks/software-versions) lists for the network you deploy to.
+Your contract depends on the `soroban-sdk` crate. Each major release of `soroban-sdk` carries the number of the protocol version it was released for, starting with version 20. Use the `soroban-sdk` release that [Software Versions][software-versions] lists for the network you deploy to.
 
 From `soroban-sdk` 30, build the contract with a Stellar CLI whose major version is the same as or greater than the major version of `soroban-sdk`. An older CLI, or a plain `cargo build` for the Wasm target, stops with this error, where `<major>` is the major version of `soroban-sdk`:
 
@@ -105,17 +105,17 @@ To fix, build with `stellar contract build` using stellar-cli v<major>.0.0+.
 
 ## Install the Stellar CLI
 
-The [Stellar CLI](https://github.com/stellar/stellar-cli) can execute smart contracts on futurenet, testnet, mainnet, as well as on a local network.
+The [Stellar CLI][stellar-cli] can execute smart contracts on futurenet, testnet, mainnet, as well as on a local network.
 
 <Info>
 
-The latest stable release is available on the [Stellar CLI releases page](https://github.com/stellar/stellar-cli/releases/latest).
+The latest stable release is available on the [Stellar CLI releases page][stellar-cli-releases-page].
 
 </Info>
 
 ### Install
 
-There are a few ways to install the [latest release](https://github.com/stellar/stellar-cli/releases) of Stellar CLI.
+There are a few ways to install the [latest release][latest-release] of Stellar CLI.
 
 <Tabs>
 <Tab title="macOS">
@@ -173,11 +173,11 @@ sudo apt update && sudo apt install -y build-essential
 
 Using the installer:
 
-1. Download the installer from the [latest release](https://github.com/stellar/stellar-cli/releases/latest).
+1. Download the installer from the [latest release][stellar-cli-releases-page].
 2. Go to your Downloads folder, double click the installer and follow the wizard instructions.
 3. Restart your terminal to use the `stellar` command.
 
-Using [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget):
+Using [winget][winget-2]:
 
 ```powershell
 winget install --id Stellar.StellarCLI
@@ -194,13 +194,13 @@ cargo install --locked stellar-cli
 
 <Info>
 
-Report issues and share feedback about the Stellar CLI [here](https://github.com/stellar/stellar-cli/issues/new/choose).
+Report issues and share feedback about the Stellar CLI [here][here-2].
 
 </Info>
 
 ### Documentation
 
-The auto-generated comprehensive reference documentation is available [here](../../../tools/cli/stellar-cli).
+The auto-generated comprehensive reference documentation is available [here][here-3].
 
 ### Autocompletion
 
@@ -275,7 +275,7 @@ Add-Content $PROFILE 'stellar completion --shell powershell | Out-String | Invok
 
 <Tip>
 
-If you get an error like `cannot be loaded because running scripts is disabled on this system`, you may need to change your [Execution Policy](https://go.microsoft.com/fwlink/?LinkID=135170) with `Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser`. **Before running this command, be sure you understand the implications of doing so.**
+If you get an error like `cannot be loaded because running scripts is disabled on this system`, you may need to change your [Execution Policy][execution-policy] with `Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser`. **Before running this command, be sure you understand the implications of doing so.**
 
 </Tip>
 </Tab>
@@ -307,9 +307,29 @@ stellar --version
 rustup target list --installed
 ```
 
-`stellar --version` prints the CLI's version as `stellar <version> (<commit>)`: compare its major version with the `soroban-sdk` one in [Versions that go together](#versions-that-go-together). `rustup target list --installed` prints one target per line, and `wasm32v1-none` must be among them. If it's missing, run `rustup target add wasm32v1-none` again.
+`stellar --version` prints the CLI's version as `stellar <version> (<commit>)`: compare its major version with the `soroban-sdk` one in [Versions that go together][versions-that-go-together]. `rustup target list --installed` prints one target per line, and `wasm32v1-none` must be among them. If it's missing, run `rustup target add wasm32v1-none` again.
 
-Your environment is ready. Next, write, test, and build your first contract in [1. Hello World](/docs/build/smart-contracts/getting-started/hello-world).
+Your environment is ready. Next, write, test, and build your first contract in [1. Hello World][1-hello-world].
 
 [rust]: https://www.rust-lang.org/
 [stellar cli]: #install-the-stellar-cli
+
+[rustup-init-exe]: https://static.rust-lang.org/rustup/dist/i686-pc-windows-gnu/rustup-init.exe
+[microsoft-c-build-tools]: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+[windows-terminal]: https://learn.microsoft.com/en-us/windows/terminal
+[how-to-install-windows-terminal]: https://learn.microsoft.com/en-us/windows/terminal/install
+[wsl-2]: https://learn.microsoft.com/en-us/windows/wsl/install
+[stellar-rust-dialect]: /docs/learn/fundamentals/contract-development/rust-dialect#limited-webassembly-features
+[visual-studio-code]: https://code.visualstudio.com
+[rust-analyzer]: https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer
+[codelldb-2]: https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb
+[software-versions]: /docs/networks/software-versions
+[stellar-cli]: https://github.com/stellar/stellar-cli
+[stellar-cli-releases-page]: https://github.com/stellar/stellar-cli/releases/latest
+[latest-release]: https://github.com/stellar/stellar-cli/releases
+[winget-2]: https://learn.microsoft.com/en-us/windows/package-manager/winget
+[here-2]: https://github.com/stellar/stellar-cli/issues/new/choose
+[here-3]: /docs/tools/cli/stellar-cli
+[execution-policy]: https://go.microsoft.com/fwlink/?LinkID=135170
+[versions-that-go-together]: #versions-that-go-together
+[1-hello-world]: /docs/build/smart-contracts/getting-started/hello-world

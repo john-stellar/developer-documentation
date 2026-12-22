@@ -9,7 +9,7 @@ import Header from "/snippets/wallet/header.mdx";
 
 The [SEP-6] standard defines a way for anchors and wallets to interact on behalf of users. Wallets use this standard to facilitate exchanges between on-chain assets (such as stablecoins) and off-chain assets (such as fiat, or other network assets such as BTC).
 
-Please note, this is for _programmatic_ deposits and withdrawals. For hosted deposits and withdrawals, where the anchor interacts with wallets interactively using a popup, please see [Hosted Deposit and Withdrawal](./sep24).
+Please note, this is for _programmatic_ deposits and withdrawals. For hosted deposits and withdrawals, where the anchor interacts with wallets interactively using a popup, please see [Hosted Deposit and Withdrawal][hosted-deposit-and-withdrawal].
 
 ## Get Anchor Information
 
@@ -39,7 +39,7 @@ let sep6 = anchor.sep6
 </Tab>
 </Tabs>
 
-First, let's get information about the anchor's support for [SEP-6]. This request doesn't require authentication, and will return generic info, such as supported currencies, and features supported by the anchor. You can get a full list of returned fields in the [SEP-6 specification](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md#info).
+First, let's get information about the anchor's support for [SEP-6]. This request doesn't require authentication, and will return generic info, such as supported currencies, and features supported by the anchor. You can get a full list of returned fields in the [SEP-6 specification][sep-6-specification].
 
 <Tabs>
 <Tab title="TypeScript">
@@ -73,7 +73,7 @@ To initiate an operation, we need to know an asset. You can hardcode this. Ensur
 
 <Info>
 
-Before starting with the deposit flow, make sure that the user account has [established a trustline](./stellar#modify-assets-trustlines) for the asset you are working with.
+Before starting with the deposit flow, make sure that the user account has [established a trustline][established-a-trustline] for the asset you are working with.
 
 </Info>
 
@@ -122,7 +122,7 @@ There are several kinds of responses, depending on if the anchor needs more info
 
 ### 1. Success response
 
-If the response is successful (HTTP 200), then the anchor is processing the deposit. If it needs additional information, it will communicate it when providing the [transaction info](#getting-transaction-info).
+If the response is successful (HTTP 200), then the anchor is processing the deposit. If it needs additional information, it will communicate it when providing the [transaction info][transaction-info].
 
 ### 2. Still processing, or denied
 
@@ -243,7 +243,7 @@ let addResponse = try await sep12.add(sep9Info: sep9Info)
 
 Then, we can re-call the deposit method like before and it should be successful.
 
-More information about sending KYC info using [SEP-12] can be found in [Providing KYC info](#providing-kyc-info).
+More information about sending KYC info using [SEP-12] can be found in [Providing KYC info][providing-kyc-info].
 
 ## Providing KYC info
 
@@ -695,3 +695,9 @@ let transactions = try await anchor.sep6.getTransactionsForAsset(
 [sep-12]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md
 [sep-38]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md
 [stellar authentication]: ./sep10
+
+[hosted-deposit-and-withdrawal]: /docs/build/apps/wallet/sep24
+[sep-6-specification]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md#info
+[established-a-trustline]: /docs/build/apps/wallet/stellar#modify-assets-trustlines
+[transaction-info]: #getting-transaction-info
+[providing-kyc-info]: #providing-kyc-info

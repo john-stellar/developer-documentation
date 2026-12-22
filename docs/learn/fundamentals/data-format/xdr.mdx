@@ -7,7 +7,7 @@ Stellar stores and communicates ledger data, transactions, results, history, and
 
 ## .X files
 
-Data structures in XDR are specified in `.x` files. These files _only_ contain data structure definitions, no operations or executable code. The `.x` files for the XDR structures used on the Stellar Network are available on [GitHub](https://github.com/stellar/stellar-xdr).
+Data structures in XDR are specified in `.x` files. These files _only_ contain data structure definitions, no operations or executable code. The `.x` files for the XDR structures used on the Stellar Network are available on [GitHub][github-2].
 
 <Tip>
 
@@ -31,7 +31,7 @@ The XDR data is still included (encoded as a base64 string) inside the JSON in c
 
 ## Digging into XDR structures
 
-Since the XDR format is a fundamental underpinning of the Stellar Network, we often find it necessary to dig into these raw binary data structures for clients to interact with things like transactions and authorization entries. It can be hard to understand because of its structure, but this section will aim to enlighten you on the ways to interact with it in a handful of popular languages. The Protocol's schema is defined in the [`stellar/stellar-xdr`](https://github.com/stellar/stellar-xdr) repository, though that contains far more than what we'll need for our purposes.
+Since the XDR format is a fundamental underpinning of the Stellar Network, we often find it necessary to dig into these raw binary data structures for clients to interact with things like transactions and authorization entries. It can be hard to understand because of its structure, but this section will aim to enlighten you on the ways to interact with it in a handful of popular languages. The Protocol's schema is defined in the [`stellar/stellar-xdr`][github-2] repository, though that contains far more than what we'll need for our purposes.
 
 ### XDR's Common Forms {#xdrs-common-forms}
 
@@ -41,7 +41,7 @@ In the Stellar Protocol, XDR takes a handful of different forms that are importa
 
 These are the easiest to understand for anyone familiar with a programming language and includes things like integers, strings, and arrays of bytes. These are fairly straightforward to interact with, though things can get more complicated when you have aliases.
 
-For example, you have the `Uint64` alias in the Stellar Protocol (defined [Stellar-types.x](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-types.x#L14)), defined for readability instead of XDR's native "unsigned hyper" value. In the JavaScript SDK (v17 and later), a `Uint64` is a native [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt). The `xdr.Uint64` helper is a function, not a class: call it without `new`, and it checks the range and returns a `bigint`:
+For example, you have the `Uint64` alias in the Stellar Protocol (defined [Stellar-types.x][stellar-types-x]), defined for readability instead of XDR's native "unsigned hyper" value. In the JavaScript SDK (v17 and later), a `Uint64` is a native [`BigInt`][bigint]. The `xdr.Uint64` helper is a function, not a class: call it without `new`, and it checks the range and returns a `bigint`:
 
 ```typescript
 import { xdr } from "@stellar/stellar-sdk";
@@ -49,7 +49,7 @@ import { xdr } from "@stellar/stellar-sdk";
 const u64 = xdr.Uint64(12345678); // 12345678n
 ```
 
-Some language variations will let you create it in a number of ways. For example, since 64-bit integers are a little... [wonky](https://stackoverflow.com/a/9643650) in JavaScript, the helper also accepts a `BigInt` or a string of digits. A plain `bigint` literal works too:
+Some language variations will let you create it in a number of ways. For example, since 64-bit integers are a little... [wonky][wonky-2] in JavaScript, the helper also accepts a `BigInt` or a string of digits. A plain `bigint` literal works too:
 
 ```typescript
 import { xdr } from "@stellar/stellar-sdk";
@@ -61,13 +61,13 @@ u64 = 1_000_000_000_000_000n;
 
 <Note>
 
-SDK v16 and earlier wrap 64-bit integers in classes, so older code calls `new xdr.Uint64(...)`. In v17, `new xdr.Uint64(...)` and `new xdr.Int64(...)` throw a `TypeError`. Learn more in the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/#4-primitives-bigint-and-number-not-class-wrappers).
+SDK v16 and earlier wrap 64-bit integers in classes, so older code calls `new xdr.Uint64(...)`. In v17, `new xdr.Uint64(...)` and `new xdr.Int64(...)` throw a `TypeError`. Learn more in the [v17 XDR migration guide][v17-xdr-migration-guide].
 
 </Note>
 
-For the other XDR types, see the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/). It shows the v17 shapes of unions, enums, integers, and bytes, so it should be your primary guide to navigating the XDR if you're using JavaScript.
+For the other XDR types, see the [v17 XDR migration guide][v17-xdr-migration-guide-2]. It shows the v17 shapes of unions, enums, integers, and bytes, so it should be your primary guide to navigating the XDR if you're using JavaScript.
 
-Python, Go, and Java have no such variations. Python (see `stellar-sdk`'s [uint64.html](https://stellar-sdk.readthedocs.io/en/stable/_modules/stellar_sdk/xdr/uint64.html) documentation) supports arbitrarily-sized integers by default. In Go, `xdr.Uint64` is a named `uint64` type, so a plain conversion works. In Java, `Uint64` wraps an `XdrUnsignedHyperInteger`, which takes a `Long` or, for values above `Long.MAX_VALUE`, a `BigInteger`:
+Python, Go, and Java have no such variations. Python (see `stellar-sdk`'s [uint64.html][uint64-html] documentation) supports arbitrarily-sized integers by default. In Go, `xdr.Uint64` is a named `uint64` type, so a plain conversion works. In Java, `Uint64` wraps an `XdrUnsignedHyperInteger`, which takes a `Long` or, for values above `Long.MAX_VALUE`, a `BigInteger`:
 
 <CodeGroup>
 
@@ -98,7 +98,7 @@ As a result, many of the basic primitives can be initialized in the "intuitive" 
 
 This is where things get a little more complicated. A _union type_ is a generic type that switches between different "arms", each of which is a different internal type. When parsing an XDR union type, it's important to determine which arm is being used before you try parsing what's inside.
 
-Let's take an [`SCAddress`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract.x#L179-L215), for example. From the type definition, we can see that it has several arms. Two of them are an account (i.e. `SC_ADDRESS_TYPE_ACCOUNT`) and the hash of a contract (`SC_ADDRESS_TYPE_CONTRACT`). Right above that definition, you can see that these are constants of the `SCAddressType` enum defined as 0 and 1, respectively. The other arms hold a muxed account, a claimable balance, a liquidity pool, and, from Protocol 30, a muxed contract. The examples below handle the first two arms and treat every other arm as unexpected.
+Let's take an [`SCAddress`][scaddress], for example. From the type definition, we can see that it has several arms. Two of them are an account (i.e. `SC_ADDRESS_TYPE_ACCOUNT`) and the hash of a contract (`SC_ADDRESS_TYPE_CONTRACT`). Right above that definition, you can see that these are constants of the `SCAddressType` enum defined as 0 and 1, respectively. The other arms hold a muxed account, a claimable balance, a liquidity pool, and, from Protocol 30, a muxed contract. The examples below handle the first two arms and treat every other arm as unexpected.
 
 In general, unions follow a particular pattern: switch on the type and match the arm you expect. So when you have one of these unions, you need to figure out which one it is:
 
@@ -179,7 +179,7 @@ switch (scAddr.getDiscriminant()) {
 
 </CodeGroup>
 
-In the JavaScript SDK (v17 and later), `.type` is the name of the arm as a string, and the arm's payload is a plain property named after it (`scAddr.accountId`). TypeScript narrows the union inside each `case`, so it knows which property exists. Every arm also exposes its payload as `.value`. In Go, `Type` is an enum constant and each arm is a pointer field (`scAddr.AccountId`). The generated `MustAccountId()` returns the arm and panics if the union holds another one, while `GetAccountId()` returns it with an `ok` flag. In Java, `getDiscriminant()` returns an enum constant and each arm has its own getter (`scAddr.getAccountId()`), which returns `null` when the union holds another arm. You can see the references for these in the documentation ([Python](https://stellar-sdk.readthedocs.io/en/stable/api.html#scaddress), [JavaScript](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/#2-union-types-discriminated-classes-not-switchvalue-pairs), [Go](https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#ScAddress), and [Java](https://github.com/lightsail-network/java-stellar-sdk/blob/6.0.0/src/main/java/org/stellar/sdk/xdr/SCAddress.java), respectively).
+In the JavaScript SDK (v17 and later), `.type` is the name of the arm as a string, and the arm's payload is a plain property named after it (`scAddr.accountId`). TypeScript narrows the union inside each `case`, so it knows which property exists. Every arm also exposes its payload as `.value`. In Go, `Type` is an enum constant and each arm is a pointer field (`scAddr.AccountId`). The generated `MustAccountId()` returns the arm and panics if the union holds another one, while `GetAccountId()` returns it with an `ok` flag. In Java, `getDiscriminant()` returns an enum constant and each arm has its own getter (`scAddr.getAccountId()`), which returns `null` when the union holds another arm. You can see the references for these in the documentation ([Python][python-2], [JavaScript][javascript-2], [Go][go-2], and [Java][java-2], respectively).
 
 If you only expect one arm, the JavaScript SDK has two helpers that narrow the union for you:
 
@@ -197,9 +197,9 @@ const { accountId } = xdr.expectUnionVariant(scAddr, "scAddressTypeAccount");
 
 Underneath, each arm is still identified by an enum value (`0` for an account and `1` for a contract here). Matching on those numbers is more error-prone and harder to read than matching on the arm names.
 
-Unions appear in _many_ places throughout the XDR and they can be just one arm or a whole _bunch_ of arms. For example, the **s**mart **c**ontract **val**ue `ScVal` has 22 possible values since it's the universal representation for a value inside of a smart contract. You can see all of them being inspected in the JavaScript utility [`scValToNative`](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#scvaltonative).
+Unions appear in _many_ places throughout the XDR and they can be just one arm or a whole _bunch_ of arms. For example, the **s**mart **c**ontract **val**ue `ScVal` has 22 possible values since it's the universal representation for a value inside of a smart contract. You can see all of them being inspected in the JavaScript utility [`scValToNative`][scvaltonative].
 
-Remember, XDR is the lowest level of communication on the Stellar network. Generally speaking, there are high-level abstractions that should help with these structures. For example, the above parsing routine is exactly the purpose of the [`Address.fromScAddress`](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#addressfromscaddressscaddress) and [`Address.from_xdr_sc_address`](https://stellar-sdk.readthedocs.io/en/stable/api.html#stellar_sdk.address.Address) abstractions in the JavaScript and Python SDKs, respectively. In Go, [`ScAddress.String`](https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#ScAddress.String) does the same job and returns the strkey. In Java, `Address.fromSCAddress` does the same job, and the address's `toString()` returns the strkey. This greatly simplifies your code:
+Remember, XDR is the lowest level of communication on the Stellar network. Generally speaking, there are high-level abstractions that should help with these structures. For example, the above parsing routine is exactly the purpose of the [`Address.fromScAddress`][address-fromscaddress] and [`Address.from_xdr_sc_address`][address-from-xdr-sc-address] abstractions in the JavaScript and Python SDKs, respectively. In Go, [`ScAddress.String`][scaddress-string] does the same job and returns the strkey. In Java, `Address.fromSCAddress` does the same job, and the address's `toString()` returns the strkey. This greatly simplifies your code:
 
 <CodeGroup>
 
@@ -237,18 +237,18 @@ Always try to find a higher-level abstraction before digging into the raw struct
 
 Like in any C-like language, a structure is a packed object containing a bunch of fields of arbitrary types. Structures can themselves contain structures, so be sure you traverse the entire tree of fields when you're constructing one.
 
-Let's take, for example, the [`ContractEvent`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416) structure. Its definition is a little complicated, so let's break it down:
+Let's take, for example, the [`ContractEvent`][contractevent] structure. Its definition is a little complicated, so let's break it down:
 
 - An `ExtensionPoint` is a way for the protocol to be extended while maintaining backwards binary compatibility.
 
-It's basically an empty slot into which you can add variations in the future. The [`SorobanTransactionMeta` structure](https://github.com/stellar/stellar-xdr/blob/c1a58e2f81a4d1b02adc6db9914e6f51960e1ce3/Stellar-ledger.x#L410) is a great example of this in action: When the structure was initially added to the protocol, it just contained the details of an invocation (events and a return value). Later, we needed more details about the invocation in the resulting metadata, so `SorobanTransactionMetaExt` was injected into the `ExtensionPoint` with a [`V1` variant](https://github.com/stellar/stellar-xdr/blob/c1a58e2f81a4d1b02adc6db9914e6f51960e1ce3/Stellar-ledger.x#L368C8-L368C35) containing metadata about fees charged as a result of the invocation.
+It's basically an empty slot into which you can add variations in the future. The [`SorobanTransactionMeta` structure][sorobantransactionmeta-structure] is a great example of this in action: When the structure was initially added to the protocol, it just contained the details of an invocation (events and a return value). Later, we needed more details about the invocation in the resulting metadata, so `SorobanTransactionMetaExt` was injected into the `ExtensionPoint` with a [`V1` variant][v1-variant] containing metadata about fees charged as a result of the invocation.
 
 - The optional `contractID` field identifies the contract that emitted the event. System or diagnostic events can have no associated contract. In XDR, `ContractID` is an alias for `Hash`. SDKs can convert the raw 32-byte value to the `C...` StrKey form.
 - The `type` field is a `ContractEventType` that identifies a system, contract, or diagnostic event.
 
 - Finally, we have the curious `v` union field.
 
-You will often see unions in structures and vice-versa. If you have a handle on how each of these is traversed individually, you can handle them interleaved amongst each other. As a demonstration of how this is done with an SDK, even catered specifically to this structure, we can take a look at the source of the [`humanizeEvents` helper method](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#humanizeevents) in the JavaScript SDK. Specifically, we'll look at the details of the [`extractEvent` subroutine](https://github.com/stellar/js-stellar-sdk/blob/v17.4.0/src/base/events.ts#L15-L29), replicated here for convenience:
+You will often see unions in structures and vice-versa. If you have a handle on how each of these is traversed individually, you can handle them interleaved amongst each other. As a demonstration of how this is done with an SDK, even catered specifically to this structure, we can take a look at the source of the [`humanizeEvents` helper method][humanizeevents-helper-method] in the JavaScript SDK. Specifically, we'll look at the details of the [`extractEvent` subroutine][extractevent-subroutine], replicated here for convenience:
 
 ```typescript
 function extractEvent(event: ContractEvent): SorobanEvent {
@@ -280,7 +280,7 @@ There are many cases in which the different union arms share structure, and `.va
 
 ## Record Marking / Frames in Streams {#record-marking--frames-in-streams}
 
-In some applications like stellar-core, when multiple XDR objects are stored sequentially in a file or stream, each object is framed using the Record Marking Standard defined in [RFC 5531 Section 11](https://www.rfc-editor.org/rfc/rfc5531#section-11). Each record is composed of one or more fragments. Each fragment begins with a 4-byte header followed by the fragment data:
+In some applications like stellar-core, when multiple XDR objects are stored sequentially in a file or stream, each object is framed using the Record Marking Standard defined in [RFC 5531 Section 11][rfc-5531-section-11]. Each record is composed of one or more fragments. Each fragment begins with a 4-byte header followed by the fragment data:
 
 - **Bit 31 (high bit)**: Set to `1` if this is the last fragment of the record, `0` if more fragments follow.
 - **Bits 0-30**: The length in bytes of the fragment data that follows the header.
@@ -292,13 +292,38 @@ In Stellar's usage today each record contains exactly one XDR object, encoded as
 - **History archives**: Bucket files and checkpoint ledger files written and read by stellar-core.
 - **Streaming LedgerCloseMeta**: The LedgerCloseMeta stream output by stellar-core.
 
-When decoding XDR with the [stellar-cli](../../../tools/cli/stellar-cli), streams framed with the record marking can be decoded by specifying the `--input stream-framed`.
+When decoding XDR with the [stellar-cli][stellar-cli-2], streams framed with the record marking can be decoded by specifying the `--input stream-framed`.
 
 ---
 
-This overview should give you a strong baseline on understanding how to inspect XDR in your respective SDK to dig into the fields that you're interested in. Specifics will, of course, be language dependent, but if you start at the foundation--that being the raw [.x files](#x-files) themselves--you will get an understanding of the structure itself and should be able to access that same structure directly in your language of choice, as we've outlined here.
+This overview should give you a strong baseline on understanding how to inspect XDR in your respective SDK to dig into the fields that you're interested in. Specifics will, of course, be language dependent, but if you start at the foundation--that being the raw [.x files][x-files] themselves--you will get an understanding of the structure itself and should be able to access that same structure directly in your language of choice, as we've outlined here.
 
 {/* TODO: Room to expand much more: Tools -> CLI Visualization, JSON Visualization, Stellar Lab */}
 
 [RFC4506]: http://tools.ietf.org/html/rfc4506.html
 [XDR-JSON]: ./xdr-json
+
+[github-2]: https://github.com/stellar/stellar-xdr
+[stellar-types-x]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-types.x#L14
+[bigint]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
+[wonky-2]: https://stackoverflow.com/a/9643650
+[v17-xdr-migration-guide]: https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/#4-primitives-bigint-and-number-not-class-wrappers
+[v17-xdr-migration-guide-2]: https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/
+[uint64-html]: https://stellar-sdk.readthedocs.io/en/stable/_modules/stellar_sdk/xdr/uint64.html
+[scaddress]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract.x#L179-L215
+[python-2]: https://stellar-sdk.readthedocs.io/en/stable/api.html#scaddress
+[javascript-2]: https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/#2-union-types-discriminated-classes-not-switchvalue-pairs
+[go-2]: https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#ScAddress
+[java-2]: https://github.com/lightsail-network/java-stellar-sdk/blob/6.0.0/src/main/java/org/stellar/sdk/xdr/SCAddress.java
+[scvaltonative]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#scvaltonative
+[address-fromscaddress]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#addressfromscaddressscaddress
+[address-from-xdr-sc-address]: https://stellar-sdk.readthedocs.io/en/stable/api.html#stellar_sdk.address.Address
+[scaddress-string]: https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#ScAddress.String
+[contractevent]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416
+[sorobantransactionmeta-structure]: https://github.com/stellar/stellar-xdr/blob/c1a58e2f81a4d1b02adc6db9914e6f51960e1ce3/Stellar-ledger.x#L410
+[v1-variant]: https://github.com/stellar/stellar-xdr/blob/c1a58e2f81a4d1b02adc6db9914e6f51960e1ce3/Stellar-ledger.x#L368C8-L368C35
+[humanizeevents-helper-method]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#humanizeevents
+[extractevent-subroutine]: https://github.com/stellar/js-stellar-sdk/blob/v17.4.0/src/base/events.ts#L15-L29
+[rfc-5531-section-11]: https://www.rfc-editor.org/rfc/rfc5531#section-11
+[stellar-cli-2]: /docs/tools/cli/stellar-cli
+[x-files]: #x-files

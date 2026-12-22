@@ -3,12 +3,18 @@ title: Offers
 description: "Offers are statements about how much of an asset an account wants to buy or sell."
 ---
 
-The [latest ledger](/docs/data/apis/horizon/api-reference/structure/consistency) known to Horizon is included as an HTTP header in the response.
+The [latest ledger][latest-ledger] known to Horizon is included as an HTTP header in the response.
 
-Learn more about [offers](/docs/learn/glossary#decentralized-exchange).
+Learn more about [offers][offers-2].
 
 | Endpoints |  |
 | --- | --- |
-| GET | [/offers](/docs/data/apis/horizon/api-reference/get-all-offers) |
-| GET | [/offers/:offer_id](/docs/data/apis/horizon/api-reference/get-offer-by-offer-id) |
-| GET | [/offers/:offer_id/trades](/docs/data/apis/horizon/api-reference/get-trades-by-offer-id) |
+| GET | [/offers][offers-3] |
+| GET | [/offers/:offer_id][offers-offer-id] |
+| GET | [/offers/:offer_id/trades][offers-offer-id-trades] |
+
+[latest-ledger]: /docs/data/apis/horizon/api-reference/structure/consistency
+[offers-2]: /docs/learn/glossary#decentralized-exchange
+[offers-3]: /docs/data/apis/horizon/api-reference/get-all-offers
+[offers-offer-id]: /docs/data/apis/horizon/api-reference/get-offer-by-offer-id
+[offers-offer-id-trades]: /docs/data/apis/horizon/api-reference/get-trades-by-offer-id

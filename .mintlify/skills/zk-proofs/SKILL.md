@@ -27,14 +27,14 @@ ZK verification on Stellar. Capability is protocol- and SDK-version dependent �
 
 | Primitive | CAP | Status |
 |-----------|-----|--------|
-| BLS12-381 ops (G1/G2 add, mul, MSM, pairing check, hash-to-curve, Fr arithmetic) | [CAP-0059](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0059.md) | **Available** (Protocol 22+) |
-| BN254 base ops (G1 add/mul, pairing check — `crypto::bn254`) | [CAP-0074](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md) | **Available** (Protocol 25+) |
-| BN254 G1 MSM, Fr arithmetic (`fr_add/sub/mul/pow/inv`), on-curve checks | [CAP-0080](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md) | **Available** (Protocol 26+) |
-| Poseidon/Poseidon2 **permutation** primitives (not complete hash functions) | [CAP-0075](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md) | **Available** (Protocol 25+) |
+| BLS12-381 ops (G1/G2 add, mul, MSM, pairing check, hash-to-curve, Fr arithmetic) | [CAP-0059][cap-0059-2] | **Available** (Protocol 22+) |
+| BN254 base ops (G1 add/mul, pairing check — `crypto::bn254`) | [CAP-0074][cap-0074-2] | **Available** (Protocol 25+) |
+| BN254 G1 MSM, Fr arithmetic (`fr_add/sub/mul/pow/inv`), on-curve checks | [CAP-0080][cap-0080-2] | **Available** (Protocol 26+) |
+| Poseidon/Poseidon2 **permutation** primitives (not complete hash functions) | [CAP-0075][cap-0075-2] | **Available** (Protocol 25+) |
 
 Before implementation, always confirm:
 1. CAP status in the preamble (`Accepted`/`Implemented` vs draft)
-2. Target network protocol version ([software versions](https://developers.stellar.org/docs/networks/software-versions))
+2. Target network protocol version ([software versions][software-versions])
 3. `soroban-sdk` release support for the host functions you need
 
 **Both curves have base host functions since Protocol 25** — the curve no longer decides everything. What still matters is the proof *system*: Groth16 verifies with a small contract on either curve, while UltraHonk needs a dedicated in-contract verifier (one exists — see the Noir walkthrough — but it relies on CAP-0080 host functions and its current release builds on `soroban-sdk` 28, so Protocol 28+).
@@ -43,12 +43,12 @@ Before implementation, always confirm:
 |-----------|--------------|-------|---------------------|
 | Circom + snarkjs (`-p bls12381`) | Groth16 | BLS12-381 | ✅ via CAP-0059 (Protocol 22+) |
 | Circom + snarkjs (default `bn128`) | Groth16 | BN254 | ✅ via CAP-0074 (Protocol 25+) |
-| Noir + Barretenberg | UltraHonk | BN254 | ✅ via CAP-0074 + CAP-0080 (**Protocol 28+** for the current verifier release) — needs the [rs-soroban-ultrahonk](https://github.com/NethermindEth/rs-soroban-ultrahonk) verifier contract; **non-ZK proofs only** (see the Noir walkthrough) |
+| Noir + Barretenberg | UltraHonk | BN254 | ✅ via CAP-0074 + CAP-0080 (**Protocol 28+** for the current verifier release) — needs the [rs-soroban-ultrahonk][rs-soroban-ultrahonk-2] verifier contract; **non-ZK proofs only** (see the Noir walkthrough) |
 | RISC Zero (STARK → Groth16 wrap) | Groth16 | BN254 | ✅ via CAP-0074 (Protocol 25+) |
 
 ## The on-chain verifier (Groth16 over BLS12-381)
 
-The official [groth16_verifier example](https://github.com/stellar/soroban-examples/tree/main/groth16_verifier) is the canonical implementation — the full contract:
+The official [groth16_verifier example][groth16-verifier-example] is the canonical implementation — the full contract:
 
 ```rust
 #![no_std]
@@ -118,7 +118,7 @@ impl Groth16Verifier {
 
 Point encodings are uncompressed big-endian: `G1Affine` wraps 96 bytes, `G2Affine` 192 bytes, `Fr` 32 bytes. The example's test suite shows the exact conversion from arkworks types (`ark-bls12-381` + `ark-serialize`) — reuse it when building fixtures from your proving toolchain's JSON output.
 
-In production, wrap this verifier with application logic: fix the `VerificationKey` at deploy time (constructor) instead of taking it as a call argument, and bind proofs to context (see [Pitfalls](#pitfalls)).
+In production, wrap this verifier with application logic: fix the `VerificationKey` at deploy time (constructor) instead of taking it as a call argument, and bind proofs to context (see [Pitfalls][pitfalls-2]).
 
 ## Walkthrough: Circom → on-chain verification
 
@@ -157,15 +157,15 @@ snarkjs groth16 prove multiplier.zkey witness.wtns proof.json public.json
 snarkjs groth16 verify verification_key.json public.json proof.json
 ```
 
-Then convert `proof.json` / `verification_key.json` (decimal-string coordinates) into the contract's types — serialize each point uncompressed big-endian into the 96/192-byte layouts, e.g. via arkworks as in the example's tests — and invoke `verify_proof`. Public signals (`public.json`) become the `Vec<Fr>` argument; the contract must also validate what those signals *mean* (see [Pitfalls](#pitfalls)).
+Then convert `proof.json` / `verification_key.json` (decimal-string coordinates) into the contract's types — serialize each point uncompressed big-endian into the 96/192-byte layouts, e.g. via arkworks as in the example's tests — and invoke `verify_proof`. Public signals (`public.json`) become the `Vec<Fr>` argument; the contract must also validate what those signals *mean* (see [Pitfalls][pitfalls-2]).
 
 For real applications the per-proof flow is: client proves locally (WASM prover or native), submits `(proof, public_signals)` in a contract invocation, contract verifies + applies policy + updates state.
 
 ## Walkthrough: Noir (UltraHonk, on-chain verifiable on Protocol 28+)
 
-Noir's standard backend (Barretenberg) produces UltraHonk proofs over BN254. The curve's base operations are native since Protocol 25 (CAP-0074), and UltraHonk verification runs on-chain through [Nethermind's rs-soroban-ultrahonk](https://github.com/NethermindEth/rs-soroban-ultrahonk) verifier contract, whose host calls include `env.crypto().bn254()`'s `g1_msm`, Fr arithmetic (`fr_add/sub/mul/pow/inv`) and `pairing_check` — the MSM and Fr functions come from CAP-0080 (Protocol 26). The current release, crate `ultrahonk_soroban_verifier` 0.1.0, depends on `soroban-sdk` ^28, and its README says contracts built with it need **Protocol 28+**. This is the stack OpenZeppelin's [Confidential Tokens developer preview](https://stellar.org/blog/developers/developer-preview-confidential-tokens-on-stellar) runs on (testnet). OpenZeppelin audited the verifier at an earlier commit (report dated 2026-09-18, no Critical/High/Medium findings, all findings resolved); the release adds later SDK upgrades, so the audited revision is not the release revision. Review that gap and the [audit report](https://github.com/NethermindEth/rs-soroban-ultrahonk/tree/main/audits) before mainnet use.
+Noir's standard backend (Barretenberg) produces UltraHonk proofs over BN254. The curve's base operations are native since Protocol 25 (CAP-0074), and UltraHonk verification runs on-chain through [Nethermind's rs-soroban-ultrahonk][rs-soroban-ultrahonk-2] verifier contract, whose host calls include `env.crypto().bn254()`'s `g1_msm`, Fr arithmetic (`fr_add/sub/mul/pow/inv`) and `pairing_check` — the MSM and Fr functions come from CAP-0080 (Protocol 26). The current release, crate `ultrahonk_soroban_verifier` 0.1.0, depends on `soroban-sdk` ^28, and its README says contracts built with it need **Protocol 28+**. This is the stack OpenZeppelin's [Confidential Tokens developer preview][confidential-tokens-developer-preview] runs on (testnet). OpenZeppelin audited the verifier at an earlier commit (report dated 2026-09-18, no Critical/High/Medium findings, all findings resolved); the release adds later SDK upgrades, so the audited revision is not the release revision. Review that gap and the [audit report][audit-report] before mainnet use.
 
-> **Non-ZK only.** The rs-soroban-ultrahonk verifier implements Barretenberg's non-zero-knowledge flavor (`UltraKeccakFlavor`). Its [README](https://github.com/NethermindEth/rs-soroban-ultrahonk/tree/main/crates/ultrahonk-soroban-verifier) says a proof gives **no witness-hiding guarantee**: a private circuit input is not secret just because it is not a public input. In the example below, the proof does not protect `age`. Use this verifier to prove that a statement holds, not to hide data. For hidden inputs on-chain today, use a Groth16 stack such as Circom. ZK verification is in progress in [PR #38](https://github.com/NethermindEth/rs-soroban-ultrahonk/pull/38).
+> **Non-ZK only.** The rs-soroban-ultrahonk verifier implements Barretenberg's non-zero-knowledge flavor (`UltraKeccakFlavor`). Its [README][readme-2] says a proof gives **no witness-hiding guarantee**: a private circuit input is not secret just because it is not a public input. In the example below, the proof does not protect `age`. Use this verifier to prove that a statement holds, not to hide data. For hidden inputs on-chain today, use a Groth16 stack such as Circom. ZK verification is in progress in [PR #38][pr-38].
 
 The verifier README lists **Nargo 1.0.0-beta.9 + Barretenberg 0.87.0** with the Keccak oracle as its compatible proof tooling (`noirup -v 1.0.0-beta.9`, `bbup -v 0.87.0`). `bb` defaults to the Poseidon2 oracle, which this verifier rejects, so pass `--oracle_hash keccak` to every `bb` command. Do not pass `--zk`: it selects the ZK flavor, which the verifier does not support. Stay on 0.87.0: from `bb` 1.0.0 the default is the ZK flavor and `--disable_zk` replaces `--zk`, so these commands would produce proofs the verifier rejects.
 
@@ -190,7 +190,7 @@ bb verify --scheme ultra_honk --oracle_hash keccak -k target/vk -p target/proof 
 
 Three ways to get a Noir statement on-chain, in order of preference:
 
-1. **On-chain UltraHonk verification** (Protocol 28+ for the current verifier release; CAP-0074 + CAP-0080): deploy or call an [rs-soroban-ultrahonk](https://github.com/NethermindEth/rs-soroban-ultrahonk)-based verifier and submit `(proof, public inputs)` directly — trustless, no oracle.
+1. **On-chain UltraHonk verification** (Protocol 28+ for the current verifier release; CAP-0074 + CAP-0080): deploy or call an [rs-soroban-ultrahonk][rs-soroban-ultrahonk-2]-based verifier and submit `(proof, public inputs)` directly — trustless, no oracle.
 2. **Switch the proving stack for on-chain parts**: express the on-chain-critical statement as a Circom/Groth16 circuit (walkthrough above) and keep Noir for off-chain components — smaller, battle-tested verifier at the cost of a second toolchain.
 3. **Attestation oracle** (fallback for older protocol targets or verifier-audit concerns): a service runs `bb verify` off-chain and submits a signed attestation; the contract `require_auth()`s the attester and applies policy. The trust assumption (the attester) must be explicit and documented — this is *not* trustless ZK, it's a verifiable-computation oracle.
 
@@ -215,7 +215,7 @@ let receipt = prover.prove(env, ELF)?.receipt;
 receipt.verify(IMAGE_ID)?;         // off-chain verification
 ```
 
-Since Protocol 25 (CAP-0074), the Groth16-wrapped receipt verifies **natively on-chain**: a BN254 verifier contract mirroring the BLS12-381 one above. Its public inputs are *not* the `IMAGE_ID` and journal digest directly — RISC Zero's Groth16 verifier takes five field elements encoding the control root (split into two halves), the receipt-claim digest (also split in two), and the BN254 control ID. The image ID and journal are inputs to reconstructing that receipt claim off-chain (or in contract code) before the pairing check; binding them incorrectly rejects valid seals or proves the wrong statement. See the [RISC Zero docs](https://dev.risczero.com/api) for the wrapping workflow and claim-digest construction. The attestation pattern remains a fallback for STARK-only receipts (no Groth16 wrap) or pre-Protocol-25 targets.
+Since Protocol 25 (CAP-0074), the Groth16-wrapped receipt verifies **natively on-chain**: a BN254 verifier contract mirroring the BLS12-381 one above. Its public inputs are *not* the `IMAGE_ID` and journal digest directly — RISC Zero's Groth16 verifier takes five field elements encoding the control root (split into two halves), the receipt-claim digest (also split in two), and the BN254 control ID. The image ID and journal are inputs to reconstructing that receipt claim off-chain (or in contract code) before the pairing check; binding them incorrectly rejects valid seals or proves the wrong statement. See the [RISC Zero docs][risc-zero-docs] for the wrapping workflow and claim-digest construction. The attestation pattern remains a fallback for STARK-only receipts (no Groth16 wrap) or pre-Protocol-25 targets.
 
 ## Architecture patterns
 
@@ -238,13 +238,37 @@ For Merkle-tree commitments (privacy pools, allowlists): CAP-0075 (Protocol 25+)
 
 - Unit: input domain validation, replay protection, event correctness, malformed/tampered proof rejection (negative paths are the important ones)
 - Integration: full prove → submit → verify → state-transition flow against a local network
-- Operational: resource costs for realistic proof sizes via simulation ([command](/.well-known/agent-skills/smart-contracts/skill.md#resource-profiling); `--send=no` prints only the return value and events) — pairing checks are expensive; budget before committing to per-transaction verification
+- Operational: resource costs for realistic proof sizes via simulation ([command][command-2]; `--send=no` prints only the return value and events) — pairing checks are expensive; budget before committing to per-transaction verification
 
 ## References
 
-- [groth16_verifier example](https://github.com/stellar/soroban-examples/tree/main/groth16_verifier) — canonical verifier + arkworks test fixtures
-- [soroban-examples](https://github.com/stellar/soroban-examples)
-- [ZK Proofs on Stellar](https://developers.stellar.org/docs/build/apps/zk) · [Privacy on Stellar](https://developers.stellar.org/docs/build/apps/privacy) — official docs
-- [rs-soroban-ultrahonk](https://github.com/NethermindEth/rs-soroban-ultrahonk) — UltraHonk/BN254 verifier contract
-- [BLS12-381 SDK docs](https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/bls12_381/index.html) · [BN254 SDK docs](https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/bn254/index.html)
-- [Circom docs](https://docs.circom.io) · [snarkjs](https://github.com/iden3/snarkjs) · [Noir docs](https://noir-lang.org/docs) · [RISC Zero docs](https://dev.risczero.com)
+- [groth16_verifier example][groth16-verifier-example] — canonical verifier + arkworks test fixtures
+- [soroban-examples][soroban-examples-2]
+- [ZK Proofs on Stellar][zk-proofs-on-stellar] · [Privacy on Stellar][privacy-on-stellar] — official docs
+- [rs-soroban-ultrahonk][rs-soroban-ultrahonk-2] — UltraHonk/BN254 verifier contract
+- [BLS12-381 SDK docs][bls12-381-sdk-docs] · [BN254 SDK docs][bn254-sdk-docs]
+- [Circom docs][circom-docs] · [snarkjs][snarkjs-2] · [Noir docs][noir-docs] · [RISC Zero docs][risc-zero-docs-2]
+
+[cap-0059-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0059.md
+[cap-0074-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md
+[cap-0080-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md
+[cap-0075-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md
+[software-versions]: https://developers.stellar.org/docs/networks/software-versions
+[rs-soroban-ultrahonk-2]: https://github.com/NethermindEth/rs-soroban-ultrahonk
+[groth16-verifier-example]: https://github.com/stellar/soroban-examples/tree/main/groth16_verifier
+[pitfalls-2]: #pitfalls
+[confidential-tokens-developer-preview]: https://stellar.org/blog/developers/developer-preview-confidential-tokens-on-stellar
+[audit-report]: https://github.com/NethermindEth/rs-soroban-ultrahonk/tree/main/audits
+[readme-2]: https://github.com/NethermindEth/rs-soroban-ultrahonk/tree/main/crates/ultrahonk-soroban-verifier
+[pr-38]: https://github.com/NethermindEth/rs-soroban-ultrahonk/pull/38
+[risc-zero-docs]: https://dev.risczero.com/api
+[command-2]: /.well-known/agent-skills/smart-contracts/skill.md#resource-profiling
+[soroban-examples-2]: https://github.com/stellar/soroban-examples
+[zk-proofs-on-stellar]: https://developers.stellar.org/docs/build/apps/zk
+[privacy-on-stellar]: https://developers.stellar.org/docs/build/apps/privacy
+[bls12-381-sdk-docs]: https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/bls12_381/index.html
+[bn254-sdk-docs]: https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/bn254/index.html
+[circom-docs]: https://docs.circom.io
+[snarkjs-2]: https://github.com/iden3/snarkjs
+[noir-docs]: https://noir-lang.org/docs
+[risc-zero-docs-2]: https://dev.risczero.com

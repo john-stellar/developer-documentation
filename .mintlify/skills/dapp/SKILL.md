@@ -39,18 +39,18 @@ This file covers SDK setup, wallet connection, and transaction build/sign/submit
 
 | Task | Section |
 |------|------|
-| SDK setup and env config | [SDK Initialization](#sdk-initialization) (below) |
-| Wallet integrations (Varial, Wallets Kit) | [Wallet Integration](#wallet-integration) (below) |
-| Tx build/send patterns | [Transaction Building](#transaction-building), [Transaction Submission](#transaction-submission) (below) |
-| Connect-wallet button, payment form, Next.js App Router wiring | [React & Next.js Patterns](#react--nextjs-patterns) |
-| Account balances, contract reads (`queryContract`), raw ledger entries | [Client-Side Data Fetching](#client-side-data-fetching) |
-| Passkey smart wallets (Smart Account Kit), gasless tx via OpenZeppelin Relayer | [Smart Accounts (Passkeys) & Fee Sponsorship](#smart-accounts-passkeys--fee-sponsorship) |
-| WalletConnect: Wallets Kit module setup, the `stellar_*` wallet methods, WalletConnect Pay | [WalletConnect on Stellar](#walletconnect-on-stellar) |
-| Production UX checklist | [Transaction UX Checklist](#transaction-ux-checklist) (below) |
+| SDK setup and env config | [SDK Initialization][sdk-initialization] (below) |
+| Wallet integrations (Varial, Wallets Kit) | [Wallet Integration][wallet-integration] (below) |
+| Tx build/send patterns | [Transaction Building][transaction-building], [Transaction Submission][transaction-submission] (below) |
+| Connect-wallet button, payment form, Next.js App Router wiring | [React & Next.js Patterns][react-next-js-patterns] |
+| Account balances, contract reads (`queryContract`), raw ledger entries | [Client-Side Data Fetching][client-side-data-fetching] |
+| Passkey smart wallets (Smart Account Kit), gasless tx via OpenZeppelin Relayer | [Smart Accounts (Passkeys) & Fee Sponsorship][smart-accounts-passkeys-fee-sponsorship] |
+| WalletConnect: Wallets Kit module setup, the `stellar_*` wallet methods, WalletConnect Pay | [WalletConnect on Stellar][walletconnect-on-stellar] |
+| Production UX checklist | [Transaction UX Checklist][transaction-ux-checklist] (below) |
 
 ## Recommended Dependencies
 
-> **Requires Node.js 22+.** As of SDK v16, Node 22 is the minimum (older Node produces an `EBADENGINE` warning). v16 also folded `@stellar/stellar-base` into `@stellar/stellar-sdk`, is ESM-first, and uses native `fetch` instead of axios. If you still import `@stellar/stellar-base` directly, switch the import to `@stellar/stellar-sdk` and uninstall the base package (keeping both breaks `instanceof` checks). See the [migration guide](https://stellar.github.io/js-stellar-sdk/guides/00-migration).
+> **Requires Node.js 22+.** As of SDK v16, Node 22 is the minimum (older Node produces an `EBADENGINE` warning). v16 also folded `@stellar/stellar-base` into `@stellar/stellar-sdk`, is ESM-first, and uses native `fetch` instead of axios. If you still import `@stellar/stellar-base` directly, switch the import to `@stellar/stellar-sdk` and uninstall the base package (keeping both breaks `instanceof` checks). See the [migration guide][migration-guide].
 
 ```bash
 npm install @stellar/stellar-sdk @stellar/varial-sdk
@@ -58,11 +58,11 @@ npm install @stellar/stellar-sdk @stellar/varial-sdk
 npx jsr add @creit-tech/stellar-wallets-kit
 ```
 
-> **Sourcing:** SDK mechanics below (init, transaction building, contract invocation, submission, data fetching, error handling) track the official [JS SDK docs](https://stellar.github.io/js-stellar-sdk/) (which also publish [`llms.txt`](https://stellar.github.io/js-stellar-sdk/llms.txt) / [`llms-full.txt`](https://stellar.github.io/js-stellar-sdk/llms-full.txt) bundles for agents). Wallet integrations (Varial, Stellar Wallets Kit), passkey smart accounts, and the OpenZeppelin relayer are separate packages, not part of the JS SDK — verify those against their own upstream docs.
+> **Sourcing:** SDK mechanics below (init, transaction building, contract invocation, submission, data fetching, error handling) track the official [JS SDK docs][js-sdk-docs] (which also publish [`llms.txt`][llms-txt] / [`llms-full.txt`][llms-full-txt] bundles for agents). Wallet integrations (Varial, Stellar Wallets Kit), passkey smart accounts, and the OpenZeppelin relayer are separate packages, not part of the JS SDK — verify those against their own upstream docs.
 
 ## SDK Initialization
 
-> For the full API reference (RPC methods, Horizon endpoints, migration guide), see the [data skill](/.well-known/agent-skills/data/skill.md).
+> For the full API reference (RPC methods, Horizon endpoints, migration guide), see the [data skill][data-skill].
 
 ### Basic Setup
 ```typescript
@@ -248,7 +248,7 @@ export function useStellarWallet() {
 
 > **Migrating from v1?** (noted July 2026) v1 lived on npm under the dotted scope `@creit.tech/stellar-wallets-kit`, with `new StellarWalletsKit({...})`, `allowAllModules()`, and `openModal({ onWalletSelected })`. v2 moved to JSR under `@creit-tech/stellar-wallets-kit`, made the kit fully static, replaced `allowAllModules()` with `defaultModules()`, and folded wallet selection + address fetch into `authModal()`. npm parity is maintained for now, but the maintainers say npm updates will eventually stop — install from JSR. Pre-selecting a wallet (`setWallet(FREIGHTER_ID)`) still works; the ID constants now live in per-wallet module subpaths like `@creit-tech/stellar-wallets-kit/modules/freighter`.
 
-You can also use [Blux](https://blux.cc) for wallet integration and contract calls. See [React & Next.js Patterns](#react--nextjs-patterns) and [Client-Side Data Fetching](#client-side-data-fetching) for examples.
+You can also use [Blux][blux-2] for wallet integration and contract calls. See [React & Next.js Patterns][react-next-js-patterns] and [Client-Side Data Fetching][client-side-data-fetching] for examples.
 
 ## Transaction Building
 
@@ -327,7 +327,7 @@ export async function increment(client: contract.Client & CounterContract) {
 }
 ```
 
-`AssembledTransaction` also supports fine-grained control (`{ fee, simulate, timeoutInSeconds }` as a second arg) and multi-party auth via `tx.needsNonInvokerSigningBy()` / `tx.signAuthEntries()`. See [Invoke a Contract](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract) and [Authorize a Contract Call](https://stellar.github.io/js-stellar-sdk/guides/07-contract-auth).
+`AssembledTransaction` also supports fine-grained control (`{ fee, simulate, timeoutInSeconds }` as a second arg) and multi-party auth via `tx.needsNonInvokerSigningBy()` / `tx.signAuthEntries()`. See [Invoke a Contract][invoke-a-contract] and [Authorize a Contract Call][authorize-a-contract-call].
 
 <details>
 <summary><b>Advanced: low-level invocation without a client</b></summary>
@@ -499,11 +499,11 @@ async function submitClassicTransaction(signedXdr: string) {
 
 # React & Next.js Patterns
 
-React components and Next.js App Router wiring for a Stellar dapp. Companion to [SKILL.md](#stellar-dapp--frontend) (SDK setup, wallets, transactions); client-side reads live in [Client-Side Data Fetching](#client-side-data-fetching), passkey wallets in [Smart Accounts (Passkeys) & Fee Sponsorship](#smart-accounts-passkeys--fee-sponsorship).
+React components and Next.js App Router wiring for a Stellar dapp. Companion to [SKILL.md][skill-md] (SDK setup, wallets, transactions); client-side reads live in [Client-Side Data Fetching][client-side-data-fetching], passkey wallets in [Smart Accounts (Passkeys) & Fee Sponsorship][smart-accounts-passkeys-fee-sponsorship].
 
 ## React Components
 
-The Blux examples below assume the app is wrapped in `BluxProvider` with an `appId` from [dashboard.blux.cc](https://dashboard.blux.cc) ([setup](#provider-component); more at [blux.cc](https://blux.cc)).
+The Blux examples below assume the app is wrapped in `BluxProvider` with an `appId` from [dashboard.blux.cc][dashboard-blux-cc] ([setup][setup-2]; more at [blux.cc][blux-2]).
 
 ### Connect Wallet Button
 ```tsx
@@ -542,7 +542,7 @@ export function ConnectButton() {
 }
 ```
 
-If you use Blux, [`useBlux`](https://docs.blux.cc/react/usage/login) provides the login modal and connection state:
+If you use Blux, [`useBlux`][useblux] provides the login modal and connection state:
 
 ```tsx
 "use client";
@@ -629,7 +629,7 @@ export function SendPayment() {
 }
 ```
 
-If you use Blux, [`useTransfer`](https://docs.blux.cc/react/hooks/use-transfer) builds, signs, and submits the XLM payment:
+If you use Blux, [`useTransfer`][usetransfer] builds, signs, and submits the XLM payment:
 
 ```tsx
 "use client";
@@ -658,7 +658,7 @@ export function BluxSendPayment() {
 }
 ```
 
-For an existing transaction XDR, use [`useBlux().sendTransaction`](https://docs.blux.cc/react/usage/send-transaction); it signs and submits classic or Soroban transactions:
+For an existing transaction XDR, use [`useBlux().sendTransaction`][useblux-sendtransaction]; it signs and submits classic or Soroban transactions:
 
 ```tsx
 "use client";
@@ -738,7 +738,7 @@ export default function RootLayout({
 
 # Client-Side Data Fetching
 
-Reading balances and contract state from the client. Companion to [SKILL.md](#stellar-dapp--frontend); UI patterns live in [React & Next.js Patterns](#react--nextjs-patterns).
+Reading balances and contract state from the client. Companion to [SKILL.md][skill-md]; UI patterns live in [React & Next.js Patterns][react-next-js-patterns].
 
 ## Data Fetching
 
@@ -764,7 +764,7 @@ export async function getBalance(address: string) {
 }
 ```
 
-If you use Blux, [`core.getBalances`](https://docs.blux.cc/javascript/core/getBalances) returns the account's asset balances. Initialize Blux with your [dashboard appId](https://dashboard.blux.cc) first ([setup](https://docs.blux.cc/getting-started); more at [blux.cc](https://blux.cc)).
+If you use Blux, [`core.getBalances`][core-getbalances] returns the account's asset balances. Initialize Blux with your [dashboard appId][dashboard-blux-cc] first ([setup][setup-3]; more at [blux.cc][blux-2]).
 
 ```typescript
 import { core } from "@bluxcc/core";
@@ -772,7 +772,7 @@ import { core } from "@bluxcc/core";
 const result = await core.getBalances({ address: "G..." }); // Omit address to use the connected address.
 ```
 
-> For submission failures, Horizon returns result codes under `error.response?.data?.extras?.result_codes` (`transaction` + per-`operation`). See [Handle Errors](https://stellar.github.io/js-stellar-sdk/guides/05-handle-errors).
+> For submission failures, Horizon returns result codes under `error.response?.data?.extras?.result_codes` (`transaction` + per-`operation`). See [Handle Errors][handle-errors].
 
 ### Contract State
 
@@ -797,7 +797,7 @@ const methods = await rpc.getContractMethods(tokenId);
 
 Each entry from `getContractMethods` (SDK 17.5.0+) names the `contract.Client` method for the function in `clientMethod`, or says why there is none in `noMethodReason` (`"constructor"`, `"reserved"` or `"shared"`). The client attaches no method for a function whose method name is reserved (such as `then` or `toString`) or shared by two functions (such as `delete` and `delete_`). Call those by on-chain name with `contract.Client.invoke(client, name, args?, options?)`, which returns an `AssembledTransaction` (simulated unless `options.simulate` is `false`); sign and send it for a write. The constructor runs only on deploy.
 
-If you use Blux in React, [`useReadContracts`](https://docs.blux.cc/react/hooks/use-read-contracts) can read two token contracts in one hook call under `BluxProvider` ([setup](#provider-component)):
+If you use Blux in React, [`useReadContracts`][usereadcontracts] can read two token contracts in one hook call under `BluxProvider` ([setup][setup-2]):
 
 ```tsx
 "use client";
@@ -856,11 +856,11 @@ export async function getContractData(
 
 # Smart Accounts (Passkeys) & Fee Sponsorship
 
-Passkey smart wallets with Smart Account Kit and gasless transactions via the OpenZeppelin Relayer. Companion to [SKILL.md](#stellar-dapp--frontend).
+Passkey smart wallets with Smart Account Kit and gasless transactions via the OpenZeppelin Relayer. Companion to [SKILL.md][skill-md].
 
 ## Smart Accounts (Passkey Wallets)
 
-For passwordless authentication using WebAuthn passkeys, use Smart Account Kit. [Passkey Kit](https://github.com/stellar/passkey-kit) is a sibling SDK built on a different authorization model — see [Choosing between the two kits](#choosing-between-the-two-kits) before you commit to one.
+For passwordless authentication using WebAuthn passkeys, use Smart Account Kit. [Passkey Kit][passkey-kit-2] is a sibling SDK built on a different authorization model — see [Choosing between the two kits][choosing-between-the-two-kits] before you commit to one.
 
 ### Installation
 ```bash
@@ -912,7 +912,7 @@ await kit.transfer(tokenContract, recipient, amount);
 
 ### Fee Sponsorship with OpenZeppelin Relayer
 
-The [OpenZeppelin Relayer](https://docs.openzeppelin.com/relayer/stellar) (also called Stellar Channels Service) handles gasless transaction submission. It replaces the deprecated Launchtube service and uses Stellar's native fee bump mechanism so users don't need XLM for fees.
+The [OpenZeppelin Relayer][openzeppelin-relayer] (also called Stellar Channels Service) handles gasless transaction submission. It replaces the deprecated Launchtube service and uses Stellar's native fee bump mechanism so users don't need XLM for fees.
 
 ```typescript
 import * as RPChannels from "@openzeppelin/relayer-plugin-channels";
@@ -930,7 +930,7 @@ const response = await client.submitSorobanTransaction({
 ```
 
 - **Testnet hosted instance**: `https://channels.openzeppelin.com/testnet` (API keys at `/gen`)
-- **Production**: Self-host via Docker ([GitHub](https://github.com/OpenZeppelin/openzeppelin-relayer))
+- **Production**: Self-host via Docker ([GitHub][github-2])
 - **Stellar docs**: https://developers.stellar.org/docs/tools/openzeppelin-relayer
 
 ### Choosing between the two kits
@@ -939,8 +939,8 @@ Passkey Kit and Smart Account Kit are sibling SDKs, not successive versions. The
 
 | Kit | Authorization model | Reach for it when |
 |-----|--------------------|-------------------|
-| [smart-account-kit](https://github.com/stellar/smart-account-kit) | OpenZeppelin context rules + an auth digest, on the audited [stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts) account | You need context rules, thresholds, or spending-limit policies |
-| [passkey-kit](https://github.com/stellar/passkey-kit) | A flat multi-signer `Signatures` map | The flat signer model covers your authorization needs |
+| [smart-account-kit][smart-account-kit-2] | OpenZeppelin context rules + an auth digest, on the audited [stellar-contracts][stellar-contracts-2] account | You need context rules, thresholds, or spending-limit policies |
+| [passkey-kit][passkey-kit-2] | A flat multi-signer `Signatures` map | The flat signer model covers your authorization needs |
 
 Both are maintained. Neither README declares the other deprecated.
 
@@ -953,13 +953,13 @@ Both are maintained. Neither README declares the other deprecated.
 
 # WalletConnect on Stellar
 
-Connect mobile wallets to a dapp over WalletConnect, implement the `stellar` namespace in a wallet, and accept WalletConnect Pay. Companion to [SKILL.md](#stellar-dapp--frontend).
+Connect mobile wallets to a dapp over WalletConnect, implement the `stellar` namespace in a wallet, and accept WalletConnect Pay. Companion to [SKILL.md][skill-md].
 
-> **Sourcing** (checked November 2026): the [WalletConnect Stellar RPC reference](https://docs.walletconnect.com/wallets/chains/stellar), the [WalletConnect Pay Stellar guide](https://docs.walletconnect.com/payments/wallets/token-chain-support/stellar-support), and Stellar Wallets Kit 2.8.0 on JSR (`sdk/modules/wallet-connect.module.ts`). WalletConnect marks the Stellar RPC standard as a proposal under review, so method shapes can change. Check the live page before you ship.
+> **Sourcing** (checked November 2026): the [WalletConnect Stellar RPC reference][walletconnect-stellar-rpc-reference], the [WalletConnect Pay Stellar guide][walletconnect-pay-stellar-guide], and Stellar Wallets Kit 2.8.0 on JSR (`sdk/modules/wallet-connect.module.ts`). WalletConnect marks the Stellar RPC standard as a proposal under review, so method shapes can change. Check the live page before you ship.
 
 ## Dapp: add the WalletConnect module to Stellar Wallets Kit
 
-`defaultModules()` does not include WalletConnect, because the module needs a project ID and app metadata. Create a project ID in the [Reown Dashboard](https://dashboard.reown.com). The ID is public, so a `NEXT_PUBLIC_` variable is fine.
+`defaultModules()` does not include WalletConnect, because the module needs a project ID and app metadata. Create a project ID in the [Reown Dashboard][reown-dashboard]. The ID is public, so a `NEXT_PUBLIC_` variable is fine.
 
 ```typescript
 // lib/wallets-kit.ts
@@ -1012,7 +1012,7 @@ Rules from the reference:
 - Return only `G...` account IDs. Muxed (`M...`), pre-auth (`T...`) and hash (`X...`) forms are not valid accounts.
 - Derive the network passphrase from the CAIP-2 chain. Never trust a network value from the request.
 - `stellar_signXDR` signs a base64 `TransactionEnvelope` and returns it without submitting. `stellar_signAndSubmitXDR` signs and submits from the wallet.
-- `stellar_signMessage` signs `sha256("Stellar Signed Message:\n" || message)`, the [SEP-53](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0053.md) format. Never sign raw bytes.
+- `stellar_signMessage` signs `sha256("Stellar Signed Message:\n" || message)`, the [SEP-53][sep-53-2] format. Never sign raw bytes.
 - `stellar_signAuthEntry` signs a `SorobanAuthorizationEntry` with address credentials. Reject the request when the entry's address is not the requested account.
 
 Two known gaps between the spec page and real clients:
@@ -1031,3 +1031,41 @@ WalletConnect Pay supports Stellar since 29 October 2026. LOBSTR was the first l
 - **No changes**: do not change the fee, sequence number, time bounds, memo or operations. The gateway rejects a changed envelope.
 - **Checks before signing**: bind the passphrase from `chainId`, confirm the transaction source equals the requested account, and show the USDC amount and destination.
 - **Timing**: sign and confirm right after fetch. Another transaction from the same account in between invalidates the sequence number.
+
+[sdk-initialization]: #sdk-initialization
+[wallet-integration]: #wallet-integration
+[transaction-building]: #transaction-building
+[transaction-submission]: #transaction-submission
+[react-next-js-patterns]: #react--nextjs-patterns
+[client-side-data-fetching]: #client-side-data-fetching
+[smart-accounts-passkeys-fee-sponsorship]: #smart-accounts-passkeys--fee-sponsorship
+[walletconnect-on-stellar]: #walletconnect-on-stellar
+[transaction-ux-checklist]: #transaction-ux-checklist
+[migration-guide]: https://stellar.github.io/js-stellar-sdk/guides/00-migration
+[js-sdk-docs]: https://stellar.github.io/js-stellar-sdk/
+[llms-txt]: https://stellar.github.io/js-stellar-sdk/llms.txt
+[llms-full-txt]: https://stellar.github.io/js-stellar-sdk/llms-full.txt
+[data-skill]: /.well-known/agent-skills/data/skill.md
+[blux-2]: https://blux.cc
+[invoke-a-contract]: https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract
+[authorize-a-contract-call]: https://stellar.github.io/js-stellar-sdk/guides/07-contract-auth
+[skill-md]: #stellar-dapp--frontend
+[dashboard-blux-cc]: https://dashboard.blux.cc
+[setup-2]: #provider-component
+[useblux]: https://docs.blux.cc/react/usage/login
+[usetransfer]: https://docs.blux.cc/react/hooks/use-transfer
+[useblux-sendtransaction]: https://docs.blux.cc/react/usage/send-transaction
+[core-getbalances]: https://docs.blux.cc/javascript/core/getBalances
+[setup-3]: https://docs.blux.cc/getting-started
+[handle-errors]: https://stellar.github.io/js-stellar-sdk/guides/05-handle-errors
+[usereadcontracts]: https://docs.blux.cc/react/hooks/use-read-contracts
+[passkey-kit-2]: https://github.com/stellar/passkey-kit
+[choosing-between-the-two-kits]: #choosing-between-the-two-kits
+[openzeppelin-relayer]: https://docs.openzeppelin.com/relayer/stellar
+[github-2]: https://github.com/OpenZeppelin/openzeppelin-relayer
+[smart-account-kit-2]: https://github.com/stellar/smart-account-kit
+[stellar-contracts-2]: https://github.com/OpenZeppelin/stellar-contracts
+[walletconnect-stellar-rpc-reference]: https://docs.walletconnect.com/wallets/chains/stellar
+[walletconnect-pay-stellar-guide]: https://docs.walletconnect.com/payments/wallets/token-chain-support/stellar-support
+[reown-dashboard]: https://dashboard.reown.com
+[sep-53-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0053.md

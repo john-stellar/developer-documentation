@@ -5,15 +5,15 @@ og:description: "This guide will walk you through the process of uploading and d
 description: Upload and deploy a smart contract with code.
 ---
 
-This guide will walk you through the process of uploading and deploying a smart contract using [js-stellar-sdk](https://github.com/stellar/js-stellar-sdk), the [Python SDK](https://github.com/StellarCN/py-stellar-base), the [Go SDK](https://github.com/stellar/go-stellar-sdk), or the [Java SDK](https://github.com/lightsail-network/java-stellar-sdk). We will cover the setup of a sample Rust contract, creating a Node.js project to manage the deployment, and finally, uploading the Wasm of the contract and deploying it to the network.
+This guide will walk you through the process of uploading and deploying a smart contract using [js-stellar-sdk][js-stellar-sdk-2], the [Python SDK][python-sdk], the [Go SDK][go-sdk], or the [Java SDK][java-sdk]. We will cover the setup of a sample Rust contract, creating a Node.js project to manage the deployment, and finally, uploading the Wasm of the contract and deploying it to the network.
 
 ## Prerequisites
 
 Before you begin, ensure you have the following installed:
 
-1. [Rust](https://www.rust-lang.org) and Cargo (for compiling smart contracts)
-2. [Node.js](https://nodejs.org/en) and npm (for running JavaScript deployment scripts), [Python](https://www.python.org) 3.10 or later (for running Python deployment scripts), [Go](https://go.dev/doc/install) 1.25 or later (for running Go deployment scripts), or Java 17 or later and [Maven](https://maven.apache.org) (for running Java deployment scripts)
-3. [Stellar CLI](../../smart-contracts/getting-started/setup#install-the-stellar-cli)
+1. [Rust][rust-2] and Cargo (for compiling smart contracts)
+2. [Node.js][node-js] and npm (for running JavaScript deployment scripts), [Python][python-2] 3.10 or later (for running Python deployment scripts), [Go][go-2] 1.25 or later (for running Go deployment scripts), or Java 17 or later and [Maven][maven-2] (for running Java deployment scripts)
+3. [Stellar CLI][stellar-cli]
 
 ## Initialize a sample Rust Contract
 
@@ -309,7 +309,7 @@ This function uses the Wasm hash to deploy the contract using the `createCustomC
 
 The operation that deploys the contract also takes two more values:
 
-- **Salt:** 32 bytes that make the contract's address unique. The address [comes from](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#contract-id-derivation) the network, the deployer's address, and the salt. The Wasm and the constructor arguments don't change the address, and the same deployer and salt give a different address on each network. The code above uses a random salt, so each run deploys a new contract at a new address. With a fixed salt, you know the address before you deploy, and you can deploy to it only once.
+- **Salt:** 32 bytes that make the contract's address unique. The address [comes from][comes-from] the network, the deployer's address, and the salt. The Wasm and the constructor arguments don't change the address, and the same deployer and salt give a different address on each network. The code above uses a random salt, so each run deploys a new contract at a new address. With a fixed salt, you know the address before you deploy, and you can deploy to it only once.
 - **Constructor arguments:** the values for the contract's `__constructor` function, in order. If the contract has a constructor with arguments, the deployment fails without them.
 
 For example, this is the `operation` in `deployContract` for a contract with the constructor `pub fn __constructor(env: Env, admin: Address, start: u32)`. It uses the hash of a name as a fixed salt:
@@ -709,7 +709,7 @@ static SCVal getReturnValue(GetTransactionResponse response) {
 
 </CodeGroup>
 
-This function constructs a transaction, signs it, and submits it to the network. It checks the `sendTransaction` status first: `TRY_AGAIN_LATER` and `ERROR` mean the network did not accept the transaction, so the function stops with an error. Then `server.pollTransaction` waits for the result and stops after 30 attempts, so the script never hangs. If the attempts run out, the status is still `NOT_FOUND`. That means the result is unknown, not that the transaction failed, so check again before you resend it. [Submit a transaction to Stellar RPC](/docs/build/guides/transactions/submit-transaction-wait) shows the full handling. For the SDK's own flow, read its [Invoke a Contract guide](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/).
+This function constructs a transaction, signs it, and submits it to the network. It checks the `sendTransaction` status first: `TRY_AGAIN_LATER` and `ERROR` mean the network did not accept the transaction, so the function stops with an error. Then `server.pollTransaction` waits for the result and stops after 30 attempts, so the script never hangs. If the attempts run out, the status is still `NOT_FOUND`. That means the result is unknown, not that the transaction failed, so check again before you resend it. [Submit a transaction to Stellar RPC][submit-a-transaction-to-stellar-rpc] shows the full handling. For the SDK's own flow, read its [Invoke a Contract guide][invoke-a-contract-guide].
 
 The Python version also defines `get_return_value`. The Python SDK's response has no return value field, so the helper reads it from the transaction meta in `result_meta_xdr`. The Go version does the same with `getReturnValue` and `ResultMetaXDR`. The Go SDK has no `prepareTransaction`, so the Go version defines one: it simulates the transaction, then adds the simulated resources, resource fee, and authorization entries. The Java SDK has `prepareTransaction`, but its response has no return value field either, so the Java version reads it from the transaction meta with `getReturnValue`.
 
@@ -1349,3 +1349,17 @@ public final class DeployContract {
 ```
 
 </CodeGroup>
+
+[js-stellar-sdk-2]: https://github.com/stellar/js-stellar-sdk
+[python-sdk]: https://github.com/StellarCN/py-stellar-base
+[go-sdk]: https://github.com/stellar/go-stellar-sdk
+[java-sdk]: https://github.com/lightsail-network/java-stellar-sdk
+[rust-2]: https://www.rust-lang.org
+[node-js]: https://nodejs.org/en
+[python-2]: https://www.python.org
+[go-2]: https://go.dev/doc/install
+[maven-2]: https://maven.apache.org
+[stellar-cli]: /docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli
+[comes-from]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#contract-id-derivation
+[submit-a-transaction-to-stellar-rpc]: /docs/build/guides/transactions/submit-transaction-wait
+[invoke-a-contract-guide]: https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/

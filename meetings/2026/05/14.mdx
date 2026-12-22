@@ -3,7 +3,7 @@ title: "2026-05-14"
 description: "This week's meeting splits cleanly in half."
 ---
 
-_May 14, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_May 14, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -51,7 +51,7 @@ The code is MIT-licensed and reproducible — the runs are public, the reference
 
 This part is the actual call to action: Renat is looking for a SEP champion in the developer community. Someone who can read the draft, push it through the ecosystem-proposal process, and validate that the work is useful beyond his own messenger project.
 
-If that sounds like you, his Discord handle is pinned in the meeting comments, and his email and GitHub are reachable from the reference implementation's README. He's open to "this works" feedback, "this doesn't work" feedback, and — the most useful kind — "this works but here's the obstacle you missed." He's planning to attend [Meridian 2026](https://meridian.stellar.org) in Lisbon this October, so the champion conversation can also happen in person.
+If that sounds like you, his Discord handle is pinned in the meeting comments, and his email and GitHub are reachable from the reference implementation's README. He's open to "this works" feedback, "this doesn't work" feedback, and — the most useful kind — "this works but here's the obstacle you missed." He's planning to attend [Meridian 2026][meridian-2026] in Lisbon this October, so the champion conversation can also happen in person.
 
 ## The Orchestrator Shift
 
@@ -73,7 +73,7 @@ The shape of this tool: best when the underlying work is _coding_ and you want a
 
 ## Paperclip: A Control Plane for AI Labor
 
-[Paperclip](https://paperclip.ing) takes the orchestrator framing one step further. Where Cline Kanban treats your project as a repo, Paperclip treats it as a _company_. You onboard with `npx paperclipai onboard --yes`, name the company, give it a mission, hire your first agent (the CEO by default), and from there you're the board.
+[Paperclip][paperclip-2] takes the orchestrator framing one step further. Where Cline Kanban treats your project as a repo, Paperclip treats it as a _company_. You onboard with `npx paperclipai onboard --yes`, name the company, give it a mission, hire your first agent (the CEO by default), and from there you're the board.
 
 The demo company was "Paper Excel" — Dunder Mifflin in spirit — with the goal "to be the best paper company in the world with the best-looking UI." The CEO went to work hiring the first team: CTO, CMO, UX designer, research lead, intern. Each role has its own starter prompt, its own heartbeat interval, and its own assigned skill set. The dashboard tracks issues, an organizational chart, an inbox for the board (i.e., you) to receive agent emails, and routines for recurring work. The agent backends are pluggable: Claude Code, Codex, OpenRouter, Gemini CLI, Hermes Agent, Open Claw.
 
@@ -97,3 +97,7 @@ Two takeaways:
 The move from facilitator to orchestrator isn't a tooling upgrade — it's a skill change. The tools shown today are the early shape of what that change looks like: local-first, agent-agnostic, opinionated about how you compose work. They're not finished. They will get better.
 
 And: if you have time before next week, read Renat's draft and the reference implementation. A SEP that lets Soroban hold private group state cheaply is exactly the kind of primitive that quietly unlocks an entire category of applications later. The champion role is open.
+
+[kaan-kacar]: https://github.com/kaankacar
+[meridian-2026]: https://meridian.stellar.org
+[paperclip-2]: https://paperclip.ing

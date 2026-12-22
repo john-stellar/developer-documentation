@@ -5,9 +5,9 @@ og:description: "All smart contract interface types will be available on-chain r
 description: Smart contract WASM files contain a machine-readable description of the interface type.
 ---
 
-When you compile a contract created with [soroban-sdk](../../../../tools/sdks/contract-sdks#soroban-rust-sdk), the Wasm file ends up with a [custom section](https://webassembly.github.io/spec/core/appendix/custom.html) containing a machine-readable description of your contract's interface types, sometimes called its [spec](https://github.com/stellar/rs-soroban-sdk/tree/main/soroban-spec) or its [API](https://github.com/stellar/soroban-docs/pull/381#issuecomment-1507283476). This is similar to [ABIs](https://www.quicknode.com/guides/ethereum-development/smart-contracts/what-is-an-abi) in Ethereum, except that Soroban will store every single one of them on-chain from day one, and they include comments from the contract's author.
+When you compile a contract created with [soroban-sdk][soroban-sdk-2], the Wasm file ends up with a [custom section][custom-section] containing a machine-readable description of your contract's interface types, sometimes called its [spec][spec-2] or its [API][api-2]. This is similar to [ABIs][abis-2] in Ethereum, except that Soroban will store every single one of them on-chain from day one, and they include comments from the contract's author.
 
-These interface types are formatted using [XDR](../../../fundamentals/data-format/xdr), a data format used widely throughout Stellar. It can be tricky to create or consume XDR manually, but tooling can fetch these interface types to make your life easier. [Stellar CLI](/docs/tools/cli) and [Stellar SDK](../../../../tools/sdks/client-sdks#javascript-sdk) are two such tools to do so. Let's look at each.
+These interface types are formatted using [XDR][xdr-2], a data format used widely throughout Stellar. It can be tricky to create or consume XDR manually, but tooling can fetch these interface types to make your life easier. [Stellar CLI][stellar-cli] and [Stellar SDK][stellar-sdk] are two such tools to do so. Let's look at each.
 
 ## Stellar CLI: `stellar contract invoke`
 
@@ -54,7 +54,7 @@ Like any other CLI, you can also get help for any of these subcommands. Omitting
 
 <Tip>
 
-If you're unfamiliar with the `--` double dash separator, this is a pattern used by other CLIs. Everything after the double dash, sometimes called the [slop](https://github.com/clap-rs/clap/issues/971), gets passed to the child process. An example of other CLIs that make use of this are `npm run` and `cargo run`.
+If you're unfamiliar with the `--` double dash separator, this is a pattern used by other CLIs. Everything after the double dash, sometimes called the [slop][slop-2], gets passed to the child process. An example of other CLIs that make use of this are `npm run` and `cargo run`.
 
 </Tip>
 
@@ -93,10 +93,22 @@ This creates a fully-typed NPM module for the given contract. The module depends
 
 We love that Soroban had all contract interface types available on-chain right from day one. No secondary API calls to external services, no secondary API token management, no signing in or creating an account anywhere else, and near-perfect reliability. It's a game-changer within the blockchain space.
 
-Stellar CLI and JS SDK already show how this can be built into foundational tooling to give developers delightful experiences. And this is only the beginning. At every level of the stack, you can expect—and [build](https://stellar.org/foundation/grants-and-funding)—tooling that makes interacting with any contract predictable and seamless.
+Stellar CLI and JS SDK already show how this can be built into foundational tooling to give developers delightful experiences. And this is only the beginning. At every level of the stack, you can expect—and [build][build-2]—tooling that makes interacting with any contract predictable and seamless.
 
 Soon we'll have GUIs that adapt to any given contract on-the-fly, functioning as interactive documentation. If you're writing contracts that make cross-contract calls, most of the code you need can also be auto-generated.
 
-And that's still all just the beginning. With those as the foundations, what else can we build? What else can you imagine? What is the future of components, now that one small program, aka smart contract, can be easily interacted with at all layers of the software stack? When considered in combination with Wasm—on-chain, in-browser, and [elsewhere](https://en.wikipedia.org/wiki/WebAssembly#Implementations)—what possibilities for interop can we imagine and co-create?
+And that's still all just the beginning. With those as the foundations, what else can we build? What else can you imagine? What is the future of components, now that one small program, aka smart contract, can be easily interacted with at all layers of the software stack? When considered in combination with Wasm—on-chain, in-browser, and [elsewhere][elsewhere-2]—what possibilities for interop can we imagine and co-create?
 
 We can't wait to see what you build.
+
+[soroban-sdk-2]: /docs/tools/sdks/contract-sdks#soroban-rust-sdk
+[custom-section]: https://webassembly.github.io/spec/core/appendix/custom.html
+[spec-2]: https://github.com/stellar/rs-soroban-sdk/tree/main/soroban-spec
+[api-2]: https://github.com/stellar/soroban-docs/pull/381#issuecomment-1507283476
+[abis-2]: https://www.quicknode.com/guides/ethereum-development/smart-contracts/what-is-an-abi
+[xdr-2]: /docs/learn/fundamentals/data-format/xdr
+[stellar-cli]: /docs/tools/cli
+[stellar-sdk]: /docs/tools/sdks/client-sdks#javascript-sdk
+[slop-2]: https://github.com/clap-rs/clap/issues/971
+[build-2]: https://stellar.org/foundation/grants-and-funding
+[elsewhere-2]: https://en.wikipedia.org/wiki/WebAssembly#Implementations

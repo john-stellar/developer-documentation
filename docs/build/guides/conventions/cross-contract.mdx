@@ -7,14 +7,14 @@ As with developing software in any language, developing a Stellar smart contract
 
 There are two kinds of dependencies that can be introduced in a Stellar smart contract:
 
-1. Other Rust crates can be used (provided that they are compatible with Soroban's [Rust dialect](/docs/learn/fundamentals/contract-development/rust-dialect));
-2. Other smart contract can be used. This is referred to as a [cross-contract call](/docs/learn/fundamentals/contract-development/contract-interactions/cross-contract).
+1. Other Rust crates can be used (provided that they are compatible with Soroban's [Rust dialect][rust-dialect]);
+2. Other smart contract can be used. This is referred to as a [cross-contract call][cross-contract-call].
 
 In the following, we will see how contracts can be leveraged from within another contract.
 
 ## Contract as a dependency
 
-While finding a contract is out of scope for this guide, there are a few places to be on the lookout. Most projects and dApps publicly disclose the address of their Stellar smart contract on their website. With this information, a [block explorer](/docs/tools/developer-tools/block-explorers) is a powerful tool to understand how a contract is being used. Some explorers also allow you to download the compiled contract as a Wasm file. There are also projects that provide a link to access the code itself.
+While finding a contract is out of scope for this guide, there are a few places to be on the lookout. Most projects and dApps publicly disclose the address of their Stellar smart contract on their website. With this information, a [block explorer][block-explorer] is a powerful tool to understand how a contract is being used. Some explorers also allow you to download the compiled contract as a Wasm file. There are also projects that provide a link to access the code itself.
 
 <Info>
 
@@ -136,17 +136,17 @@ Enter `try_`. By using `env.try_invoke_contract` or `client.try_some_function`, 
 client.try_add(&x, &y).unwrap_or(Ok(0)).unwrap()
 ```
 
-[Calling a contract that can fail](#contract-can-fail) covers each outcome of a `try_` call and how to handle it.
+[Calling a contract that can fail][calling-a-contract-that-can-fail] covers each outcome of a `try_` call and how to handle it.
 
 <Warning>
 
 **Some errors cannot be caught**
 
-`try_` does not catch every error. A resource limit error, a footprint violation, an internal host error, or a call to an address that is not a contract, such as a `G...` account, still traps the contract, and the transaction fails. A loop over addresses that others supply stops at the first `G...` address, so check each one before the call: `Address::executable()` returns `Some(Executable::Wasm(_))` or `Some(Executable::StellarAsset)` only for a deployed contract. See [Recoverable and Non-Recoverable Errors](/docs/learn/fundamentals/contract-development/contract-interactions/overview#recoverable-and-non-recoverable-errors).
+`try_` does not catch every error. A resource limit error, a footprint violation, an internal host error, or a call to an address that is not a contract, such as a `G...` account, still traps the contract, and the transaction fails. A loop over addresses that others supply stops at the first `G...` address, so check each one before the call: `Address::executable()` returns `Some(Executable::Wasm(_))` or `Some(Executable::StellarAsset)` only for a deployed contract. See [Recoverable and Non-Recoverable Errors][recoverable-and-non-recoverable-errors].
 
 </Warning>
 
-A call back into the caller, or into any contract already on the call stack, is refused with `Error(Context, InvalidAction)` ([re-entry](/docs/learn/fundamentals/contract-development/contract-interactions/cross-contract#re-entry)).
+A call back into the caller, or into any contract already on the call stack, is refused with `Error(Context, InvalidAction)` ([re-entry][re-entry-2]).
 
 ## Calling a contract that can fail {#contract-can-fail}
 
@@ -204,7 +204,7 @@ When a call made with `try_` fails, the host restores the state the callee start
 | The failed callee's | What happens to it |
 | --- | --- |
 | Storage writes | Undone. The caller's writes before and after the call stay |
-| Events | Left out of the transaction's events, and kept in the [diagnostic events](/docs/learn/fundamentals/stellar-data-structures/events#what-are-diagnosticevents) marked as from a failed call. In a test, `env.events().all()` lists none of them |
+| Events | Left out of the transaction's events, and kept in the [diagnostic events][diagnostic-events] marked as from a failed call. In a test, `env.events().all()` lists none of them |
 | Authorizations | Restored, so a retry in the same transaction can use the same authorization. After a successful call, the authorization is used up |
 | Resources used | The CPU instructions stay counted toward the transaction's limit and its fee. In a test, a strategy that computed 200 hashes before failing raised the vault's call from about 0.64 million to 2.16 million instructions |
 | Running out of budget | Not returned to the caller: the transaction fails, and none of the caller's writes stay |
@@ -215,7 +215,7 @@ If the caller fails after catching, the whole transaction is undone, the caller'
 
 Under `try_`, the host narrows every recoverable host error to one value. A caller whose `E` is `soroban_sdk::Error` gets `Error(Context, InvalidAction)`, and a caller whose `E` is an error enum gets `InvokeError::Abort`. A `panic!` in the callee, a call to a function the callee does not have, and a missing authorization all arrive as that value. So does a refused re-entry. A call to an address that is not a contract never gets this far: it fails the caller with `Error(Object, InvalidInput)`, "not a contract address".
 
-Contract error codes pass through unchanged, so a caller can tell a token's own refusal from a host failure. For example, the Stellar Asset Contract refuses a transfer to an account without a [trustline](/docs/learn/glossary#trustline) with `Error(Contract, #13)` (see its [errors](/docs/tokens/stellar-asset-contract#contract-errors)). This `pay` function checks the error's type:
+Contract error codes pass through unchanged, so a caller can tell a token's own refusal from a host failure. For example, the Stellar Asset Contract refuses a transfer to an account without a [trustline][trustline-2] with `Error(Contract, #13)` (see its [errors][errors-2]). This `pay` function checks the error's type:
 
 ```rust
 /// Pays `amount` of `token` to `to` from the vault, mapping a failure to a `VaultError`.
@@ -263,7 +263,7 @@ As with calling any smart contract, depending on an external smart contract shou
 
 **Contract Wasm**
 
-The Wasm can be fetched by using the [Stellar CLI](/docs/tools/cli). This can serve as a quick way to (for example) automate a hash check in a continuous integration system. However, such a check would not provide strong on-chain guarantees, but one could build a contract for that!
+The Wasm can be fetched by using the [Stellar CLI][stellar-cli]. This can serve as a quick way to (for example) automate a hash check in a continuous integration system. However, such a check would not provide strong on-chain guarantees, but one could build a contract for that!
 
 ```bash
 stellar contract fetch --id C... --network ... > contract.wasm
@@ -286,4 +286,16 @@ Besides this security consideration, upgrading a contract is an integral part of
 
 See the following full example with tests:
 
-- [Cross-contract calls](/docs/build/smart-contracts/example-contracts/cross-contract-call) shows how to create two contracts, deploy them, and then how to call one from the other.
+- [Cross-contract calls][cross-contract-calls] shows how to create two contracts, deploy them, and then how to call one from the other.
+
+[rust-dialect]: /docs/learn/fundamentals/contract-development/rust-dialect
+[cross-contract-call]: /docs/learn/fundamentals/contract-development/contract-interactions/cross-contract
+[block-explorer]: /docs/tools/developer-tools/block-explorers
+[calling-a-contract-that-can-fail]: #contract-can-fail
+[recoverable-and-non-recoverable-errors]: /docs/learn/fundamentals/contract-development/contract-interactions/overview#recoverable-and-non-recoverable-errors
+[re-entry-2]: /docs/learn/fundamentals/contract-development/contract-interactions/cross-contract#re-entry
+[diagnostic-events]: /docs/learn/fundamentals/stellar-data-structures/events#what-are-diagnosticevents
+[trustline-2]: /docs/learn/glossary#trustline
+[errors-2]: /docs/tokens/stellar-asset-contract#contract-errors
+[stellar-cli]: /docs/tools/cli
+[cross-contract-calls]: /docs/build/smart-contracts/example-contracts/cross-contract-call

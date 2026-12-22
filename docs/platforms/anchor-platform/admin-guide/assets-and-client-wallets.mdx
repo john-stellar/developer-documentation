@@ -9,7 +9,7 @@ This guide covers how to configure assets and wallet clients in the Anchor Platf
 
 Assets define the tokens and currencies that your Anchor Platform supports for deposits and withdrawals. In the "Getting Started" guide, assets are configured in the `config/assets.yaml` file by the `ap_start.sh`.
 
-For the complete list of fields and defaults, see the [asset configuration reference](https://github.com/stellar/anchor-platform/blob/develop/core/src/main/resources/config/anchor-asset-default-values.yaml).
+For the complete list of fields and defaults, see the [asset configuration reference][asset-configuration-reference].
 
 ### Example Asset Configuration
 
@@ -46,7 +46,7 @@ items:
 
 ### Field Explanations
 
-- **`id`** (Required) - The asset identifier in the format `SCHEMA:CODE:(ISSUER)` or `stellar:native` representing XLM, the native Stellar asset. For example, `stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5` represents Circle's [USDC on Testnet](https://developers.circle.com/stablecoins/usdc-contract-addresses). For fiat currencies, use `iso4217:CODE` (e.g., `iso4217:USD`, `iso4217:CAD`).
+- **`id`** (Required) - The asset identifier in the format `SCHEMA:CODE:(ISSUER)` or `stellar:native` representing XLM, the native Stellar asset. For example, `stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5` represents Circle's [USDC on Testnet][usdc-on-testnet]. For fiat currencies, use `iso4217:CODE` (e.g., `iso4217:USD`, `iso4217:CAD`).
 
 - **`distribution_account`** - The Stellar account address that holds the asset for distribution. Not needed for fiat assets (`iso4217`).
 
@@ -64,7 +64,7 @@ items:
 
 Wallet clients are the wallet apps that connect to your Anchor Platform to perform transactions on behalf of users.
 
-For the full list of client fields and defaults, see the [client configuration reference](https://github.com/stellar/anchor-platform/blob/main/platform/src/main/resources/config/anchor-client-default-values.yaml).
+For the full list of client fields and defaults, see the [client configuration reference][client-configuration-reference].
 
 ### Example Client Configuration
 
@@ -113,3 +113,7 @@ items:
 - **`domains`** (Required) - A list of domains associated with the client, used to verify the client's identity.
 
 - **`callback_urls`** (Optional) - URLs to which the service can send callbacks for different SEP types. Works the same way as for custodial clients (see above).
+
+[asset-configuration-reference]: https://github.com/stellar/anchor-platform/blob/develop/core/src/main/resources/config/anchor-asset-default-values.yaml
+[usdc-on-testnet]: https://developers.circle.com/stablecoins/usdc-contract-addresses
+[client-configuration-reference]: https://github.com/stellar/anchor-platform/blob/main/platform/src/main/resources/config/anchor-client-default-values.yaml

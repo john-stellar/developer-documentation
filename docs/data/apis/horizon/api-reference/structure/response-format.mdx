@@ -3,7 +3,7 @@ title: Response Format
 description: "Horizon delivers responses as JSON objects formatted according to HAL."
 ---
 
-Horizon delivers responses as JSON objects formatted according to [HAL](https://en.wikipedia.org/wiki/Hypertext_Application_Language). The HAL format makes Horizon more explorable, paginates responses, and connects parent and child resources. Consuming this format is simple using one of the many [open source libraries available](https://github.com/mikekelly/hal_specification/wiki/Libraries) for most major programming languages.
+Horizon delivers responses as JSON objects formatted according to [HAL][hal-2]. The HAL format makes Horizon more explorable, paginates responses, and connects parent and child resources. Consuming this format is simple using one of the many [open source libraries available][open-source-libraries-available] for most major programming languages.
 
 HAL is just JSON with two reserved attribute names:
 
@@ -12,7 +12,7 @@ HAL is just JSON with two reserved attribute names:
 
 If a response is a single record, the `_links` section will provide links to any parent or child records, and there will be no `_embedded` property.
 
-If a response is a collection, the `_links` section will provide [pagination](/docs/data/apis/horizon/api-reference/structure/pagination) links, and the response’s list of records will be nested underneath the `_embedded` property.
+If a response is a collection, the `_links` section will provide [pagination][pagination-2] links, and the response’s list of records will be nested underneath the `_embedded` property.
 
 <ResponseField name="_links" type="array">
 
@@ -203,3 +203,7 @@ Present when querying an endpoint that responds with a collection of records.
   }
 }
 ```
+
+[hal-2]: https://en.wikipedia.org/wiki/Hypertext_Application_Language
+[open-source-libraries-available]: https://github.com/mikekelly/hal_specification/wiki/Libraries
+[pagination-2]: /docs/data/apis/horizon/api-reference/structure/pagination

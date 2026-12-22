@@ -3,9 +3,9 @@ title: Overview
 description: "In this tutorial, we'll walk you through building an old-timey internet guestbook."
 ---
 
-In this tutorial, we'll walk you through building an old-timey [internet guestbook](https://en.wikipedia.org/wiki/Guestbook). (Trust me, they were all the rage back in the day.) We'll examine how the project is constructed, starting with the smart contract, then turn that deployed contract into a "bindings package" we can integrate into our frontend. To authenticate users we'll use Stellar's passkey support via [Smart Account Kit](https://github.com/stellar/smart-account-kit), giving each user their very own [OpenZeppelin Smart Account](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account). After this tutorial, you'll have a solid understanding of how smart contracts and web applications can work together, plus practical examples for integrating passkey-powered smart wallets into your own projects.
+In this tutorial, we'll walk you through building an old-timey [internet guestbook][internet-guestbook]. (Trust me, they were all the rage back in the day.) We'll examine how the project is constructed, starting with the smart contract, then turn that deployed contract into a "bindings package" we can integrate into our frontend. To authenticate users we'll use Stellar's passkey support via [Smart Account Kit][smart-account-kit], giving each user their very own [OpenZeppelin Smart Account][openzeppelin-smart-account]. After this tutorial, you'll have a solid understanding of how smart contracts and web applications can work together, plus practical examples for integrating passkey-powered smart wallets into your own projects.
 
-For this tutorial, we'll walk through the steps as we build a sample application we've called [Ye Olde Guestbook](https://ye-olde-guestbook.vercel.app)[^1], which will be used to showcase various features.
+For this tutorial, we'll walk through the steps as we build a sample application we've called [Ye Olde Guestbook][ye-olde-guestbook][^1], which will be used to showcase various features.
 
 <Warning>
 
@@ -22,10 +22,10 @@ Although Ye Olde Guestbook is a full-fledged application on Stellar's Testnet, i
 To build this guestbook application, we'll need a few pieces.
 
 - **Application framework:** we're using SvelteKit with TypeScript. SvelteKit (and Svelte on its own) is quite a capable framework, and we'll be using some of its features in this project. The source code is freely open and available with informational comments throughout if you'd like to peruse it.
-- **Frontend framework:** [Skeleton](https://www.skeleton.dev/) simplifies working with [Tailwind CSS](https://tailwindcss.com/).
+- **Frontend framework:** [Skeleton][skeleton-2] simplifies working with [Tailwind CSS][tailwind-css].
 - **A way to interact with the network:** this is a TypeScript application, so we're using `@stellar/stellar-sdk` to build transactions and work with keypairs.
-- **A way to interact with a user's account:** we're foregoing traditional wallets here, and using [Smart Account Kit](https://github.com/stellar/smart-account-kit) to give each user a smart account they unlock with a passkey (Touch ID, Face ID, a hardware key, etc.). Smart Account Kit targets the [OpenZeppelin Smart Account](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account) contracts and integrates natively with the OpenZeppelin Relayer for fee sponsorship. (You may also run into `passkey-kit`, a sibling SDK built around a different wallet contract. The [smart wallets guide](/docs/build/guides/contract-accounts/smart-wallets#client-sdks) covers how the two differ.)
-- **A relayer for fee sponsorship:** the [OpenZeppelin Relayer](https://docs.openzeppelin.com/relayer/guides/stellar-channels-guide) (Stellar Channels plugin) submits our users' transactions on-chain without exposing them to fees or sequence-number management. To compare a relayer with fee-bump transactions and sponsored reserves, see [Choose a fee sponsorship approach](/docs/build/guides/transactions/fee-sponsorship).
+- **A way to interact with a user's account:** we're foregoing traditional wallets here, and using [Smart Account Kit][smart-account-kit] to give each user a smart account they unlock with a passkey (Touch ID, Face ID, a hardware key, etc.). Smart Account Kit targets the [OpenZeppelin Smart Account][openzeppelin-smart-account] contracts and integrates natively with the OpenZeppelin Relayer for fee sponsorship. (You may also run into `passkey-kit`, a sibling SDK built around a different wallet contract. The [smart wallets guide][smart-wallets-guide] covers how the two differ.)
+- **A relayer for fee sponsorship:** the [OpenZeppelin Relayer][openzeppelin-relayer] (Stellar Channels plugin) submits our users' transactions on-chain without exposing them to fees or sequence-number management. To compare a relayer with fee-bump transactions and sponsored reserves, see [Choose a fee sponsorship approach][choose-a-fee-sponsorship-approach].
 
 <Note>
 
@@ -39,7 +39,7 @@ Some choices we've made during the course of development:
 - A single deployment of the app interacts with a single deployment of the smart contract. This is for simplicity's sake.
 - There's a mix of client- and server-side logic. The one sensitive credential in the project (the relayer API key) lives in server-only code, which SvelteKit keeps out of the browser bundle.
 - We've chosen a theme from Skeleton, so it looks nice right away.
-- We're deploying to a free-tier [Vercel](https://vercel.com) project using `@sveltejs/adapter-vercel`, which gets the whole app (static assets and the server route that proxies the relayer) deployed as a single site. We've had really good success getting SvelteKit and Stellar projects up this way with very little configuration. Your mileage may vary, but it's a pretty decent starting point.
+- We're deploying to a free-tier [Vercel][vercel-2] project using `@sveltejs/adapter-vercel`, which gets the whole app (static assets and the server route that proxies the relayer) deployed as a single site. We've had really good success getting SvelteKit and Stellar projects up this way with very little configuration. Your mileage may vary, but it's a pretty decent starting point.
 - The app is not as performant or optimized as it could be. We've prioritized readability so you can trace functionality easily.
 - We do _some_ error handling, but not nearly as much as a production app would need. If something seems off, open your browser's dev console, which is usually where the answer lives.
 - The smart contract has a proper test suite, which you can read in `contracts/ye_olde_guestbook/src/test.rs`. The frontend has **no** automated testing at all. You'll want some for your own application.
@@ -52,18 +52,18 @@ This tutorial is "_nearly_ comprehensive." We won't walk you through every file,
 
 ### Dev Helpers
 
-- [Smart Account Kit](https://github.com/stellar/smart-account-kit): TypeScript SDK for creating and managing Stellar smart accounts.
-- [OpenZeppelin Smart Account](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account): the contract framework each user's smart account is deployed from.
-- [OpenZeppelin Relayer (Stellar Channels guide)](https://docs.openzeppelin.com/relayer/guides/stellar-channels-guide): the hosted relayer service. Similar to a [Paymaster](https://eips.ethereum.org/EIPS/eip-4337#extension-paymasters) in the EVM world.
-- [Stellar Lab](https://lab.stellar.org): an experimental playground for interacting with the Stellar network.
+- [Smart Account Kit][smart-account-kit]: TypeScript SDK for creating and managing Stellar smart accounts.
+- [OpenZeppelin Smart Account][openzeppelin-smart-account]: the contract framework each user's smart account is deployed from.
+- [OpenZeppelin Relayer (Stellar Channels guide)][openzeppelin-relayer]: the hosted relayer service. Similar to a [Paymaster][paymaster-2] in the EVM world.
+- [Stellar Lab][stellar-lab]: an experimental playground for interacting with the Stellar network.
 
 ## Getting Started
 
-Here are the steps we've taken to start building Ye Olde Guestbook. Feel free to be inspired and customize these directions as you see fit. The entire [Ye Olde Guestbook codebase](https://github.com/ElliotFriend/ye-olde-guestbook) is freely open and available on GitHub for reference.
+Here are the steps we've taken to start building Ye Olde Guestbook. Feel free to be inspired and customize these directions as you see fit. The entire [Ye Olde Guestbook codebase][ye-olde-guestbook-codebase] is freely open and available on GitHub for reference.
 
 ### Start from the `stellar-template` repository
 
-With the move to smart contract development, a newly emerging utility in the Stellar ecosystem is the "[Stellar template](/docs/build/guides/dapps/soroban-contract-init-template)." These templates can help alleviate the burden of writing boilerplate code, and can help adapt typical Stellar development workflows into framework-specific reference templates. We've created [just such a template](https://github.com/ElliotFriend/stellar-template-sveltekit-passkeys) that can help you get started developing with SvelteKit and passkeys from the very beginning. You can either use the template on the GitHub website:
+With the move to smart contract development, a newly emerging utility in the Stellar ecosystem is the "[Stellar template][stellar-template]." These templates can help alleviate the burden of writing boilerplate code, and can help adapt typical Stellar development workflows into framework-specific reference templates. We've created [just such a template][just-such-a-template] that can help you get started developing with SvelteKit and passkeys from the very beginning. You can either use the template on the GitHub website:
 
 ![Github Template Project](/assets/guestbook/github_template.png)
 
@@ -88,7 +88,7 @@ What more could you want!?
 
 <Info>
 
-Prefer to read the finished thing rather than build up to it? The [guestbook repository](https://github.com/ElliotFriend/ye-olde-guestbook) is the same app at the end of this tutorial, so you can clone that instead and follow along in the source:
+Prefer to read the finished thing rather than build up to it? The [guestbook repository][ye-olde-guestbook-codebase] is the same app at the end of this tutorial, so you can clone that instead and follow along in the source:
 
 ```sh
 git clone https://github.com/ElliotFriend/ye-olde-guestbook
@@ -137,4 +137,21 @@ Next up, let's look at the smart contract at the heart of the project.
 
 ## Notes
 
-[^1]: Fun fact: The "Y" character in the word "Ye" was commonly used in the Old and Middle English periods, and represented the [letter Thorn](<https://en.wikipedia.org/wiki/Thorn_(letter)>), which is no longer part of the modern English alphabet. It was actually _not_ pronounced the way we say the modern letter "y," but was rather vocalized as the digraph "th." So, 500 years ago, you would've pronounced "Ye" exactly the same way you pronounce "the" today. Crazy, right!?
+[^1]: Fun fact: The "Y" character in the word "Ye" was commonly used in the Old and Middle English periods, and represented the [letter Thorn][letter-thorn], which is no longer part of the modern English alphabet. It was actually _not_ pronounced the way we say the modern letter "y," but was rather vocalized as the digraph "th." So, 500 years ago, you would've pronounced "Ye" exactly the same way you pronounce "the" today. Crazy, right!?
+
+[internet-guestbook]: https://en.wikipedia.org/wiki/Guestbook
+[smart-account-kit]: https://github.com/stellar/smart-account-kit
+[openzeppelin-smart-account]: https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account
+[ye-olde-guestbook]: https://ye-olde-guestbook.vercel.app
+[skeleton-2]: https://www.skeleton.dev/
+[tailwind-css]: https://tailwindcss.com/
+[smart-wallets-guide]: /docs/build/guides/contract-accounts/smart-wallets#client-sdks
+[openzeppelin-relayer]: https://docs.openzeppelin.com/relayer/guides/stellar-channels-guide
+[choose-a-fee-sponsorship-approach]: /docs/build/guides/transactions/fee-sponsorship
+[vercel-2]: https://vercel.com
+[paymaster-2]: https://eips.ethereum.org/EIPS/eip-4337#extension-paymasters
+[stellar-lab]: https://lab.stellar.org
+[ye-olde-guestbook-codebase]: https://github.com/ElliotFriend/ye-olde-guestbook
+[stellar-template]: /docs/build/guides/dapps/soroban-contract-init-template
+[just-such-a-template]: https://github.com/ElliotFriend/stellar-template-sveltekit-passkeys
+[letter-thorn]: <https://en.wikipedia.org/wiki/Thorn_(letter)>

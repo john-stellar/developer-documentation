@@ -9,7 +9,7 @@ Authorization differs from _authentication_, which is the narrower problem of ju
 
 Authorization often uses cryptographic authentication (via signatures) to support its judgments, but is a broader, more general process.
 
-View the [authorization starter guide](../../../build/guides/auth/contract-authorization) to learn more about smart contract authorization on Stellar.
+View the [authorization starter guide][authorization-starter-guide] to learn more about smart contract authorization on Stellar.
 
 ## Soroban Authorization Framework
 
@@ -29,17 +29,17 @@ We realize that it's not possible to cover each and every case, but we hope that
 
 #### Contract storage
 
-Contracts have an exclusive read and write access to their [storage](../../../build/smart-contracts/getting-started/storing-data) in the ledger. This allows contracts to safely control and manage user access to their data. For example, a token contract may ensure that only the administrator can mint more of the token by storing the administrator identity in its storage. Similarly, it can make sure that only an owner of the balance may transfer that balance.
+Contracts have an exclusive read and write access to their [storage][storage-2] in the ledger. This allows contracts to safely control and manage user access to their data. For example, a token contract may ensure that only the administrator can mint more of the token by storing the administrator identity in its storage. Similarly, it can make sure that only an owner of the balance may transfer that balance.
 
 #### `Address`
 
 The storage-based approach described in the previous section requires a way to represent the user identities and authenticate them. `Address` type is a host-managed type that performs these functions.
 
-From the contract perspective `Address` is an opaque identifier type. The contract logic doesn't need to depend on the internal representation of the `Address` (see [Account Abstraction](#account-abstraction) section below for more details).
+From the contract perspective `Address` is an opaque identifier type. The contract logic doesn't need to depend on the internal representation of the `Address` (see [Account Abstraction][account-abstraction] section below for more details).
 
 `Address` type has two similar methods in Soroban SDK: `require_auth` and `require_auth_for_args` (these methods call the respective Soroban host function). The only difference between the functions is the ability to customize the invocation arguments. See [auth example] that demonstrates how to use these functions.
 
-Both functions ensure that the `Address` has authorized the call of the current function within the current context (where context is defined by `require_auth` calls in the current call stack; see more formal definition in the [section below](#require_auth-implementation-details)). The authentication rules for this authorization are defined by the `Address` and are enforced by the Soroban host. Replay protection is also implemented in the host, i.e., there is normally no need for a contract to manage its own nonces.
+Both functions ensure that the `Address` has authorized the call of the current function within the current context (where context is defined by `require_auth` calls in the current call stack; see more formal definition in the [section below][section-below]). The authentication rules for this authorization are defined by the `Address` and are enforced by the Soroban host. Replay protection is also implemented in the host, i.e., there is normally no need for a contract to manage its own nonces.
 
 [auth example]: ../../../build/smart-contracts/example-contracts/auth
 
@@ -79,7 +79,7 @@ Account abstraction provides a convenient extension point for every contract tha
 
 Conceptually, every abstract account is a special contract that defines authentication rules and potentially some additional account-specific authorization policies. However, for the sake of optimization and integration with the existing Stellar accounts, Soroban supports 4 different kinds of the account implementations.
 
-Below are the general descriptions of these implementations. See the transaction [guide](../contract-development/contract-interactions/stellar-transaction) for the concrete information of how different accounts are represented.
+Below are the general descriptions of these implementations. See the transaction [guide][guide-2] for the concrete information of how different accounts are represented.
 
 #### Stellar Account {#stellar-account}
 
@@ -97,7 +97,7 @@ Corresponds to the `SC_ADDRESS_TYPE_ACCOUNT` type of the XDR `SCAddress`.
 
 This is also a Stellar account, but its signature is inferred from the source account of the Stellar transaction (or operation, if it has one).
 
-This is purely an optimization of the [Stellar Account](#stellar-account) that can skip one signature in case the transaction source account also authorizes the contract invocation.
+This is purely an optimization of the [Stellar Account][stellar-account] that can skip one signature in case the transaction source account also authorizes the contract invocation.
 
 #### Contract Invoker {#contract-invoker}
 
@@ -105,7 +105,7 @@ Corresponds to the `SC_ADDRESS_TYPE_CONTRACT` type of the XDR `SCAddress`.
 
 This is a special case of an 'account' that may appear only when a contract calls another contract. We consider that since the contract makes a call, then it must be authorizing it (otherwise, it shouldn't have made that call). Hence all the `require_auth` calls made on behalf of the **direct** invoker contract `Address` are considered to be authorized (but not any calls on behalf of the contract deeper down the stack).
 
-To authorize a call deeper in the stack, such as a vault that pulls a treasury's tokens, the treasury calls `env.authorize_as_current_contract` immediately before it calls the vault. This approves the deeper call for the treasury itself, so the function must first check who calls it. [A contract whose callee acts for it](/docs/build/guides/auth/contract-authorization#callee-acts) has the code, the errors, and the allowance alternative.
+To authorize a call deeper in the stack, such as a vault that pulls a treasury's tokens, the treasury calls `env.authorize_as_current_contract` immediately before it calls the vault. This approves the deeper call for the treasury itself, so the function must first check who calls it. [A contract whose callee acts for it][a-contract-whose-callee-acts-for-it] has the code, the errors, and the allowance alternative.
 
 #### Contract Account {#contract-account}
 
@@ -123,11 +123,11 @@ For the exact interface and more details, see the [Simple Account example].
 
 ### Secp256r1, passkeys and contract accounts {#secp256r1-passkeys-and-contract-accounts}
 
-After a successful public validator vote to upgrade Stellar's Mainnet to Protocol 21, the secp256r1 signature scheme was enabled for smart contract transactions. This allows developers to implement passkeys to sign transactions instead of using secret keys or seed phrases. For guidance, see the [passkey wallet guide](../../../build/guides/contract-accounts/smart-wallets).
+After a successful public validator vote to upgrade Stellar's Mainnet to Protocol 21, the secp256r1 signature scheme was enabled for smart contract transactions. This allows developers to implement passkeys to sign transactions instead of using secret keys or seed phrases. For guidance, see the [passkey wallet guide][passkey-wallet-guide].
 
 ### ML-DSA and post-quantum signatures {#ml-dsa}
 
-From Protocol 30 ([CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)), a contract can verify ML-DSA signatures. ML-DSA is the post-quantum signature scheme that NIST standardized in [FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf). A contract account can call the verification in `__check_auth` to accept a post-quantum signer. The [ML-DSA Account example](/docs/build/smart-contracts/example-contracts/ml-dsa-account) is a minimal contract account that does this.
+From Protocol 30 ([CAP-87][cap-87-2]), a contract can verify ML-DSA signatures. ML-DSA is the post-quantum signature scheme that NIST standardized in [FIPS 204][fips-204]. A contract account can call the verification in `__check_auth` to accept a post-quantum signer. The [ML-DSA Account example][ml-dsa-account-example] is a minimal contract account that does this.
 
 The host has one function for each ML-DSA parameter set:
 
@@ -141,7 +141,7 @@ Each function takes a public key, a message, a signature, and a context. The con
 
 In the Rust SDK, the functions are `env.crypto().ml_dsa_44_verify()`, `ml_dsa_65_verify()`, and `ml_dsa_87_verify()`. They are available from soroban-sdk `30.0.0`, and they panic on a signature that is not valid, like `ed25519_verify()`.
 
-These functions verify signatures inside a contract only. Protocol 30 does not change the signatures that the network checks on a transaction envelope. See [Quantum Readiness](/docs/build/quantum-readiness) for what this covers today and what comes next.
+These functions verify signatures inside a contract only. Protocol 30 does not change the signatures that the network checks on a transaction envelope. See [Quantum Readiness][quantum-readiness] for what this covers today and what comes next.
 
 ### Advanced Concepts
 
@@ -155,10 +155,10 @@ Every time `require_auth`/`require_auth_for_args` host function is called for no
 
 - Find an authorized invocation tree that matches the `require_auth` call. The matching process is pretty involved and is described in the section below.
 - If authentication hasn't happened for this tree yet, then perform it:
-  - Build the expected [signature payload preimage] and compute its SHA-256 hash to get the final signature payload. The preimage depends on the credentials: `SOROBAN_CREDENTIALS_ADDRESS` uses `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION`, while `SOROBAN_CREDENTIALS_ADDRESS_V2` and `SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES` use `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS`, which also contains the address. Which kind simulation returns [depends on the client](/docs/build/guides/transactions/signing-soroban-invocations#simulate-from-another-source-account).
+  - Build the expected [signature payload preimage] and compute its SHA-256 hash to get the final signature payload. The preimage depends on the credentials: `SOROBAN_CREDENTIALS_ADDRESS` uses `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION`, while `SOROBAN_CREDENTIALS_ADDRESS_V2` and `SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES` use `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS`, which also contains the address. Which kind simulation returns [depends on the client][depends-on-the-client].
   - Call `__check_auth` of the account contract corresponding to the `Address` using the signature payload and the invocations from the authorization tree
-  - Verify signature expiration. Expired signatures are not valid. The signer sets the expiration ledger, and after it the host refuses the entry with `Error(Auth, InvalidInput)`, "signature has expired". The expiration ledger can be at most the network's [maximum TTL](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl) ahead of the ledger that uses the entry, counting that ledger; a later one fails with `Error(Auth, InvalidInput)`, "signature expiration is too late".
-  - Verify and consume nonce. Nonce is an arbitrary number. The host stores each used nonce in a temporary entry, and refuses the same nonce for that address until the entry expires, which can be after the signature expires. The entry lives until the signature's expiration ledger or the end of the [minimum lifetime of a temporary entry](/docs/networks/resource-limits-fees#lifetimes), whichever is later. A second use of a nonce before its entry expires fails with `Error(Auth, ExistingValue)`, "nonce already exists for address".
+  - Verify signature expiration. Expired signatures are not valid. The signer sets the expiration ledger, and after it the host refuses the entry with `Error(Auth, InvalidInput)`, "signature has expired". The expiration ledger can be at most the network's [maximum TTL][maximum-ttl] ahead of the ledger that uses the entry, counting that ledger; a later one fails with `Error(Auth, InvalidInput)`, "signature expiration is too late".
+  - Verify and consume nonce. Nonce is an arbitrary number. The host stores each used nonce in a temporary entry, and refuses the same nonce for that address until the entry expires, which can be after the signature expires. The entry lives until the signature's expiration ledger or the end of the [minimum lifetime of a temporary entry][minimum-lifetime-of-a-temporary-entry], whichever is later. A second use of a nonce before its entry expires fails with `Error(Auth, ExistingValue)`, "nonce already exists for address".
 - Mark the invocation as 'exhausted' in its authorized invocation tree. 'Exhausted' invocations will be skipped when matching the future `require_auth` calls.
 
 If any of the steps above fails, then the authorization is considered unsuccessful.
@@ -184,7 +184,7 @@ In simpler terms, `SorobanAuthorizedInvocation` trees for an `Address` are subse
 
 During the matching process that happens for every `require_auth` host tries to match the current path in `T` to a `SorobanAuthorizedInvocation` tree for the corresponding `Address`. The path is considered to be matched only when there is a corresponding path of _exhausted_ `R` nodes leading to the current call. This means that if the `Address` signs a sequence of calls `A.foo->B.bar->C.baz`, then its authorization check will fail in case if `A.foo` directly calls `C.baz` because `C.baz` strictly has to be called from `B.bar`.
 
-In its default recording mode, [simulation](/docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation#recording-mode) refuses a tree that does not start at the top-level call, and the `record_allow_nonroot` mode of [`simulateTransaction`](/docs/data/apis/rpc/api-reference/methods/simulateTransaction) accepts it. In a test, `mock_all_auths()` refuses it with `Error(Auth, InvalidAction)` and the message ``[recording authorization only] encountered authorization not tied to the root contract invocation for an address. Use `require_auth()` in the top invocation or enable non-root authorization.``, and `mock_all_auths_allowing_non_root_auth()` accepts it ([Test Authorization](/docs/build/guides/testing/test-contract-auth)). With entries supplied, such a tree passes: a user who calls a vault whose `deposit` does not check the user needs only an entry for the token `transfer` that `deposit` makes. Avoid this in your own contract: anyone who holds that entry can submit the `transfer` by itself, so the vault receives the tokens without recording a deposit. Call `require_auth` in `deposit` ([When to `require_auth`](#when-to-require_auth)).
+In its default recording mode, [simulation][simulation-2] refuses a tree that does not start at the top-level call, and the `record_allow_nonroot` mode of [`simulateTransaction`][simulatetransaction] accepts it. In a test, `mock_all_auths()` refuses it with `Error(Auth, InvalidAction)` and the message ``[recording authorization only] encountered authorization not tied to the root contract invocation for an address. Use `require_auth()` in the top invocation or enable non-root authorization.``, and `mock_all_auths_allowing_non_root_auth()` accepts it ([Test Authorization][test-authorization]). With entries supplied, such a tree passes: a user who calls a vault whose `deposit` does not check the user needs only an entry for the token `transfer` that `deposit` makes. Avoid this in your own contract: anyone who holds that entry can submit the `transfer` by itself, so the vault receives the tokens without recording a deposit. Call `require_auth` in `deposit` ([When to `require_auth`][when-to-require-auth]).
 
 #### Duplicate Addresses {#duplicate-addresses}
 
@@ -194,7 +194,7 @@ Simulation can't always build these trees for you. In recording mode, and with `
 
 In a transaction, two arguments of a call are two `Address` objects, even when they hold the same address, and each check passes with an authorization entry of its own: a swap that settles two orders of one trader, with `a` equal to `b`, needs one entry per order.
 
-Recording mode is the mode in which [simulation](/docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation#recording-mode) records the entries a call needs, and the mode of `mock_all_auths()` in a test. When the second check runs on another `Address` object that holds the same address, it records a second authorization if the function is the top-level call of the transaction. In a contract that another contract calls, with the address already checked in the caller, it refuses the second check with `Error(Auth, InvalidAction)`, because the second authorization would not start at the top-level call (see [Matching Authorized Invocation Trees](#matching-authorized-invocation-trees)). An invocation is one call into one contract, and a plain Rust function of the same contract runs inside it, since the host can't see calls within one Wasm module.
+Recording mode is the mode in which [simulation][simulation-2] records the entries a call needs, and the mode of `mock_all_auths()` in a test. When the second check runs on another `Address` object that holds the same address, it records a second authorization if the function is the top-level call of the transaction. In a contract that another contract calls, with the address already checked in the caller, it refuses the second check with `Error(Auth, InvalidAction)`, because the second authorization would not start at the top-level call (see [Matching Authorized Invocation Trees][matching-authorized-invocation-trees]). An invocation is one call into one contract, and a plain Rust function of the same contract runs inside it, since the host can't see calls within one Wasm module.
 
 | Where the second check for the address comes from | Recording mode, function called at the top level |
 | --- | --- |
@@ -213,3 +213,24 @@ Check each address once per call, in the function that is called from outside. M
 A function that takes two parties checks each argument once, and the two may hold the same address.
 
 [invocation-xdr]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L558
+
+[authorization-starter-guide]: /docs/build/guides/auth/contract-authorization
+[storage-2]: /docs/build/smart-contracts/getting-started/storing-data
+[account-abstraction]: #account-abstraction
+[section-below]: #require_auth-implementation-details
+[guide-2]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction
+[stellar-account]: #stellar-account
+[a-contract-whose-callee-acts-for-it]: /docs/build/guides/auth/contract-authorization#callee-acts
+[passkey-wallet-guide]: /docs/build/guides/contract-accounts/smart-wallets
+[cap-87-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md
+[fips-204]: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf
+[ml-dsa-account-example]: /docs/build/smart-contracts/example-contracts/ml-dsa-account
+[quantum-readiness]: /docs/build/quantum-readiness
+[depends-on-the-client]: /docs/build/guides/transactions/signing-soroban-invocations#simulate-from-another-source-account
+[maximum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[minimum-lifetime-of-a-temporary-entry]: /docs/networks/resource-limits-fees#lifetimes
+[simulation-2]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation#recording-mode
+[simulatetransaction]: /docs/data/apis/rpc/api-reference/methods/simulateTransaction
+[test-authorization]: /docs/build/guides/testing/test-contract-auth
+[when-to-require-auth]: #when-to-require_auth
+[matching-authorized-invocation-trees]: #matching-authorized-invocation-trees

@@ -11,9 +11,9 @@ Upgrading a smart contract allows you to improve or modify your contract without
 
 ### Prerequisites:
 
-- Basic understanding of the [Rust programming language]. To brush up on Rust, check out [Rustlings](https://github.com/rust-lang/rustlings) or [The Rust book](https://doc.rust-lang.org/book).
-- Familiarity with [Stellar smart contracts](../../smart-contracts/getting-started/hello-world)
-- Installed [Stellar CLI](../../smart-contracts/getting-started/setup#install-the-stellar-cli) and Soroban SDK
+- Basic understanding of the [Rust programming language]. To brush up on Rust, check out [Rustlings][rustlings-2] or [The Rust book][the-rust-book].
+- Familiarity with [Stellar smart contracts][stellar-smart-contracts]
+- Installed [Stellar CLI][`stellar-cli`] and Soroban SDK
 
 ### Download the upgradeable contract example
 
@@ -312,7 +312,7 @@ After that, the `upgrade` command above works on the new version.
 
 The new code runs from the contract's next invocation. The invocation that calls `update_current_contract` finishes on the old code. Another contract that reads the upgrading contract's executable with `Address::executable()` later in that same invocation already gets the new Wasm hash.
 
-An upgrade runs no `__constructor`. A value the new version needs and the old one never stored is written by a function the new version adds, such as `handle_upgrade` in this guide's example ([Run the contract](#run-the-contract)).
+An upgrade runs no `__constructor`. A value the new version needs and the old one never stored is written by a function the new version adds, such as `handle_upgrade` in this guide's example ([Run the contract][run-the-contract]).
 
 Keep an `upgrade` entry point in every new version, unless the contract is meant never to change again. `update_current_contract` replaces the code of the contract that calls it and of no other, so the entry point that calls it is part of the code it replaces. A version without one, whose executable is its own Wasm, can never change its code again.
 
@@ -398,14 +398,14 @@ impl Upgrader {
 }
 ```
 
-No call from another transaction reaches the target between the two calls, because both are part of one transaction, and a [ledger](/docs/learn/glossary#ledger) applies each transaction whole and in turn ([Transaction lifecycle](/docs/learn/fundamentals/transactions/transaction-lifecycle)).
+No call from another transaction reaches the target between the two calls, because both are part of one transaction, and a [ledger][ledger-2] applies each transaction whole and in turn ([Transaction lifecycle][transaction-lifecycle]).
 
-1. The admin signs one [authorization tree](/docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees), the upgrader's `upgrade_and_migrate` with the vault's `upgrade` and `migrate` under it, and sends the transaction. One signature covers both calls.
+1. The admin signs one [authorization tree][authorization-tree], the upgrader's `upgrade_and_migrate` with the vault's `upgrade` and `migrate` under it, and sends the transaction. One signature covers both calls.
 2. The upgrader calls the vault's `upgrade`. Version 1 runs it, checks the admin, and replaces the vault's code. The next call into the vault runs the new code.
 3. The upgrader calls the vault's `migrate`. Version 2 runs it: it checks the admin and the stored schema version, and rewrites the config in version 2's shape. `Config { fee_bps: 30 }` becomes `Config { fee_bps: 30, paused: false }`.
 4. The transaction ends with the vault on version 2 and its config migrated. If `migrate` fails in step 3, the transaction fails and step 2 is undone.
 
-A contract that starts its own upgrade, by calling the upgrader from one of its own entry points, can't use an upgrader: the upgrader's call back into it is refused as re-entry. It migrates in a later transaction ([Migrating in a later transaction](#later-transaction)).
+A contract that starts its own upgrade, by calling the upgrader from one of its own entry points, can't use an upgrader: the upgrader's call back into it is refused as re-entry. It migrates in a later transaction ([Migrating in a later transaction][migrating-in-a-later-transaction]).
 
 ### Authorizing the upgrade and the migration
 
@@ -505,7 +505,7 @@ When the upgrade and the migration are two transactions, every call between them
 | A field added with another type, such as `paused: bool` | The read fails. A `try_` call gets `Err(Ok(Error(Context, InvalidAction)))`, the plain call fails with `Error(WasmVm, InvalidAction)`, and the event log reads "VM call trapped: UnreachableCodeReached", which doesn't name the missing field. Needs `migrate` before calls. |
 | A field removed, so the stored value has one the struct lacks | The read works and the extra field is ignored: `Config { fee_bps: 30 }`. The field is lost when the value is written back: if the version with the field stored `paused: Some(true)`, then after `set_fee(50)`, an entry point that writes the config back with a new fee, that version reads `Config { fee_bps: 50, paused: None }`. |
 
-A later transaction is enough when the new code reads both shapes, through an added `Option` field, a version marker for each entry, or a versioned enum that the old version already stored its values in. The [storage migration guide](/docs/build/guides/storage/migrate-contract-storage) shows the versioned enum and the version marker.
+A later transaction is enough when the new code reads both shapes, through an added `Option` field, a version marker for each entry, or a versioned enum that the old version already stored its values in. The [storage migration guide][storage-migration-guide] shows the versioned enum and the version marker.
 
 Otherwise, a contract that migrates in a later transaction can refuse its other entry points until `migrate` has run. In the example, version 2's `quote_fee` returns `Err(Ok(NotMigrated))` after the upgrade, and the fee after `migrate`:
 
@@ -519,7 +519,7 @@ pub fn quote_fee(env: Env, amount: i128) -> Result<i128, VaultError> {
 }
 ```
 
-Data too large to migrate in one transaction is migrated lazily, entry by entry as it is read, or in batches over several transactions. Either way, the new code reads both shapes until every entry is converted ([Lazy vs eager migration](/docs/build/guides/storage/migrate-contract-storage#lazy-vs-eager-migration)).
+Data too large to migrate in one transaction is migrated lazily, entry by entry as it is read, or in batches over several transactions. Either way, the new code reads both shapes until every entry is converted ([Lazy vs eager migration][lazy-vs-eager-migration]).
 
 ### Testing the upgrade and migration
 
@@ -571,7 +571,7 @@ A second test stores a fee of 20,000 basis points, which `migrate` rejects with 
 
 ## Point many contracts at one executable {#executable-references}
 
-A contract's executable can also be an executable reference: a persistent entry that holds the hash of uploaded Wasm, stored under a tag by a contract called the entry's owner. The owner can be another contract or the contract itself. Once created, the entry can never be removed. Like any persistent entry, it has a TTL and can be archived when the TTL runs out, and restored. While it is archived, no contract that uses it can be invoked. Extending a contract's instance and code TTL also extends the entry it uses. [CAP-85](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/core/cap-0085.md) added executable references in Protocol 28 ([Software Versions](/docs/networks/software-versions)).
+A contract's executable can also be an executable reference: a persistent entry that holds the hash of uploaded Wasm, stored under a tag by a contract called the entry's owner. The owner can be another contract or the contract itself. Once created, the entry can never be removed. Like any persistent entry, it has a TTL and can be archived when the TTL runs out, and restored. While it is archived, no contract that uses it can be invoked. Extending a contract's instance and code TTL also extends the entry it uses. [CAP-85][cap-85-2] added executable references in Protocol 28 ([Software Versions][software-versions]).
 
 A contract deployed with `ContractExecutable::ExternalRef` runs the Wasm that the owner's entry points to. When the owner points the entry at new Wasm, every contract that uses the entry runs the new Wasm from its next invocation, so one update moves all of them. Pointing the entry at new Wasm emits no `executable_update` event for the contracts that use it, so watching those events doesn't show this kind of update. To see which Wasm such a contract runs, read its executable with `Address::executable()`, which returns the Wasm hash the entry points to. The owner controls the code of every contract that uses its entry. A contract can also switch itself to an executable reference by passing `ContractExecutable::ExternalRef` to `update_current_contract`.
 
@@ -627,3 +627,16 @@ When the entry points at version 1 of a contract and the owner deploys two contr
 
 [`stellar-cli`]: ../../smart-contracts/getting-started/setup#install-the-stellar-cli
 [identities]: /docs/build/smart-contracts/getting-started/deploy-to-testnet#configure-a-source-account
+
+[rustlings-2]: https://github.com/rust-lang/rustlings
+[the-rust-book]: https://doc.rust-lang.org/book
+[stellar-smart-contracts]: /docs/build/smart-contracts/getting-started/hello-world
+[run-the-contract]: #run-the-contract
+[ledger-2]: /docs/learn/glossary#ledger
+[transaction-lifecycle]: /docs/learn/fundamentals/transactions/transaction-lifecycle
+[authorization-tree]: /docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees
+[migrating-in-a-later-transaction]: #later-transaction
+[storage-migration-guide]: /docs/build/guides/storage/migrate-contract-storage
+[lazy-vs-eager-migration]: /docs/build/guides/storage/migrate-contract-storage#lazy-vs-eager-migration
+[cap-85-2]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/core/cap-0085.md
+[software-versions]: /docs/networks/software-versions

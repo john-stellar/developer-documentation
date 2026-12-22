@@ -15,7 +15,7 @@ This can be done with ANY contract that's live on the network! Or, you can use i
 
 We'll be generating our contract bindings, and keeping them in the same repository as our frontend code. However, you could do this in a lot of different ways:
 
-- Your frontend can instantiate a `contract.Client` instance using the [`fromWasmHash` function](https://stellar.github.io/js-stellar-sdk/reference/contracts-client/#clientfromwasmhashwasmhash-options-format) of the JavaScript SDK. This can generate bindings on-the-fly as your users browse your application.
+- Your frontend can instantiate a `contract.Client` instance using the [`fromWasmHash` function][fromwasmhash-function] of the JavaScript SDK. This can generate bindings on-the-fly as your users browse your application.
 - Your deploy process might include a step that builds/deploys/binds a contract package at deploy-time.
 - You could even generate and publish a bindings package all by itself. Then `pnpm install <bindings_package_name>` can be done in any dapp that you (or somebody else) might need to interact with that contract.
 
@@ -61,7 +61,7 @@ stellar contract bindings typescript \
     --overwrite
 ```
 
-The guestbook keeps its bindings packages in a [pnpm workspace](https://pnpm.io/workspaces), so `packages/*` is already claimed by the workspace glob and our freshly generated package is picked up automatically:
+The guestbook keeps its bindings packages in a [pnpm workspace][pnpm-workspace], so `packages/*` is already claimed by the workspace glob and our freshly generated package is picked up automatically:
 
 ```yaml title="pnpm-workspace.yaml"
 packages:
@@ -142,14 +142,14 @@ export default new Client({
 
 That was a lot of steps and a lot of work wasn't it!?
 
-The good news is that our starter template (remember [that](/docs/build/apps/guestbook/overview#start-from-the-stellar-template-repository)?) comes with an `initialize.js` script that will perform all of those actions for you! This script will go through all the following steps for you:
+The good news is that our starter template (remember [that][that-2]?) comes with an `initialize.js` script that will perform all of those actions for you! This script will go through all the following steps for you:
 
 - Create and fund a keypair in the CLI
 - Compile, install, and deploy **all contracts** in the `/contracts` directory
 - Generate bindings from the deployed contracts, and settle each package into the workspace: add the `prepare` script, gitignore the compiled `dist/` directory, and delete the standalone lockfile the CLI writes
 - Create a `src/lib/contracts/<contract_alias>.ts` file for easy import into your frontend code
 
-You can always customize this script to suit your needs. Check out the [source code here](https://github.com/ElliotFriend/stellar-template-sveltekit-passkeys/blob/main/initialize.js) (which has been documented with comments). Or, you can see the [officially maintained script](https://github.com/stellar/soroban-template-astro/blob/main/initialize.js) in the [`soroban-template-astro` repository](https://github.com/stellar/soroban-template-astro), as well.
+You can always customize this script to suit your needs. Check out the [source code here][source-code-here] (which has been documented with comments). Or, you can see the [officially maintained script][officially-maintained-script] in the [`soroban-template-astro` repository][soroban-template-astro-repository], as well.
 
 Run the initialization script like so:
 
@@ -159,7 +159,7 @@ node initialize.js
 
 <Info>
 
-For a more comprehensive overview of the process of creating, customizing, and using initialization scripts like this, check out the [frontend template guide](/docs/build/guides/dapps/soroban-contract-init-template).
+For a more comprehensive overview of the process of creating, customizing, and using initialization scripts like this, check out the [frontend template guide][frontend-template-guide].
 
 </Info>
 
@@ -172,3 +172,11 @@ pnpm run setup
 Right, so we've now cloned the starter project, written a guestbook smart contract, and generated an NPM package that will help us interact with that contract on the network. Amazing!
 
 Next up, let's set up the one prerequisite our passkey-powered smart wallets need: an OpenZeppelin Relayer API key.
+
+[fromwasmhash-function]: https://stellar.github.io/js-stellar-sdk/reference/contracts-client/#clientfromwasmhashwasmhash-options-format
+[pnpm-workspace]: https://pnpm.io/workspaces
+[that-2]: /docs/build/apps/guestbook/overview#start-from-the-stellar-template-repository
+[source-code-here]: https://github.com/ElliotFriend/stellar-template-sveltekit-passkeys/blob/main/initialize.js
+[officially-maintained-script]: https://github.com/stellar/soroban-template-astro/blob/main/initialize.js
+[soroban-template-astro-repository]: https://github.com/stellar/soroban-template-astro
+[frontend-template-guide]: /docs/build/guides/dapps/soroban-contract-init-template

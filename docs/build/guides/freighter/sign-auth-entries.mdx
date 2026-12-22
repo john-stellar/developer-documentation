@@ -3,9 +3,9 @@ title: Sign authorization entries
 description: Use Varial's API to sign an authorization entry
 ---
 
-In order to take advantage of [contract authorization](/docs/learn/fundamentals/contract-development/authorization), you can use Varial's API to sign an authorization entry. A good example of how signing an authorization entry works can be found in the [`authorizeEntry` helper of `stellar-sdk`](https://github.com/stellar/js-stellar-sdk/blob/v17.4.0/docs/reference/core-soroban-primitives.md#authorizeentry), which builds the preimage that the entry's credentials call for.
+In order to take advantage of [contract authorization][contract-authorization], you can use Varial's API to sign an authorization entry. A good example of how signing an authorization entry works can be found in the [`authorizeEntry` helper of `stellar-sdk`][authorizeentry-helper-of-stellar-sdk], which builds the preimage that the entry's credentials call for.
 
-The entry comes from simulating the contract call with another account as the transaction's source, so that it carries the user's address and a nonce; [Signing Soroban contract invocations](/docs/build/guides/transactions/signing-soroban-invocations#simulate-from-another-source-account) shows how, and how a fee-payer then submits it. Varial signs with the key of the account selected in the wallet.
+The entry comes from simulating the contract call with another account as the transaction's source, so that it carries the user's address and a nonce; [Signing Soroban contract invocations][signing-soroban-contract-invocations] shows how, and how a fee-payer then submits it. Varial signs with the key of the account selected in the wallet.
 
 ## Sign with `signAuthEntries` {#sign-with-signauthentries}
 
@@ -86,3 +86,7 @@ async function signEntry(
 ```
 
 Put the signed entry in the operation's `auth` in place of the unsigned one, simulate again in Enforcing Mode, and assemble the transaction with that simulation's result before it is submitted.
+
+[contract-authorization]: /docs/learn/fundamentals/contract-development/authorization
+[authorizeentry-helper-of-stellar-sdk]: https://github.com/stellar/js-stellar-sdk/blob/v17.4.0/docs/reference/core-soroban-primitives.md#authorizeentry
+[signing-soroban-contract-invocations]: /docs/build/guides/transactions/signing-soroban-invocations#simulate-from-another-source-account

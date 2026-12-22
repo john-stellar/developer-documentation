@@ -1,9 +1,9 @@
 # Docusaurus habits to Mintlify habits
 
-The docs moved from Docusaurus to [Mintlify](https://www.mintlify.com/docs) in
+The docs moved from Docusaurus to [Mintlify][mintlify-2] in
 October 2026. This is the short "we used to do X, now do Y" list.
-[CONTRIBUTING.md](CONTRIBUTING.md) has the full conventions, and the
-[Mintlify docs](https://www.mintlify.com/docs) are the reference for everything
+[CONTRIBUTING.md][contributing-md] has the full conventions, and the
+[Mintlify docs][mintlify-2] are the reference for everything
 else. When in doubt, do it the way Mintlify's docs say.
 
 ## Links (the big one)
@@ -116,3 +116,6 @@ else. When in doubt, do it the way Mintlify's docs say.
   `/snippets/`. Don't add npm packages, and use custom components sparingly.
 - **Careful:** every `.js` and `.css` file in the repo loads on _every_ page.
   List any `.js` or `.css` file that isn't meant for the site in `.mintignore`.
+
+[mintlify-2]: https://www.mintlify.com/docs
+[contributing-md]: CONTRIBUTING.md

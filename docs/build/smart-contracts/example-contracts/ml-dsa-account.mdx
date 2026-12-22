@@ -5,7 +5,7 @@ og:description: "Walk through the ML-DSA account example to see how __check_auth
 description: A minimal contract account secured by a single post-quantum ML-DSA-65 public key.
 ---
 
-This example implements a post-quantum [contract account](/docs/learn/glossary#contract-account): each `require_auth` call delegates to one ML-DSA-65 public key. ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204, and Protocol 30 ([CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)) added host functions to verify it. The contract is the [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account) with Ed25519 swapped for ML-DSA-65, so read that one first if you haven't.
+This example implements a post-quantum [contract account][contract-account]: each `require_auth` call delegates to one ML-DSA-65 public key. ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204, and Protocol 30 ([CAP-87][cap-87-2]) added host functions to verify it. The contract is the [Simple Account example][simple-account-example] with Ed25519 swapped for ML-DSA-65, so read that one first if you haven't.
 
 [![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
 
@@ -24,11 +24,11 @@ ML-DSA verification requires Protocol 30 and soroban-sdk `30.0.0` or later. Only
 
 The Stellar SDKs, the Stellar CLI, and most wallets don't create ML-DSA keys or signatures yet, so you'll bring your own signing library. These are good starting points, and each one signs with an empty context by default, which is what this contract expects:
 
-- **JavaScript:** [`@noble/post-quantum`](https://www.npmjs.com/package/@noble/post-quantum) (`ml_dsa65`), pure JavaScript that runs in Node.js and the browser
-- **Python:** [`cryptography`](https://cryptography.io/) `48.0.0` or later (`MLDSA65PrivateKey`)
-- **Go:** [`github.com/cloudflare/circl`](https://pkg.go.dev/github.com/cloudflare/circl/sign/mldsa/mldsa65) (`sign/mldsa/mldsa65`)
-- **Java:** [Bouncy Castle](https://www.bouncycastle.org/) (`org.bouncycastle:bcprov-jdk18on`, `MLDSAPrivateKeyParameters` and `MLDSASigner`). Java 24 and later also support ML-DSA with no extra dependency ([JEP 497](https://openjdk.org/jeps/497)), through `KeyPairGenerator.getInstance("ML-DSA-65")` and `Signature.getInstance("ML-DSA")`
-- **Rust:** [`ml-dsa`](https://crates.io/crates/ml-dsa) (`MlDsa65`), the crate this example's tests use
+- **JavaScript:** [`@noble/post-quantum`][noble-post-quantum] (`ml_dsa65`), pure JavaScript that runs in Node.js and the browser
+- **Python:** [`cryptography`][cryptography] `48.0.0` or later (`MLDSA65PrivateKey`)
+- **Go:** [`github.com/cloudflare/circl`][github-com-cloudflare-circl] (`sign/mldsa/mldsa65`)
+- **Java:** [Bouncy Castle][bouncy-castle] (`org.bouncycastle:bcprov-jdk18on`, `MLDSAPrivateKeyParameters` and `MLDSASigner`). Java 24 and later also support ML-DSA with no extra dependency ([JEP 497][jep-497]), through `KeyPairGenerator.getInstance("ML-DSA-65")` and `Signature.getInstance("ML-DSA")`
+- **Rust:** [`ml-dsa`][ml-dsa] (`MlDsa65`), the crate this example's tests use
 
 ## Run the Example
 
@@ -138,7 +138,7 @@ The signature is pure ML-DSA (not the pre-hashed HashML-DSA variant), over the r
 
 ## Tests
 
-Open `ml_dsa_account/src/test.rs`. `__check_auth` is not exposed as a regular entry point, so tests call `env.try_invoke_contract_check_auth` to emulate the Soroban host and exercise the same path Soroban runs during `require_auth`. The tests sign with the [`ml-dsa`](https://crates.io/crates/ml-dsa) crate, a dev dependency only; the contract itself only verifies, through the host.
+Open `ml_dsa_account/src/test.rs`. `__check_auth` is not exposed as a regular entry point, so tests call `env.try_invoke_contract_check_auth` to emulate the Soroban host and exercise the same path Soroban runs during `require_auth`. The tests sign with the [`ml-dsa`][ml-dsa] crate, a dev dependency only; the contract itself only verifies, through the host.
 
 ```rust title="ml_dsa_account/src/test.rs"
 // Keys are derived from a fixed seed so that the tests are deterministic.
@@ -330,14 +330,35 @@ stellar contract deploy \
 
 To authorize something from the account, hash the authorization entry's preimage to get the 32-byte `signature_payload`, sign it with the same library (with an empty context; hedged and deterministic signing both verify), and set the entry's signature to the 3309 signature bytes as an `ScVal` of type `Bytes`. In JavaScript, `authorizeEntry` from `@stellar/stellar-sdk` takes a callback that does this.
 
-Then simulate the transaction again, with the signed entry, and submit it with the resources from that second simulation. The first simulation doesn't run `__check_auth`, so its resources leave out the ML-DSA verification, and a transaction submitted with them fails with `INVOKE_HOST_FUNCTION_RESOURCE_LIMIT_EXCEEDED`. [Simulation modes](/docs/build/guides/transactions/signing-soroban-invocations#simulation-modes-recording-vs-enforcing) explains why. View the end-to-end example in the [Post-quantum Stellar tour](https://github.com/kalepail/pq-wallet-tour/blob/main/src/lib/stellar.ts).
+Then simulate the transaction again, with the signed entry, and submit it with the resources from that second simulation. The first simulation doesn't run `__check_auth`, so its resources leave out the ML-DSA verification, and a transaction submitted with them fails with `INVOKE_HOST_FUNCTION_RESOURCE_LIMIT_EXCEEDED`. [Simulation modes][simulation-modes] explains why. View the end-to-end example in the [Post-quantum Stellar tour][post-quantum-stellar-tour].
 
 ## Further Reading
 
-- [Quantum Readiness](/docs/build/quantum-readiness): where Stellar's post-quantum work stands, who can use ML-DSA signers today, and what they protect.
-- [ML-DSA and post-quantum signatures](/docs/learn/fundamentals/contract-development/authorization#ml-dsa): the host functions for all three ML-DSA parameter sets (44, 65, and 87), with their key and signature sizes. The other parameter sets follow the same pattern as this example.
-- [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account): the same account with an Ed25519 key.
-- [Complex Account example](/docs/build/smart-contracts/example-contracts/complex-account): adds multisig support and spend limits.
-- [Post-quantum Stellar tour](https://github.com/kalepail/pq-wallet-tour): a browser demo that deploys ML-DSA-65 accounts to testnet, signs a payment with `@noble/post-quantum`, and compares the cost with an Ed25519 account. Its contract uses a non-empty signing context, so its signatures won't verify against this example.
-- [ML-DSA smart account demo](https://github.com/brunomlr/mldsa-smart-account-demo): puts an ML-DSA-65 signer on an unmodified [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts) through a small verifier contract, with a TypeScript library and a web demo that sends XLM on testnet. Its verifier signs with the context string `nido-mldsa-v1`, so its signatures won't verify against this example either.
-- [Manatee Wallet](https://github.com/lightsail-network/manatee-wallet): a passkey smart-account wallet (beta, not yet audited) that uses ML-DSA three ways: a recovery code, a second signer that adds post-quantum protection to a P-256 passkey, and native ML-DSA passkeys ([RFC 9964](https://www.rfc-editor.org/info/rfc9964/)) where the password manager supports them. Its [`spec/formats.md`](https://github.com/lightsail-network/manatee-wallet/blob/main/spec/formats.md) documents its key and signature formats. Its raw ML-DSA signers use the context string `manatee-wallet/v1`, and its passkeys sign WebAuthn data instead of the raw `signature_payload`, so neither verifies against this example.
+- [Quantum Readiness][quantum-readiness]: where Stellar's post-quantum work stands, who can use ML-DSA signers today, and what they protect.
+- [ML-DSA and post-quantum signatures][ml-dsa-and-post-quantum-signatures]: the host functions for all three ML-DSA parameter sets (44, 65, and 87), with their key and signature sizes. The other parameter sets follow the same pattern as this example.
+- [Simple Account example][simple-account-example]: the same account with an Ed25519 key.
+- [Complex Account example][complex-account-example]: adds multisig support and spend limits.
+- [Post-quantum Stellar tour][post-quantum-stellar-tour-2]: a browser demo that deploys ML-DSA-65 accounts to testnet, signs a payment with `@noble/post-quantum`, and compares the cost with an Ed25519 account. Its contract uses a non-empty signing context, so its signatures won't verify against this example.
+- [ML-DSA smart account demo][ml-dsa-smart-account-demo]: puts an ML-DSA-65 signer on an unmodified [OpenZeppelin smart account][openzeppelin-smart-account] through a small verifier contract, with a TypeScript library and a web demo that sends XLM on testnet. Its verifier signs with the context string `nido-mldsa-v1`, so its signatures won't verify against this example either.
+- [Manatee Wallet][manatee-wallet]: a passkey smart-account wallet (beta, not yet audited) that uses ML-DSA three ways: a recovery code, a second signer that adds post-quantum protection to a P-256 passkey, and native ML-DSA passkeys ([RFC 9964][rfc-9964]) where the password manager supports them. Its [`spec/formats.md`][spec-formats-md] documents its key and signature formats. Its raw ML-DSA signers use the context string `manatee-wallet/v1`, and its passkeys sign WebAuthn data instead of the raw `signature_payload`, so neither verifies against this example.
+
+[contract-account]: /docs/learn/glossary#contract-account
+[cap-87-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md
+[simple-account-example]: /docs/build/smart-contracts/example-contracts/simple-account
+[noble-post-quantum]: https://www.npmjs.com/package/@noble/post-quantum
+[cryptography]: https://cryptography.io/
+[github-com-cloudflare-circl]: https://pkg.go.dev/github.com/cloudflare/circl/sign/mldsa/mldsa65
+[bouncy-castle]: https://www.bouncycastle.org/
+[jep-497]: https://openjdk.org/jeps/497
+[ml-dsa]: https://crates.io/crates/ml-dsa
+[simulation-modes]: /docs/build/guides/transactions/signing-soroban-invocations#simulation-modes-recording-vs-enforcing
+[post-quantum-stellar-tour]: https://github.com/kalepail/pq-wallet-tour/blob/main/src/lib/stellar.ts
+[quantum-readiness]: /docs/build/quantum-readiness
+[ml-dsa-and-post-quantum-signatures]: /docs/learn/fundamentals/contract-development/authorization#ml-dsa
+[complex-account-example]: /docs/build/smart-contracts/example-contracts/complex-account
+[post-quantum-stellar-tour-2]: https://github.com/kalepail/pq-wallet-tour
+[ml-dsa-smart-account-demo]: https://github.com/brunomlr/mldsa-smart-account-demo
+[openzeppelin-smart-account]: https://github.com/OpenZeppelin/stellar-contracts
+[manatee-wallet]: https://github.com/lightsail-network/manatee-wallet
+[rfc-9964]: https://www.rfc-editor.org/info/rfc9964/
+[spec-formats-md]: https://github.com/lightsail-network/manatee-wallet/blob/main/spec/formats.md

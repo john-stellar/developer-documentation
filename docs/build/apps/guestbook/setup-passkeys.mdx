@@ -14,7 +14,7 @@ That's genuinely it. A _lot_ of the scaffolding a passkey dapp needs lives insid
 
 The `account` export is the **primary** point of interaction between the dapp and the user's passkey. Users sign up with `account.createWallet()`, log in with `account.connectWallet()`, sign and submit with `account.signAndSubmit()`, and log out with `account.disconnect()`. This `account` is a pretty tough workhorse.
 
-We're creating it in `src/lib/smartAccountClient.ts` so it's available throughout the frontend. The [`#lib` import alias](https://svelte.dev/docs/kit/$lib) is a SvelteKit thing, but the important part is that this file and its exports need to be reachable from anywhere in your app. How you arrange that in another framework is an exercise left to the reader.
+We're creating it in `src/lib/smartAccountClient.ts` so it's available throughout the frontend. The [`#lib` import alias][lib-import-alias] is a SvelteKit thing, but the important part is that this file and its exports need to be reachable from anywhere in your app. How you arrange that in another framework is an exercise left to the reader.
 
 ```ts title="src/lib/smartAccountClient.ts"
 import { Server, Api } from "@stellar/stellar-sdk/rpc";
@@ -74,10 +74,10 @@ export const account = new SmartAccountKit({
 
 Worth calling out a few of those options:
 
-- **`accountWasmHash`** is the Wasm hash of the [OpenZeppelin Smart Account](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account) contract code. Every user's wallet is a fresh instance deployed from this executable. The hash is just the Sha256 of the compiled contract file, and it's returned when that contract is installed on the network. The shared Testnet value comes pre-filled in `.env.example`, so there's nothing for you to compile or deploy here.
+- **`accountWasmHash`** is the Wasm hash of the [OpenZeppelin Smart Account][openzeppelin-smart-account] contract code. Every user's wallet is a fresh instance deployed from this executable. The hash is just the Sha256 of the compiled contract file, and it's returned when that contract is installed on the network. The shared Testnet value comes pre-filled in `.env.example`, so there's nothing for you to compile or deploy here.
 - **`webauthnVerifierAddress`** is the contract address of the shared verifier that checks `secp256r1` signatures on-chain. Also pre-filled.
 - **`relayerUrl`** points at our _own_ `/api/send` route rather than at OpenZeppelin directly. That's the whole trick for keeping the API key server-side, and we'll build that route below.
-- **`storage`** decides where a connected session lives. `IndexedDBStorage` means a session survives a page reload. As noted in the [prerequisites](/docs/build/apps/guestbook/passkeys-prerequisites), this is a per-browser cache sitting in front of the indexer, not a replacement for it.
+- **`storage`** decides where a connected session lives. `IndexedDBStorage` means a session survives a page reload. As noted in the [prerequisites][prerequisites-2], this is a per-browser cache sitting in front of the indexer, not a replacement for it.
 - **`rpName`** is the "relying party" name, which is the label your users will see in their authenticator's prompt. Make it something they'll recognize.
 
 <Note>
@@ -265,7 +265,7 @@ Now for the server side, where we need to be careful about leaking credentials.
 
 Smart Account Kit doesn't talk to OpenZeppelin directly. Because we configured `relayerUrl: '/api/send'`, it POSTs to our own origin instead, deliberately sending no credentials of its own (it's running in the browser, so it has none worth sending). This route is what adds the API key and forwards the request on.
 
-In SvelteKit, any file named `+server.ts` runs [only on the server](https://svelte.dev/docs/kit/routing#server), and anything in a `server` directory (like `src/lib/server`) [can't be imported into client code at all](https://svelte.dev/docs/kit/server-only-modules#Your-modules). Those are the places your secrets are safe. Some of this is SvelteKit-specific, but every full-stack framework has an equivalent seam.
+In SvelteKit, any file named `+server.ts` runs [only on the server][only-on-the-server], and anything in a `server` directory (like `src/lib/server`) [can't be imported into client code at all][can-t-be-imported-into-client-code-at-all]. Those are the places your secrets are safe. Some of this is SvelteKit-specific, but every full-stack framework has an equivalent seam.
 
 The kit sends one of two payload shapes, and Channels accepts both:
 
@@ -347,7 +347,7 @@ export const POST: RequestHandler = async ({ url, request, fetch }) => {
 A few things this route is doing on purpose:
 
 - **The `origin` check** is a first, cheap line of defense. Without it, anyone who finds `yourdomain.com/api/send` can submit their own transactions while _you_ pick up the tab for the fees.
-- **The `params` wrapper** is what the Channels endpoint expects on the wire: `{ "params": { ... } }`, rather than the bare payload the kit sent us. You won't see it in the [OpenZeppelin Relayer guide](/docs/tools/openzeppelin-relayer), because those examples go through the relayer SDK, which adds the wrapper for you. We're talking to the endpoint directly, so we add it ourselves.
+- **The `params` wrapper** is what the Channels endpoint expects on the wire: `{ "params": { ... } }`, rather than the bare payload the kit sent us. You won't see it in the [OpenZeppelin Relayer guide][openzeppelin-relayer-guide], because those examples go through the relayer SDK, which adds the wrapper for you. We're talking to the endpoint directly, so we add it ourselves.
 - **Passing the relayer's response through untouched** keeps the route dumb, which is a feature. The kit treats a submission as successful only when the response status is ok _and_ the body carries a top-level `success: true`, which is exactly the `{ success, data }` envelope Channels already returns. Re-shaping the response here would only give us a new way to accidentally report a successful transaction as a failed one.
 
 <Warning>
@@ -359,3 +359,10 @@ Implementing all of that is outside the scope of this tutorial, but it's very mu
 </Warning>
 
 Still with us?! Incredible! You're a rock star! And, you're ready to get into the interactions with the smart contract! See you on the next page!
+
+[lib-import-alias]: https://svelte.dev/docs/kit/$lib
+[openzeppelin-smart-account]: https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account
+[prerequisites-2]: /docs/build/apps/guestbook/passkeys-prerequisites
+[only-on-the-server]: https://svelte.dev/docs/kit/routing#server
+[can-t-be-imported-into-client-code-at-all]: https://svelte.dev/docs/kit/server-only-modules#Your-modules
+[openzeppelin-relayer-guide]: /docs/tools/openzeppelin-relayer

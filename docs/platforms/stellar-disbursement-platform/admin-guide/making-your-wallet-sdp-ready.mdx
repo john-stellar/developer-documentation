@@ -69,7 +69,7 @@ The recipient registration experience is paramount to make this application smoo
 
 ## Registration Deep Link
 
-Once the user has installed the wallet application, the wallet should be able to interpret a [deep link] that follows the format registered in the SDP in order to kick off the [Wallet Registration Procedure](#wallet-registration-procedure). The deep link format supported by the SDP follows this format:
+Once the user has installed the wallet application, the wallet should be able to interpret a [deep link] that follows the format registered in the SDP in order to kick off the [Wallet Registration Procedure][wallet-registration-procedure]. The deep link format supported by the SDP follows this format:
 
 ```url
 https://<host-with-optional-path>?asset=<asset>&domain=<domain>&name=<name>&signature=<signature>
@@ -163,9 +163,9 @@ Most likely, the intended recipient will not have the necessary wallet applicati
 
 1. The recipient's initial action of clicking the deep link should redirect them to the appropriate app store to download the wallet application.
 1. After installing and opening the application, the recipient should be rerouted to the wallet's typical onboarding flow.
-1. Once the user has successfully onboarded, the wallet should use the information included in the deep link to kick off the [Wallet Registration Procedure](#wallet-registration-procedure).
+1. Once the user has successfully onboarded, the wallet should use the information included in the deep link to kick off the [Wallet Registration Procedure][wallet-registration-procedure].
 
-Deferred deep linking is a feature commonly supported by numerous mobile deep linking solutions, there are third-party services that can be used to implement this functionality, such as Singular, Branch, AppsFlyer, Adjust, and others. [Here](https://medium.com/bumble-tech/universal-links-for-android-and-ios-1ddb1e70cab0) is a blog post with more information on how to implement [deferred deep linking].
+Deferred deep linking is a feature commonly supported by numerous mobile deep linking solutions, there are third-party services that can be used to implement this functionality, such as Singular, Branch, AppsFlyer, Adjust, and others. [Here][here-2] is a blog post with more information on how to implement [deferred deep linking].
 
 The SDP supports a basic link format, such as `https://<host-with-optional-path>`. If your wallet's deep linking system needs a more complex structure, you'll have to manage this with a web application. This application should be owned by the wallet provider, and it should be able to receive the deep link, interpret it, and direct the user to the correct location.
 
@@ -174,3 +174,6 @@ The SDP supports a basic link format, such as `https://<host-with-optional-path>
 [deep linking]: https://en.wikipedia.org/wiki/Mobile_deep_linking
 [sep-10]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
 [sep-24]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+
+[wallet-registration-procedure]: #wallet-registration-procedure
+[here-2]: https://medium.com/bumble-tech/universal-links-for-android-and-ios-1ddb1e70cab0

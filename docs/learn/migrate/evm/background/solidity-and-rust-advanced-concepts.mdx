@@ -7,10 +7,10 @@ In this tutorial, we will cover advanced Solidity and Rust concepts such as inhe
 
 ## Table of Contents
 
-1. [Advanced Solidity Concepts](#advanced-solidity-concepts)
-2. [Advanced Rust Concepts](#advanced-rust-concepts)
-3. [Writing Safe and Efficient Rust Code for Smart Contracts](#writing-safe-and-efficient-rust-code-for-smart-contracts)
-4. [Solidity to Soroban: Common Concepts and Best Practices](#solidity-to-soroban-common-concepts-and-best-practices)
+1. [Advanced Solidity Concepts][advanced-solidity-concepts]
+2. [Advanced Rust Concepts][advanced-rust-concepts]
+3. [Writing Safe and Efficient Rust Code for Smart Contracts][writing-safe-and-efficient-rust-code-for-smart-c]
+4. [Solidity to Soroban: Common Concepts and Best Practices][solidity-to-soroban-common-concepts-and-best-pra]
 
 ## Advanced Solidity Concepts
 
@@ -117,7 +117,7 @@ In this example, the `onlyOwner` modifier is used to restrict access to the `doS
 
 ### Crates
 
-A crate in Rust is a collection of precompiled programs, scripts, or routines that can be easily reused by programmers when writing code. This allows them to avoid reinventing the wheel by not having to implement the same logic or program multiple times. There are two types of crates in Rust: [Binary crates and Library crates](https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html).
+A crate in Rust is a collection of precompiled programs, scripts, or routines that can be easily reused by programmers when writing code. This allows them to avoid reinventing the wheel by not having to implement the same logic or program multiple times. There are two types of crates in Rust: [Binary crates and Library crates][binary-crates-and-library-crates].
 
 Binary crates are crates that can be executed as standalone programs. Library crates are crates that are meant to be used by other programs. Library crates can be imported into other programs using the `use` keyword.
 
@@ -164,13 +164,13 @@ impl AllocContract {
 
 In this example, the `alloc` crate is imported into the smart contract using the `extern crate alloc;` statement. The `alloc` crate is then used to create a temporary vector that holds values from 0 to `count`. The values in the vector are then summed and returned.
 
-For more details on how to use the `alloc` crate, including a hands-on practical exercise, visit the [alloc example contract](/docs/build/smart-contracts/example-contracts/alloc#how-it-works).
+For more details on how to use the `alloc` crate, including a hands-on practical exercise, visit the [alloc example contract][alloc-example-contract].
 
 #### Inheriting Functionality from Other Crates
 
 We can illustrate another example of inheritance by importing functionality into a crate from other crates in the same project in the following example:
 
-Below is a function from an `event.rs` file. It publishes the same mint event as our [Token](https://github.com/stellar/soroban-examples/tree/main/token) example, which imports that event from the `soroban_token_sdk` crate in its [`contract.rs`](https://github.com/stellar/soroban-examples/blob/main/token/src/contract.rs) file.
+Below is a function from an `event.rs` file. It publishes the same mint event as our [Token][token-2] example, which imports that event from the `soroban_token_sdk` crate in its [`contract.rs`][contract-rs] file.
 
 ```rust
 //event.rs
@@ -188,7 +188,7 @@ pub(crate) fn mint(e: &Env, to: Address, amount: i128) {
 }
 ```
 
-The `#[contractevent]` macro defines the shape of the event. It replaces the `Events::publish` method, which the Rust SDK deprecated in v23. Learn more in [Publish events from a Rust contract](/docs/build/guides/events/publish).
+The `#[contractevent]` macro defines the shape of the event. It replaces the `Events::publish` method, which the Rust SDK deprecated in v23. Learn more in [Publish events from a Rust contract][publish-events-from-a-rust-contract].
 
 This function will publish a mint event to the blockchain with the following output:
 
@@ -196,7 +196,7 @@ This function will publish a mint event to the blockchain with the following out
 Emit event with topics = ["mint", to: Address], data = amount: i128
 ```
 
-We'll also use a function from our [`admin.rs`](https://github.com/stellar/soroban-examples/blob/main/token/src/admin.rs) file.
+We'll also use a function from our [`admin.rs`][admin-rs] file.
 
 ```rust
 //admin.rs
@@ -212,7 +212,7 @@ pub fn read_administrator(e: &Env) -> Address {
 
 This function reads the administrator's address from the contract's instance storage.
 
-Lastly, we'll implement a function from our [`balance.rs`](https://github.com/stellar/soroban-examples/blob/main/token/src/balance.rs) file.
+Lastly, we'll implement a function from our [`balance.rs`][balance-rs] file.
 
 ```rust
 //balance.rs
@@ -261,11 +261,11 @@ As you can see, the `event.rs`, `admin.rs`, and `balance.rs` files are imported 
 
 #### Inheriting Functionality using `contractimport!`
 
-The Soroban Rust SDK provides a powerful macro, [`contractimport`](https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.contractimport.html), which allows a user to import a contract from its Wasm file, generating a client, types, and constant holding the contract file.
+The Soroban Rust SDK provides a powerful macro, [`contractimport`][contractimport], which allows a user to import a contract from its Wasm file, generating a client, types, and constant holding the contract file.
 
-Here is an example of how to use the `contractimport` macro taken from the token.rs file from our [Liquidity Pool example](https://github.com/stellar/soroban-examples/blob/main/liquidity_pool):
+Here is an example of how to use the `contractimport` macro taken from the token.rs file from our [Liquidity Pool example][liquidity-pool-example]:
 
-First, we see that the wasm file from the [previously built token example](https://github.com/stellar/soroban-examples/blob/main/token) is imported into the `token.rs` file using the `contractimport` macro:
+First, we see that the wasm file from the [previously built token example][previously-built-token-example] is imported into the `token.rs` file using the `contractimport` macro:
 
 ```rust
 //token.rs
@@ -274,7 +274,7 @@ soroban_sdk::contractimport!(
 );
 ```
 
-We see then that our token contract is imported into our [`lib.rs`](https://github.com/stellar/soroban-examples/blob/main/liquidity_pool/src/lib.rs) file and a `Client` is generated for us to access functionality from the token contract:
+We see then that our token contract is imported into our [`lib.rs`][lib-rs] file and a `Client` is generated for us to access functionality from the token contract:
 
 ```rust
 //lib.rs
@@ -410,25 +410,25 @@ Here's a breakdown of the code above:
 - Then, we define a "modifier" called `only_owner` that calls `require_auth` on the owner's address. If the owner didn't authorize the call, `require_auth` panics and the call fails.
 - Finally, we implement the contract for the `OwnableContract` struct. The `__constructor` function stores the owner once, at deployment. The `change_number` function calls `only_owner` before it changes anything, so only the owner can change the number.
 
-It's worth mentioning that the Soroban Rust SDK comes with several built-in requirements that developers can use, such as the [`require_auth`](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Address.html#method.require_auth) method provided by the `Address` struct.
+It's worth mentioning that the Soroban Rust SDK comes with several built-in requirements that developers can use, such as the [`require_auth`][require-auth] method provided by the `Address` struct.
 
 ### Interfaces {#interfaces-1}
 
 Interfaces are an essential part of building smart contracts with Soroban.
 
-There are many types of smart contract interfaces, and each has a specific purpose. One example of an interface built with Soroban is the [Token Interface](/docs/tokens/token-interface). This interface ensures that tokens deployed on Soroban are interoperable with Soroban's built-in tokens (such as the Stellar Asset Contract). The Token Interface consists of three compatibility requirements:
+There are many types of smart contract interfaces, and each has a specific purpose. One example of an interface built with Soroban is the [Token Interface][token-interface]. This interface ensures that tokens deployed on Soroban are interoperable with Soroban's built-in tokens (such as the Stellar Asset Contract). The Token Interface consists of three compatibility requirements:
 
 - `function interface`
 - `authorization`
 - `events`
 
-For more information on smart contract interfaces built with Soroban, including the Token Interface, visit the [tokens section](/docs/tokens) of the documentation.
+For more information on smart contract interfaces built with Soroban, including the Token Interface, visit the [tokens section][tokens-section] of the documentation.
 
 ## Writing Safe and Efficient Rust Code for Smart Contracts
 
 When writing Rust code for smart contracts, it's important to focus on safety and efficiency. Some tips include:
 
-- Use the [`Result`](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html) type to handle errors in a safe and predictable way. In smart contracts, it's important to avoid panicking, as this can lead to unpredictable behavior. Instead, Result can be used to handle errors and ensure that the contract behaves as expected.
+- Use the [`Result`][result] type to handle errors in a safe and predictable way. In smart contracts, it's important to avoid panicking, as this can lead to unpredictable behavior. Instead, Result can be used to handle errors and ensure that the contract behaves as expected.
 
 In the example below, the `add` function returns a `Result` type, which can either be `Ok` or `Err`. If the addition does not overflow, the function returns `Ok`, otherwise it returns `Err`.
 
@@ -545,17 +545,17 @@ These are a part of Solidity's global variables, which are accessible from any f
 
 #### Soroban
 
-In contrast to Solidity's global variables, Soroban relies on passing an [`Env`](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Env.html) argument to all functions which provides access to the environment the contract is executing within.
+In contrast to Solidity's global variables, Soroban relies on passing an [`Env`][env] argument to all functions which provides access to the environment the contract is executing within.
 
 The message properties above have no direct Soroban equivalent:
 
-- Instead of reading `msg.sender`, a function takes the `Address` of the user or contract it acts for as an argument, and calls [`require_auth`](#authorization) on it.
+- Instead of reading `msg.sender`, a function takes the `Address` of the user or contract it acts for as an argument, and calls [`require_auth`][require-auth-2] on it.
 - There is no `msg.value`, because a contract call can't carry XLM or any other asset with it. To receive a payment, a contract calls the `transfer` function of the asset's token contract.
 - There is no `msg.data`. A function receives its inputs as typed arguments.
 
 The `Env` provides access to information about the currently executing contract, contract data, functions for hashing, etc.
 
-For instance, you would use `env.storage().persistent().get(key)` to access a `persistent` target value from the contract's [storage](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Env.html). Read more about the different storage types [here](/docs/learn/fundamentals/contract-development/storage/persisting-data).
+For instance, you would use `env.storage().persistent().get(key)` to access a `persistent` target value from the contract's [storage][env]. Read more about the different storage types [here][here-2].
 
 - `env.storage()` is used to get a struct for accessing and updating contract data that has been stored.
 - Used as `env.storage().persistent().get()` or `env.storage().persistent().set()`.
@@ -615,7 +615,7 @@ function deposit() public payable {
 
 #### Soroban {#soroban-1}
 
-The [`panic_with_error!`](https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.panic_with_error.html) macro closely resembles the `require` function in Solidity. It fails the call and returns an error code from an enum that you define with [`#[contracterror]`](https://docs.rs/soroban-sdk/latest/soroban_sdk/attr.contracterror.html). Rust's own `panic!` macro also fails the call, but the caller doesn't receive an error code that identifies the cause.
+The [`panic_with_error!`][panic-with-error] macro closely resembles the `require` function in Solidity. It fails the call and returns an error code from an enum that you define with [`#[contracterror]`][contracterror-2]. Rust's own `panic!` macro also fails the call, but the caller doesn't receive an error code that identifies the cause.
 
 ```rust
 use soroban_sdk::{contracterror, panic_with_error, Env};
@@ -695,7 +695,7 @@ One significant difference is the use of the `Env` object in Soroban. The `Env` 
 
 To further explain, the `Env` type offers a gateway to the environment where the contract operates. It provides information about the ongoing contract, contract data, and functions for hashing and so forth. Most types demand access to an `Env` for their construction or conversion.
 
-Meanwhile, the `Address` object serves as a potent tool for authentication and [authorization](#authorization). For instance, it can be used to authorize token transfers, acting as a security gatekeeper within the system. This feature amplifies the functionality of addresses in Soroban, making them not just a means of identification or storage, but also a key player in verifying and authorizing transactions.
+Meanwhile, the `Address` object serves as a potent tool for authentication and [authorization][require-auth-2]. For instance, it can be used to authorize token transfers, acting as a security gatekeeper within the system. This feature amplifies the functionality of addresses in Soroban, making them not just a means of identification or storage, but also a key player in verifying and authorizing transactions.
 
 ### Function Visibility Specifiers
 
@@ -923,12 +923,39 @@ The `transfer2` function follows a similar pattern but uses the `require_auth_fo
 
 By utilizing these authorization methods provided by the `Address` object from the Soroban Rust SDK, the contract enforces that a transfer happens only if `address` authorized it. This approach enhances the security of the contract by ensuring that sensitive operations can only be executed by authorized parties.
 
-With `require_auth`, any Soroban function can directly require the authorization of any address. Allowances still exist for spending on another account's behalf: the [token interface](/docs/tokens/token-interface) has `approve` and `allowance` functions, as ERC20 does.
+With `require_auth`, any Soroban function can directly require the authorization of any address. Allowances still exist for spending on another account's behalf: the [token interface][token-interface] has `approve` and `allowance` functions, as ERC20 does.
 
-Soroban authorization provides Contract-level Authorization, Account Abstraction Functionality, and more advanced Authorization checks. To learn more about these advantages, visit the [Authorization section](/docs/learn/fundamentals/contract-development/authorization) of the documentation.
+Soroban authorization provides Contract-level Authorization, Account Abstraction Functionality, and more advanced Authorization checks. To learn more about these advantages, visit the [Authorization section][authorization-section] of the documentation.
 
 ## Summary
 
 Many Solidity concepts have a close Soroban equivalent, but some don't, such as `msg.sender` and `msg.value`. Soroban uses `env` to access information about the contract execution environment, including the state of the contract, the current ledger, and more. Authorization is also handled differently in Soroban, as it is built into the core functionality of the SDK and is more robust than relying on smart contract code alone.
 
-For more information on Solidity concepts and their Soroban equivalents, it is recommended that one refer to both the [Soroban Rust SDK documentation](https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Env.html) and the [Solidity documentation](https://docs.soliditylang.org/en/v0.8.19/cheatsheet.html).
+For more information on Solidity concepts and their Soroban equivalents, it is recommended that one refer to both the [Soroban Rust SDK documentation][env] and the [Solidity documentation][solidity-documentation].
+
+[advanced-solidity-concepts]: #advanced-solidity-concepts
+[advanced-rust-concepts]: #advanced-rust-concepts
+[writing-safe-and-efficient-rust-code-for-smart-c]: #writing-safe-and-efficient-rust-code-for-smart-contracts
+[solidity-to-soroban-common-concepts-and-best-pra]: #solidity-to-soroban-common-concepts-and-best-practices
+[binary-crates-and-library-crates]: https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html
+[alloc-example-contract]: /docs/build/smart-contracts/example-contracts/alloc#how-it-works
+[token-2]: https://github.com/stellar/soroban-examples/tree/main/token
+[contract-rs]: https://github.com/stellar/soroban-examples/blob/main/token/src/contract.rs
+[publish-events-from-a-rust-contract]: /docs/build/guides/events/publish
+[admin-rs]: https://github.com/stellar/soroban-examples/blob/main/token/src/admin.rs
+[balance-rs]: https://github.com/stellar/soroban-examples/blob/main/token/src/balance.rs
+[contractimport]: https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.contractimport.html
+[liquidity-pool-example]: https://github.com/stellar/soroban-examples/blob/main/liquidity_pool
+[previously-built-token-example]: https://github.com/stellar/soroban-examples/blob/main/token
+[lib-rs]: https://github.com/stellar/soroban-examples/blob/main/liquidity_pool/src/lib.rs
+[require-auth]: https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Address.html#method.require_auth
+[token-interface]: /docs/tokens/token-interface
+[tokens-section]: /docs/tokens
+[result]: https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html
+[env]: https://docs.rs/soroban-sdk/latest/soroban_sdk/struct.Env.html
+[require-auth-2]: #authorization
+[here-2]: /docs/learn/fundamentals/contract-development/storage/persisting-data
+[panic-with-error]: https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.panic_with_error.html
+[contracterror-2]: https://docs.rs/soroban-sdk/latest/soroban_sdk/attr.contracterror.html
+[authorization-section]: /docs/learn/fundamentals/contract-development/authorization
+[solidity-documentation]: https://docs.soliditylang.org/en/v0.8.19/cheatsheet.html

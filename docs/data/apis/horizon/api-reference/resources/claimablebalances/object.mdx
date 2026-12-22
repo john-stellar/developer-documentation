@@ -13,13 +13,13 @@ A unique identifier for this claimable balance.
 
 <ResponseField name="paging_token" type="number">
 
-A cursor value for use in [pagination](/docs/data/apis/horizon/api-reference/structure/pagination).
+A cursor value for use in [pagination][pagination-2].
 
 </ResponseField>
 
 <ResponseField name="asset" type="string">
 
-The asset available to be claimed in the [SEP-11 form](https://github.com/stellar/stellar-protocol/blob/0c675fb3a482183dcf0f5db79c12685acf82a95c/ecosystem/sep-0011.md#values) `asset_code:issuing_address` or `native` (for XLM)
+The asset available to be claimed in the [SEP-11 form][sep-11-form] `asset_code:issuing_address` or `native` (for XLM)
 
 </ResponseField>
 
@@ -110,7 +110,7 @@ The list of entries which could claim the claimable balance.
   </Expandable>
 </ResponseField>
 
-The [latest ledger](../../structure/consistency) known to Horizon is included as an HTTP header in the response.
+The [latest ledger][latest-ledger] known to Horizon is included as an HTTP header in the response.
 
 ```json Example
 {
@@ -158,3 +158,7 @@ The [latest ledger](../../structure/consistency) known to Horizon is included as
   "last_modified_time": "2020-02-26T19:29:16Z"
 }
 ```
+
+[pagination-2]: /docs/data/apis/horizon/api-reference/structure/pagination
+[sep-11-form]: https://github.com/stellar/stellar-protocol/blob/0c675fb3a482183dcf0f5db79c12685acf82a95c/ecosystem/sep-0011.md#values
+[latest-ledger]: /docs/data/apis/horizon/api-reference/structure/consistency

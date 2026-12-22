@@ -3,7 +3,7 @@ title: "2026-11-05"
 description: "This week I hosted the co-founders of Koul, an on-chain conditional execution engine that runs automated trading strategies for AI agents on Stellar."
 ---
 
-_November 5, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_November 5, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,13 +15,13 @@ _November 5, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advo
 
 ## Back From Lisbon
 
-There was no developer meeting last week. We were all in Lisbon for **Hack Meridian** and the **Meridian** conference. If you missed the talks and workshops from Hack Meridian (Vlad, Elliot, Nicole, me and others), they are on the [SDF YouTube streams tab](https://www.youtube.com/@StellarDevelopmentFoundation/streams).
+There was no developer meeting last week. We were all in Lisbon for **Hack Meridian** and the **Meridian** conference. If you missed the talks and workshops from Hack Meridian (Vlad, Elliot, Nicole, me and others), they are on the [SDF YouTube streams tab][sdf-youtube-streams-tab].
 
 Some numbers from Hack Meridian 2026: about 330 to 350+ builders checked in, from about 40 countries, and they submitted 165 projects. My guests this week were two of those builders.
 
 ## What Koul Is
 
-**Koul** is a team from Turkey and one of our latest **SCF Instawards** recipients. Koul is automated trading infrastructure for AI agents on Stellar. Its [README](https://github.com/koul-me/koul) calls it a conditional execution engine.
+**Koul** is a team from Turkey and one of our latest **SCF Instawards** recipients. Koul is automated trading infrastructure for AI agents on Stellar. Its [README][readme-2] calls it a conditional execution engine.
 
 You write a rule once. For example: "if my loan health drops below 1.2, repay the debt", or "if BTC drops below 110k, move half my position to USDC". The rule lives on chain as Soroban contract state. It executes from your own wallet through a scoped key. Your funds never leave your wallet, and you can revoke access with your passkey at any time.
 
@@ -31,7 +31,7 @@ Koul is live on Stellar testnet. It is built with Soroban, passkeys and OpenZepp
 
 My guests were the co-founders, **Ahmed Murshed** and **Atahan Yıldırım**.
 
-Ahmed is a final-year computer engineering student in Turkey, with about four years in blockchain and many hackathons behind him. He built **[Sembol](https://github.com/keyboord01/sembol)**, a library that creates OpenZeppelin smart accounts with passkeys (Face ID, fingerprint) from one import. Ahmed said Sembol is also an Instawards winner.
+Ahmed is a final-year computer engineering student in Turkey, with about four years in blockchain and many hackathons behind him. He built **[Sembol][sembol-2]**, a library that creates OpenZeppelin smart accounts with passkeys (Face ID, fingerprint) from one import. Ahmed said Sembol is also an Instawards winner.
 
 Atahan worked on a conditional execution layer on Stellar: "you have rules, and you allow it to run".
 
@@ -77,7 +77,7 @@ On the morning of the call there were over 100 autopilots. The flow: you write a
 
 The components:
 
-- **Web app** at [koul.me](https://koul.me).
+- **Web app** at [koul.me][koul-me].
 - **Keeper.** The only off-chain part. Contracts do not run by themselves, so the keeper calls `tick` on an interval. It simulates first and submits only when the contract says an action applies. It handles liveness only. Two keepers run today, and the plan is to make the keeper permissionless, so anyone can run one.
 - **User smart account.** One rule holds your passkey. Another holds Koul's agent key, bound to a policy contract, with an expiry. Koul cannot withdraw your funds. It can only run your strategies.
 - **Router contract.** It stores the rules, evaluates them in order, and runs at most one action per tick: the first rule that is true. Decide and act happen in the same transaction, so the step is atomic and there is no latency between the decision and the action. The router reads Reflector prices and calls XOXNO lending and the swap aggregator.
@@ -125,6 +125,14 @@ If I had to pick two words for this session: latency and scalability.
 
 ## Closing
 
-About 150 of you watched live. Thank you, Ahmed and Atahan. To follow Koul, go to [koul.me](https://koul.me), where you also find the link to their Telegram group. The team wants your feature requests and feedback.
+About 150 of you watched live. Thank you, Ahmed and Atahan. To follow Koul, go to [koul.me][koul-me], where you also find the link to their Telegram group. The team wants your feature requests and feedback.
 
-If you want more on the building blocks Koul uses, see [2026-08-20](/meetings/2026/08/20) on wallet kits and the Smart Account Kit (the same OpenZeppelin smart account base), and [2026-09-24](/meetings/2026/09/24) for the Road to Hack Meridian. See you next week at the Stellar Developers Meeting.
+If you want more on the building blocks Koul uses, see [2026-08-20][2026-08-20-2] on wallet kits and the Smart Account Kit (the same OpenZeppelin smart account base), and [2026-09-24][2026-09-24-2] for the Road to Hack Meridian. See you next week at the Stellar Developers Meeting.
+
+[kaan-kacar]: https://github.com/kaankacar
+[sdf-youtube-streams-tab]: https://www.youtube.com/@StellarDevelopmentFoundation/streams
+[readme-2]: https://github.com/koul-me/koul
+[sembol-2]: https://github.com/keyboord01/sembol
+[koul-me]: https://koul.me
+[2026-08-20-2]: /meetings/2026/08/20
+[2026-09-24-2]: /meetings/2026/09/24

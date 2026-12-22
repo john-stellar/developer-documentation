@@ -1,6 +1,6 @@
-The Flutter Wallet SDK uses the standard Client from the [http package](https://pub.dev/packages/http) for all network requests (excluding Horizon, where the Flutter Stellar SDK's HTTP client is used).
+The Flutter Wallet SDK uses the standard Client from the [http package][http-package] for all network requests (excluding Horizon, where the Flutter Stellar SDK's HTTP client is used).
 
-Optionally, you can set your own client from [http package](https://pub.dev/packages/http) to be used across the app.
+Optionally, you can set your own client from [http package][http-package] to be used across the app.
 
 The client can be globally configured:
 
@@ -16,4 +16,7 @@ var appConfig = ApplicationConfiguration(defaultClient: myClient);
 var walletCustomClient = Wallet(StellarConfiguration.testNet, applicationConfiguration: appConfig);
 ```
 
-Some [test cases](https://github.com/Soneso/stellar_wallet_flutter_sdk/tree/main/test) of this SDK use for example the `MockClient`.
+Some [test cases][test-cases] of this SDK use for example the `MockClient`.
+
+[http-package]: https://pub.dev/packages/http
+[test-cases]: https://github.com/Soneso/stellar_wallet_flutter_sdk/tree/main/test

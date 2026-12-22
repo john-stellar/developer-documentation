@@ -5,7 +5,7 @@ description: "This section provides an overview of Stellar contracts, outlining 
 
 This section provides an overview of Stellar contracts, outlining their key concepts of smart contracts on the Stellar network.
 
-Learn to write your first Stellar smart contract in the [Getting Started Guide](../../../build/smart-contracts/getting-started/setup).
+Learn to write your first Stellar smart contract in the [Getting Started Guide][getting-started-guide].
 
 ## Smart Contract in WebAssembly (Wasm)
 
@@ -35,7 +35,7 @@ The Wasm bytecode itself is stored separately from the deployed contract instanc
 
 ## Contract Storage
 
-In addition to the ledger entries that are created during the contract upload/deploy process, each contract can create and access its own set of ledger entries. These ledger entries (as well as the contract code and the contract instance ledger entries) are subject to [state archival](./storage/state-archival) lifetimes, or TTL (time-to-live) behavior. Each storage type has distinct fee structures, TTL (time-to-live) behavior, and is designed to store specific types of data. Using the incorrect storage can lead to logical errors in your application, in addition to impacting costs.
+In addition to the ledger entries that are created during the contract upload/deploy process, each contract can create and access its own set of ledger entries. These ledger entries (as well as the contract code and the contract instance ledger entries) are subject to [state archival][state-archival] lifetimes, or TTL (time-to-live) behavior. Each storage type has distinct fee structures, TTL (time-to-live) behavior, and is designed to store specific types of data. Using the incorrect storage can lead to logical errors in your application, in addition to impacting costs.
 
 | **Attribute** | **Temporary Storage** | **Persistent Storage** | **Instance Storage** |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ In addition to the ledger entries that are created during the contract upload/de
 
 Now that you have learned the basics of a Stellar contract, let's understand some concepts about contract invocation. When a transaction attempts invokes a function on the contract, the Wasm bytecode is first retrieved from the ledger, and a secure, isolated runtime virtual machine ("VM") is instantiated so it can run the bytecode for the contract and then exit. This approach offers several benefits, including security as the virtual machine (VM) operates in a sandboxed environment and provides deterministic execution.
 
-To test out invoking contracts on Testnet, please see [Stellar Lab's contract explorer](https://lab.stellar.org/smart-contracts/contract-explorer?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&smartContracts$explorer$contractId=CB2RXGQVNGOMHW3XYCPKREXHD45M4DMJ2PTBETV6P3EMV22QLJFUQHWB;;).
+To test out invoking contracts on Testnet, please see [Stellar Lab's contract explorer][stellar-lab-s-contract-explorer].
 
 ## Contract Info
 
@@ -61,43 +61,43 @@ A Stellar contract's Wasm contains dedicated custom sections. They provide usefu
 
 ![Contract Info Meta](/assets/contract/contract-info-meta.png) ![Contract Info Spec](/assets/contract/contract-info-spec.png)
 
-_Explore contract info at [Stellar Lab's Contract Explorer](https://lab.stellar.org/smart-contracts/contract-explorer)._
+_Explore contract info at [Stellar Lab's Contract Explorer][stellar-lab-s-contract-explorer-2]._
 
 ### Environment Meta
 
-Contracts must contain a Wasm custom section with name `contractenvmetav0` and containing a serialized `SCEnvMetaEntry`. The interface version stored within is the protocol version that the contract was built for. The network accepts a contract built for its current protocol or an older one. It rejects the upload of a contract built for a newer protocol with the error `contract protocol number is newer than host`. Testnet upgrades to a new protocol before Mainnet, so a contract built with a newer SDK can upload on Testnet and fail on Mainnet. Use the Smart Contract Rust SDK version that [Software Versions](/docs/networks/software-versions) lists for the protocol your target network runs. For reference, please see [CAP-46-1 Env Meta](https://github.com/stellar/stellar-protocol/blob/603a55b018a8ce12ac16aa8621d189d5b78d0d02/core/cap-0046-01.md?plain=1#L508).
+Contracts must contain a Wasm custom section with name `contractenvmetav0` and containing a serialized `SCEnvMetaEntry`. The interface version stored within is the protocol version that the contract was built for. The network accepts a contract built for its current protocol or an older one. It rejects the upload of a contract built for a newer protocol with the error `contract protocol number is newer than host`. Testnet upgrades to a new protocol before Mainnet, so a contract built with a newer SDK can upload on Testnet and fail on Mainnet. Use the Smart Contract Rust SDK version that [Software Versions][software-versions] lists for the protocol your target network runs. For reference, please see [CAP-46-1 Env Meta][cap-46-1-env-meta].
 
 To view the Environment Meta, please consider using Stellar Lab's Contract Explorer, or Stellar CLI's command `stellar contract info env-meta --contract-id <contract-id>`.
 
 ### Contract Meta
 
-Contracts can optionally include a custom Wasm section named `contractmetav0`, which contains a serialized `SCMetaEntry`. This section is not used by the network itself, but allows contracts to embed arbitrary metadata, including contract name, version, author, supported interfaces, source repo, or home domain. Applications and tooling can read this metadata to provide richer developer experiences, better indexing, or enhanced contract discovery. For reference, please see [SEP-46 Contract Meta](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md).
+Contracts can optionally include a custom Wasm section named `contractmetav0`, which contains a serialized `SCMetaEntry`. This section is not used by the network itself, but allows contracts to embed arbitrary metadata, including contract name, version, author, supported interfaces, source repo, or home domain. Applications and tooling can read this metadata to provide richer developer experiences, better indexing, or enhanced contract discovery. For reference, please see [SEP-46 Contract Meta][sep-46-contract-meta].
 
 To add metadata to Contract Meta, please use the Stellar CLI command `stellar contract build --meta <meta>`, or use the Rust SDK (e.g. `contractmeta!(key="name", val="Defi Swap Contract")`).
 
 To view the Contract Meta, please use the Stellar Lab's Contract Explorer, or the Stellar CLI command `stellar contract info meta --contract-id <contract-id>`.
 
-For more on writing metadata, see [Write metadata for your contract](/docs/build/guides/conventions/wasm-metadata).
+For more on writing metadata, see [Write metadata for your contract][write-metadata-for-your-contract].
 
 ### Contract Spec
 
-Contracts should contain a Wasm custom section with name `contractspecv0` and containing a serialized stream of [`SCSpecEntry`]. There should be a [`SCSpecEntry`] for every function the contract exports, and for every struct, union, enum, error enum, and event the contract uses. For reference, please see [SEP-48 Contract Interface Specification](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/ecosystem/sep-0048.md).
+Contracts should contain a Wasm custom section with name `contractspecv0` and containing a serialized stream of [`SCSpecEntry`]. There should be a [`SCSpecEntry`] for every function the contract exports, and for every struct, union, enum, error enum, and event the contract uses. For reference, please see [SEP-48 Contract Interface Specification][sep-48-contract-interface-specification].
 
 The spec is the contract's interface. A function's entry holds its name, each parameter's name and type, and its return type. A type's entry holds its definition, and an event's entry holds its topics and its data. The Rust SDK writes the entries when the contract compiles, from the items marked `#[contractimpl]`, `#[contracttype]`, `#[contracterror]`, and `#[contractevent]`. Each entry carries the item's `///` doc comment in a `doc` field, cut to 1,024 bytes. A `//` comment is not kept. A type alias is written as the type it stands for: a parameter declared as `by: Count`, with `type Count = u32`, appears in the spec as `by: u32`.
 
 If you know Ethereum, the spec does the job of a contract's ABI. One difference: the spec is part of the Wasm stored on the ledger, so you can read it from a deployed contract built with the Rust SDK without its source code or a separately published file.
 
-Tools read the spec to work with a contract. `stellar contract invoke` builds a command line for the contract's functions from it, and typed clients are generated from it: Rust with `stellar contract bindings rust`, and TypeScript with the JavaScript SDK's generator (see [fully-typed contracts](/docs/learn/fundamentals/contract-development/types/fully-typed-contracts)).
+Tools read the spec to work with a contract. `stellar contract invoke` builds a command line for the contract's functions from it, and typed clients are generated from it: Rust with `stellar contract bindings rust`, and TypeScript with the JavaScript SDK's generator (see [fully-typed contracts][fully-typed-contracts]).
 
 The network does not read the contract spec or check the contract's code against it. Of a contract's custom sections, the host reads only the Environment Meta, and it calls a function by finding its name among the Wasm's exported functions. A contract can export a function that its spec doesn't list, and that function can still be called. When you review what a contract can do, check its code as well as its spec.
 
 #### Reading a contract spec
 
-Use the [`stellar contract info interface`](/docs/tools/cli/stellar-cli#stellar-contract-info-interface) command. Pass `--wasm` to read a local Wasm file, `--wasm-hash` to read a Wasm uploaded to a network, or `--contract-id` to read a deployed contract. You don't need the contract's source code, and you don't need to download the Wasm first.
+Use the [`stellar contract info interface`][stellar-contract-info-interface] command. Pass `--wasm` to read a local Wasm file, `--wasm-hash` to read a Wasm uploaded to a network, or `--contract-id` to read a deployed contract. You don't need the contract's source code, and you don't need to download the Wasm first.
 
 The default output is Rust code, which leaves out the doc comments. `--output json`, `json-formatted`, and `xdr-base64` print the entries themselves, with each entry's `doc` field.
 
-Stellar Lab's [Contract Explorer](https://lab.stellar.org/smart-contracts/contract-explorer) also shows a contract's spec and lets you download it.
+Stellar Lab's [Contract Explorer][stellar-lab-s-contract-explorer-2] also shows a contract's spec and lets you download it.
 
 #### Spec shaking {#spec-shaking}
 
@@ -211,8 +211,21 @@ If you set the variable by hand, a plain `cargo build` finishes, but the spec it
 
 <Note>
 
-Having read the introduction of a Stellar contract, let's try to write a smart contract by following the [Getting Started guide](/docs/build/smart-contracts/getting-started).
+Having read the introduction of a Stellar contract, let's try to write a smart contract by following the [Getting Started guide][getting-started-guide-2].
 
 </Note>
 
 [`scspecentry`]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract-spec.x#L264
+
+[getting-started-guide]: /docs/build/smart-contracts/getting-started/setup
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[stellar-lab-s-contract-explorer]: https://lab.stellar.org/smart-contracts/contract-explorer?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;&amp;smartContracts$explorer$contractId=CB2RXGQVNGOMHW3XYCPKREXHD45M4DMJ2PTBETV6P3EMV22QLJFUQHWB;;
+[stellar-lab-s-contract-explorer-2]: https://lab.stellar.org/smart-contracts/contract-explorer
+[software-versions]: /docs/networks/software-versions
+[cap-46-1-env-meta]: https://github.com/stellar/stellar-protocol/blob/603a55b018a8ce12ac16aa8621d189d5b78d0d02/core/cap-0046-01.md?plain=1#L508
+[sep-46-contract-meta]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md
+[write-metadata-for-your-contract]: /docs/build/guides/conventions/wasm-metadata
+[sep-48-contract-interface-specification]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/ecosystem/sep-0048.md
+[fully-typed-contracts]: /docs/learn/fundamentals/contract-development/types/fully-typed-contracts
+[stellar-contract-info-interface]: /docs/tools/cli/stellar-cli#stellar-contract-info-interface
+[getting-started-guide-2]: /docs/build/smart-contracts/getting-started

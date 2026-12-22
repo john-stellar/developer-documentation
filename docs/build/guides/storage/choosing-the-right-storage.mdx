@@ -11,8 +11,8 @@ Smart contracts can persist data in the Stellar ledger using the storage interfa
 
 | Storage type | SDK API | Cost | Behavior when TTL expires | Number of keys |
 | --- | --- | --- | --- | --- |
-| Persistent | `env.storage().persistent()` | Rent for each ledger of lifetime and each kilobyte, at the persistent [rate](/docs/learn/fundamentals/fees-resource-limits-metering#rent) | Data is archived | Unlimited |
-| Temporary | `env.storage().temporary()` | Rent for each ledger of lifetime and each kilobyte, at the temporary [rate](/docs/learn/fundamentals/fees-resource-limits-metering#rent), which is lower | Data is removed forever | Unlimited |
+| Persistent | `env.storage().persistent()` | Rent for each ledger of lifetime and each kilobyte, at the persistent [rate][rate-2] | Data is archived | Unlimited |
+| Temporary | `env.storage().temporary()` | Rent for each ledger of lifetime and each kilobyte, at the temporary [rate][rate-2], which is lower | Data is removed forever | Unlimited |
 | Instance | `env.storage().instance()` | Rent at the persistent rate for the one entry that holds the contract instance and all its values; that entry is read on every call to the contract | Data is archived | Limited by entry size limit |
 
 Every storage type can be thought of as a map from arbitrary keys to arbitrary values. The data is physically stored in the Stellar ledger.
@@ -29,13 +29,13 @@ State archival is a special mechanism defined by the Stellar protocol that ensur
 
 TTL also may be extended however many times are necessary, for a fee.
 
-Read more about state archival [here](../../../learn/fundamentals/contract-development/storage/state-archival).
+Read more about state archival [here][here-2].
 
 ## Persistent storage {#persistent-storage}
 
 This storage type is used for storing data on the network over an indefinitely long time period.
 
-For persistent storage, when the TTL reaches zero, the entry is moved to the archival storage. It can then be restored when needed — usually [automatically](../../../learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration), by including the entry in a transaction's restore list (which transaction simulation typically populates for you), or manually using the `RestoreFootprintOp` operation.
+For persistent storage, when the TTL reaches zero, the entry is moved to the archival storage. It can then be restored when needed — usually [automatically][automatically-2], by including the entry in a transaction's restore list (which transaction simulation typically populates for you), or manually using the `RestoreFootprintOp` operation.
 
 Persistent storage is the default storage type use-case-wise. Instance and temporary storage are only useful for the specific use cases described in the respective sections. Stellar protocol also uses persistent storage to store the contracts and their Wasm executables, so that they always can be accessed or restored.
 
@@ -92,7 +92,7 @@ impl LoyaltyPointsContract {
 }
 ```
 
-**Keeping it alive.** A new persistent entry starts with the network's [minimum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl) and is archived when its lifetime ends. `extend_ttl(&key, threshold, extend_to)` does nothing while more than `threshold` ledgers are left, and otherwise extends the entry to `extend_to` ledgers. When the minimum lifetime is longer than the example's `BALANCE_THRESHOLD` of 397,440 ledgers, the `extend_ttl` call does nothing for a new balance until its lifetime has fallen to that threshold. Extend an entry in the functions that use it, as `redeem_points` does; an entry nobody touches stays live only if a job outside the contract extends it. [Default lifetime policies](/docs/build/guides/storage/storage-strategies#default-policies) gives thresholds and targets for each kind of data.
+**Keeping it alive.** A new persistent entry starts with the network's [minimum lifetime][minimum-lifetime] and is archived when its lifetime ends. `extend_ttl(&key, threshold, extend_to)` does nothing while more than `threshold` ledgers are left, and otherwise extends the entry to `extend_to` ledgers. When the minimum lifetime is longer than the example's `BALANCE_THRESHOLD` of 397,440 ledgers, the `extend_ttl` call does nothing for a new balance until its lifetime has fallen to that threshold. Extend an entry in the functions that use it, as `redeem_points` does; an entry nobody touches stays live only if a job outside the contract extends it. [Default lifetime policies][default-lifetime-policies] gives thresholds and targets for each kind of data.
 
 **A missing entry** in persistent storage was never written or was removed: an archived entry is restored before the contract runs, or the transaction fails. So `unwrap_or(0)` is safe for a balance, where "never written" and 0 mean the same thing.
 
@@ -104,7 +104,7 @@ Like persistent storage, instance storage stores data permanently. However, it h
 
 - Pro: Data TTL is tied to the contract instance, thus making state archival behavior much easier
 - Pro/Con: Data is loaded automatically together with the contract, thus reducing the transaction footprint size, but increasing the number of bytes read every time the contract is loaded (_usually_ this still will result in a lower fee)
-- Con: The total size of all the keys and values in the instance storage is limited by the ledger entry size limit. See the current value of the limit in [Resource Limits & Fees](/docs/networks/resource-limits-fees#sizes) or [on the Stellar Lab](https://lab.stellar.org/network-limits). The total number of keys supported is on the order of tens to hundreds depending on the underlying data size and the current network limit. The limit is set by validator vote, and the protocol only requires it to stay at or above a small fixed minimum, so it isn't guaranteed to never decrease. Leave headroom rather than filling instance storage close to the current limit.
+- Con: The total size of all the keys and values in the instance storage is limited by the ledger entry size limit. See the current value of the limit in [Resource Limits & Fees][resource-limits-fees] or [on the Stellar Lab][on-the-stellar-lab]. The total number of keys supported is on the order of tens to hundreds depending on the underlying data size and the current network limit. The limit is set by validator vote, and the protocol only requires it to stay at or above a small fixed minimum, so it isn't guaranteed to never decrease. Leave headroom rather than filling instance storage close to the current limit.
 
 <Warning>
 
@@ -114,7 +114,7 @@ It should be noted that _every_ piece of data stored in `instance()` storage is 
 
 Instance storage is best suited for data that has a well-known size limit and is either very small, or is necessary for every contract invocation. For example, contract administrator entry (small and should be maintained together with the contract instance), or a token pair for a liquidity pool (necessary for almost every operation on a liquidity pool).
 
-From the [token example contract](/docs/build/smart-contracts/example-contracts/tokens), the helper functions to set and retrieve the administrator address are basically just wrappers surrounding the one Admin ledger entry.
+From the [token example contract][token-example-contract], the helper functions to set and retrieve the administrator address are basically just wrappers surrounding the one Admin ledger entry.
 
 ```rust
 pub fn read_administrator(e: &Env) -> Address {
@@ -186,7 +186,7 @@ impl LoyaltyPointsContract {
 }
 ```
 
-**Keeping it alive.** `env.storage().instance().extend_ttl` extends the contract instance, with all its values, and the contract's code, each checked against the threshold on its own. `max_ttl()` returns the longest lifetime an extension can give, so `add_points` extends both to it once 518,400 ledgers of it have passed. [Default lifetime policies](/docs/build/guides/storage/storage-strategies#default-policies) does this in every function, so that any call keeps the contract live.
+**Keeping it alive.** `env.storage().instance().extend_ttl` extends the contract instance, with all its values, and the contract's code, each checked against the threshold on its own. `max_ttl()` returns the longest lifetime an extension can give, so `add_points` extends both to it once 518,400 ledgers of it have passed. [Default lifetime policies][default-lifetime-policies] does this in every function, so that any call keeps the contract live.
 
 **A missing value** in instance storage was never written or was removed, as for persistent data. The constructor writes the admin, so `add_points` can unwrap it.
 
@@ -194,7 +194,7 @@ impl LoyaltyPointsContract {
 
 As the name implies, temporary storage stores data only for a certain time period, and then discards it automatically when TTL expires. **Temporary entries are gone forever when their TTL expires**.
 
-The benefit of temporary storage is the smaller cost and the ability to set a very low TTL, both of which result in lower rent fees compared to persistent storage. See the current information on the minimal lifetimes and rent fees [on the Stellar Lab](https://lab.stellar.org/network-limits).
+The benefit of temporary storage is the smaller cost and the ability to set a very low TTL, both of which result in lower rent fees compared to persistent storage. See the current information on the minimal lifetimes and rent fees [on the Stellar Lab][on-the-stellar-lab].
 
 Temporary storage is suitable for data that is only necessary for a relatively short and well-defined time period. 'Well-defined' here means that when creating an entry, the contract should be able to define its maximum necessary TTL.
 
@@ -292,12 +292,30 @@ impl PriceFeedContract {
 }
 ```
 
-**Keeping it alive.** The `extend_ttl` call in `set_price`, made when the entry is created, gives it a lifetime of the ledgers left until `valid_until_ledger`. A deadline closer than the network's [minimum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl) for temporary entries leaves the entry at that minimum, and anyone can extend the entry, so `price` checks the stored ledger. A deadline more than `max_ttl()` ledgers away, beyond the [maximum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl), makes `set_price` fail. On the SDK's test host a plain call to the contract client panics with `Error(Storage, InvalidAction)`, and a call through `try_set_price` returns `Err(Err(Abort))`.
+**Keeping it alive.** The `extend_ttl` call in `set_price`, made when the entry is created, gives it a lifetime of the ledgers left until `valid_until_ledger`. A deadline closer than the network's [minimum lifetime][minimum-lifetime] for temporary entries leaves the entry at that minimum, and anyone can extend the entry, so `price` checks the stored ledger. A deadline more than `max_ttl()` ledgers away, beyond the [maximum lifetime][maximum-lifetime], makes `set_price` fail. On the SDK's test host a plain call to the contract client panics with `Error(Storage, InvalidAction)`, and a call through `try_set_price` returns `Err(Err(Abort))`.
 
 **A missing entry** in temporary storage was never written, was removed or has expired, and the contract can't tell which. A default can then be wrong: a price of 0 would read as a real price, so `price` returns `NoPrice`.
 
 ## Where to go next
 
-- [Storage strategies in production contracts](/docs/build/guides/storage/storage-strategies): the [decision path](/docs/build/guides/storage/storage-strategies#decision-path-composing-strategies), [configuration in instance storage](/docs/build/guides/storage/storage-strategies#strategy-1-singleton-config-in-instance-storage), [data with a deadline](/docs/build/guides/storage/storage-strategies#strategy-4-temporary-storage-for-data-with-a-deadline), [extending entries on use](/docs/build/guides/storage/storage-strategies#strategy-5-ttl-management--bump-on-access) and [what a missing entry means](/docs/build/guides/storage/storage-strategies#missing-entry).
-- [Keys](/docs/learn/fundamentals/contract-development/storage/persisting-data#keys) in Persisting Data: how keys are serialized.
-- [State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival): restoring archived entries.
+- [Storage strategies in production contracts][storage-strategies-in-production-contracts]: the [decision path][decision-path], [configuration in instance storage][configuration-in-instance-storage], [data with a deadline][data-with-a-deadline], [extending entries on use][extending-entries-on-use] and [what a missing entry means][what-a-missing-entry-means].
+- [Keys][keys-2] in Persisting Data: how keys are serialized.
+- [State Archival][state-archival]: restoring archived entries.
+
+[rate-2]: /docs/learn/fundamentals/fees-resource-limits-metering#rent
+[here-2]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[automatically-2]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[minimum-lifetime]: /docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl
+[default-lifetime-policies]: /docs/build/guides/storage/storage-strategies#default-policies
+[resource-limits-fees]: /docs/networks/resource-limits-fees#sizes
+[on-the-stellar-lab]: https://lab.stellar.org/network-limits
+[token-example-contract]: /docs/build/smart-contracts/example-contracts/tokens
+[maximum-lifetime]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[storage-strategies-in-production-contracts]: /docs/build/guides/storage/storage-strategies
+[decision-path]: /docs/build/guides/storage/storage-strategies#decision-path-composing-strategies
+[configuration-in-instance-storage]: /docs/build/guides/storage/storage-strategies#strategy-1-singleton-config-in-instance-storage
+[data-with-a-deadline]: /docs/build/guides/storage/storage-strategies#strategy-4-temporary-storage-for-data-with-a-deadline
+[extending-entries-on-use]: /docs/build/guides/storage/storage-strategies#strategy-5-ttl-management--bump-on-access
+[what-a-missing-entry-means]: /docs/build/guides/storage/storage-strategies#missing-entry
+[keys-2]: /docs/learn/fundamentals/contract-development/storage/persisting-data#keys
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival

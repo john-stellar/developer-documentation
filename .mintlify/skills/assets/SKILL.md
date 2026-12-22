@@ -421,7 +421,7 @@ as `&to` (as above), never `&to.into()`, which fails to compile (E0283).
 > classic asset whose SAC admin is a contract: a role-gated manager that
 > forwards `mint`, `clawback`, `set_authorized`, and `set_admin` to the SAC,
 > with a cross-chain bridge holding only the minter role. See
-> [setting a custom SAC admin](https://developers.stellar.org/docs/build/guides/tokens/custom-sac-admin)
+> [setting a custom SAC admin][setting-a-custom-sac-admin]
 > for the pattern and `/.well-known/agent-skills/cross-chain/skill.md#layerzero-v2-on-stellar--omnichain-messaging-oft-and-usdt0` for that deployment.
 >
 > One hard prerequisite: **lock the issuer account completely.** Payments
@@ -431,14 +431,14 @@ as `&to` (as above), never `&to.into()`, which fails to compile (E0283).
 > meets the medium threshold can still issue, and signers meeting the high
 > threshold can restore the master key. So remove every other signer (or
 > confirm their combined weight can never meet the thresholds), as in
-> [Lock Issuing Account](#lock-issuing-account).
+> [Lock Issuing Account][lock-issuing-account].
 >
 > **Do it in this order: `set_admin` first, then lock the issuer.** A SAC's
 > admin starts as the issuer account, and only the *current* admin can
 > authorize the first `set_admin`. Lock the issuer completely before that
 > call and the admin stays the locked issuer forever, because no signer can
 > authorize the handover
-> ([SAC admin guide](https://developers.stellar.org/docs/build/guides/tokens/custom-sac-admin)).
+> ([SAC admin guide][setting-a-custom-sac-admin]).
 > After the handover the SAC still mints under the new admin, so lock the
 > issuer then.
 
@@ -513,23 +513,23 @@ image = "https://example.com/token-logo.png"
 
 ### SEP-0008 (Regulated Assets)
 
-Use [SEP-0008](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md) when the issuer must approve each transaction, not just each trustline. The issuer sets `AUTH_REQUIRED` and `AUTH_REVOCABLE`, publishes `regulated`, `approval_server` and `approval_criteria` in `[[CURRENCIES]]`, and runs an approval server that signs compliant transactions. Wallets POST each signed transaction to it and handle `success`, `revised`, `pending`, `action_required` and `rejected`. Setup, transaction shape and the full wallet flow: [Regulated Assets (SEP-0008)](#regulated-assets-sep-0008). For permissioned contract tokens, see SEP-0057 (T-REX, Draft) in [`/.well-known/agent-skills/standards/skill.md`](/.well-known/agent-skills/standards/skill.md).
+Use [SEP-0008][sep-0008-2] when the issuer must approve each transaction, not just each trustline. The issuer sets `AUTH_REQUIRED` and `AUTH_REVOCABLE`, publishes `regulated`, `approval_server` and `approval_criteria` in `[[CURRENCIES]]`, and runs an approval server that signs compliant transactions. Wallets POST each signed transaction to it and handle `success`, `revised`, `pending`, `action_required` and `rejected`. Setup, transaction shape and the full wallet flow: [Regulated Assets (SEP-0008)][regulated-assets-sep-0008]. For permissioned contract tokens, see SEP-0057 (T-REX, Draft) in [`/.well-known/agent-skills/standards/skill.md`][well-known-agent-skills-standards-skill-md].
 
 ### SEP-0010 (Web Authentication)
 
-Authenticate users with their Stellar accounts. Flow: the server generates a challenge transaction, the client signs it with their wallet, and the server verifies the signature. See [SEP-0010](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md).
+Authenticate users with their Stellar accounts. Flow: the server generates a challenge transaction, the client signs it with their wallet, and the server verifies the signature. See [SEP-0010][sep-0010-2].
 
 ### SEP-0024 (Hosted Deposit/Withdrawal)
 
-For fiat on/off ramps: an interactive webview flow where the anchor handles KYC and the fiat transfer. See [SEP-0024](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md).
+For fiat on/off ramps: an interactive webview flow where the anchor handles KYC and the fiat transfer. See [SEP-0024][sep-0024-2].
 
 ### SEP-0045 (Web Auth for Contract Accounts)
 
-Extends SEP-10 to support contract accounts (`C...` addresses) for web authentication. Required for smart wallet / passkey-based anchor integrations. Draft status; verify current status in [SEP-0045](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md).
+Extends SEP-10 to support contract accounts (`C...` addresses) for web authentication. Required for smart wallet / passkey-based anchor integrations. Draft status; verify current status in [SEP-0045][sep-0045-2].
 
 ### SEP-0050 (Non-Fungible Tokens)
 
-Standard contract interface for NFTs on Stellar. Reference implementations available in [OpenZeppelin Stellar Contracts](https://github.com/OpenZeppelin/stellar-contracts) with Base, Consecutive, and Enumerable variants. Draft status; verify current status in [SEP-0050](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md).
+Standard contract interface for NFTs on Stellar. Reference implementations available in [OpenZeppelin Stellar Contracts][openzeppelin-stellar-contracts] with Base, Consecutive, and Enumerable variants. Draft status; verify current status in [SEP-0050][sep-0050-2].
 
 ## Best Practices
 
@@ -569,9 +569,9 @@ Standard contract interface for NFTs on Stellar. Reference implementations avail
 
 # Regulated Assets (SEP-0008)
 
-Per-transaction issuer approval for classic assets. Companion to [SKILL.md](#stellar-assets-trustlines-and-sac); trustline authorization flags are covered there.
+Per-transaction issuer approval for classic assets. Companion to [SKILL.md][skill-md]; trustline authorization flags are covered there.
 
-Use [SEP-0008](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md) when the issuer must approve each transaction, not just each trustline (securities, transfer limits, per-transfer compliance checks). SEP-0008 itself advises against it unless regulation requires it: it adds operational overhead and friction for users.
+Use [SEP-0008][sep-0008-2] when the issuer must approve each transaction, not just each trustline (securities, transfer limits, per-transfer compliance checks). SEP-0008 itself advises against it unless regulation requires it: it adds operational overhead and friction for users.
 
 ## Issuer setup
 
@@ -614,4 +614,16 @@ Build and sign the transaction, then POST it as `tx` (base64 envelope XDR, JSON 
 
 The approval server signs but never submits; the wallet submits. The Go reference server that SEP-0008 links was removed from `stellar/go-stellar-sdk` in October 2025, so plan to build your own.
 
-SEP-0008 works on classic assets and trustline flags. For permissioned contract tokens see SEP-0057 (T-REX, Draft) in [`/.well-known/agent-skills/standards/skill.md`](/.well-known/agent-skills/standards/skill.md).
+SEP-0008 works on classic assets and trustline flags. For permissioned contract tokens see SEP-0057 (T-REX, Draft) in [`/.well-known/agent-skills/standards/skill.md`][well-known-agent-skills-standards-skill-md].
+
+[setting-a-custom-sac-admin]: https://developers.stellar.org/docs/build/guides/tokens/custom-sac-admin
+[lock-issuing-account]: #lock-issuing-account
+[sep-0008-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md
+[regulated-assets-sep-0008]: #regulated-assets-sep-0008
+[well-known-agent-skills-standards-skill-md]: /.well-known/agent-skills/standards/skill.md
+[sep-0010-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
+[sep-0024-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+[sep-0045-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md
+[openzeppelin-stellar-contracts]: https://github.com/OpenZeppelin/stellar-contracts
+[sep-0050-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md
+[skill-md]: #stellar-assets-trustlines-and-sac

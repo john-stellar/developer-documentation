@@ -3,19 +3,19 @@ title: Non-Fungible Tokens
 description: "The interface SEP-50 proposes for a non-fungible token contract on Stellar: its functions and events, its token ID types, and what a transfer does with a contract recipient."
 ---
 
-A non-fungible token (NFT) contract gives each token its own ID and one owner. SEP-50, a [Stellar Ecosystem Proposal](/docs/learn/fundamentals/stellar-ecosystem-proposals) (SEP), defines a standard contract interface for these tokens. This page lists its functions and events, what a transfer does when the recipient is a contract, and the types a token ID can take.
+A non-fungible token (NFT) contract gives each token its own ID and one owner. SEP-50, a [Stellar Ecosystem Proposal][stellar-ecosystem-proposal] (SEP), defines a standard contract interface for these tokens. This page lists its functions and events, what a transfer does when the recipient is a contract, and the types a token ID can take.
 
 ## SEP-50, a draft standard {#sep-50}
 
-SEP-50 has the status Draft, at version 0.2.0, created on 2025-03-10 and updated on 2026-12-11. Its authors are OpenZeppelin, Boyan Barakov, Özgün Özerk and Pamphile Roy. SEP-41, the interface of fungible tokens that [Token Interface](/docs/tokens/token-interface) describes and every Stellar Asset Contract implements, has the same status, at version 0.5.2. The SEP process describes a Draft as open for consideration and iteration, and says it may change. Before you build on a detail of SEP-50, check [SEP-50 on the `master` branch of `stellar/stellar-protocol`](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md) for a version later than 0.2.0.
+SEP-50 has the status Draft, at version 0.2.0, created on 2025-03-10 and updated on 2026-12-11. Its authors are OpenZeppelin, Boyan Barakov, Özgün Özerk and Pamphile Roy. SEP-41, the interface of fungible tokens that [Token Interface][token-interface] describes and every Stellar Asset Contract implements, has the same status, at version 0.5.2. The SEP process describes a Draft as open for consideration and iteration, and says it may change. Before you build on a detail of SEP-50, check [SEP-50 on the `master` branch of `stellar/stellar-protocol`][sep-50-on-the-master-branch-of-stellar-stellar-p] for a version later than 0.2.0.
 
-soroban-sdk declares no trait or client for non-fungible tokens. Its `token` module holds `TokenInterface`, the interface of a fungible token, and `StellarAssetInterface`, the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract)'s. A non-fungible token contract writes SEP-50's functions itself, or takes them from a library ([below](#library)).
+soroban-sdk declares no trait or client for non-fungible tokens. Its `token` module holds `TokenInterface`, the interface of a fungible token, and `StellarAssetInterface`, the [Stellar Asset Contract][stellar-asset-contract]'s. A non-fungible token contract writes SEP-50's functions itself, or takes them from a library ([below][below-2]).
 
-SEP-50 also names the route through classic assets: non-divisible assets with unique metadata, as [SEP-39](https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0039.md) describes, with either one asset per NFT or one asset per collection. Among the limits it lists for that route, one asset per NFT means issuing a new asset for each token, and one asset per collection makes the tokens of a collection interchangeable.
+SEP-50 also names the route through classic assets: non-divisible assets with unique metadata, as [SEP-39][sep-39-2] describes, with either one asset per NFT or one asset per collection. Among the limits it lists for that route, one asset per NFT means issuing a new asset for each token, and one asset per collection makes the tokens of a collection interchangeable.
 
 ## Functions {#functions}
 
-SEP-50's trait, `NonFungibleToken`, declares eleven functions. The signatures below are SEP-50's, with its comments left out; `TokenID` and `Balance` are types the token chooses ([Token IDs](#token-ids)).
+SEP-50's trait, `NonFungibleToken`, declares eleven functions. The signatures below are SEP-50's, with its comments left out; `TokenID` and `Balance` are types the token chooses ([Token IDs][token-ids]).
 
 ```rust
 pub trait NonFungibleToken {
@@ -50,11 +50,11 @@ token_uri(8), a token that does not exist: HostError: Error(Contract, #1)
 
 `transfer(from, to, token_id)` moves a token its holder sends. SEP-50 includes it so that non-fungible tokens have the `transfer` that fungible tokens have. `transfer_from(spender, from, to, token_id)` lets an approved third party, the `spender`, move the token for its owner, and checks on chain that the spender has the approval.
 
-The address that acts is an argument of each function that changes state: `from` in `transfer`, `spender` in `transfer_from`, `approver` in `approve` and `owner` in `approve_for_all`. SEP-50 calls the spender "the address authorizing the transfer". `astroBadge` calls `require_auth()` on that address at the start of each of the four functions ([Authorization](/docs/learn/fundamentals/contract-development/authorization)).
+The address that acts is an argument of each function that changes state: `from` in `transfer`, `spender` in `transfer_from`, `approver` in `approve` and `owner` in `approve_for_all`. SEP-50 calls the spender "the address authorizing the transfer". `astroBadge` calls `require_auth()` on that address at the start of each of the four functions ([Authorization][authorization-2]).
 
 ### Approvals {#approvals}
 
-`approve` gives one address permission to transfer one token. Only one address is approved for a token at a time, and a transfer of the token clears its approval. The approver is the token's owner or one of the owner's operators. The approval expires at `live_until_ledger`, a [ledger](/docs/learn/fundamentals/stellar-data-structures/ledgers) number. To remove an approval, the approver approves its own address.
+`approve` gives one address permission to transfer one token. Only one address is approved for a token at a time, and a transfer of the token clears its approval. The approver is the token's owner or one of the owner's operators. The approval expires at `live_until_ledger`, a [ledger][ledger-2] number. To remove an approval, the approver approves its own address.
 
 `approve_for_all` makes an address an operator for all of an owner's tokens: the operator can call `transfer_from` for any of them, and `approve` for the owner. The operator's permission also lasts until `live_until_ledger`, and a `live_until_ledger` of 0 revokes it. `get_approved` returns an `Option<Address>`, and `is_approved_for_all` returns a `bool`.
 
@@ -69,11 +69,11 @@ ledger 1101, past live_until_ledger 1100: is_approved_for_all(buyer, marketplace
 
 ### Metadata {#metadata}
 
-`name`, `symbol` and `token_uri` are part of the interface. SEP-50 includes them so that a marketplace can display a token's details, and because SEP-41 also makes metadata part of a fungible token's interface ([Token Interface](/docs/tokens/token-interface)). `token_uri` returns a URI that points to a JSON file following SEP-50's "Non-Fungible Metadata JSON Schema", whose fields are `name`, `description`, `image`, `external_url` and `attributes`. SEP-50 gives the schema and an example file.
+`name`, `symbol` and `token_uri` are part of the interface. SEP-50 includes them so that a marketplace can display a token's details, and because SEP-41 also makes metadata part of a fungible token's interface ([Token Interface][token-interface]). `token_uri` returns a URI that points to a JSON file following SEP-50's "Non-Fungible Metadata JSON Schema", whose fields are `name`, `description`, `image`, `external_url` and `attributes`. SEP-50 gives the schema and an example file.
 
 The URI is not necessarily an `https://` URL. SEP-50 says a client must support `https://` URLs and should support `ipfs://` and `data:` URIs; a `data:` URI carries the JSON inline, for a contract that generates its metadata on chain. For content on a content-addressed network such as IPFS, the URI should be the content identifier, `ipfs://<cid>`, and not a path on a gateway. These rules are read in the SEP, not run.
 
-A contract must publish the `metadata` event when the metadata of a token changes after mint, or the `batch_metadata` event for a consecutive range of tokens ([Events](#events)).
+A contract must publish the `metadata` event when the metadata of a token changes after mint, or the `batch_metadata` event for a consecutive range of tokens ([Events][events-2]).
 
 ### Minting and burning {#minting}
 
@@ -143,13 +143,13 @@ No code in SEP-50 defines `TokenID` or `Balance`, so its trait does not build as
 error[E0425]: cannot find type `Balance` in this scope
 ```
 
-With soroban-sdk 30, a type alias such as `pub type TokenID = u32;` reaches the contract's interface as the type it aliases, so the interface lists `token_id: u32`. The unsigned integer types a contract function can take are `u32`, `u64`, `u128` and `U256` ([Integer Arithmetic](/docs/learn/fundamentals/contract-development/types/integer-arithmetic)).
+With soroban-sdk 30, a type alias such as `pub type TokenID = u32;` reaches the contract's interface as the type it aliases, so the interface lists `token_id: u32`. The unsigned integer types a contract function can take are `u32`, `u64`, `u128` and `U256` ([Integer Arithmetic][integer-arithmetic]).
 
-Choose the type from how the collection makes its IDs: a counter fits `u32`, the type SEP-50 recommends, or `u64`; an ID taken from a 32-byte hash needs `U256`. Before you choose a type wider than `u32`, check that the wallets and integrations the collection depends on support it. Two collections that both follow SEP-50 can use different types for the same function, so a client that works with several collections reads each one's interface, which a contract built with soroban-sdk stores in its Wasm file ([SEP-48](https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0048.md)). A contract can't read another contract's interface while it runs, but a contract that works with several collections can take the token ID as a `Val` and pass it on unchanged. It needs the concrete type only to compute with an ID or to create one.
+Choose the type from how the collection makes its IDs: a counter fits `u32`, the type SEP-50 recommends, or `u64`; an ID taken from a 32-byte hash needs `U256`. Before you choose a type wider than `u32`, check that the wallets and integrations the collection depends on support it. Two collections that both follow SEP-50 can use different types for the same function, so a client that works with several collections reads each one's interface, which a contract built with soroban-sdk stores in its Wasm file ([SEP-48][sep-48-2]). A contract can't read another contract's interface while it runs, but a contract that works with several collections can take the token ID as a `Val` and pass it on unchanged. It needs the concrete type only to compute with an ID or to create one.
 
 ## A library with SEP-50's eleven functions {#library}
 
-OpenZeppelin's Stellar contracts library has a trait, `NonFungibleToken`, with SEP-50's eleven functions, in the `non_fungible` module of its `stellar-tokens` crate ([OpenZeppelin Contracts and Toolings](/docs/tools/openzeppelin-contracts)). It uses `u32` for token IDs and balances, the type SEP-50 recommends. Its extensions add what SEP-50 leaves out, among them burning (burnable) and listing the tokens (enumerable), as well as consecutive minting, royalties and votes.
+OpenZeppelin's Stellar contracts library has a trait, `NonFungibleToken`, with SEP-50's eleven functions, in the `non_fungible` module of its `stellar-tokens` crate ([OpenZeppelin Contracts and Toolings][openzeppelin-contracts-and-toolings]). It uses `u32` for token IDs and balances, the type SEP-50 recommends. Its extensions add what SEP-50 leaves out, among them burning (burnable) and listing the tokens (enumerable), as well as consecutive minting, royalties and votes.
 
 Of SEP-50's six events, release 0.8.0 publishes four: transfer, approve, approve-for-all and mint, each with a map keyed by field name as its data. Compared with the Events section of SEP-50 0.2.0 (measured on soroban-sdk 28.0.0):
 
@@ -158,11 +158,26 @@ Of SEP-50's six events, release 0.8.0 publishes four: transfer, approve, approve
 - The data of its transfer and mint events is a map with one key, `token_id`; SEP-50 defines a single value, the token ID. The topics are SEP-50's.
 - It has no `metadata` or `batch_metadata` event (read in source, not run). To follow SEP-50, a contract that uses the library and changes the metadata of a token after mint publishes the event itself.
 
-Release 0.8.0 depends on soroban-sdk 28 ([its `Cargo.toml`](https://github.com/OpenZeppelin/stellar-contracts/blob/ddc327eb92d63709436da3a8455f641c2d5476c5/Cargo.toml#L57)), so a contract that uses it is built with soroban-sdk 28.
+Release 0.8.0 depends on soroban-sdk 28 ([its `Cargo.toml`][its-cargo-toml]), so a contract that uses it is built with soroban-sdk 28.
 
 ## Related pages {#related}
 
-- [Token Interface](/docs/tokens/token-interface): the interface of a fungible token, SEP-41.
-- [Stellar Asset Contract](/docs/tokens/stellar-asset-contract): the built-in contract of an issued asset.
-- [Stellar Ecosystem Proposals (SEPs)](/docs/learn/fundamentals/stellar-ecosystem-proposals): what a SEP is, and the notable SEPs.
-- [OpenZeppelin Contracts and Toolings](/docs/tools/openzeppelin-contracts): the library's tokens and extensions.
+- [Token Interface][token-interface]: the interface of a fungible token, SEP-41.
+- [Stellar Asset Contract][stellar-asset-contract]: the built-in contract of an issued asset.
+- [Stellar Ecosystem Proposals (SEPs)][stellar-ecosystem-proposal]: what a SEP is, and the notable SEPs.
+- [OpenZeppelin Contracts and Toolings][openzeppelin-contracts-and-toolings]: the library's tokens and extensions.
+
+[stellar-ecosystem-proposal]: /docs/learn/fundamentals/stellar-ecosystem-proposals
+[token-interface]: /docs/tokens/token-interface
+[sep-50-on-the-master-branch-of-stellar-stellar-p]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[below-2]: #library
+[sep-39-2]: https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0039.md
+[token-ids]: #token-ids
+[authorization-2]: /docs/learn/fundamentals/contract-development/authorization
+[ledger-2]: /docs/learn/fundamentals/stellar-data-structures/ledgers
+[events-2]: #events
+[integer-arithmetic]: /docs/learn/fundamentals/contract-development/types/integer-arithmetic
+[sep-48-2]: https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0048.md
+[openzeppelin-contracts-and-toolings]: /docs/tools/openzeppelin-contracts
+[its-cargo-toml]: https://github.com/OpenZeppelin/stellar-contracts/blob/ddc327eb92d63709436da3a8455f641c2d5476c5/Cargo.toml#L57

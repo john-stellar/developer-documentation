@@ -3,7 +3,7 @@ title: "2026-04-16"
 description: "Protocol 26, codenamed Yardstick, went live on testnet on April 16, 2026 at 17:00 UTC — literally the day of this meeting."
 ---
 
-_April 16, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_April 16, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -23,9 +23,9 @@ Two CAPs shipped with this release:
 
 **CAP-82** adds checked arithmetic variants for the existing 256-bit integer host functions. Where the current functions trap on overflow, the new checked variants return `Void` instead, letting contracts handle arithmetic errors explicitly and gracefully rather than panicking. If you're writing DeFi contracts — lending protocols, swap routers, pricing curves — this matters: checked arithmetic means operations fail explicitly and predictably instead of silently wrapping or trapping.
 
-[CAP-81](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0081.md) — [Discussion](https://github.com/orgs/stellar/discussions/1868)
+[CAP-81][cap-81-2] — [Discussion][discussion-2]
 
-[CAP-82](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0082.md) — [Discussion](https://github.com/orgs/stellar/discussions/1834)
+[CAP-82][cap-82-2] — [Discussion][discussion-3]
 
 ## Ecosystem Snapshot: $2B in Tokenized Real-World Assets {#ecosystem-snapshot-2b-in-tokenized-real-world-assets}
 
@@ -86,9 +86,9 @@ To connect this back to everything else in this meeting: those DeFi protocols, t
 
 If you want to start building with these protocols, the best starting points are:
 
-- [developers.stellar.org](https://developers.stellar.org) → Build → Agentic Payments — x402 and MPP docs are here
-- [Stellar Dev Skill](https://github.com/stellar/stellar-dev-skill) — a plugin for AI coding assistants (Claude Code, OpenCode, Codex) that gives your AI assistant deep current knowledge of the full Stellar stack including x402 and MPP
-- [developers.stellar.org/tools/ai](https://developers.stellar.org/docs/tools/ai) — the building with AI page, including links to the `llms.txt` file for feeding Stellar context directly into LLM prompts, and Stella, the AI assistant trained on Stellar docs
+- [developers.stellar.org][developers-stellar-org] → Build → Agentic Payments — x402 and MPP docs are here
+- [Stellar Dev Skill][stellar-dev-skill] — a plugin for AI coding assistants (Claude Code, OpenCode, Codex) that gives your AI assistant deep current knowledge of the full Stellar stack including x402 and MPP
+- [developers.stellar.org/tools/ai][developers-stellar-org-tools-ai] — the building with AI page, including links to the `llms.txt` file for feeding Stellar context directly into LLM prompts, and Stella, the AI assistant trained on Stellar docs
 
 ## Guest Demo: Noether — First Perpetual DEX on Stellar {#guest-demo-noether--first-perpetual-dex-on-stellar}
 
@@ -115,3 +115,12 @@ Mert walked through a live testnet demo of Noether:
 ### On AI in Development
 
 When asked what percentage of their codebase was written with AI assistance, Mert estimated around 70% — with an important caveat: the core financial logic in smart contracts was written and verified by hand. Their approach was to use AI for the less critical parts (landing pages, boilerplate, tooling) while personally reviewing and proving the correctness of anything financially sensitive. As Mert put it: "We write the code with AI but we read it."
+
+[kaan-kacar]: https://github.com/kaankacar
+[cap-81-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0081.md
+[discussion-2]: https://github.com/orgs/stellar/discussions/1868
+[cap-82-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0082.md
+[discussion-3]: https://github.com/orgs/stellar/discussions/1834
+[developers-stellar-org]: https://developers.stellar.org
+[stellar-dev-skill]: https://github.com/stellar/stellar-dev-skill
+[developers-stellar-org-tools-ai]: https://developers.stellar.org/docs/tools/ai

@@ -5,11 +5,11 @@ description: "Link a contract's Wasm to the GitHub workflow run that built it wi
 
 The Stellar network stores a contract's Wasm, not its source code. This guide shows how to publish a build attestation that links your contract's Wasm to the GitHub repository, commit, and workflow run that built it, and how anyone can check a deployed contract against that attestation with the Stellar CLI or Lab. It also covers what the check proves and what it leaves to the person checking.
 
-The commands use the `soroban-hello-world` project from [Hello World](/docs/build/smart-contracts/getting-started/hello-world), run from its root folder, and the `alice` identity from [Deploy to Testnet](/docs/build/smart-contracts/getting-started/deploy-to-testnet). The outputs come from Stellar CLI 30.1.0 and soroban-sdk 30.0.0. Every build records the Rust and Stellar CLI versions in the Wasm, so your hashes differ when your versions do.
+The commands use the `soroban-hello-world` project from [Hello World][hello-world], run from its root folder, and the `alice` identity from [Deploy to Testnet][deploy-to-testnet]. The outputs come from Stellar CLI 30.1.0 and soroban-sdk 30.0.0. Every build records the Rust and Stellar CLI versions in the Wasm, so your hashes differ when your versions do.
 
 ## What a build attestation proves
 
-[SEP-55, "Contract Build Verification"](https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0055.md) is a draft Stellar Ecosystem Proposal. A GitHub Actions workflow builds the Wasm, writes a `source_repo` entry naming the repository into the Wasm's metadata, and makes a GitHub artifact attestation for the Wasm. The attestation records the source repository, the commit, the workflow, and the SHA-256 hash of the Wasm. Anyone can then look up the attestation from the deployed Wasm's hash.
+[SEP-55, "Contract Build Verification"][sep-55-contract-build-verification] is a draft Stellar Ecosystem Proposal. A GitHub Actions workflow builds the Wasm, writes a `source_repo` entry naming the repository into the Wasm's metadata, and makes a GitHub artifact attestation for the Wasm. The attestation records the source repository, the commit, the workflow, and the SHA-256 hash of the Wasm. Anyone can then look up the attestation from the deployed Wasm's hash.
 
 An attestation shows that a workflow run in that repository, at that commit, attested a Wasm with that hash. The attest step records the hash of the file the workflow hands it, so the workflow file shows whether that run built the file from the source at that commit. It leaves these questions to the person checking:
 
@@ -18,14 +18,14 @@ An attestation shows that a workflow run in that repository, at that commit, att
 | Is the source safe, and does it do what it says? | SEP-55 states that the process "does not verify the source code", and that the build run, its workflow, and the source must still be reviewed. |
 | Did the build use only the source at that commit? | A developer can still inject code during the compilation, which is why the workflow needs reviewing along with the source. |
 | Can GitHub be trusted? | The attestation rests on GitHub's security. |
-| Did the tools check the attestation's signature? | No. `stellar contract info build` and Lab read the statement inside the attestation and never check its signature. [Check the signature](#signature) shows the command that does. |
+| Did the tools check the attestation's signature? | No. `stellar contract info build` and Lab read the statement inside the attestation and never check its signature. [Check the signature][check-the-signature] shows the command that does. |
 | Will the attestation stay available? | Removing the repository or deleting the attestation breaks the link between the contract and its source: the lookup then finds nothing. The CLI and Lab look attestations up without signing in to GitHub, and GitHub answers only for repositories the requester can read, so the attestations of a private repository don't show. |
-| Will the contract keep running this Wasm? | A contract can change the Wasm it runs: one that can [upgrade](/docs/build/guides/conventions/upgrading-contracts) replaces its Wasm, and one whose executable refers to an entry of another contract ([CAP-85](https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/core/cap-0085.md)) runs whichever Wasm that contract sets. Each Wasm needs its own attestation, and the check covers the Wasm the contract runs at the time you check. |
-| Will a rebuild on my machine give the same hash? | Not necessarily: the same source built on two unrelated machines often gives different Wasm. Two builds of the example below on one machine gave identical bytes. [Rebuild from source](#rebuild) covers rebuilding. |
+| Will the contract keep running this Wasm? | A contract can change the Wasm it runs: one that can [upgrade][upgrade-2] replaces its Wasm, and one whose executable refers to an entry of another contract ([CAP-85][cap-85-2]) runs whichever Wasm that contract sets. Each Wasm needs its own attestation, and the check covers the Wasm the contract runs at the time you check. |
+| Will a rebuild on my machine give the same hash? | Not necessarily: the same source built on two unrelated machines often gives different Wasm. Two builds of the example below on one machine gave identical bytes. [Rebuild from source][rebuild-from-source] covers rebuilding. |
 
 ## Build with a `source_repo` entry
 
-The entry has the form `github:<owner>/<repo>`. Pass it to `stellar contract build` with `--meta`, in the build that produces the Wasm you deploy. [Write metadata for your contract](/docs/build/guides/conventions/wasm-metadata) covers contract metadata. The commands below use `example-owner/example-contract`, a placeholder repository that does not exist on GitHub.
+The entry has the form `github:<owner>/<repo>`. Pass it to `stellar contract build` with `--meta`, in the build that produces the Wasm you deploy. [Write metadata for your contract][write-metadata-for-your-contract] covers contract metadata. The commands below use `example-owner/example-contract`, a placeholder repository that does not exist on GitHub.
 
 ```bash
 stellar contract build --meta source_repo=github:example-owner/example-contract
@@ -45,7 +45,7 @@ Contract meta:
  • source_repo: github:example-owner/example-contract
 ```
 
-The entry is part of the Wasm, so it is part of the Wasm's hash: the same source built with no entry, or with another repository named, gives a different hash. A Wasm deployed without the entry can never show as verified, and adding the entry later gives a new Wasm with a new hash. A URL in place of the `github:` form, such as `source_repo=https://github.com/example-owner/example-contract`, makes `stellar contract info build` stop with an error ([below](#info-build)).
+The entry is part of the Wasm, so it is part of the Wasm's hash: the same source built with no entry, or with another repository named, gives a different hash. A Wasm deployed without the entry can never show as verified, and adding the entry later gives a new Wasm with a new hash. A URL in place of the `github:` form, such as `source_repo=https://github.com/example-owner/example-contract`, makes `stellar contract info build` stop with an error ([below][below-2]).
 
 ### Add the attestation workflow
 
@@ -82,7 +82,7 @@ The optional `home_domain` entry names the domain that hosts the organization's 
 
 Deploy the Wasm file the workflow attested, downloaded from the release, and not a Wasm you rebuild: the attestation is looked up by the SHA-256 hash of the deployed Wasm, and a rebuild on another machine can differ. Pass that file with `--wasm`. Without `--wasm`, `stellar contract upload` builds the project in the current folder and uploads that build. `stellar contract deploy` without `--wasm` or `--wasm-hash` also builds the project, and deploys that build.
 
-The commands below name that file `hello_world.wasm` in the current folder. The placeholder repository has no release, so to follow along copy your build there with `cp target/wasm32v1-none/release/hello_world.wasm .`, and delete the copy before [Rebuild from source](#rebuild), which archives the current folder.
+The commands below name that file `hello_world.wasm` in the current folder. The placeholder repository has no release, so to follow along copy your build there with `cp target/wasm32v1-none/release/hello_world.wasm .`, and delete the copy before [Rebuild from source][rebuild-from-source], which archives the current folder.
 
 `stellar contract upload` prints the hash it uploaded, which is the SHA-256 hash of the file:
 
@@ -178,7 +178,7 @@ The command does not read GitHub's status code, so any answer that is not a list
 
 ### Read the attestation in Lab
 
-Lab's contract explorer has a [Build Info](/docs/tools/lab/smart-contracts/contract-explorer#build-info) section that shows the information from the GitHub attestation. Lab shows a "Verified Build" badge only when the deployed Wasm has a `source_repo` entry and GitHub holds an attestation for that Wasm's hash from that repository. Lab's message for the badge says that the contract's Wasm "matches a GitHub Actions build attestation from the source repository the contract declares" and that "It confirms build provenance, not source code correctness or safety". Lab does not check the attestation's signature, and it shows "Unverified Build" when GitHub answers with anything other than status 200. `stellar contract deploy` prints the contract's Lab address, such as `https://lab.stellar.org/r/testnet/contract/CAWCW3S6D3RRP43ED2QE64RZDKRJRXFZLWCGJXGIGWZA53MIYOT6CGNT`.
+Lab's contract explorer has a [Build Info][build-info] section that shows the information from the GitHub attestation. Lab shows a "Verified Build" badge only when the deployed Wasm has a `source_repo` entry and GitHub holds an attestation for that Wasm's hash from that repository. Lab's message for the badge says that the contract's Wasm "matches a GitHub Actions build attestation from the source repository the contract declares" and that "It confirms build provenance, not source code correctness or safety". Lab does not check the attestation's signature, and it shows "Unverified Build" when GitHub answers with anything other than status 200. `stellar contract deploy` prints the contract's Lab address, such as `https://lab.stellar.org/r/testnet/contract/CAWCW3S6D3RRP43ED2QE64RZDKRJRXFZLWCGJXGIGWZA53MIYOT6CGNT`.
 
 ### Review what the attestation points to
 
@@ -186,7 +186,7 @@ When `info build` finds an attestation, open the run, the workflow file, and the
 
 ### Check the signature {#signature}
 
-`gh attestation verify <file> --repo <owner>/<repo>`, a command of [GitHub's CLI](https://cli.github.com/manual/gh_attestation_verify), checks an attestation's signature and that a workflow in that repository signed it. Add `--signer-workflow <owner>/<repo>/<path to the workflow file>` to check which workflow signed it. When the attestation was made by a reusable workflow in another repository, the command fails unless you name that workflow with `--signer-workflow` or its repository with `--signer-repo`. GitHub's API documentation says an attestation's signature and timestamps must be cryptographically verified, and names this command. Run it on the Wasm file you deploy:
+`gh attestation verify <file> --repo <owner>/<repo>`, a command of [GitHub's CLI][github-s-cli], checks an attestation's signature and that a workflow in that repository signed it. Add `--signer-workflow <owner>/<repo>/<path to the workflow file>` to check which workflow signed it. When the attestation was made by a reusable workflow in another repository, the command fails unless you name that workflow with `--signer-workflow` or its repository with `--signer-repo`. GitHub's API documentation says an attestation's signature and timestamps must be cryptographically verified, and names this command. Run it on the Wasm file you deploy:
 
 ```bash
 gh attestation verify hello_world.wasm --repo example-owner/example-contract
@@ -196,7 +196,7 @@ The command needs a GitHub CLI signed in with `gh auth login`. It exits with sta
 
 ## Rebuild from source {#rebuild}
 
-[SEP-58, "Contract Build Reproducibility for Verification"](https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0058.md) is a draft that takes the other route: a verifier rebuilds the Wasm and compares hashes, with no trust in the service that ran the build. A contract can carry entries for both SEPs. SEP-58 names the fields a rebuild needs, among them `bldimg`, the container image of the build pinned by digest, and `source_sha256`, the SHA-256 hash of a source archive. It does not prescribe how they are produced or used.
+[SEP-58, "Contract Build Reproducibility for Verification"][sep-58-contract-build-reproducibility-for-verifi] is a draft that takes the other route: a verifier rebuilds the Wasm and compares hashes, with no trust in the service that ran the build. A contract can carry entries for both SEPs. SEP-58 names the fields a rebuild needs, among them `bldimg`, the container image of the build pinned by digest, and `source_sha256`, the SHA-256 hash of a source archive. It does not prescribe how they are produced or used.
 
 `stellar contract build archive` writes the archive SEP-58 hashes: a gzipped tarball of the current folder that honors `.gitignore`, with its SHA-256 printed as `source_sha256`. Run it from the project's root folder. Inside a git repository it refuses a folder with uncommitted changes. `--dry-run` lists the files and the hash without writing anything. The hash depends on the files archived, so yours can differ from this one:
 
@@ -209,3 +209,16 @@ stellar contract build archive --out-file ../hello-world.tar.gz
 ```
 
 The archive holds its files in a single top-level folder, `source/`, as SEP-58 requires. `stellar contract build --image <image>` runs the build inside a container image. The Stellar CLI writes no SEP-58 field into the Wasm by itself: SEP-58's appendix passes each one to the build with `--meta`. A matching rebuild shows that the source produces those bytes in that environment. It says nothing about whether the source is correct or safe, and the build image is part of what you trust: SEP-58 asks verifiers to accept only images they have vetted.
+
+[hello-world]: /docs/build/smart-contracts/getting-started/hello-world
+[deploy-to-testnet]: /docs/build/smart-contracts/getting-started/deploy-to-testnet
+[sep-55-contract-build-verification]: https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0055.md
+[check-the-signature]: #signature
+[upgrade-2]: /docs/build/guides/conventions/upgrading-contracts
+[cap-85-2]: https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/core/cap-0085.md
+[rebuild-from-source]: #rebuild
+[write-metadata-for-your-contract]: /docs/build/guides/conventions/wasm-metadata
+[below-2]: #info-build
+[build-info]: /docs/tools/lab/smart-contracts/contract-explorer#build-info
+[github-s-cli]: https://cli.github.com/manual/gh_attestation_verify
+[sep-58-contract-build-reproducibility-for-verifi]: https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0058.md

@@ -6,7 +6,7 @@ description: "Learn how operations and transactions work on the Stellar network.
 
 <Note>
 
-Find how-to guides for smart contract and non-smart contract transactions in the [Transactions How-To Guides section](/docs/build/guides/transactions).
+Find how-to guides for smart contract and non-smart contract transactions in the [Transactions How-To Guides section][transactions-how-to-guides-section].
 
 </Note>
 
@@ -20,29 +20,29 @@ Operations are individual commands that modify the ledger. Operations are used t
 
 All operations fall into one of three threshold categories: low, medium, or high, and each threshold category has a weight between 0 and 255 (which can be determined using set_options). Thresholds determine what signature weight is required for the operation to be accepted. For example, let’s say an account sets the medium threshold weight to 5. If the account wants to successfully establish a trustline with the `changeTrust` operation, the weight of the signature(s) must be greater than or equal to 5.
 
-To learn more about signature weight, see the [Signatures and Multisig section](../../fundamentals/transactions/signatures-multisig).
+To learn more about signature weight, see the [Signatures and Multisig section][signatures-and-multisig-section].
 
-View a comprehensive list of Stellar operations and their threshold levels in the [List of Operations section](./list-of-operations).
+View a comprehensive list of Stellar operations and their threshold levels in the [List of Operations section][list-of-operations-section].
 
 ### Transactions {#transactions}
 
-The Stellar network encodes transactions using a standardized protocol called External Data Representation (XDR). You can read more about this in our [XDR Section](../data-format/xdr).
+The Stellar network encodes transactions using a standardized protocol called External Data Representation (XDR). You can read more about this in our [XDR Section][xdr-section].
 
 An account can be the source account of only one transaction per ledger. In the same ledger, it can still be the source account of operations in other accounts' transactions.
 
 Transactions comprise a bundle of between 1-100 operations (except smart contract transactions, which can only have one operation per transaction) and are signed and submitted to the ledger by accounts. Transactions always need to be authorized by the source account’s public key to be valid, which involves signing the transaction object with the public key’s associated secret key. A transaction plus its signature(s) is called a transaction envelope.
 
-A transaction may need more than one signature- this happens if it has operations that affect more than one account or if it has a high threshold weight. Check out the [Signature and Multisignature Section](../../fundamentals/transactions/signatures-multisig) for more information.
+A transaction may need more than one signature- this happens if it has operations that affect more than one account or if it has a high threshold weight. Check out the [Signature and Multisignature Section][signatures-and-multisig-section] for more information.
 
-In a contract call, the transaction's signatures authorize the call for the operation's source account. Any other account that the contract needs authorization from signs a separate authorization entry instead. See [Signing Soroban contract invocations](/docs/build/guides/transactions/signing-soroban-invocations).
+In a contract call, the transaction's signatures authorize the call for the operation's source account. Any other account that the contract needs authorization from signs a separate authorization entry instead. See [Signing Soroban contract invocations][signing-soroban-contract-invocations].
 
 Transactions are atomic. Meaning if one operation in a transaction fails, all operations fail, and the entire transaction is not applied to the ledger.
 
-Each operation can specify its own source account; if it doesn't, it uses the transaction's source account. An operation's source account is the account the operation runs as, such as the account a payment is sent from or the account `setOptions` changes, so that account's signers must authorize the operation (see [Multisig](/docs/learn/fundamentals/transactions/signatures-multisig#multisig)). The transaction's source account always provides the sequence number, and it pays the fee unless the transaction is wrapped in a [fee-bump transaction](/docs/build/guides/transactions/fee-bump-transactions). For working examples of a per-operation `source`, see [Channel accounts](/docs/build/guides/transactions/channel-accounts), where the base account is the source of a payment in a channel account's transaction, and [Sponsored reserves](/docs/build/guides/transactions/sponsored-reserves), where the sponsored account is the source of its own `changeTrust` operation in the sponsor's transaction.
+Each operation can specify its own source account; if it doesn't, it uses the transaction's source account. An operation's source account is the account the operation runs as, such as the account a payment is sent from or the account `setOptions` changes, so that account's signers must authorize the operation (see [Multisig][multisig-2]). The transaction's source account always provides the sequence number, and it pays the fee unless the transaction is wrapped in a [fee-bump transaction][fee-bump-transaction]. For working examples of a per-operation `source`, see [Channel accounts][channel-accounts], where the base account is the source of a payment in a channel account's transaction, and [Sponsored reserves][sponsored-reserves], where the sponsored account is the source of its own `changeTrust` operation in the sponsor's transaction.
 
-Smart contract transactions also go through a simulation process where developers can test how the transaction would be executed on the network using the RPC endpoint `simulateTransaction`. Read more in the [Soroban docs](../../fundamentals/contract-development/contract-interactions/transaction-simulation).
+Smart contract transactions also go through a simulation process where developers can test how the transaction would be executed on the network using the RPC endpoint `simulateTransaction`. Read more in the [Soroban docs][soroban-docs].
 
-A transaction that calls, uploads, or deploys a contract can't have a memo, and neither its source account nor its operation's source account can be a muxed account. The network rejects a transaction that breaks these rules with `txSOROBAN_INVALID`. See [XDR Usage](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#xdr-usage).
+A transaction that calls, uploads, or deploys a contract can't have a memo, and neither its source account nor its operation's source account can be a muxed account. The network rejects a transaction that breaks these rules with `txSOROBAN_INVALID`. See [XDR Usage][xdr-usage].
 
 ## Memo
 
@@ -50,7 +50,7 @@ Memos are an optional unstructured data field that can be used to embed any addi
 
 They were previously used to differentiate between individual accounts in a pooled account - something we used muxed accounts for now.
 
-For more information on muxed accounts, see our [Pooled Accounts - Muxed Accounts & Memos Guide](../../../build/guides/transactions/pooled-accounts-muxed-accounts-memos)
+For more information on muxed accounts, see our [Pooled Accounts - Muxed Accounts & Memos Guide][pooled-accounts-muxed-accounts-memos-guide]
 
 Memos can be one of the following types:
 
@@ -68,13 +68,13 @@ Memos can be one of the following types:
 
 #### Transaction attributes
 
-- [Fee](../fees-resource-limits-metering)
-- [List of operations](./list-of-operations)
-- [List of signatures](../../fundamentals/transactions/signatures-multisig)
-- [Memo or muxed account](../../../build/guides/transactions/pooled-accounts-muxed-accounts-memos)
-- [Sequence number](../../glossary#sequence-number)
-- [Source account](../../glossary#source-account)
-- [Preconditions (optional)](#preconditions)
+- [Fee][fee-2]
+- [List of operations][list-of-operations-section]
+- [List of signatures][signatures-and-multisig-section]
+- [Memo or muxed account][pooled-accounts-muxed-accounts-memos-guide]
+- [Sequence number][sequence-number]
+- [Source account][source-account]
+- [Preconditions (optional)][preconditions-optional]
 
 ## Transaction and operation validity
 
@@ -164,7 +164,7 @@ The fee must be greater than or equal to the network minimum fee for the number 
 
 #### Fee-bump (if applicable)
 
-See Validity of a [Fee-Bump Transaction Guide](../../../build/guides/transactions/fee-bump-transactions) for more information.
+See Validity of a [Fee-Bump Transaction Guide][fee-bump-transaction-guide] for more information.
 
 #### Sequence number
 
@@ -183,3 +183,21 @@ Each operation must pass all the validity checks for an operation, described in 
 #### Memo (if applicable)
 
 The memo type must be a valid type, and the memo itself must adhere to the formatting of the memo type.
+
+[transactions-how-to-guides-section]: /docs/build/guides/transactions
+[signatures-and-multisig-section]: /docs/learn/fundamentals/transactions/signatures-multisig
+[list-of-operations-section]: /docs/learn/fundamentals/transactions/list-of-operations
+[xdr-section]: /docs/learn/fundamentals/data-format/xdr
+[signing-soroban-contract-invocations]: /docs/build/guides/transactions/signing-soroban-invocations
+[multisig-2]: /docs/learn/fundamentals/transactions/signatures-multisig#multisig
+[fee-bump-transaction]: /docs/build/guides/transactions/fee-bump-transactions
+[channel-accounts]: /docs/build/guides/transactions/channel-accounts
+[sponsored-reserves]: /docs/build/guides/transactions/sponsored-reserves
+[soroban-docs]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation
+[xdr-usage]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#xdr-usage
+[pooled-accounts-muxed-accounts-memos-guide]: /docs/build/guides/transactions/pooled-accounts-muxed-accounts-memos
+[fee-2]: /docs/learn/fundamentals/fees-resource-limits-metering
+[sequence-number]: /docs/learn/glossary#sequence-number
+[source-account]: /docs/learn/glossary#source-account
+[preconditions-optional]: #preconditions
+[fee-bump-transaction-guide]: /docs/build/guides/transactions/fee-bump-transactions

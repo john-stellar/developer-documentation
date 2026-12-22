@@ -3,7 +3,7 @@ title: "2026-11-12"
 description: "This week Chad Ostrowski and Pam Selle of The Aha Company showed Stellar Registry, an on-chain naming and discovery system for smart contracts and their Wasms."
 ---
 
-_November 12, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_November 12, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -30,11 +30,11 @@ Before the guests joined, I went through some news:
 
 ## Meet Stellar Registry
 
-My guests were **Chad Ostrowski** and **Pam Selle** of **The Aha Company**. Chad is co-architect of Stellar Registry. He was also my guest for the Moonlight session in August ([2026-08-27](/meetings/2026/08/27)). Pam is lead engineer on Stellar Registry and leads the team. She presented the registry at Hack Meridian, and you can watch that session in the [Hack Meridian Day 1 stream](https://www.youtube.com/watch?v=avVZbiI2Cig).
+My guests were **Chad Ostrowski** and **Pam Selle** of **The Aha Company**. Chad is co-architect of Stellar Registry. He was also my guest for the Moonlight session in August ([2026-08-27][2026-08-27-2]). Pam is lead engineer on Stellar Registry and leads the team. She presented the registry at Hack Meridian, and you can watch that session in the [Hack Meridian Day 1 stream][hack-meridian-day-1-stream].
 
 **Stellar Registry** is an on-chain naming and discovery system for smart contracts. It gives contracts and their code human-readable names and versions, like a package manager. The Aha Company builds it as a Stellar public good, with quarterly public deliverables under the SCF Public Goods Award. For me, it is one of the greatest projects to come out of the Public Goods Award.
 
-The site is at [stellar.rgstry.xyz](https://stellar.rgstry.xyz) for mainnet and [testnet.rgstry.xyz](https://testnet.rgstry.xyz) for testnet. Chad said the URL is temporary. The team will probably move to a more standard domain, and he asked for ideas.
+The site is at [stellar.rgstry.xyz][stellar-rgstry-xyz] for mainnet and [testnet.rgstry.xyz][testnet-rgstry-xyz] for testnet. Chad said the URL is temporary. The team will probably move to a more standard domain, and he asked for ideas.
 
 ## Contracts and Subregistries
 
@@ -100,15 +100,15 @@ Chad expects `publish-hash` and `register-contract` to go away as separate comma
 Governance removes the `unverified` prefix. The Governance tab has three forms: add a contract to the root registry, add a Wasm to the root registry, and create a new subregistry.
 
 - **Testnet**: the form creates a Tansu DAO proposal. An approved proposal calls the registry contract with the given parameters.
-- **Mainnet**: the form opens a GitHub issue in [`stellar-registry/gov`](https://github.com/stellar-registry/gov), and a maintainer reviews it.
+- **Mainnet**: the form opens a GitHub issue in [`stellar-registry/gov`][stellar-registry-gov], and a maintainer reviews it.
 
 The team tests the Tansu process on testnet before it moves mainnet to Tansu.
 
 ## Publishing From GitHub Actions
 
-Chad compared the `registry` Wasm versions on testnet with the releases of [`stellar-registry/contracts`](https://github.com/stellar-registry/contracts). They match (0.8.0, 0.7.0, 0.6.x). A GitHub Action publishes these Wasms on testnet, and no person runs the CLI.
+Chad compared the `registry` Wasm versions on testnet with the releases of [`stellar-registry/contracts`][stellar-registry-contracts]. They match (0.8.0, 0.7.0, 0.6.x). A GitHub Action publishes these Wasms on testnet, and no person runs the CLI.
 
-[`stellar-registry/actions`](https://github.com/stellar-registry/actions) has reusable workflows that you combine. `registry-publish` uploads the Wasm and names it in the registry.
+[`stellar-registry/actions`][stellar-registry-actions] has reusable workflows that you combine. `registry-publish` uploads the Wasm and names it in the registry.
 
 The author is a smart account (a C address), and its secret key is a GitHub secret. Why is this safe? The smart account has a policy: the key can only call `publish` on the registry contract. Chad said the team built a policy language for smart accounts. The same policy engine powers Nido, their passkey wallet.
 
@@ -116,7 +116,7 @@ The workflows also make attested builds (SEP-55). Stellar Expert does not run it
 
 ## Roadmap
 
-[`stellar-registry/roadmap`](https://github.com/stellar-registry/roadmap) is a fork of the SCF Public Goods repo, and it tracks the quarterly deliverables. The 2026 Q4 items Chad named:
+[`stellar-registry/roadmap`][stellar-registry-roadmap] is a fork of the SCF Public Goods repo, and it tracks the quarterly deliverables. The 2026 Q4 items Chad named:
 
 - **Account names**: named G addresses, and named C addresses as smart accounts. The UI will show a name instead of an author address like `CBHP...`.
 - A simpler `import_contract!`.
@@ -132,16 +132,29 @@ Pam added in the chat that account names already work at the contract level and 
 - **How do contract upgrades work?** Pam: a contract is like an address book entry that points at a Wasm. An upgrade changes the Wasm it points to. Publish the new Wasm version to the registry, then call your contract's upgrade function as usual. The registry indexer watches the network, so the UI shows the change at indexing speed. Chad added that the actions do not upgrade contracts yet; they only publish the new Wasm. An upgrade step makes sense on testnet. The registry contract itself upgrades only through governance. Pam wants feedback here, so open an issue on the actions repo with your use case.
 - **Anything other than GitHub Actions?** One team member is a fan of Radicle. Pam: the actions only wrap the registry CLI and the Stellar CLI, so you can do the same in other CI systems. Ask the team.
 - **What does it cost on mainnet?** Chad: publishing every intermediate Wasm version makes sense on testnet only. A Wasm upload on mainnet is an expensive transaction. For mainnet, keep a human in the loop and start the action by hand. You can set which network an action runs on.
-- **What about unverified contracts?** I compared this with the community skills on [skills.stellar.org](https://skills.stellar.org). Chad: the only warning is the `unverified` prefix. Someone can publish a contract named USDC in `unverified`, and it may not be legit. For the root registry, the request must say who you are and why the team should trust you, and the team checks before it adds the entry.
+- **What about unverified contracts?** I compared this with the community skills on [skills.stellar.org][skills-stellar-org]. Chad: the only warning is the `unverified` prefix. Someone can publish a contract named USDC in `unverified`, and it may not be legit. For the root registry, the request must say who you are and why the team should trust you, and the team checks before it adds the entry.
 - **What about long-term maintenance?** Chad: Public Goods Awards for now, and the team wants to keep full-time staff on it. Pam: everything is open source and on chain. If the team stops, the data stays, and someone can redeploy. Charging for the registry is not on the roadmap. Pam also said the audited OpenZeppelin Wasms are already uploaded, so you can deploy from them without paying the upload fee again.
 - **Can a subregistry allowlist G accounts for verification?** Chad: a subregistry may fit. Its owner decides what gets in and can set a different governance process. An unmanaged subregistry is possible, but Chad sees a risk: its name can look more legit than `unverified`. A subregistry on the main registry still goes through governance.
 - **Nido questions?** Out of scope for this call. The Hack Meridian talk has a Nido section, and Nido has a Telegram group.
 - **What if the indexer goes down?** Chad: the UI stops updating, and a new publish may not show at once. The data is on chain.
 
-Pam runs monthly Stellar Registry office hours. The next session is the week after the call. RSVP on [Luma](https://luma.com/kzhl15rc).
+Pam runs monthly Stellar Registry office hours. The next session is the week after the call. RSVP on [Luma][luma-2].
 
 ## Closing
 
 About 210 of you watched live. Thank you, Chad and Pam. If you have more questions about Stellar Registry, Nido or The Aha Company, go to the office hours, or find the team on the Stellar Developers Discord.
 
-If you want more from The Aha Company, see [2026-08-27](/meetings/2026/08/27) on Moonlight with Chad. Last week's meeting was [2026-11-05](/meetings/2026/11/05) with Koul. See you next week at the Stellar Developers Meeting.
+If you want more from The Aha Company, see [2026-08-27][2026-08-27-2] on Moonlight with Chad. Last week's meeting was [2026-11-05][2026-11-05-2] with Koul. See you next week at the Stellar Developers Meeting.
+
+[kaan-kacar]: https://github.com/kaankacar
+[2026-08-27-2]: /meetings/2026/08/27
+[hack-meridian-day-1-stream]: https://www.youtube.com/watch?v=avVZbiI2Cig
+[stellar-rgstry-xyz]: https://stellar.rgstry.xyz
+[testnet-rgstry-xyz]: https://testnet.rgstry.xyz
+[stellar-registry-gov]: https://github.com/stellar-registry/gov
+[stellar-registry-contracts]: https://github.com/stellar-registry/contracts
+[stellar-registry-actions]: https://github.com/stellar-registry/actions
+[stellar-registry-roadmap]: https://github.com/stellar-registry/roadmap
+[skills-stellar-org]: https://skills.stellar.org
+[luma-2]: https://luma.com/kzhl15rc
+[2026-11-05-2]: /meetings/2026/11/05

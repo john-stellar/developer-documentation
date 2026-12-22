@@ -7,14 +7,14 @@ description: Deploy a SAC from another smart contract using the Rust SDK
 
 ## Overview
 
-In this guide, you'll learn how to deploy a [Stellar Asset Contract (SAC)](../../../tokens/stellar-asset-contract) from within another smart contract using the Soroban Rust SDK. The Soroban Rust SDK provides tools and utilities for working with Stellar smart contracts, allowing you to deploy and interact with SACs directly from your contract logic.
+In this guide, you'll learn how to deploy a [Stellar Asset Contract (SAC)][stellar-asset-contract-sac] from within another smart contract using the Soroban Rust SDK. The Soroban Rust SDK provides tools and utilities for working with Stellar smart contracts, allowing you to deploy and interact with SACs directly from your contract logic.
 
 ## Prerequisites:
 
 Before you begin, make sure you have the following:
 
-- Basic understanding of [Rust programming language](https://www.rust-lang.org). To brush up on Rust, check out [Rustlings](https://github.com/rust-lang/rustlings) or [The Rust book](https://doc.rust-lang.org/book).
-- [Soroban Rust SDK](../../../tools/sdks/contract-sdks#soroban-rust-sdk) installed and configured in your development environment.
+- Basic understanding of [Rust programming language][rust-programming-language]. To brush up on Rust, check out [Rustlings][rustlings-2] or [The Rust book][the-rust-book].
+- [Soroban Rust SDK][soroban-rust-sdk] installed and configured in your development environment.
 - Basic understanding of the Soroban Rust SDK and familiarity with Soroban's core concepts and Rust programming.
 
 ## 1. Define the SacDeployer contract
@@ -75,7 +75,7 @@ fn test() {
 
 - `env.register(SacDeployer, ())`: registers the `SacDeployer` contract in the test environment and returns its contract ID.
 - `SacDeployerClient::new(&env, &contract_id)`: creates a client used to invoke the deployed `SacDeployer` contract's functions.
-- `serialized_asset`: the Stellar `Asset` XDR serialized to bytes. This example serializes the native XLM asset via [`soroban_sdk::xdr::Asset`](https://docs.rs/soroban-sdk/latest/soroban_sdk/xdr/enum.Asset.html); for an issued asset, use `Asset::CreditAlphanum4`/`Asset::CreditAlphanum12` instead.
+- `serialized_asset`: the Stellar `Asset` XDR serialized to bytes. This example serializes the native XLM asset via [`soroban_sdk::xdr::Asset`][soroban-sdk-xdr-asset]; for an issued asset, use `Asset::CreditAlphanum4`/`Asset::CreditAlphanum12` instead.
 - `client.deploy_sac(&serialized_asset)`: invokes the contract, which deploys the SAC and returns its address.
 - The assertion confirms the returned address matches the deterministic address the SDK computes for that same serialized asset.
 
@@ -84,3 +84,10 @@ fn test() {
 By following this guide, you’ve successfully deployed a Stellar Asset Contract from within another contract using the Soroban Rust SDK. This approach enables smart contracts to handle SAC deployments dynamically, providing flexibility for various use cases in the Stellar ecosystem.
 
 For further details, refer to the Soroban SDK documentation and explore more advanced features and configurations.
+
+[stellar-asset-contract-sac]: /docs/tokens/stellar-asset-contract
+[rust-programming-language]: https://www.rust-lang.org
+[rustlings-2]: https://github.com/rust-lang/rustlings
+[the-rust-book]: https://doc.rust-lang.org/book
+[soroban-rust-sdk]: /docs/tools/sdks/contract-sdks#soroban-rust-sdk
+[soroban-sdk-xdr-asset]: https://docs.rs/soroban-sdk/latest/soroban_sdk/xdr/enum.Asset.html

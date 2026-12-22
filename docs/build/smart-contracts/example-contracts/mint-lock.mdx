@@ -15,7 +15,7 @@ The mint-lock contract's own admin names minters, each with a limit on how much 
 
 <Warning>
 
-The code on this page differs from the repository's in one call. `mint-lock/src/lib.rs` on the `main` branch passes a ledger number to `extend_ttl`, which takes a number of ledgers counted from the current one, so a mint by a minter fails once the period's last ledger number reaches the network's maximum TTL, and only the admin can mint. Mainnet's ledger numbers are past that point, and so were Testnet's on 2026-12-02. [The counter's lifetime](#counter-lifetime) shows the corrected call and the failure.
+The code on this page differs from the repository's in one call. `mint-lock/src/lib.rs` on the `main` branch passes a ledger number to `extend_ttl`, which takes a number of ledgers counted from the current one, so a mint by a minter fails once the period's last ledger number reaches the network's maximum TTL, and only the admin can mint. Mainnet's ledger numbers are past that point, and so were Testnet's on 2026-12-02. [The counter's lifetime][the-counter-s-lifetime] shows the corrected call and the failure.
 
 </Warning>
 
@@ -24,14 +24,14 @@ The code on this page differs from the repository's in one call. `mint-lock/src/
 
 ## Run the Example
 
-First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `soroban-examples` repository:
+First go through the [Setup][setup-2] process to get your development environment configured, then clone the `soroban-examples` repository:
 
 ```sh
 git clone https://github.com/stellar/soroban-examples
 cd soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web).
+Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
 
 To run the tests for the example, navigate to the `mint-lock` directory, and use `cargo test`.
 
@@ -235,7 +235,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/main/mint-lock
 
 ## How it Works
 
-The contract keeps three kinds of data: its admin in [instance storage](/docs/learn/fundamentals/contract-development/storage/state-archival#instance), each minter's settings in persistent storage, and each minter's running total for the current period in temporary storage.
+The contract keeps three kinds of data: its admin in [instance storage][instance-storage], each minter's settings in persistent storage, and each minter's running total for the current period in temporary storage.
 
 Open the `mint-lock/src/lib.rs` file or see the code above to follow along.
 
@@ -249,16 +249,16 @@ The constructor stores the admin. `set_admin` and `set_minter` require the admin
 
 `mint(contract, minter, to, amount)` checks, in this order:
 
-1. The minter's authorization, described in [What the minter authorizes](#authorization).
+1. The minter's authorization, described in [What the minter authorizes][what-the-minter-authorizes].
 2. A negative `amount` returns `NegativeAmount` (`Error(Contract, #3)`).
 3. If the minter is the admin, nothing else: the admin mints with no limit and no counter.
 4. Otherwise, a minter with no config for this token returns `NotAuthorizedMinter` (`#1`), and an amount that would take the period's total past the limit returns `DailyLimitInsufficient` (`#2`). The new total is stored and its entry extended. The repository calls the limit "daily" in this error's name and in a comment, though it applies per period of `epoch_length` ledgers.
 
-The contract then calls `mint(to, amount)` on the token. The token's `mint` requires its admin's authorization, and the mint-lock contract, being the admin and the direct caller, authorizes the call without a signature. The token can be a [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) or any contract token with a `mint(to: Address, amount: i128)` function that its admin may call, the interface `MintInterface` declares.
+The contract then calls `mint(to, amount)` on the token. The token's `mint` requires its admin's authorization, and the mint-lock contract, being the admin and the direct caller, authorizes the call without a signature. The token can be a [Stellar Asset Contract][stellar-asset-contract] or any contract token with a `mint(to: Address, amount: i128)` function that its admin may call, the interface `MintInterface` declares.
 
 ### What the minter authorizes {#authorization}
 
-`mint` calls `minter.require_auth_for_args((&contract, &to, amount))`. The minter's signature covers a call to `mint` on this mint-lock contract with three values: the token, the recipient and the amount. An entry the minter signed for one recipient fails when it is used to mint to another. The minter's own address is not among the values, since it is the address whose signature is checked. [Authorization](/docs/learn/fundamentals/contract-development/authorization) explains how a signature covers a call and its arguments.
+`mint` calls `minter.require_auth_for_args((&contract, &to, amount))`. The minter's signature covers a call to `mint` on this mint-lock contract with three values: the token, the recipient and the amount. An entry the minter signed for one recipient fails when it is used to mint to another. The minter's own address is not among the values, since it is the address whose signature is checked. [Authorization][authorization-2] explains how a signature covers a call and its arguments.
 
 ### Periods and the counter {#periods}
 
@@ -293,9 +293,9 @@ env.storage().temporary().extend_ttl(
 );
 ```
 
-`extend_ttl(key, threshold, extend_to)` takes both values as numbers of ledgers counted from the current ledger. When the rest of the period is shorter than the lifetime a new temporary entry already gets, the call changes nothing, and the entry outlives the period by up to the network's [minimum lifetime of a temporary entry](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl), which does no harm since the next period uses another key. The corrected call has one limit of its own: while more ledgers remain in the period than the maximum TTL allows, the host refuses the extension the same way, so keep `epoch_length` at or below the maximum TTL.
+`extend_ttl(key, threshold, extend_to)` takes both values as numbers of ledgers counted from the current ledger. When the rest of the period is shorter than the lifetime a new temporary entry already gets, the call changes nothing, and the entry outlives the period by up to the network's [minimum lifetime of a temporary entry][minimum-lifetime-of-a-temporary-entry], which does no harm since the next period uses another key. The corrected call has one limit of its own: while more ledgers remain in the period than the maximum TTL allows, the host refuses the extension the same way, so keep `epoch_length` at or below the maximum TTL.
 
-The repository's code passes `end_of_the_epoch_ledger` itself as both values. The host refuses to extend a temporary entry past the network's [maximum TTL](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl), so once the period's last ledger number reaches that maximum, the whole `mint` fails with `Error(Storage, InvalidAction)` and the message `trying to extend temporary entry past max TTL allowed by network`. The admin's mints, which skip the counter, still pass. The ledger numbers of Mainnet and Testnet are already above the maximum TTL, so there the repository's code lets only the admin mint; on Testnet, a minter's `mint` failed in simulation with this error on 2026-12-02.
+The repository's code passes `end_of_the_epoch_ledger` itself as both values. The host refuses to extend a temporary entry past the network's [maximum TTL][maximum-ttl], so once the period's last ledger number reaches that maximum, the whole `mint` fails with `Error(Storage, InvalidAction)` and the message `trying to extend temporary entry past max TTL allowed by network`. The admin's mints, which skip the counter, still pass. The ledger numbers of Mainnet and Testnet are already above the maximum TTL, so there the repository's code lets only the admin mint; on Testnet, a minter's `mint` failed in simulation with this error on 2026-12-02.
 
 The same mint with each version of the code, in a test that copies Mainnet's lifetime settings as read on 2026-12-01 and uses a Mainnet ledger number; the minter's `try_mint` returns `Err(Err(Abort))`, and the plain call prints the host's message:
 
@@ -340,7 +340,7 @@ env.ledger().with_mut(|li| {
 
 ### The token's other admin functions {#token-admin-functions}
 
-Once a Stellar Asset Contract's admin is the mint-lock contract, its `set_admin`, `set_authorized` and `clawback` can no longer be called: the issuer's signature no longer counts, and the mint-lock contract only ever calls `mint`. The issuer account keeps its own operations and flags, so it can still create any amount of the asset, outside the mint-lock contract's limits. To close that path, [lock the issuer account](/docs/tokens/control-asset-access#limiting-the-supply-of-an-asset). If the token may need a new admin, a freeze or a clawback, add functions to the mint-lock contract that call them, guarded by its admin, as [Plan the admin contract's functions](/docs/build/guides/tokens/custom-sac-admin#plan-the-admin-contract) describes.
+Once a Stellar Asset Contract's admin is the mint-lock contract, its `set_admin`, `set_authorized` and `clawback` can no longer be called: the issuer's signature no longer counts, and the mint-lock contract only ever calls `mint`. The issuer account keeps its own operations and flags, so it can still create any amount of the asset, outside the mint-lock contract's limits. To close that path, [lock the issuer account][lock-the-issuer-account]. If the token may need a new admin, a freeze or a clawback, add functions to the mint-lock contract that call them, guarded by its admin, as [Plan the admin contract's functions][plan-the-admin-contract-s-functions] describes.
 
 ### Removing a minter {#remove-minter}
 
@@ -348,7 +348,7 @@ No function removes a minter's config. Setting its `limit` to `0` with `set_mint
 
 ## Build the Contract
 
-Before you build the contract to deploy it, change `src/lib.rs` lines 158 to 163 as [The counter's lifetime](#counter-lifetime) shows, and the TTL the test expects on `src/test.rs` line 106 to `EPOCH_LENGTH * (LEDGER_EPOCH + 1) - 1 - env.ledger().sequence()`; the two tests then pass. Built as it is, the contract lets only its admin mint on a network whose ledger numbers have reached the maximum TTL, as Mainnet's have.
+Before you build the contract to deploy it, change `src/lib.rs` lines 158 to 163 as [The counter's lifetime][the-counter-s-lifetime] shows, and the TTL the test expects on `src/test.rs` line 106 to `EPOCH_LENGTH * (LEDGER_EPOCH + 1) - 1 - env.ledger().sequence()`; the two tests then pass. Built as it is, the contract lets only its admin mint on a network whose ledger numbers have reached the maximum TTL, as Mainnet's have.
 
 To build the contract into a `.wasm` file, use the `stellar contract build` command in the `mint-lock` directory.
 
@@ -392,4 +392,16 @@ stellar contract invoke --id mint-lock --source-account minter --network testnet
   -- mint --contract token --minter minter --to mint-lock --amount 100
 ```
 
-The last command mints 100 to the mint-lock contract's own address, only because a contract's balance needs no trustline. The contract has no function that moves tokens, so they stay there for good. For real use, mint to a contract that can spend them, or to an account with a trustline for the asset. [Set a custom admin account for a Stellar Asset Contract](/docs/build/guides/tokens/custom-sac-admin#set-the-admin-address-to-some-contract-c-address) explains `set_admin`. For a contract token, use the token's own function for changing its admin.
+The last command mints 100 to the mint-lock contract's own address, only because a contract's balance needs no trustline. The contract has no function that moves tokens, so they stay there for good. For real use, mint to a contract that can spend them, or to an account with a trustline for the asset. [Set a custom admin account for a Stellar Asset Contract][set-a-custom-admin-account-for-a-stellar-asset-c] explains `set_admin`. For a contract token, use the token's own function for changing its admin.
+
+[the-counter-s-lifetime]: #counter-lifetime
+[setup-2]: /docs/build/smart-contracts/getting-started/setup
+[instance-storage]: /docs/learn/fundamentals/contract-development/storage/state-archival#instance
+[what-the-minter-authorizes]: #authorization
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[authorization-2]: /docs/learn/fundamentals/contract-development/authorization
+[minimum-lifetime-of-a-temporary-entry]: /docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl
+[maximum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[lock-the-issuer-account]: /docs/tokens/control-asset-access#limiting-the-supply-of-an-asset
+[plan-the-admin-contract-s-functions]: /docs/build/guides/tokens/custom-sac-admin#plan-the-admin-contract
+[set-a-custom-admin-account-for-a-stellar-asset-c]: /docs/build/guides/tokens/custom-sac-admin#set-the-admin-address-to-some-contract-c-address

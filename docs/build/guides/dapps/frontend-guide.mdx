@@ -8,7 +8,7 @@ description: Learn how to build functional frontend interfaces for Stellar dapps
 - Basic knowledge of React, Tailwind CSS, and related web technologies
 - Basic understanding of the Stellar blockchain
 - Node.js and npm installed
-- Web browser with [Varial Wallet](https://varialwallet.com) extension installed
+- Web browser with [Varial Wallet][varial-wallet] extension installed
 
 ## 1. Introduction
 
@@ -97,7 +97,7 @@ npm install @stellar/stellar-sdk @stellar/varial-sdk bignumber.js
 - `@stellar/varial-sdk`: A library for integrating with the Varial wallet (a popular Stellar wallet browser extension)
 - `bignumber.js`: A library for arbitrary-precision decimal and non-decimal arithmetic
 
-Before you write your own helper for a common task, such as funding a testnet account or making a read-only contract call, check the [JavaScript SDK helpers](/docs/tools/sdks/js-sdk-helpers) page. The SDK may already do it.
+Before you write your own helper for a common task, such as funding a testnet account or making a read-only contract call, check the [JavaScript SDK helpers][javascript-sdk-helpers] page. The SDK may already do it.
 
 Now that we have our development environment set up, we're ready to start building our Stellar dapp!
 
@@ -357,7 +357,7 @@ Soroban is a smart contract platform built on the Stellar network. It allows dev
 
 ### Data Types
 
-Stellar supports a few data types that can be used in Soroban contracts and we need to do conversions from time to time between those types and the types we have in Javascript. The full list of primitive data types are explained [here](../../../learn/fundamentals/contract-development/types/built-in-types).
+Stellar supports a few data types that can be used in Soroban contracts and we need to do conversions from time to time between those types and the types we have in Javascript. The full list of primitive data types are explained [here][here-2].
 
 ### XDR
 
@@ -373,9 +373,9 @@ Calculating these fees can be cumbersome but the Stellar SDK provides a way to c
 
 The contract spec is the contract's interface, similar to an ABI on other networks. It defines the functions that can be called on the contract, their parameters, and return types. The spec is used by clients to interact with the contract and execute its functions. The Soroban Rust SDK writes it into the contract's Wasm file when the contract is compiled.
 
-You can output a contract's spec as JSON with the [`stellar contract info interface`](/docs/tools/cli/stellar-cli#stellar-contract-info-interface) command and `--output json`, then use it to interact with the contract.
+You can output a contract's spec as JSON with the [`stellar contract info interface`][stellar-contract-info-interface] command and `--output json`, then use it to interact with the contract.
 
-You can also generate a TypeScript library from the spec to ease development in your dapp. [Using Typescript Bindings](#6-using-typescript-bindings) shows how.
+You can also generate a TypeScript library from the spec to ease development in your dapp. [Using Typescript Bindings][using-typescript-bindings] shows how.
 
 ## 5. Integrating with Stellar blockchain
 
@@ -385,7 +385,7 @@ Now that we have our basic UI components in place, let's integrate them with the
 - Test network: This is a test environment for developers to test their applications without using real lumens.
 - Futurenet network: This is a network for testing new features before they are deployed to the public network.
 
-For this guide, we'll be using the Test network to avoid using real lumens during development. Read more about the [Stellar networks here](/docs/networks).
+For this guide, we'll be using the Test network to avoid using real lumens during development. Read more about the [Stellar networks here][stellar-networks-here].
 
 ### Setting up the Stellar SDK
 
@@ -420,7 +420,7 @@ We also create a transaction builder instance with a fee and the appropriate net
 
 If you are coding along this guide at this point, you should have a minimal web application with a form to send payments. Now, let's integrate this form with the Stellar SDK to send actual payments on the Stellar network.
 
-Before we proceed, please ensure that you have setup the Varial wallet extension on your browser. You can download it [here](https://varialwallet.com). Also, ensure that you have lumens on the Testnet account you are using. You can get free lumens from the [Stellar Lab](https://lab.stellar.org/account/fund).
+Before we proceed, please ensure that you have setup the Varial wallet extension on your browser. You can download it [here][varial-wallet]. Also, ensure that you have lumens on the Testnet account you are using. You can get free lumens from the [Stellar Lab][stellar-lab].
 
 Now, let's update our `app/page` component to interact with the Stellar network:
 
@@ -579,7 +579,7 @@ In the updated `app/page` component, we added a `useEffect` hook to check if the
 
 The `handleSendPayment` function now interacts with the Stellar network to send a payment. It retrieves the source account details, creates a payment transaction, signs the transaction using the Varial wallet, and sends the transaction to the Stellar network. It then waits for the result, because `sendTransaction` only submits the transaction. If the transaction is successful, it displays an alert to the user.
 
-`signTransaction` doesn't throw when the wallet doesn't sign. It returns an `error` and an empty `signedTxXdr`, so the code checks `error` before it reads the transaction. See [When the wallet doesn't sign](#when-the-wallet-doesnt-sign).
+`signTransaction` doesn't throw when the wallet doesn't sign. It returns an `error` and an empty `signedTxXdr`, so the code checks `error` before it reads the transaction. See [When the wallet doesn't sign][when-the-wallet-doesn-t-sign].
 
 Notice how we imported the `isConnected`, `setAllowed`, `getAddress`, and `signTransaction` functions from the `@stellar/varial-sdk` library. These functions are used to interact with the Varial wallet extension and sign transactions securely.
 
@@ -593,7 +593,7 @@ Hurray! You have successfully integrated your Stellar dapp with the Stellar netw
 
 In the above example, we sent a simple payment transaction using the `StellarSdk.Operation.payment` operation. However, Stellar also supports many other operations, one of which is `invokeHostFunction` operation which is used to interact with smart contracts on the Stellar network.
 
-We will be working with the [counter smart contract](https://github.com/stellar/soroban-examples/tree/main/events) on the Stellar Testnet. The smart contract has a single function `increment` which increments a counter value stored on the Stellar network. Build and deploy your own copy, the same way [Deploy to Testnet](/docs/build/smart-contracts/getting-started/deploy-to-testnet) does for another contract, and use its contract ID as `CONTRACT_ID` below.
+We will be working with the [counter smart contract][counter-smart-contract] on the Stellar Testnet. The smart contract has a single function `increment` which increments a counter value stored on the Stellar network. Build and deploy your own copy, the same way [Deploy to Testnet][deploy-to-testnet] does for another contract, and use its contract ID as `CONTRACT_ID` below.
 
 Create a new file `app/counter/page.tsx`:
 
@@ -797,11 +797,11 @@ Notice how we used a different operation `contract.call("increment")` to interac
 
 `sendTransaction` only submits the transaction. Before we wait for the result, we check its `status`. `PENDING` and `DUPLICATE` mean the network has the transaction. `TRY_AGAIN_LATER` and `ERROR` mean it did not accept it, so we stop with a readable error.
 
-Then `server.pollTransaction` calls `getTransaction` for us until the transaction is in a ledger or the attempts run out. When the status is `SUCCESS`, the response carries the contract's return value in `returnValue`, which holds the new counter value. If the attempts run out, the status is still `NOT_FOUND`. That means the result is unknown, not that the transaction failed, so check again before you resend it. [Submit a transaction to Stellar RPC](/docs/build/guides/transactions/submit-transaction-wait) shows the full handling.
+Then `server.pollTransaction` calls `getTransaction` for us until the transaction is in a ledger or the attempts run out. When the status is `SUCCESS`, the response carries the contract's return value in `returnValue`, which holds the new counter value. If the attempts run out, the status is still `NOT_FOUND`. That means the result is unknown, not that the transaction failed, so check again before you resend it. [Submit a transaction to Stellar RPC][submit-a-transaction-to-stellar-rpc] shows the full handling.
 
-The return value is an `ScVal`, the type that carries contract values on the network, because of the limited [number of types](/docs/learn/fundamentals/contract-development/types/built-in-types) that exist in soroban today. `scValToNative` converts it to a JavaScript value, here a number for the contract's `u32`. We will learn more about converting these types [in this collection of guides](/docs/build/guides/conversions).
+The return value is an `ScVal`, the type that carries contract values on the network, because of the limited [number of types][number-of-types] that exist in soroban today. `scValToNative` converts it to a JavaScript value, here a number for the contract's `u32`. We will learn more about converting these types [in this collection of guides][in-this-collection-of-guides].
 
-The JavaScript SDK also has a contract client that builds, simulates, signs, sends and waits for you. Read the SDK's [Invoke a Contract guide](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/) for that version.
+The JavaScript SDK also has a contract client that builds, simulates, signs, sends and waits for you. Read the SDK's [Invoke a Contract guide][invoke-a-contract-guide] for that version.
 
 <Tip>
 
@@ -817,9 +817,9 @@ In addition to sending transactions and interacting with smart contracts, you ca
 
 This is made possible by using the `server.getEvents` method which allows you to query events based on topics. We will consider a simple example where we read events from the counter smart contract we interacted with earlier.
 
-We will be editing the `CounterPage` component to read events from the counter smart contract immediately the page loads to get the initial counter value and update instead of using "Unknown". Before we continue, please take a look at the [contract code](https://github.com/stellar/soroban-examples/blob/main/events/src/lib.rs). In the contract code, an event named `increment` is emitted whenever the `increment` function is called. It is published over 2 topics, `increment` and `COUNTER` and we need to listen to these topics to get the events.
+We will be editing the `CounterPage` component to read events from the counter smart contract immediately the page loads to get the initial counter value and update instead of using "Unknown". Before we continue, please take a look at the [contract code][contract-code]. In the contract code, an event named `increment` is emitted whenever the `increment` function is called. It is published over 2 topics, `increment` and `COUNTER` and we need to listen to these topics to get the events.
 
-The topics are stored in a data type called `symbol` and we will need to convert both `increment` and `COUNTER` to `symbol` before we can use them in the [`server.getEvents`](../../../data/apis/rpc/api-reference/methods/getEvents) method. An RPC keeps events only for its configured retention window, about 7 days by default, so if you need to store events for longer, you may need to make use of an [indexer](/docs/data/indexers).
+The topics are stored in a data type called `symbol` and we will need to convert both `increment` and `COUNTER` to `symbol` before we can use them in the [`server.getEvents`][server-getevents] method. An RPC keeps events only for its configured retention window, about 7 days by default, so if you need to store events for longer, you may need to make use of an [indexer][indexer-2].
 
 To use events,we edit our counter page and add the following code:
 
@@ -873,7 +873,7 @@ In the above code, we use an RPC method called `getEvents` to query events from 
 
 However, we had to convert the topics `COUNTER` and `increment` to `symbol` using the `xdr.ScVal.scvSymbol` and then convert them to XDR before we can use them in the `getEvents` method. This is because the topics are stored in the form of `symbol` and transmitted over XDR format to the network like we discussed earlier. Similarly, the value of the new count is sent over the network as XDR. The SDK decodes it to an `ScVal`, and `scValToNative` converts that to a number.
 
-Events are best for following changes, not for reading current state. If your app needs a value every time it loads, add a function to the contract that returns the value, then [read it without sending a transaction](/docs/build/guides/transactions/invoke-contract-tx-sdk#read).
+Events are best for following changes, not for reading current state. If your app needs a value every time it loads, add a function to the contract that returns the value, then [read it without sending a transaction][read-it-without-sending-a-transaction].
 
 Now, when the page loads, it will query the events from the Stellar network and update the counter value accordingly.
 
@@ -893,7 +893,7 @@ The Stellar CLI command `stellar contract bindings typescript` is deprecated. Us
 
 To achieve this, you need to
 
-- Have [Node.js](https://nodejs.org/en/download) installed, so you can run the generator with `npx`.
+- Have [Node.js][node-js] installed, so you can run the generator with `npx`.
 - Have either source code or deployed contract ID of the contract.
 - Know the network it was deployed to.
 
@@ -911,7 +911,7 @@ npx @stellar/stellar-sdk generate \
 
 #### Scenario 2: I have the code
 
-First build it to a wasm file using the [`stellar contract build`](/docs/tools/cli/stellar-cli#stellar-contract-build) command. Then point the generator at the wasm file:
+First build it to a wasm file using the [`stellar contract build`][stellar-contract-build] command. Then point the generator at the wasm file:
 
 ```bash
 npx @stellar/stellar-sdk generate \
@@ -921,7 +921,7 @@ npx @stellar/stellar-sdk generate \
 
 ### Generating the Library
 
-Either command generates a library which is ready to be published to NPM. The library generated is suited for working with complex contracts. For mainnet, also pass `--rpc-url`, since the generator has no default mainnet RPC URL. See the SDK's [CLI options](https://github.com/stellar/js-stellar-sdk#cli) for the full list.
+Either command generates a library which is ready to be published to NPM. The library generated is suited for working with complex contracts. For mainnet, also pass `--rpc-url`, since the generator has no default mainnet RPC URL. See the SDK's [CLI options][cli-options] for the full list.
 
 ## 7. Common Pitfalls
 
@@ -941,7 +941,7 @@ The data types in Javascript are different from the data types in soroban. A con
 
 Pass the hint for every number, address, and symbol. Without one, `nativeToScVal(5)` gives a `u64`, not the `u32` that a function may expect, and an address becomes a `String`. `JSON.stringify` throws on a `bigint`, so convert it to a string first.
 
-The client that the [TypeScript bindings](#6-using-typescript-bindings) generate does these conversions for you. The [type conversion guides](/docs/build/guides/conversions) cover more types.
+The client that the [TypeScript bindings][using-typescript-bindings] generate does these conversions for you. The [type conversion guides][in-this-collection-of-guides] cover more types.
 
 ### When the wallet doesn't sign {#when-the-wallet-doesnt-sign}
 
@@ -964,16 +964,41 @@ if (wallet.networkPassphrase !== Networks.TESTNET) {
 
 ### Fees {#fees-1}
 
-Calculating fees for transactions can be tricky. The Stellar SDK provides a way to calculate fees using the `server.prepareTransaction` method, which simulates the transaction and returns the appropriate fees. Fees are calculated in [stroops](../../../learn/glossary#stroop)
+Calculating fees for transactions can be tricky. The Stellar SDK provides a way to calculate fees using the `server.prepareTransaction` method, which simulates the transaction and returns the appropriate fees. Fees are calculated in [stroops][stroops-2]
 
 ### SendTransaction and GetTransaction
 
-Results from a smart contract execution or any of the [valid transactions](../../../learn/fundamentals/transactions/list-of-operations#extend-footprint-ttl) on soroban are not immediate. They are kept in a `PENDING` state until they are confirmed. Check the `sendTransaction` status first, then use the SDK's `server.pollTransaction` to wait for the final result. It stops after a set number of attempts, so it never waits forever.
+Results from a smart contract execution or any of the [valid transactions][valid-transactions] on soroban are not immediate. They are kept in a `PENDING` state until they are confirmed. Check the `sendTransaction` status first, then use the SDK's `server.pollTransaction` to wait for the final result. It stops after a set number of attempts, so it never waits forever.
 
 ### State Archival
 
-State Archival is a characteristic of soroban contracts where some data stored on the ledger about the contract might be archived. These [guides](/docs/build/guides/archival) helps to understand how to work with state archival in DApps.
+State Archival is a characteristic of soroban contracts where some data stored on the ledger about the contract might be archived. These [guides][guides-2] helps to understand how to work with state archival in DApps.
 
 ### Data Retention
 
 Data can only be queried within the configured retention window of the RPC instance you are using (the default is 7 days). So you may need an indexer to store transaction or event data for longer periods.
+
+[varial-wallet]: https://varialwallet.com
+[javascript-sdk-helpers]: /docs/tools/sdks/js-sdk-helpers
+[here-2]: /docs/learn/fundamentals/contract-development/types/built-in-types
+[stellar-contract-info-interface]: /docs/tools/cli/stellar-cli#stellar-contract-info-interface
+[using-typescript-bindings]: #6-using-typescript-bindings
+[stellar-networks-here]: /docs/networks
+[stellar-lab]: https://lab.stellar.org/account/fund
+[when-the-wallet-doesn-t-sign]: #when-the-wallet-doesnt-sign
+[counter-smart-contract]: https://github.com/stellar/soroban-examples/tree/main/events
+[deploy-to-testnet]: /docs/build/smart-contracts/getting-started/deploy-to-testnet
+[submit-a-transaction-to-stellar-rpc]: /docs/build/guides/transactions/submit-transaction-wait
+[number-of-types]: /docs/learn/fundamentals/contract-development/types/built-in-types
+[in-this-collection-of-guides]: /docs/build/guides/conversions
+[invoke-a-contract-guide]: https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/
+[contract-code]: https://github.com/stellar/soroban-examples/blob/main/events/src/lib.rs
+[server-getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[indexer-2]: /docs/data/indexers
+[read-it-without-sending-a-transaction]: /docs/build/guides/transactions/invoke-contract-tx-sdk#read
+[node-js]: https://nodejs.org/en/download
+[stellar-contract-build]: /docs/tools/cli/stellar-cli#stellar-contract-build
+[cli-options]: https://github.com/stellar/js-stellar-sdk#cli
+[stroops-2]: /docs/learn/glossary#stroop
+[valid-transactions]: /docs/learn/fundamentals/transactions/list-of-operations#extend-footprint-ttl
+[guides-2]: /docs/build/guides/archival

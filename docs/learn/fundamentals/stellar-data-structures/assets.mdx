@@ -6,7 +6,7 @@ description: "Learn how assets work on the Stellar network, including issuing, t
 
 <Info>
 
-The term "custom token" has been deprecated in favor of "contract token". View the conversation in the [Stellar Developer Discord](https://discord.com/channels/897514728459468821/966788672164855829/1359276952971640953).
+The term "custom token" has been deprecated in favor of "contract token". View the conversation in the [Stellar Developer Discord][stellar-developer-discord].
 
 </Info>
 
@@ -20,13 +20,13 @@ Assets exist in two forms on Stellar:
 
 "Classic" assets issued by Stellar accounts (`G...` addresses) and their built-in Stellar Asset Contract (SAC) implementation, and contract tokens issued by a deployed Wasm contract (`C...` addresses).
 
-Learn more about the differences in the [Assets and Tokens section](/docs/tokens).
+Learn more about the differences in the [Assets and Tokens section][assets-and-tokens-section].
 
 </Note>
 
 Classic assets on Stellar have two identifying characteristics: the asset code and the issuer. Since more than one organization can issue a credit representing the same asset, asset codes often overlap (for example, multiple companies offer a USD token on Stellar). Assets are uniquely identified by the combination of their asset code and issuer.
 
-An account holds XLM in its account entry, and holds an issued asset in a trustline, which tracks the account's balance of that asset ([Trustlines](/docs/learn/fundamentals/stellar-data-structures/accounts#trustlines)).
+An account holds XLM in its account entry, and holds an issued asset in a trustline, which tracks the account's balance of that asset ([Trustlines][trustlines-2]).
 
 ## Asset components
 
@@ -34,9 +34,9 @@ An account holds XLM in its account entry, and holds an issued asset in a trustl
 
 An asset’s identifying code. There are two formats: Alphanumeric 4 and Alphanumeric 12.
 
-Liquidity pool shares are a separate asset type with no code: a trustline for pool shares names the pool's ID. Learn about them in the [Liquidity Pool section](/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools).
+Liquidity pool shares are a separate asset type with no code: a trustline for pool shares names the pool's ID. Learn about them in the [Liquidity Pool section][liquidity-pool-section].
 
-Learn more about asset codes in the [Naming an Asset section](../../../tokens/control-asset-access#naming-an-asset)
+Learn more about asset codes in the [Naming an Asset section][naming-an-asset-section]
 
 ### Issuer {#issuer}
 
@@ -44,7 +44,7 @@ There is no dedicated operation to create an asset on Stellar. Instead, assets a
 
 The public key of the issuing account is linked on the ledger to the asset. Responsibility for and control over an asset resides with the issuing account. Since settings are stored at the account level on the ledger, the issuing account is where you use set_options operations to link to meta-information about an asset and set authorization flags.
 
-Learn how to issue an asset in the [Issuing Assets Tutorial](../../../tokens/how-to-issue-an-asset).
+Learn how to issue an asset in the [Issuing Assets Tutorial][issuing-assets-tutorial].
 
 ## Representation
 
@@ -99,7 +99,7 @@ Asset astroDollar = Asset.createNonNativeAsset("AstroDollar", issuer.getAccountI
 
 ### In a contract {#in-a-contract}
 
-A contract does not name an asset by its code and issuer. It calls the asset's [Stellar Asset Contract](/docs/tokens/stellar-asset-contract), whose `C...` address is derived from the asset and the network, so the same asset has a different address on each network, XLM included. The Stellar CLI prints the address without sending a transaction:
+A contract does not name an asset by its code and issuer. It calls the asset's [Stellar Asset Contract][stellar-asset-contract], whose `C...` address is derived from the asset and the network, so the same asset has a different address on each network, XLM included. The Stellar CLI prints the address without sending a transaction:
 
 ```console
 $ stellar contract id asset --asset native --network testnet
@@ -125,7 +125,7 @@ A contract reads and moves a classic asset through its Stellar Asset Contract, w
 
 An account's balance stays within the 64-bit limit above, though the interface takes `i128`: a transfer of more than `i64::MAX` stroops to an account fails. When the sender is a contract that holds the amount, the error is `Error(Contract, #12)`, "received amount is too large for an i64". A contract address has no trustline, and its balance of the asset can exceed that limit.
 
-A [contract token](/docs/tokens/token-interface) also takes `i128` amounts, counted in its own decimals, which its `decimals()` returns. Read each token's `decimals()` rather than assuming 7.
+A [contract token][contract-token] also takes `i128` amounts, counted in its own decimals, which its `decimals()` returns. Read each token's `decimals()` rather than assuming 7.
 
 ## Relevance in Stellar Client Libraries
 
@@ -141,8 +141,19 @@ Assets issued on the Stellar network are accessible to smart contracts. Every St
 
 The Stellar CLI can deploy a Stellar Asset Contract for a Stellar asset. Deploying the Stellar Asset Contract for a Stellar asset enables that asset for use with smart contracts.
 
-Learn more in the [SAC section](../../../tokens/stellar-asset-contract).
+Learn more in the [SAC section][sac-section].
 
 ## Token contracts
 
-Token contracts can be deployed on Stellar by deploying a contract that implements the [Token Interface](../../../tokens/token-interface), which is the same interface implemented by the [Stellar Asset Contract (SAC)](../../../tokens/stellar-asset-contract) for Stellar assets.
+Token contracts can be deployed on Stellar by deploying a contract that implements the [Token Interface][token-interface], which is the same interface implemented by the [Stellar Asset Contract (SAC)][sac-section] for Stellar assets.
+
+[stellar-developer-discord]: https://discord.com/channels/897514728459468821/966788672164855829/1359276952971640953
+[assets-and-tokens-section]: /docs/tokens
+[trustlines-2]: /docs/learn/fundamentals/stellar-data-structures/accounts#trustlines
+[liquidity-pool-section]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools
+[naming-an-asset-section]: /docs/tokens/control-asset-access#naming-an-asset
+[issuing-assets-tutorial]: /docs/tokens/how-to-issue-an-asset
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[contract-token]: /docs/tokens/token-interface
+[sac-section]: /docs/tokens/stellar-asset-contract
+[token-interface]: /docs/tokens/token-interface

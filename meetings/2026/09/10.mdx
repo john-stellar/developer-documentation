@@ -3,7 +3,7 @@ title: "2026-09-10"
 description: "This week was planned as a protocol discussion on CAP-87 and CAP-88, with Jay Geng and Garand Tyson from the core team."
 ---
 
-_September 10, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_September 10, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -13,11 +13,11 @@ _September 10, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Ad
   allowFullScreen
 />
 
-This week was planned as a protocol discussion on CAP-87 and CAP-88, with Jay Geng and Garand Tyson from the core team. Jay had audio problems and we could not hear him even after he rejoined, so this recording covers only CAP-88. Jay presented CAP-87 the [next week](/meetings/2026/09/17/protocol).
+This week was planned as a protocol discussion on CAP-87 and CAP-88, with Jay Geng and Garand Tyson from the core team. Jay had audio problems and we could not hear him even after he rejoined, so this recording covers only CAP-88. Jay presented CAP-87 the [next week][next-week].
 
 ## CAP-88: Millisecond-Resolution Close Times
 
-Garand presented [CAP-88](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md), which he expects to be a straightforward change.
+Garand presented [CAP-88][cap-88-2], which he expects to be a straightforward change.
 
 **The problem**: All ledger close times on Stellar are whole seconds. This has two effects:
 
@@ -34,4 +34,9 @@ Garand presented [CAP-88](https://github.com/stellar/stellar-protocol/blob/maste
 - **Why not micro or nanoseconds**: Network latency in a distributed system makes anything below milliseconds useless at the consensus layer. Stellar launched with whole seconds because ledger times were much longer at the time, and clock sync (NTP) and servers have improved a lot since then.
 - **Do validators need synced clocks**: No. The validator that proposes a ledger includes its local timestamp in milliseconds. Clocks can still drift between validators, as they can with whole seconds today. The change improves the resolution, it does not require millisecond-level sync.
 
-Please add your comments to the [CAP-88 discussion thread](https://github.com/orgs/stellar/discussions/1998).
+Please add your comments to the [CAP-88 discussion thread][cap-88-discussion-thread].
+
+[kaan-kacar]: https://github.com/kaankacar
+[next-week]: /meetings/2026/09/17/protocol
+[cap-88-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md
+[cap-88-discussion-thread]: https://github.com/orgs/stellar/discussions/1998

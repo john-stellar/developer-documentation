@@ -3,7 +3,7 @@ title: Prerequisites
 description: "You can install Stellar Core a number of different ways, and once you do, you can configure it to participate in the network on a several different levels: it can be either a Basic Validator or a Full Validator. No matter how you install Stellar Core or what kind of node you run, however, you need to set up and connect to the peer-to-peer network and store the state of the ledger in a SQL database."
 ---
 
-You can install Stellar Core a [number of different ways](./installation), and once you do, you can [configure](./configuring) it to participate in the network on a several [different levels](/docs/validators#types-of-nodes): it can be either a Basic Validator or a Full Validator. No matter how you install Stellar Core or what kind of node you run, however, you need to set up and connect to the peer-to-peer network and store the state of the ledger in a SQL [database](./configuring#database).
+You can install Stellar Core a [number of different ways][number-of-different-ways], and once you do, you can [configure][configure] it to participate in the network on a several [different levels][different-levels]: it can be either a Basic Validator or a Full Validator. No matter how you install Stellar Core or what kind of node you run, however, you need to set up and connect to the peer-to-peer network and store the state of the ledger in a SQL [database][database-2].
 
 ## Hardware Requirements
 
@@ -16,13 +16,13 @@ CPU, RAM, Disk and network depends on network activity. If you decide to colloca
 
 **For Tier 1 organizations**
 
-[Tier 1 organizations](../tier-1-orgs) run three geographically dispersed Full Validators, each meeting these requirements independently. Each node needs its own hardware, its own unique validator key, and its own history archive. Plan for three times the resources listed below, spread across different data centers or cloud regions. See [Tier 1 Organizations](../tier-1-orgs) for the full requirements and onboarding path.
+[Tier 1 organizations][tier-1-organizations] run three geographically dispersed Full Validators, each meeting these requirements independently. Each node needs its own hardware, its own unique validator key, and its own history archive. Plan for three times the resources listed below, spread across different data centers or cloud regions. See [Tier 1 Organizations][tier-1-organizations] for the full requirements and onboarding path.
 
 </Tip>
 
 Stellar Core is designed to run on relatively modest hardware so that a whole range of individuals and organizations can participate in the network, and basic nodes should be able to function pretty well without tremendous overhead. That said, the more you ask of your node, the greater the requirements.
 
-The following recommendations were verified against production nodes in April 2024. Hardware requirements grow with network activity; check the [stellar-core releases](https://github.com/stellar/stellar-core/releases) for any notes on updated requirements.
+The following recommendations were verified against production nodes in April 2024. Hardware requirements grow with network activity; check the [stellar-core releases][stellar-core-releases] for any notes on updated requirements.
 
 | Node Type | CPU | RAM | Disk | AWS SKU | Google Cloud SKU |
 | --- | --- | --- | --- | --- | --- |
@@ -30,13 +30,13 @@ The following recommendations were verified against production nodes in April 20
 
 PostgreSQL co-located on the same machine performs well at this spec — a separate database host is not required for a single validator.
 
-_\* Disk sizing assumes a 30-day retention window (`AUTOMATIC_MAINTENANCE_COUNT` at default). See [Storage](#storage) below for details._
+_\* Disk sizing assumes a 30-day retention window (`AUTOMATIC_MAINTENANCE_COUNT` at default). See [Storage][storage-2] below for details._
 
 {/* Last verified: April 2024. If you're an SDF maintainer updating this, bump the date in the paragraph above. */}
 
 ## Stellar Network Access
 
-Stellar Core interacts with the peer-to-peer network to keep a distributed ledger in sync, which means that your node needs to make certain [TCP ports](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#TCP_ports) available for inbound and outbound communication.
+Stellar Core interacts with the peer-to-peer network to keep a distributed ledger in sync, which means that your node needs to make certain [TCP ports][tcp-ports] available for inbound and outbound communication.
 
 ### Inbound
 
@@ -44,7 +44,7 @@ A Stellar Core node needs to allow all IPs to connect to its `PEER_PORT` over TC
 
 ### Outbound
 
-A Stellar Core node needs to connect to other nodes on the internet via their `PEER_PORT` over TCP. You can find information about other nodes' `PEER_PORT`s on a network explorer like [Obsrvr Radar](https://radar.withobsrvr.com), but most use the default port for this as well, which is (again) **11625**.
+A Stellar Core node needs to connect to other nodes on the internet via their `PEER_PORT` over TCP. You can find information about other nodes' `PEER_PORT`s on a network explorer like [Obsrvr Radar][obsrvr-radar], but most use the default port for this as well, which is (again) **11625**.
 
 ## Internal System Access
 
@@ -54,9 +54,9 @@ Stellar Core also needs to connect to certain internal systems, though exactly h
 
 - Stellar Core exposes an _unauthenticated_ HTTP endpoint on its `HTTP_PORT`. You can specify a port when you [configure] Stellar Core, but most people use the default, which is **11626**.
 - The `HTTP_PORT` is used by other systems (such as Stellar RPC) to submit transactions, so this port may have to be exposed to the rest of your internal IP addresses.
-- It's also used to query Stellar Core [info](./commands) and provide [metrics](./monitoring).
-- And to perform administrative commands such as [scheduling upgrades](./network-upgrades) and changing log levels
-- For more on that, see [commands](./commands)
+- It's also used to query Stellar Core [info][info-2] and provide [metrics][metrics-2].
+- And to perform administrative commands such as [scheduling upgrades][scheduling-upgrades] and changing log levels
+- For more on that, see [commands][info-2]
 
 <Note>
 
@@ -69,12 +69,12 @@ If you need to expose this endpoint to other hosts in your local network, we str
 ### Outbound {#outbound-1}
 
 - Stellar Core requires access to a database (PostgreSQL, for example). If that database resides on a different machine on your network, you'll need to allow that connection. You'll specify the database when you [configure] Stellar Core.
-- Your node needs outbound NTP (UDP port 123) so that its clock stays synchronized and Stellar Core can check for clock drift — see [Clock Synchronization](#clock-synchronization) below.
+- Your node needs outbound NTP (UDP port 123) so that its clock stays synchronized and Stellar Core can check for clock drift — see [Clock Synchronization][clock-synchronization] below.
 - You can safely block all other connections.
 
 ## Clock Synchronization
 
-Stellar Core depends on an accurate system clock: ledgers close on network time, scheduled [network upgrades](./network-upgrades) are armed relative to it, and consensus includes an optimization that requires validators' clocks across the network to be closely synchronized. Every validator must run an NTP synchronization service.
+Stellar Core depends on an accurate system clock: ledgers close on network time, scheduled [network upgrades][scheduling-upgrades] are armed relative to it, and consensus includes an optimization that requires validators' clocks across the network to be closely synchronized. Every validator must run an NTP synchronization service.
 
 The node logs a warning when it detects clock drift:
 
@@ -84,7 +84,7 @@ Local clock is off by <x> ms versus NTP server
 
 If you see this warning, fix your clock synchronization. Even if you have never seen it, we strongly recommend running an NTP service on every node.
 
-We recommend [chrony](https://chrony-project.org/). Install it with your distribution's package manager:
+We recommend [chrony][chrony-2]. Install it with your distribution's package manager:
 
 ```bash
 # Ubuntu / Debian
@@ -130,7 +130,7 @@ chronyc sources -v
 
 ## Storage
 
-Stellar Core's local storage needs come from two sources: the **buckets directory** (which serves as the primary database backend under BucketListDB, the default since stellar-core 21.0) and a much smaller **SQL database** for metadata. Both are managed entirely by Stellar Core. Local disk usage stays bounded over time — see [Why local disk stays bounded](#why-local-disk-stays-bounded) below.
+Stellar Core's local storage needs come from two sources: the **buckets directory** (which serves as the primary database backend under BucketListDB, the default since stellar-core 21.0) and a much smaller **SQL database** for metadata. Both are managed entirely by Stellar Core. Local disk usage stays bounded over time — see [Why local disk stays bounded][why-local-disk-stays-bounded] below.
 
 ### How storage breaks down
 
@@ -148,13 +148,13 @@ A working set of roughly 30–60 GB is typical. The 100 GB local NVMe included w
 
 A common misconception is that validators need to provision storage proportional to network history. They do not.
 
-**Soroban (smart contract) state is bounded by [state archival](https://developers.stellar.org/docs/learn/encyclopedia/storage/state-archival).** Contract data and contract code entries carry a rent balance; when a Temporary entry's balance reaches zero, it is deleted from live state. Temporary entries are cheaper to create than Persistent entries and dominate total contract data volume, so as they expire and are removed, a significant amount of state is freed up — keeping the live state on disk from growing unboundedly.
+**Soroban (smart contract) state is bounded by [state archival][state-archival].** Contract data and contract code entries carry a rent balance; when a Temporary entry's balance reaches zero, it is deleted from live state. Temporary entries are cheaper to create than Persistent entries and dominate total contract data volume, so as they expire and are removed, a significant amount of state is freed up — keeping the live state on disk from growing unboundedly.
 
-**Classic ledger entries — accounts, trustlines, offers, claimable balances, liquidity pool shares, and data entries — do not expire.** They persist on the live state indefinitely. They grow slowly, though, because [reserve requirements](../../learn/fundamentals/stellar-data-structures/accounts#base-reserves-and-subentries) act as anti-spam friction on creation. In practice, the resulting working set still lands in the 30–60 GB range cited above, so local validator state stays compact even as cumulative network history grows.
+**Classic ledger entries — accounts, trustlines, offers, claimable balances, liquidity pool shares, and data entries — do not expire.** They persist on the live state indefinitely. They grow slowly, though, because [reserve requirements][reserve-requirements] act as anti-spam friction on creation. In practice, the resulting working set still lands in the 30–60 GB range cited above, so local validator state stays compact even as cumulative network history grows.
 
-**History archives live on object storage, not on the validator.** Full validators publish history archives to a separate object store (S3, R2, Backblaze B2, etc.) — that's where the multi-TB archive data lives. The validator process itself doesn't hold the archive on its local disk. See [Publishing History Archives](./publishing-history-archives) for the recommended setup.
+**History archives live on object storage, not on the validator.** Full validators publish history archives to a separate object store (S3, R2, Backblaze B2, etc.) — that's where the multi-TB archive data lives. The validator process itself doesn't hold the archive on its local disk. See [Publishing History Archives][publishing-history-archives] for the recommended setup.
 
-**`CATCHUP_COMPLETE=true` is almost never the right choice.** This setting makes the node sync the entire ledger from genesis on startup and is rarely appropriate for a validator. The standard pattern for new validators — including new Tier 1 candidates — is to sync against current network state, publish a history archive forward from that point, and use [`stellar-archivist mirror`](./publishing-history-archives#mirroring-an-archive) to backfill historical data into the published archive as a separate operation. The validator's local disk requirements are determined by the live state model above, not by historical depth.
+**`CATCHUP_COMPLETE=true` is almost never the right choice.** This setting makes the node sync the entire ledger from genesis on startup and is rarely appropriate for a validator. The standard pattern for new validators — including new Tier 1 candidates — is to sync against current network state, publish a history archive forward from that point, and use [`stellar-archivist mirror`][stellar-archivist-mirror] to backfill historical data into the published archive as a separate operation. The validator's local disk requirements are determined by the live state model above, not by historical depth.
 
 ### Database
 
@@ -208,7 +208,7 @@ We currently do not recommend running validator nodes in Kubernetes. Standard VM
 
 If you choose to use Kubernetes regardless, consider the following:
 
-- Sensitive data such as node seeds will be stored in Kubernetes etcd. Consider consuming credentials using tools like [vault agent](https://developer.hashicorp.com/vault/docs/platform/k8s/injector) or the [AWS Secrets Store CSI driver](https://github.com/aws/secrets-store-csi-driver-provider-aws) to improve security
+- Sensitive data such as node seeds will be stored in Kubernetes etcd. Consider consuming credentials using tools like [vault agent][vault-agent] or the [AWS Secrets Store CSI driver][aws-secrets-store-csi-driver] to improve security
 - Consider how external traffic will reach the pods. Tier 1 nodes need public DNS names and necessary ports must be accessible from the internet
 - Validators have unique seeds and history archive configurations, so each pod will require its own specific configuration
 - Ensure that sufficient resources are always available to the pods
@@ -217,3 +217,24 @@ If you choose to use Kubernetes regardless, consider the following:
 [configure]: ./configuring
 [c5d.2xlarge]: https://aws.amazon.com/ec2/instance-types/c5/
 [n4-highcpu-8]: https://cloud.google.com/compute/docs/general-purpose-machines#n4-highcpu
+
+[number-of-different-ways]: /docs/validators/admin-guide/installation
+[different-levels]: /docs/validators#types-of-nodes
+[database-2]: /docs/validators/admin-guide/configuring#database
+[tier-1-organizations]: /docs/validators/tier-1-orgs
+[stellar-core-releases]: https://github.com/stellar/stellar-core/releases
+[storage-2]: #storage
+[tcp-ports]: https://en.wikipedia.org/wiki/Transmission_Control_Protocol#TCP_ports
+[obsrvr-radar]: https://radar.withobsrvr.com
+[info-2]: /docs/validators/admin-guide/commands
+[metrics-2]: /docs/validators/admin-guide/monitoring
+[scheduling-upgrades]: /docs/validators/admin-guide/network-upgrades
+[clock-synchronization]: #clock-synchronization
+[chrony-2]: https://chrony-project.org/
+[why-local-disk-stays-bounded]: #why-local-disk-stays-bounded
+[state-archival]: https://developers.stellar.org/docs/learn/encyclopedia/storage/state-archival
+[reserve-requirements]: /docs/learn/fundamentals/stellar-data-structures/accounts#base-reserves-and-subentries
+[publishing-history-archives]: /docs/validators/admin-guide/publishing-history-archives
+[stellar-archivist-mirror]: /docs/validators/admin-guide/publishing-history-archives#mirroring-an-archive
+[vault-agent]: https://developer.hashicorp.com/vault/docs/platform/k8s/injector
+[aws-secrets-store-csi-driver]: https://github.com/aws/secrets-store-csi-driver-provider-aws

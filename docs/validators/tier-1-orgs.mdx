@@ -11,30 +11,30 @@ To become a Tier 1 organization, a team running validators must convince enough 
 
 **In short**
 
-Run three geographically dispersed Full Validators, achieve sustained 99.9%+ uptime visible on [Obsrvr Radar](https://radar.withobsrvr.com/), complete [SEP-20](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md) and [SEP-1](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) self-verification, and coordinate actively with the existing Tier 1 community. Joining is not a unilateral SDF decision — every existing Tier 1 organization independently decides whether to add you to their quorum set. Expect a process measured in months, not weeks.
+Run three geographically dispersed Full Validators, achieve sustained 99.9%+ uptime visible on [Obsrvr Radar][obsrvr-radar], complete [SEP-20][sep-20-2] and [SEP-1][sep-1-2] self-verification, and coordinate actively with the existing Tier 1 community. Joining is not a unilateral SDF decision — every existing Tier 1 organization independently decides whether to add you to their quorum set. Expect a process measured in months, not weeks.
 
 </Info>
 <Info>
 
 **Not ready for Tier 1?**
 
-Running a single [Basic or Full Validator](/docs/validators) is a meaningful contribution to network decentralization and a great way to build operational experience. The [Admin Guide](/docs/validators/admin-guide) covers everything you need for single-node setup. This page covers the additional requirements for running three Full Validators as a Tier 1 organization.
+Running a single [Basic or Full Validator][basic-or-full-validator] is a meaningful contribution to network decentralization and a great way to build operational experience. The [Admin Guide][admin-guide] covers everything you need for single-node setup. This page covers the additional requirements for running three Full Validators as a Tier 1 organization.
 
 </Info>
 
 ## Current Tier 1 Organizations
 
-The Tier 1 set changes as organizations join and leave, so this page does not list it. To see the current set, read the `[[HOME_DOMAINS]]` entries in the [example Mainnet Full Validator config](https://github.com/stellar/packages/blob/master/docs/examples/pubnet-validator-full/stellar-core.cfg). Its quorum set includes every current Tier 1 organization. [Obsrvr Radar](https://radar.withobsrvr.com/) shows the live network, including each organization's validators and uptime.
+The Tier 1 set changes as organizations join and leave, so this page does not list it. To see the current set, read the `[[HOME_DOMAINS]]` entries in the [example Mainnet Full Validator config][example-mainnet-full-validator-config]. Its quorum set includes every current Tier 1 organization. [Obsrvr Radar][obsrvr-radar] shows the live network, including each organization's validators and uptime.
 
 ## What Tier 1 Requires
 
 | Requirement | Details |
 | --- | --- |
-| **Full Validators** | 3, each [publishing a complete separate history archive](./admin-guide/publishing-history-archives). Make sure to follow caching guidelines. |
-| **Installation** | Stellar Core installed from the [SDF-published Ubuntu packages](/docs/validators/admin-guide/installation#package-based-installation), not third-party packages, so security patches reach you promptly |
+| **Full Validators** | 3, each [publishing a complete separate history archive][publishing-a-complete-separate-history-archive]. Make sure to follow caching guidelines. |
+| **Installation** | Stellar Core installed from the [SDF-published Ubuntu packages][sdf-published-ubuntu-packages], not third-party packages, so security patches reach you promptly |
 | **Geographic dispersion** | Nodes in different data centers or cloud regions |
-| **Self-verification** | [SEP-20](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md) on-chain identity linking + [SEP-1](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) stellar.toml |
-| **Uptime** | 99.9%+ target with 24/7 [monitoring and alerting](./admin-guide/monitoring) |
+| **Self-verification** | [SEP-20][sep-20-2] on-chain identity linking + [SEP-1][sep-1-2] stellar.toml |
+| **Uptime** | 99.9%+ target with 24/7 [monitoring and alerting][monitoring-and-alerting] |
 | **Coordination** | Active communication with other Tier 1 organizations |
 | **Trust** | Other Tier 1 organizations must choose to include you in their quorum sets |
 
@@ -74,7 +74,7 @@ _Last reviewed: May 2026. Sanity-check against current provider pricing before b
 
 Among current Tier 1 organizations, the dominant pattern is **dedicated or bare-metal providers with generous egress allowances**, paired with **egress-free or low-cost object storage for history archives**. Hetzner, OVH, Contabo, and DigitalOcean appear repeatedly across the cohort; AWS, GCP, and Azure are notably underrepresented. This is not a recommendation to avoid hyperscalers — some operators use them deliberately for compliance, geographic, or operational reasons — but it is a pattern worth understanding before committing to a stack.
 
-If you are evaluating providers, the `#validator` channel on the [Stellar Developer Discord](https://discord.gg/stellardev) is the best place to ask current operators what they are actually paying.
+If you are evaluating providers, the `#validator` channel on the [Stellar Developer Discord][stellar-developer-discord] is the best place to ask current operators what they are actually paying.
 
 ### Other Line Items
 
@@ -100,20 +100,20 @@ No single dimension is disqualifying on its own, but organizations that strength
 
 ## Step-by-Step Path to Tier 1
 
-The checklist below covers the operational work. Completing it is necessary but not sufficient — see [What SDF and Existing Tier 1 Organizations Evaluate](#what-sdf-and-existing-tier-1-organizations-evaluate) above for the qualitative dimensions that determine whether existing Tier 1 organizations add you to their quorum sets.
+The checklist below covers the operational work. Completing it is necessary but not sufficient — see [What SDF and Existing Tier 1 Organizations Evaluate][what-sdf-and-existing-tier-1-organizations-evalu] above for the qualitative dimensions that determine whether existing Tier 1 organizations add you to their quorum sets.
 
 ### Phase 1: First Full Validator
 
-Work through the [Admin Guide](/docs/validators/admin-guide) to stand up a single Full Validator on Mainnet:
+Work through the [Admin Guide][admin-guide] to stand up a single Full Validator on Mainnet:
 
-- [ ] Review [prerequisites](./admin-guide/prerequisites) and provision a server
-- [ ] Enable [NTP clock synchronization](./admin-guide/prerequisites#clock-synchronization)
-- [ ] [Install](/docs/validators/admin-guide/installation#package-based-installation) Stellar Core from the SDF-published Ubuntu packages
-- [ ] [Configure](./admin-guide/configuring) for Mainnet with a validator key pair (`stellar-core gen-seed`)
-- [ ] [Prepare your environment](./admin-guide/environment-preparation) and initialize the database
-- [ ] Set up a [history archive](./admin-guide/publishing-history-archives)
-- [ ] [Start your node](./admin-guide/running-node) and sync to the network
-- [ ] Set up [monitoring](./admin-guide/monitoring) with Prometheus + Grafana
+- [ ] Review [prerequisites][prerequisites-2] and provision a server
+- [ ] Enable [NTP clock synchronization][ntp-clock-synchronization]
+- [ ] [Install][sdf-published-ubuntu-packages] Stellar Core from the SDF-published Ubuntu packages
+- [ ] [Configure][configure-2] for Mainnet with a validator key pair (`stellar-core gen-seed`)
+- [ ] [Prepare your environment][prepare-your-environment] and initialize the database
+- [ ] Set up a [history archive][publishing-a-complete-separate-history-archive]
+- [ ] [Start your node][start-your-node] and sync to the network
+- [ ] Set up [monitoring][monitoring-and-alerting] with Prometheus + Grafana
 
 ### Phase 2: Three Full Validators
 
@@ -121,8 +121,8 @@ Scale to the Tier 1 architecture:
 
 - [ ] Provision 2 additional servers in **different geographic regions**
 - [ ] Generate **unique** key pairs for each node — never share seeds
-- [ ] Configure each with its own [history archive](./admin-guide/publishing-history-archives) (one archive per node)
-- [ ] Deploy the standard Tier 1 [quorum set](./admin-guide/configuring#choosing-your-quorum-set) on all three nodes, declaring your own organization as `HIGH` quality
+- [ ] Configure each with its own [history archive][publishing-a-complete-separate-history-archive] (one archive per node)
+- [ ] Deploy the standard Tier 1 [quorum set][quorum-set] on all three nodes, declaring your own organization as `HIGH` quality
 - [ ] Extend monitoring to cover all three nodes
 
 ### Phase 3: Identity and Verification
@@ -131,15 +131,15 @@ Make your organization discoverable and verifiable:
 
 - [ ] Configure public DNS for each node (e.g., `core-a.example.com`, `core-b.example.com`, `core-c.example.com`)
 - [ ] Create funded Stellar accounts for each validator node
-- [ ] Set home domain on-chain for each ([SEP-20](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md))
-- [ ] Publish a complete stellar.toml ([SEP-1](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md)) with organization info and all three `[[VALIDATORS]]` entries
-- [ ] Verify your nodes appear correctly on [Obsrvr Radar](https://radar.withobsrvr.com/)
+- [ ] Set home domain on-chain for each ([SEP-20][sep-20-2])
+- [ ] Publish a complete stellar.toml ([SEP-1][sep-1-2]) with organization info and all three `[[VALIDATORS]]` entries
+- [ ] Verify your nodes appear correctly on [Obsrvr Radar][obsrvr-radar]
 
 ### Phase 4: Build Trust (Ongoing)
 
 Earn the confidence of existing Tier 1 organizations:
 
-- [ ] Join the [Stellar Dev Discord](https://discord.gg/stellardev) `#validator` channel
+- [ ] Join the [Stellar Dev Discord][stellar-developer-discord] `#validator` channel
 - [ ] Maintain 99.9%+ uptime for 3+ months, visible on Obsrvr Radar
 - [ ] Participate in upgrade coordination and governance discussions
 - [ ] Respond promptly to maintenance coordination from other validators
@@ -166,18 +166,37 @@ Coordinate with other validators when you make significant changes. Specifically
 
 For the Stellar network to expand safely, validators must coordinate off-chain to maintain good quorum intersection. Never change your quorum set without discussing it with other Tier 1 organizations first.
 
-The `#validator` channel on the [Stellar Dev Discord](https://discord.gg/stellardev) is the primary place to do this coordination — and also where prospective Tier 1 candidates can introduce themselves and get guidance from existing operators and SDF. As Stellar grows and more businesses build on the network, Tier 1 organizations will be crucial to healthy expansion of the network.
+The `#validator` channel on the [Stellar Dev Discord][stellar-developer-discord] is the primary place to do this coordination — and also where prospective Tier 1 candidates can introduce themselves and get guidance from existing operators and SDF. As Stellar grows and more businesses build on the network, Tier 1 organizations will be crucial to healthy expansion of the network.
 
 ## Resources
 
 | Resource | Link |
 | --- | --- |
-| Stellar Dev Discord (`#validator`) — primary coordination channel for validator operators. Release announcements, upgrade coordination, incident response. | [discord.gg/stellardev](https://discord.gg/stellardev) |
-| stellar-core GitHub releases — official release notes | [github.com/stellar/stellar-core/releases](https://github.com/stellar/stellar-core/releases) |
-| Obsrvr Radar — public validator uptime and quorum monitoring | [radar.withobsrvr.com](https://radar.withobsrvr.com/) |
-| Admin Guide | [Admin Guide](/docs/validators/admin-guide) |
-| Example Mainnet Full Validator config | [stellar/packages on GitHub](https://github.com/stellar/packages/blob/master/docs/examples/pubnet-validator-full/stellar-core.cfg) |
-| SEP-20 (Self-Verification) | [stellar-protocol on GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md) |
-| SEP-1 (stellar.toml) | [stellar-protocol on GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) |
+| Stellar Dev Discord (`#validator`) — primary coordination channel for validator operators. Release announcements, upgrade coordination, incident response. | [discord.gg/stellardev][stellar-developer-discord] |
+| stellar-core GitHub releases — official release notes | [github.com/stellar/stellar-core/releases][github-com-stellar-stellar-core-releases] |
+| Obsrvr Radar — public validator uptime and quorum monitoring | [radar.withobsrvr.com][obsrvr-radar] |
+| Admin Guide | [Admin Guide][admin-guide] |
+| Example Mainnet Full Validator config | [stellar/packages on GitHub][example-mainnet-full-validator-config] |
+| SEP-20 (Self-Verification) | [stellar-protocol on GitHub][sep-20-2] |
+| SEP-1 (stellar.toml) | [stellar-protocol on GitHub][sep-1-2] |
 
 [^1]: The notion of Tier 1 organization can be defined precisely, but this is besides the point of this page.
+
+[obsrvr-radar]: https://radar.withobsrvr.com/
+[sep-20-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md
+[sep-1-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
+[basic-or-full-validator]: /docs/validators
+[admin-guide]: /docs/validators/admin-guide
+[example-mainnet-full-validator-config]: https://github.com/stellar/packages/blob/master/docs/examples/pubnet-validator-full/stellar-core.cfg
+[publishing-a-complete-separate-history-archive]: /docs/validators/admin-guide/publishing-history-archives
+[sdf-published-ubuntu-packages]: /docs/validators/admin-guide/installation#package-based-installation
+[monitoring-and-alerting]: /docs/validators/admin-guide/monitoring
+[stellar-developer-discord]: https://discord.gg/stellardev
+[what-sdf-and-existing-tier-1-organizations-evalu]: #what-sdf-and-existing-tier-1-organizations-evaluate
+[prerequisites-2]: /docs/validators/admin-guide/prerequisites
+[ntp-clock-synchronization]: /docs/validators/admin-guide/prerequisites#clock-synchronization
+[configure-2]: /docs/validators/admin-guide/configuring
+[prepare-your-environment]: /docs/validators/admin-guide/environment-preparation
+[start-your-node]: /docs/validators/admin-guide/running-node
+[quorum-set]: /docs/validators/admin-guide/configuring#choosing-your-quorum-set
+[github-com-stellar-stellar-core-releases]: https://github.com/stellar/stellar-core/releases

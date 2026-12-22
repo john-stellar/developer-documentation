@@ -5,11 +5,11 @@ description: Unit tests are small tests that test smart contracts.
 
 Unit tests are small tests that test one piece of functionality within a contract.
 
-A unit test runs the contract on the SDK's test host, which runs `soroban-env-host`, the same host the network runs to execute contracts. The test host differs from the network in a few ways that can let a call pass its test and fail on the network. [The Test Environment](/docs/build/guides/testing/test-environment) lists its defaults, the resource limits it checks, and those differences.
+A unit test runs the contract on the SDK's test host, which runs `soroban-env-host`, the same host the network runs to execute contracts. The test host differs from the network in a few ways that can let a call pass its test and fail on the network. [The Test Environment][the-test-environment] lists its defaults, the resource limits it checks, and those differences.
 
 ## How to Write Unit Tests
 
-The following is an example of a unit test, written to test the [increment contract](https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs). The contract has an `increment` function, that increases a counter value by one on every invocation. The following test invokes that contract's function several times, and checks that the value increases by one.
+The following is an example of a unit test, written to test the [increment contract][increment-contract]. The contract has an `increment` function, that increases a counter value by one on every invocation. The following test invokes that contract's function several times, and checks that the value increases by one.
 
 ```rust
 #![cfg(test)]
@@ -101,15 +101,15 @@ What changes with the form you register:
 
 | What changes | Rust type | Wasm |
 | --- | --- | --- |
-| Costs that `env.cost_estimate()` reports | Leave out the VM's instantiation and execution, and reading the Wasm and extending its lifetime | Include them. In the test contract of [Resource Limits & Fees](/docs/build/guides/fees/resource-limits#cost-estimate), a call that writes three persistent entries of 100 bytes measured 32,474 instructions from its Rust type and 364,512 from its Wasm |
+| Costs that `env.cost_estimate()` reports | Leave out the VM's instantiation and execution, and reading the Wasm and extending its lifetime | Include them. In the test contract of [Resource Limits & Fees][resource-limits-fees], a call that writes three persistent entries of 100 bytes measured 32,474 instructions from its Rust type and 364,512 from its Wasm |
 | A contract built with too small a stack | Passes: the overflow does not show | Fails: the `try_` method returns `Error(Context, InvalidAction)`, and the plain method panics with `Error(WasmVm, IndexBounds)` |
 | A constructor that calls `require_auth`, registered with `env.register` | Passes with no authorization mode set | Fails with `Error(Context, InvalidAction)` unless the test calls `mock_all_auths_allowing_non_root_auth()` first |
 
-Instruction counts depend on the contract's code and on the network's cost parameters, so measure your own contract from its Wasm, and simulate the transaction on the network for its real cost. [Authorization in constructors](/docs/build/guides/testing/test-contract-auth#authorization-in-constructors) gives each registration form and how to run a constructor's checks. The mode that `mock_all_auths_allowing_non_root_auth()` sets stays on after the registration and lets a `require_auth` pass at any depth of a call, so set the mode the test needs, for example with `env.mock_all_auths()`, before the calls it checks.
+Instruction counts depend on the contract's code and on the network's cost parameters, so measure your own contract from its Wasm, and simulate the transaction on the network for its real cost. [Authorization in constructors][authorization-in-constructors] gives each registration form and how to run a constructor's checks. The mode that `mock_all_auths_allowing_non_root_auth()` sets stays on after the registration and lets a `require_auth` pass at any depth of a call, so set the mode the test needs, for example with `env.mock_all_auths()`, before the calls it checks.
 
 ## Test Addresses {#addresses}
 
-`Address::generate(&env)` returns a new address for a test, and comes from the `testutils::Address` trait, imported as `Address as _`. The address it returns is a contract address, which can receive a Stellar asset with no [trustline](/docs/learn/fundamentals/stellar-data-structures/accounts#trustlines).
+`Address::generate(&env)` returns a new address for a test, and comes from the `testutils::Address` trait, imported as `Address as _`. The address it returns is a contract address, which can receive a Stellar asset with no [trustline][trustline-2].
 
 ```rust
 use soroban_sdk::testutils::Address as _;
@@ -135,7 +135,7 @@ fn shares_ttl(env: &Env, vault: &Address, user: &Address) -> u32 {
 
 ## Move the Ledger {#move-ledger}
 
-A test sets the ledger through `env.ledger()`: `set_timestamp`, `set_sequence_number`, or `with_mut` to change several fields at once. A new test starts at ledger 0 with a timestamp of 0 ([Defaults of the Test Environment](/docs/build/guides/testing/test-environment#env-defaults)). This moves the time and the sequence number forward:
+A test sets the ledger through `env.ledger()`: `set_timestamp`, `set_sequence_number`, or `with_mut` to change several fields at once. A new test starts at ledger 0 with a timestamp of 0 ([Defaults of the Test Environment][defaults-of-the-test-environment]). This moves the time and the sequence number forward:
 
 ```rust
 use soroban_sdk::testutils::Ledger as _;
@@ -144,7 +144,7 @@ env.ledger().set_timestamp(1_700_000_000);
 env.ledger().with_mut(|l| l.sequence_number += 1_000);
 ```
 
-Moving the sequence number past an entry's lifetime expires the entry. [Simulate an expired entry](/docs/build/guides/archival/test-ttl-extension#expired-entry) shows what a test then reads for a temporary and for a persistent entry.
+Moving the sequence number past an entry's lifetime expires the entry. [Simulate an expired entry][simulate-an-expired-entry] shows what a test then reads for a temporary and for a persistent entry.
 
 ## Assert a Failure {#assert-failure}
 
@@ -170,4 +170,14 @@ fn withdraw_without_authorization_fails() {
 }
 ```
 
-[Failed authorization](/docs/build/guides/testing/test-contract-auth#failed-authorization) covers testing a call that fails authorization. A call that crosses a resource limit panics from the `try_` method too: [Resource Limits in Tests](/docs/build/guides/testing/test-environment#resource-limits) shows how to assert it.
+[Failed authorization][failed-authorization] covers testing a call that fails authorization. A call that crosses a resource limit panics from the `try_` method too: [Resource Limits in Tests][resource-limits-in-tests] shows how to assert it.
+
+[the-test-environment]: /docs/build/guides/testing/test-environment
+[increment-contract]: https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs
+[resource-limits-fees]: /docs/build/guides/fees/resource-limits#cost-estimate
+[authorization-in-constructors]: /docs/build/guides/testing/test-contract-auth#authorization-in-constructors
+[trustline-2]: /docs/learn/fundamentals/stellar-data-structures/accounts#trustlines
+[defaults-of-the-test-environment]: /docs/build/guides/testing/test-environment#env-defaults
+[simulate-an-expired-entry]: /docs/build/guides/archival/test-ttl-extension#expired-entry
+[failed-authorization]: /docs/build/guides/testing/test-contract-auth#failed-authorization
+[resource-limits-in-tests]: /docs/build/guides/testing/test-environment#resource-limits

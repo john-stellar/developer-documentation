@@ -3,19 +3,19 @@ title: Verify Trustlines
 description: Learn to verify trustlines before sending transactions to Stellar.
 ---
 
-When performing payments on Stellar for [Stellar Assets](/docs/tokens) other than XLM, it is important to ensure that the receiving account has a trustline established for the asset being sent. This one-pager provides a quick overview of how to verify trustlines before sending transactions, ensuring that payments are processed smoothly and allowing for application to appropriately handle cases where trustlines are not established or invalid.
+When performing payments on Stellar for [Stellar Assets][stellar-assets] other than XLM, it is important to ensure that the receiving account has a trustline established for the asset being sent. This one-pager provides a quick overview of how to verify trustlines before sending transactions, ensuring that payments are processed smoothly and allowing for application to appropriately handle cases where trustlines are not established or invalid.
 
 ## Why Verify Trustlines?
 
-In Stellar, trustlines are used to establish a relationship between an account and a Stellar Asset. They are created with the [change trust](../../../learn/fundamentals/transactions/list-of-operations#change-trust) operation, and indicate that the account is willing to hold and transact with that asset. If a trustline is not established for an asset, the account cannot receive payments in that asset, leading to transaction failures.
+In Stellar, trustlines are used to establish a relationship between an account and a Stellar Asset. They are created with the [change trust][change-trust] operation, and indicate that the account is willing to hold and transact with that asset. If a trustline is not established for an asset, the account cannot receive payments in that asset, leading to transaction failures.
 
-Furthermore, asset issuers may enforce specific requirements through trustlines, such as maximum balances an account can hold or granular authorization to receive/send the asset or to maintain liabilities. See the [Asset Design Considerations](../../../tokens/control-asset-access) for more details on how control flags and trustlines can be used to customize these behaviors.
+Furthermore, asset issuers may enforce specific requirements through trustlines, such as maximum balances an account can hold or granular authorization to receive/send the asset or to maintain liabilities. See the [Asset Design Considerations][asset-design-considerations] for more details on how control flags and trustlines can be used to customize these behaviors.
 
 Verifying trustlines before sending transactions helps ensure that the receiving account meets the requirements and can successfully receive the asset. This allows for the application to handle cases where trustlines are not established or invalid, providing clear feedback and a smooth user experience while preventing failed transactions.
 
 ## Checking a Trustline through the Stellar RPC
 
-Unlike Horizon, [Stellar RPC does not return an account's trustlines alongside the account itself](../../../data/apis/migrate-from-horizon-to-rpc) — a trustline is its own ledger entry, so you look it up directly. The JavaScript SDK gives you two ways to do that:
+Unlike Horizon, [Stellar RPC does not return an account's trustlines alongside the account itself][stellar-rpc-does-not-return-an-account-s-trustli] — a trustline is its own ledger entry, so you look it up directly. The JavaScript SDK gives you two ways to do that:
 
 - `getAssetBalance` is the quick path. One call tells you whether the trustline exists at all, whether it is authorized, and how much of the asset the account currently holds.
 - `getLedgerEntries` gives you the raw trustline entry, which you need when you also care about the trustline's **limit** — the maximum balance the account is willing to hold.
@@ -314,7 +314,7 @@ public final class VerifyTrustline {
 
 <Tip>
 
-`getAssetBalance` also accepts a contract address, so the same call verifies a Soroban contract's balance of the asset through its [Stellar Asset Contract](../../../tokens/stellar-asset-contract).
+`getAssetBalance` also accepts a contract address, so the same call verifies a Soroban contract's balance of the asset through its [Stellar Asset Contract][stellar-asset-contract].
 
 </Tip>
 <Warning>
@@ -329,7 +329,7 @@ A trustline also carries a `limit`: the maximum balance of the asset the account
 
 `getAssetBalance` does not surface the limit, so we fetch the raw trustline ledger entry with `getLedgerEntries`.
 
-Amounts are stored on the ledger as int64 stroops, and the largest representable amount — 922,337,203,685.4775807 — exceeds what a JavaScript `Number` can hold exactly. Trustline limits routinely sit at that maximum, so this example keeps the arithmetic in `BigInt` stroops; converting to `Number` first can silently misjudge whether a payment fits. See [Amount precision](../../../learn/fundamentals/stellar-data-structures/assets#amount-precision) for the full picture.
+Amounts are stored on the ledger as int64 stroops, and the largest representable amount — 922,337,203,685.4775807 — exceeds what a JavaScript `Number` can hold exactly. Trustline limits routinely sit at that maximum, so this example keeps the arithmetic in `BigInt` stroops; converting to `Number` first can silently misjudge whether a payment fits. See [Amount precision][amount-precision] for the full picture.
 
 <CodeGroup>
 
@@ -1042,11 +1042,11 @@ public final class CheckTrustlineSac {
 
 ## Checking a Trustline from inside a Contract {#check-from-a-contract}
 
-This section shows two calls a contract can use to check a recipient before it sends. For the codes the asset contract raises, see the [error table of the Stellar Asset Contract page](/docs/tokens/stellar-asset-contract#contract-errors). For what a contract does when a recipient can't receive, see [Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract).
+This section shows two calls a contract can use to check a recipient before it sends. For the codes the asset contract raises, see the [error table of the Stellar Asset Contract page][error-table-of-the-stellar-asset-contract-page]. For what a contract does when a recipient can't receive, see [Pay out from a contract][pay-out-from-a-contract].
 
 ### Check with `authorized`
 
-Call `authorized` on the asset's Stellar Asset Contract through the `try_authorized` method of `soroban_sdk::token::StellarAssetClient`. A contract that calls through a `try_` method receives a failing call as the value `Err(Ok(Error(Contract, #<code>)))` when the called function fails with a contract error, and its own call goes on. A `try_` call returns a failure as a value only for the failures the host lets a caller recover from; [Handling responses](/docs/build/guides/conventions/cross-contract#handling-responses) lists the failures it does not return. `token::Client` has neither `authorized` nor `try_authorized`: `authorized` is a function of the Stellar Asset Contract and no part of the token interface, so this check is for the contract of a Stellar asset, and a token contract written to the token interface need not have it.
+Call `authorized` on the asset's Stellar Asset Contract through the `try_authorized` method of `soroban_sdk::token::StellarAssetClient`. A contract that calls through a `try_` method receives a failing call as the value `Err(Ok(Error(Contract, #<code>)))` when the called function fails with a contract error, and its own call goes on. A `try_` call returns a failure as a value only for the failures the host lets a caller recover from; [Handling responses][handling-responses] lists the failures it does not return. `token::Client` has neither `authorized` nor `try_authorized`: `authorized` is a function of the Stellar Asset Contract and no part of the token interface, so this check is for the contract of a Stellar asset, and a token contract written to the token interface need not have it.
 
 For an account that has no trustline for the asset, `authorized` and `balance` fail with `Error(Contract, #13)` and return no value; the asset's issuer account is the exception, which needs no trustline: `authorized` returns `true` and `balance` returns `9223372036854775807`. A transfer of the asset to an existing account that has no trustline fails with the same code. A transfer that would raise a trustline's balance past its limit fails with `Error(Contract, #10)`.
 
@@ -1080,6 +1080,17 @@ When the called function fails with a host error that is not a contract error an
 
 ### Check with `Address::exists()`
 
-`Address::exists()` returns whether an address exists in the ledger. For an account address it is `true` when the account entry exists and `false` when it does not, so a contract can tell whether a payment of XLM to the account would create it. A payment of XLM to an account that does not exist creates it when the amount is large enough, and a smaller positive amount fails with `Error(Contract, #14)`; [Native XLM](/docs/tokens/stellar-asset-contract#native-xlm) gives the amount.
+`Address::exists()` returns whether an address exists in the ledger. For an account address it is `true` when the account entry exists and `false` when it does not, so a contract can tell whether a payment of XLM to the account would create it. A payment of XLM to an account that does not exist creates it when the amount is large enough, and a smaller positive amount fails with `Error(Contract, #14)`; [Native XLM][native-xlm] gives the amount.
 
 `exists()` is no test of whether a transfer succeeds. For a contract address that has no deployed contract it returns `false`, while the asset contract reports a balance of 0 for that address and accepts a transfer to it when the asset's issuer does not require authorization.
+
+[stellar-assets]: /docs/tokens
+[change-trust]: /docs/learn/fundamentals/transactions/list-of-operations#change-trust
+[asset-design-considerations]: /docs/tokens/control-asset-access
+[stellar-rpc-does-not-return-an-account-s-trustli]: /docs/data/apis/migrate-from-horizon-to-rpc
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[amount-precision]: /docs/learn/fundamentals/stellar-data-structures/assets#amount-precision
+[error-table-of-the-stellar-asset-contract-page]: /docs/tokens/stellar-asset-contract#contract-errors
+[pay-out-from-a-contract]: /docs/build/guides/tokens/pay-out-from-a-contract
+[handling-responses]: /docs/build/guides/conventions/cross-contract#handling-responses
+[native-xlm]: /docs/tokens/stellar-asset-contract#native-xlm

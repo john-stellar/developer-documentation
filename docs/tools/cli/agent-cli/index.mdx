@@ -4,7 +4,7 @@ sidebarTitle: Stellar CLI for Agents
 description: Use the Stellar CLI and CLI Skills to give your AI agents an agent-friendly wallet and native way to inspect, move, and manage assets on Stellar.
 ---
 
-Use the Stellar CLI and CLI Skills to give your AI agents an agent-friendly wallet and native way to inspect, move, and manage assets on Stellar. After following the [Quickstart](/docs/tools/cli/agent-cli/quickstart) to onboard your agent, you can use natural language to prompt your agent to use the Stellar CLI.
+Use the Stellar CLI and CLI Skills to give your AI agents an agent-friendly wallet and native way to inspect, move, and manage assets on Stellar. After following the [Quickstart][quickstart-2] to onboard your agent, you can use natural language to prompt your agent to use the Stellar CLI.
 
 Verified against `stellar-cli` 28.1.0.
 
@@ -21,13 +21,13 @@ Verified against `stellar-cli` 28.1.0.
 Browser wallets are hard for agents. The CLI provides four key agent primitive enhancements:
 
 - **Unified Asset Resolution:** Interacts with native XLM, SAC (Stellar Asset Contracts), or SEP-41 tokens using consistent identifiers (`CODE:ISSUER`, contract ID, or custom alias).
-- **Self-Scaffolding Context:** Running `stellar contract init` automatically generates an `AGENTS.md` guide in local project directories, giving LLMs instant awareness of local commands and tool rules. [Build and deploy a contract](/docs/tools/cli/agent-cli/guides/build-and-deploy-contracts#the-generated-agentsmd) covers what it contains and how to customize it.
-- **Structured JSON Outputs (`--output json`):** The `stellar token` commands return typed JSON, including transaction hashes and a typed error envelope. Coverage elsewhere varies, and `tx send` and `tx new` have no `--output` flag. [Output and errors](/docs/tools/cli/agent-cli/reference/output-and-errors) lists what each command supports.
+- **Self-Scaffolding Context:** Running `stellar contract init` automatically generates an `AGENTS.md` guide in local project directories, giving LLMs instant awareness of local commands and tool rules. [Build and deploy a contract][build-and-deploy-a-contract] covers what it contains and how to customize it.
+- **Structured JSON Outputs (`--output json`):** The `stellar token` commands return typed JSON, including transaction hashes and a typed error envelope. Coverage elsewhere varies, and `tx send` and `tx new` have no `--output` flag. [Output and errors][output-and-errors] lists what each command supports.
 - **Onchain Diagnostic Errors:** When a transaction reverts, the CLI returns the contract's diagnostic event trail inside the error envelope. Agents can read _why_ a transaction failed.
 
 ## Capability Surface
 
-Beyond only using the Stellar CLI as a wallet, your agent can also use the full power of CLI to interact with, build, and deploy contracts. Humans can read the full [Stellar CLI Manual](/docs/tools/cli/stellar-cli).
+Beyond only using the Stellar CLI as a wallet, your agent can also use the full power of CLI to interact with, build, and deploy contracts. Humans can read the full [Stellar CLI Manual][stellar-cli-manual].
 
 | Functional Area | What Your Agent Can Do | CLI Commands |
 | --- | --- | --- |
@@ -48,10 +48,21 @@ Giving an agent financial execution power requires hard guardrails. The first tw
 
 ## Where to go next
 
-- [Skills](/docs/tools/cli/agent-cli/skills) covers `stellar skill`, the built-in guide that teaches your agent the CLI's conventions.
-- [Delegate spending](/docs/tools/cli/agent-cli/guides/delegate-spending) is the page to read before any real money is involved.
-- [Build and deploy a contract](/docs/tools/cli/agent-cli/guides/build-and-deploy-contracts) takes your agent from `stellar contract init` to a deployed contract it can call.
-- [Authority & Security Model](/docs/tools/cli/agent-cli/reference/authority-model) is explicit about what the CLI does not protect you from.
-- [Architecture](/docs/tools/cli/agent-cli/reference/architecture) covers how the read and write paths differ, where state lives, and how to split building, signing, and submitting across machines.
-- [Output and errors](/docs/tools/cli/agent-cli/reference/output-and-errors) covers which commands emit structured JSON your agent can branch on, because the coverage is not uniform.
-- [Troubleshooting](/docs/tools/cli/agent-cli/reference/troubleshooting) for when something does not work.
+- [Skills][skills-2] covers `stellar skill`, the built-in guide that teaches your agent the CLI's conventions.
+- [Delegate spending][delegate-spending] is the page to read before any real money is involved.
+- [Build and deploy a contract][build-and-deploy-a-contract-2] takes your agent from `stellar contract init` to a deployed contract it can call.
+- [Authority & Security Model][authority-security-model] is explicit about what the CLI does not protect you from.
+- [Architecture][architecture-2] covers how the read and write paths differ, where state lives, and how to split building, signing, and submitting across machines.
+- [Output and errors][output-and-errors] covers which commands emit structured JSON your agent can branch on, because the coverage is not uniform.
+- [Troubleshooting][troubleshooting-2] for when something does not work.
+
+[quickstart-2]: /docs/tools/cli/agent-cli/quickstart
+[build-and-deploy-a-contract]: /docs/tools/cli/agent-cli/guides/build-and-deploy-contracts#the-generated-agentsmd
+[output-and-errors]: /docs/tools/cli/agent-cli/reference/output-and-errors
+[stellar-cli-manual]: /docs/tools/cli/stellar-cli
+[skills-2]: /docs/tools/cli/agent-cli/skills
+[delegate-spending]: /docs/tools/cli/agent-cli/guides/delegate-spending
+[build-and-deploy-a-contract-2]: /docs/tools/cli/agent-cli/guides/build-and-deploy-contracts
+[authority-security-model]: /docs/tools/cli/agent-cli/reference/authority-model
+[architecture-2]: /docs/tools/cli/agent-cli/reference/architecture
+[troubleshooting-2]: /docs/tools/cli/agent-cli/reference/troubleshooting

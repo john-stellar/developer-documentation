@@ -67,7 +67,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/v23.0.0/increment
 
 This contract will get a counter value from storage (or use the value 0 if no value has been stored yet), and increment this counter every time it's called.
 
-Open the [`increment/src/lib.rs`](https://github.com/stellar/soroban-examples/tree/v23.0.0/increment/src/lib.rs) file or see the code above to follow along.
+Open the [`increment/src/lib.rs`][increment-src-lib-rs] file or see the code above to follow along.
 
 ### Contract Data Key
 
@@ -115,13 +115,13 @@ The `set()` function stores the new count value against the key, replacing the e
 env.storage().instance().extend_ttl(50, 100);
 ```
 
-All contract data has a Time To Live (TTL), measured in ledgers, that must be periodically extended. If an entry's TTL is not periodically extended, the entry will eventually become "archived." You can learn more about this in the [State Archival](../../../learn/fundamentals/contract-development/storage/state-archival) document.
+All contract data has a Time To Live (TTL), measured in ledgers, that must be periodically extended. If an entry's TTL is not periodically extended, the entry will eventually become "archived." You can learn more about this in the [State Archival][state-archival] document.
 
-For now, it's worth knowing that there are three kinds of storage: `Persistent`, `Temporary`, and `Instance`. This contract only uses `Instance` storage: `env.storage().instance()`. Every time the counter is incremented, the contract checks this storage's TTL. If it's 50 [ledgers](/docs/learn/fundamentals/stellar-data-structures/ledgers) or fewer, it's extended to 100 ledgers from the current one, or about 500 seconds. Otherwise, nothing changes.
+For now, it's worth knowing that there are three kinds of storage: `Persistent`, `Temporary`, and `Instance`. This contract only uses `Instance` storage: `env.storage().instance()`. Every time the counter is incremented, the contract checks this storage's TTL. If it's 50 [ledgers][ledgers-2] or fewer, it's extended to 100 ledgers from the current one, or about 500 seconds. Otherwise, nothing changes.
 
 ## Tests
 
-Open the [`increment/src/test.rs`](https://github.com/stellar/soroban-examples/tree/v23.0.0/increment/src/test.rs) file to follow along.
+Open the [`increment/src/test.rs`][increment-src-test-rs] file to follow along.
 
 ```rust title="increment/src/test.rs"
 #[test]
@@ -247,3 +247,8 @@ The following output should occur the first time the code above is used.
 The value will be incremented every time the contract function is invoked.
 
 [`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli
+
+[increment-src-lib-rs]: https://github.com/stellar/soroban-examples/tree/v23.0.0/increment/src/lib.rs
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[ledgers-2]: /docs/learn/fundamentals/stellar-data-structures/ledgers
+[increment-src-test-rs]: https://github.com/stellar/soroban-examples/tree/v23.0.0/increment/src/test.rs

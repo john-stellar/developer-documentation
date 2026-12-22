@@ -5,80 +5,80 @@ description: Explore on-chain data and prices feeds using oracles.
 
 Oracles exist on the Stellar network to bring off-chain data onto the blockchain. For example, a popular use-case of oracles is the inclusion of token pricing into smart contract logic. Since a smart contract can't access data from outside the Stellar network, oracles provide a means by which the data can be accessed on-chain.
 
-## [RedStone](https://www.redstone.finance)
+## [RedStone][redstone-2]
 
 RedStone is a modular oracle that secures billions in collateral across 200+ protocols on 110+ chains, with a focus on real-world assets, yield-bearing tokens, and stablecoins. On Stellar, RedStone delivers price feeds for XLM, BTC, ETH, USDC, EURC, PYUSD, USDT0, Ethena's USDe and sUSDe, and a growing set of tokenized assets including Franklin Templeton's BENJI and iBENJI, Etherfuse's CETES, EUROB, GILTS, KTB, MXNe, TESOURO, and USTRY, Ondo's USDY, Centrifuge's deJAAA and deJTRSY, Solv's SolvBTC and xSolvBTC, Matrixdock's XAUm, STBL's USST, Gami Capital's earnUSDC, Avant's savUSD, and ProShares' SPXU.
 
 RedStone on Stellar uses a Push model. Off-chain relayers write signed, multi-source aggregated prices to on-chain contracts built in Rust on Soroban whenever a feed moves beyond its deviation threshold (0.01% to 0.5%, depending on the asset), or at least once per heartbeat (typically 12 or 24 hours) during quiet markets. Freshness is enforced at read time, so consuming contracts do not need their own staleness checks. Feeds are available two ways:
 
-- A single [SEP-40](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0040.md)-compliant contract that serves the supported Stellar assets through the standard `lastprice`, `price`, and `prices` interface. Protocols already integrated with a SEP-40 oracle can add RedStone without changing their contract logic.
+- A single [SEP-40][sep-40-2]-compliant contract that serves the supported Stellar assets through the standard `lastprice`, `price`, and `prices` interface. Protocols already integrated with a SEP-40 oracle can add RedStone without changing their contract logic.
 - Dedicated per-asset price feed contracts (MultiFeed), including BTC and ETH. Each one serves one feed and reads its latest value and timestamp from a shared adapter contract that stores all feeds.
 
-The Stellar contracts were audited by [Veridise](https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/audits/RedStone%20Stellar%20Connector%20-%20Veridise%20Audit%20Report%20FINAL.pdf) and [Zenith](https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/audits/RedStone%20Stellar%20Connector%20-%20Zenith%20Audit%20Report%20FINAL.pdf), and the code is open source in the [stellar-connector](https://github.com/redstone-finance/redstone-oracles-monorepo/tree/main/packages/stellar-connector) package, which also ships a TypeScript client. Consuming contracts written in Rust can use the [RedStone Rust SDK](https://github.com/redstone-finance/rust-sdk).
+The Stellar contracts were audited by [Veridise][veridise-2] and [Zenith][zenith-2], and the code is open source in the [stellar-connector][stellar-connector-2] package, which also ships a TypeScript client. Consuming contracts written in Rust can use the [RedStone Rust SDK][redstone-rust-sdk].
 
-To integrate, see the [RedStone Stellar documentation](https://docs.redstone.finance/docs/technical-reference/non-evm-chains/stellar/), including the [Rust tutorial](https://docs.redstone.finance/docs/technical-reference/non-evm-chains/stellar/rust-tutorial/) and [TypeScript tutorial](https://docs.redstone.finance/docs/technical-reference/non-evm-chains/stellar/typescript-tutorial/).
+To integrate, see the [RedStone Stellar documentation][redstone-stellar-documentation], including the [Rust tutorial][rust-tutorial] and [TypeScript tutorial][typescript-tutorial].
 
 ### Integrations
 
-- [Blend](https://www.blend.capital) [Lending]
-- [Templar](https://www.templarfi.org) [Lending]
-- [XOXNO](https://xoxno.com) [Lending]
+- [Blend][blend-2] [Lending]
+- [Templar][templar-2] [Lending]
+- [XOXNO][xoxno-2] [Lending]
 
 ### Deployed RedStone contracts
 
 | Address | Contract | Network |
 | --- | --- | --- |
-| [`CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF`](https://stellar.expert/explorer/public/contract/CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF) | SEP-40 price oracle (supported Stellar assets) | Mainnet |
-| [`CBLEPHLNPTCW3DY2NF5BYCZVECIP2K6YWBA3JDTU3HMQV6AKXB5GKTXA`](https://stellar.expert/explorer/public/contract/CBLEPHLNPTCW3DY2NF5BYCZVECIP2K6YWBA3JDTU3HMQV6AKXB5GKTXA) | BTC/USD price feed | Mainnet |
-| [`CBC3S2VH7CM3DLGC62QXM4UD4YKCQULRLENAEEO7ZZ6U4OMZIQ5B777O`](https://stellar.expert/explorer/public/contract/CBC3S2VH7CM3DLGC62QXM4UD4YKCQULRLENAEEO7ZZ6U4OMZIQ5B777O) | ETH/USD price feed | Mainnet |
-| [`CAXRDLYBL7ZNE754UX33XTVGTA7MNTIFWURTFJBTRKHPTNP2P36TU2ZF`](https://stellar.expert/explorer/public/contract/CAXRDLYBL7ZNE754UX33XTVGTA7MNTIFWURTFJBTRKHPTNP2P36TU2ZF) | XLM/USD price feed | Mainnet |
-| [`CC2GB2TZTX24XIAM375YDWUDXA3PR2GDMNFUL2Z5VNXUMKPPOBES3CXM`](https://stellar.expert/explorer/public/contract/CC2GB2TZTX24XIAM375YDWUDXA3PR2GDMNFUL2Z5VNXUMKPPOBES3CXM) | USDC/USD price feed | Mainnet |
-| [`CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG`](https://stellar.expert/explorer/public/contract/CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG) | Multi-feed adapter (stores all mainnet MultiFeed prices) | Mainnet |
+| [`CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF`][cbmglkuqzvsail5cpddawsuy7makxishmozevlmbuwbmfghr] | SEP-40 price oracle (supported Stellar assets) | Mainnet |
+| [`CBLEPHLNPTCW3DY2NF5BYCZVECIP2K6YWBA3JDTU3HMQV6AKXB5GKTXA`][cblephlnptcw3dy2nf5byczvecip2k6ywba3jdtu3hmqv6ak] | BTC/USD price feed | Mainnet |
+| [`CBC3S2VH7CM3DLGC62QXM4UD4YKCQULRLENAEEO7ZZ6U4OMZIQ5B777O`][cbc3s2vh7cm3dlgc62qxm4ud4ykcqulrlenaeeo7zz6u4omz] | ETH/USD price feed | Mainnet |
+| [`CAXRDLYBL7ZNE754UX33XTVGTA7MNTIFWURTFJBTRKHPTNP2P36TU2ZF`][caxrdlybl7zne754ux33xtvgta7mntifwurtfjbtrkhptnp2] | XLM/USD price feed | Mainnet |
+| [`CC2GB2TZTX24XIAM375YDWUDXA3PR2GDMNFUL2Z5VNXUMKPPOBES3CXM`][cc2gb2tztx24xiam375ydwudxa3pr2gdmnful2z5vnxumkpp] | USDC/USD price feed | Mainnet |
+| [`CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG`][ca526y2nqwgwvvq7rffpgazmu66psyj3uc2mtvav4zu7om5b] | Multi-feed adapter (stores all mainnet MultiFeed prices) | Mainnet |
 |  |  |
-| [`CBIHT4HVRIT5OMVLSXZ44J2ZAXYBDDGOSCN3LTN2DOC6SWHDS5IP6BK3`](https://stellar.expert/explorer/testnet/contract/CBIHT4HVRIT5OMVLSXZ44J2ZAXYBDDGOSCN3LTN2DOC6SWHDS5IP6BK3) | Multi-feed adapter (BTC, ETH, XLM, USDC, PYUSD, SolvBTC) | Testnet |
-| [`CA4ANRUJLWRNEY6JT46LP2O7YM2R7HJWYWWIQUPW3WQEYXTV7GHIPC3L`](https://stellar.expert/explorer/testnet/contract/CA4ANRUJLWRNEY6JT46LP2O7YM2R7HJWYWWIQUPW3WQEYXTV7GHIPC3L) | BTC/USD price feed | Testnet |
-| [`CBCT7A5D5SBYUNXYD223N7ODZGENYJPEK32XNVWM3DJ4YFIWQGZUHWIM`](https://stellar.expert/explorer/testnet/contract/CBCT7A5D5SBYUNXYD223N7ODZGENYJPEK32XNVWM3DJ4YFIWQGZUHWIM) | ETH/USD price feed | Testnet |
+| [`CBIHT4HVRIT5OMVLSXZ44J2ZAXYBDDGOSCN3LTN2DOC6SWHDS5IP6BK3`][cbiht4hvrit5omvlsxz44j2zaxybddgoscn3ltn2doc6swhd] | Multi-feed adapter (BTC, ETH, XLM, USDC, PYUSD, SolvBTC) | Testnet |
+| [`CA4ANRUJLWRNEY6JT46LP2O7YM2R7HJWYWWIQUPW3WQEYXTV7GHIPC3L`][ca4anrujlwrney6jt46lp2o7ym2r7hjwywwiqupw3wqeyxtv] | BTC/USD price feed | Testnet |
+| [`CBCT7A5D5SBYUNXYD223N7ODZGENYJPEK32XNVWM3DJ4YFIWQGZUHWIM`][cbct7a5d5sbyunxyd223n7odzgenyjpek32xnvwm3dj4yfiw] | ETH/USD price feed | Testnet |
 
-The full list of Stellar feeds, per-asset contract addresses, and update conditions is in the [RedStone app](https://app.redstone.finance/push-feeds?networks=stellar&testnets=true).
+The full list of Stellar feeds, per-asset contract addresses, and update conditions is in the [RedStone app][redstone-app].
 
 ### Request a custom feed
 
 For assets not yet available, or applications that need a specific configuration, RedStone can deploy custom feeds with a configurable pricing methodology, update conditions, and asset coverage.
 
-→ [Contact RedStone](https://www.redstone.finance/)
+→ [Contact RedStone][contact-redstone]
 
-## [Reflector Network](https://reflector.network)
+## [Reflector Network][reflector-network]
 
 The Reflector oracle protocol is a combination of specialized smart contracts and peer-to-peer consensus of data provider nodes maintained by trusted Stellar ecosystem organizations. Feeds include on-chain and off-chain asset prices, CEX & DEX exchange rates, foreign exchange rates, etc. Reflector nodes process, normalize, aggregate, and store trades information from Stellar Classic DEX, Soroban protocols, as well as external sources.
 
-Publicly available free price oracles are compatible with [SEP40](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0040.md) ecosystem standard interface. Learn how to integrate Reflector feeds [in their documentation](https://reflector.network/docs).
+Publicly available free price oracles are compatible with [SEP40][sep-40-2] ecosystem standard interface. Learn how to integrate Reflector feeds [in their documentation][in-their-documentation].
 
-[Reflector Subscriptions](https://reflector.network/subscription) provide a service for user-defined customized triggers invoked automatically once the price change for a specified symbol reaches a certain threshold. When the condition is met, cluster nodes simultaneously push a notification to the WebHook URL provided in the subscription and publish an on-chain proof of the triggered event.
+[Reflector Subscriptions][reflector-subscriptions] provide a service for user-defined customized triggers invoked automatically once the price change for a specified symbol reaches a certain threshold. When the condition is met, cluster nodes simultaneously push a notification to the WebHook URL provided in the subscription and publish an on-chain proof of the triggered event.
 
 ### Integrations
 
-- [Blend](https://www.blend.capital) [Lending]
-- [OrbitCDP](https://orbitcdp.finance) [Collateralized Stablecoin]
-- [DeFindex](https://www.defindex.io) [Yield Aggregator]
-- [Laina](https://laina-de.fi) [Lending]
-- [EquitX](https://equitx.com) [Synthetics]
-- [Slender](https://slender.fi) [Lending]
-- [XOXNO](https://xoxno.com) [Lending]
-- [SorobanDomains](https://sorobandomains.org) [Infrastructure]
+- [Blend][blend-2] [Lending]
+- [OrbitCDP][orbitcdp-2] [Collateralized Stablecoin]
+- [DeFindex][defindex-2] [Yield Aggregator]
+- [Laina][laina-2] [Lending]
+- [EquitX][equitx-2] [Synthetics]
+- [Slender][slender-2] [Lending]
+- [XOXNO][xoxno-2] [Lending]
+- [SorobanDomains][sorobandomains-2] [Infrastructure]
 
 ### Deployed Reflector public oracles
 
 | Address | Data Source | Network |
 | --- | --- | --- |
-| [`CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M`](https://stellar.expert/explorer/public/contract/CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M) | Stellar Mainnet DEX | Mainnet |
-| [`CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN`](https://stellar.expert/explorer/public/contract/CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN) | External CEXs & DEXs | Mainnet |
-| [`CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC`](https://stellar.expert/explorer/public/contract/CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC) | Fiat exchange rates | Mainnet |
+| [`CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M`][cali2byu2je6wvrufyts6msbnehgj35p4avczyf3b6qoe3qk] | Stellar Mainnet DEX | Mainnet |
+| [`CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN`][cafjzqwsed6yawzu3gwrtocnppcgbn32l7qv43xx5lzlftk6] | External CEXs & DEXs | Mainnet |
+| [`CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC`][cbkgpwgkskzf52cfhmtrr23tbwtpmrdiyz4o2p5vs65bmhyh] | Fiat exchange rates | Mainnet |
 |  |  |
-| [`CAVLP5DH2GJPZMVO7IJY4CVOD5MWEFTJFVPD2YY2FQXOQHRGHK4D6HLP`](https://stellar.expert/explorer/testnet/contract/CAVLP5DH2GJPZMVO7IJY4CVOD5MWEFTJFVPD2YY2FQXOQHRGHK4D6HLP) | Stellar Mainnet DEX | Testnet |
-| [`CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63`](https://stellar.expert/explorer/testnet/contract/CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63) | External CEXs & DEXs | Testnet |
-| [`CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W`](https://stellar.expert/explorer/testnet/contract/CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W) | Fiat exchange rates | Testnet |
+| [`CAVLP5DH2GJPZMVO7IJY4CVOD5MWEFTJFVPD2YY2FQXOQHRGHK4D6HLP`][cavlp5dh2gjpzmvo7ijy4cvod5mweftjfvpd2yy2fqxoqhrg] | Stellar Mainnet DEX | Testnet |
+| [`CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63`][ccyozjcopg34llqq7n24yxbm7ll62r7onmz3g6wzaaypb5oy] | External CEXs & DEXs | Testnet |
+| [`CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W`][ccssohtbl3lewucbbeb5njfc2okfrc74oweijizlrjbgaau4] | Fiat exchange rates | Testnet |
 
-## [Band](https://www.bandprotocol.com)
+## [Band][band-2]
 
 Band is a cross-chain data oracle aggregating and connecting real-world data and APIs to smart contracts.
 
@@ -88,14 +88,14 @@ The network is designed to modularize and offload the task of constatly monitori
 
 | Address | Network |
 | --- | --- |
-| [`CCQXWMZVM3KRTXTUPTN53YHL272QGKF32L7XEDNZ2S6OSUFK3NFBGG5M`](https://stellar.expert/explorer/public/contract/CCQXWMZVM3KRTXTUPTN53YHL272QGKF32L7XEDNZ2S6OSUFK3NFBGG5M) | Mainnet |
-| [`CBRV5ZEQSSCQ4FFO64OF46I3UASBVEJNE5C2MCFWVIXL4Z7DMD7PJJMF`](https://stellar.expert/explorer/testnet/contract/CBRV5ZEQSSCQ4FFO64OF46I3UASBVEJNE5C2MCFWVIXL4Z7DMD7PJJMF) | Testnet |
+| [`CCQXWMZVM3KRTXTUPTN53YHL272QGKF32L7XEDNZ2S6OSUFK3NFBGG5M`][ccqxwmzvm3krtxtuptn53yhl272qgkf32l7xednz2s6osufk] | Mainnet |
+| [`CBRV5ZEQSSCQ4FFO64OF46I3UASBVEJNE5C2MCFWVIXL4Z7DMD7PJJMF`][cbrv5zeqsscq4ffo64of46i3uasbvejne5c2mcfwvixl4z7d] | Testnet |
 
-To learn more about this oracle, please see their [docs](https://docs.bandchain.org) or visit their [GitHub](https://github.com/bandprotocol/band-std-reference-contracts-soroban).
+To learn more about this oracle, please see their [docs][docs-2] or visit their [GitHub][github-2].
 
-## [DIA Oracles](https://www.diadata.org)
+## [DIA Oracles][dia-oracles]
 
-[DIA](https://www.diadata.org) is a cross-chain, trustless oracle network that delivers verifiable price feeds. dApps on Stellar can consume these feeds from DIA's deployed contracts. DIA sources raw trade data directly from primary markets and supplies aggregated values on-chain, ensuring transparency and data integrity.
+[DIA][dia-oracles] is a cross-chain, trustless oracle network that delivers verifiable price feeds. dApps on Stellar can consume these feeds from DIA's deployed contracts. DIA sources raw trade data directly from primary markets and supplies aggregated values on-chain, ensuring transparency and data integrity.
 
 ### Key Features
 
@@ -110,7 +110,7 @@ To learn more about this oracle, please see their [docs](https://docs.bandchain.
 
 | Address | Data Source | Network |
 | --- | --- | --- |
-| [`CAEDPEZDRCEJCF73ASC5JGNKCIJDV2QJQSW6DJ6B74MYALBNKCJ5IFP4`](https://stellar.expert/explorer/testnet/contract/CAEDPEZDRCEJCF73ASC5JGNKCIJDV2QJQSW6DJ6B74MYALBNKCJ5IFP4) | External CEXs & DEXs | Testnet |
+| [`CAEDPEZDRCEJCF73ASC5JGNKCIJDV2QJQSW6DJ6B74MYALBNKCJ5IFP4`][caedpezdrcejcf73asc5jgnkcijdv2qjqsw6dj6b74myalbn] | External CEXs & DEXs | Testnet |
 
 #### Supported Assets
 
@@ -118,54 +118,127 @@ The DIA oracle on Stellar includes price feeds for the following assets:
 
 | Asset | Blockchain | Address | Markets Overview |
 | --- | --- | --- | --- |
-| USDC | Ethereum | 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 | [USDC Markets](https://www.diadata.org/app/price/asset/Ethereum/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) |
-| BTC | Bitcoin | 0x0000000000000000000000000000000000000000 | [BTC Markets](https://www.diadata.org/app/price/asset/Bitcoin/0x0000000000000000000000000000000000000000) |
-| DIA | Ethereum | 0x84cA8bc7997272c7CfB4D0Cd3D55cd942B3c9419 | [DIA Markets](https://www.diadata.org/app/price/asset/Ethereum/0x84cA8bc7997272c7CfB4D0Cd3D55cd942B3c9419) |
+| USDC | Ethereum | 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 | [USDC Markets][usdc-markets] |
+| BTC | Bitcoin | 0x0000000000000000000000000000000000000000 | [BTC Markets][btc-markets] |
+| DIA | Ethereum | 0x84cA8bc7997272c7CfB4D0Cd3D55cd942B3c9419 | [DIA Markets][dia-markets] |
 
 ### Request a Custom Oracle
 
 For assets not currently available or dApps requiring specific configurations, DIA deploys production-grade custom oracles tailored to your requirements with configurable data sources, pricing methodologies, update triggers, and coverage for any of 20,000+ supported assets.
 
-→ [Request a Custom Oracle](https://www.diadata.org/docs/guides/how-to-guides/request-a-custom-oracle)
+→ [Request a Custom Oracle][request-a-custom-oracle]
 
 ### Resources
 
-- Developer Support: [Discord](https://discord.com/invite/ZvGjVY5uvs) | [Telegram](https://t.me/diadata_org)
-- [Stellar Integration Guide](https://www.diadata.org/docs/guides/chain-specific-guide/stellar)
-- [DIA Documentation](https://www.diadata.org/docs)
+- Developer Support: [Discord][discord-2] | [Telegram][telegram-2]
+- [Stellar Integration Guide][stellar-integration-guide]
+- [DIA Documentation][dia-documentation]
 
-## [Pyth](https://www.pyth.com)
+## [Pyth][pyth-2]
 
-Pyth delivers real-time market data published first-party by exchanges, market makers, and banks: 3,500+ feeds across crypto, equities, ETFs, FX, commodities, and fixed income (US Treasury yields and prices) via [Pyth Pro](https://docs.pyth.network/price-feeds/pro), plus Pyth Indices for 24/7 pricing of assets whose underlying markets follow exchange hours.
+Pyth delivers real-time market data published first-party by exchanges, market makers, and banks: 3,500+ feeds across crypto, equities, ETFs, FX, commodities, and fixed income (US Treasury yields and prices) via [Pyth Pro][pyth-pro], plus Pyth Indices for 24/7 pricing of assets whose underlying markets follow exchange hours.
 
-Pyth on Stellar uses a pull model. Applications obtain signed price updates off-chain over WebSocket or REST, then verify them on-chain through a cross-contract call to Pyth's deployed verifier contract using the [`pyth-lazer-stellar-sdk`](https://docs.rs/pyth-lazer-stellar-sdk) crate. On-chain verification is permissionless; receiving the data feeds requires a [subscription](https://app.pyth.com) (a 14-day free trial is available). The Stellar contracts were audited by [Zellic](https://github.com/pyth-network/audit-reports/blob/main/2026_09_01/pyth_pro_stellar_zellic_audit_report.pdf).
+Pyth on Stellar uses a pull model. Applications obtain signed price updates off-chain over WebSocket or REST, then verify them on-chain through a cross-contract call to Pyth's deployed verifier contract using the [`pyth-lazer-stellar-sdk`][pyth-lazer-stellar-sdk] crate. On-chain verification is permissionless; receiving the data feeds requires a [subscription][subscription-2] (a 14-day free trial is available). The Stellar contracts were audited by [Zellic][zellic-2].
 
-To integrate, see the [Pyth Pro Stellar integration guide](https://docs.pyth.network/price-feeds/pro/integrate-as-consumer/stellar). For background on the launch, how the pull model works on Stellar, and steps to verify the mainnet deployment yourself, read [Real-Time Prices for Stellar's $4B Tokenized Assets Economy](https://stellar.org/blog/developers/real-time-prices-for-stellars-4b-tokenized-assets-economy) on the Stellar blog.
+To integrate, see the [Pyth Pro Stellar integration guide][pyth-pro-stellar-integration-guide]. For background on the launch, how the pull model works on Stellar, and steps to verify the mainnet deployment yourself, read [Real-Time Prices for Stellar's $4B Tokenized Assets Economy][real-time-prices-for-stellar-s-4b-tokenized-asse] on the Stellar blog.
 
 ### Deployed Pyth verifier contracts
 
 | Address | Network |
 | --- | --- |
-| [`CACZ3GBAKUPIAFRILUFO27J5RUH5GJ2VSJ46LP6GJYSKGDRTQ5MS3HCH`](https://stellar.expert/explorer/public/contract/CACZ3GBAKUPIAFRILUFO27J5RUH5GJ2VSJ46LP6GJYSKGDRTQ5MS3HCH) | Mainnet |
-| [`CAYFT5JE3UQTKT4Q6ZOZK4FXVYVT6RE3MFC7STA4UB6WAEGBT65MRU52`](https://stellar.expert/explorer/testnet/contract/CAYFT5JE3UQTKT4Q6ZOZK4FXVYVT6RE3MFC7STA4UB6WAEGBT65MRU52) | Testnet |
+| [`CACZ3GBAKUPIAFRILUFO27J5RUH5GJ2VSJ46LP6GJYSKGDRTQ5MS3HCH`][cacz3gbakupiafrilufo27j5ruh5gj2vsj46lp6gjyskgdrt] | Mainnet |
+| [`CAYFT5JE3UQTKT4Q6ZOZK4FXVYVT6RE3MFC7STA4UB6WAEGBT65MRU52`][cayft5je3uqtkt4q6zozk4fxvyvt6re3mfc7sta4ub6waegb] | Testnet |
 
-## [Chainlink](https://chain.link)
+## [Chainlink][chainlink-2]
 
-Chainlink is an oracle platform that provides market data and other services to smart contracts across many blockchains. On Stellar, [Chainlink Data Feeds](https://docs.chain.link/data-feeds/stellar) and [Chainlink Data Streams](https://docs.chain.link/data-streams/tutorials/stellar-onchain-report-verification) are live. Read the [launch announcement](https://stellar.org/blog/foundation-news/chainlink-is-now-live-on-stellar-unleashing-a-new-wave-of-defi-innovation) on the Stellar blog.
+Chainlink is an oracle platform that provides market data and other services to smart contracts across many blockchains. On Stellar, [Chainlink Data Feeds][chainlink-data-feeds] and [Chainlink Data Streams][chainlink-data-streams] are live. Read the [launch announcement][launch-announcement] on the Stellar blog.
 
-Data Feeds on Stellar use a single proxy contract that serves every feed. Instead of a per-feed contract address, a consumer selects a feed by its 32-byte `data_id`, which is the **Feed ID** listed on the [Chainlink price feed addresses page](https://docs.chain.link/data-feeds/price-feeds/addresses?network=stellar) with Stellar selected. The proxy is not SEP-40 compatible. Consumers call `latest_round(data_id, decimals)` or `get_round(data_id, round_id, decimals)`, and each round returns a `round_id`, an `answer` (`I256`), and a `timestamp`. Answers are stored at 18 decimal places. Pass `18` as `decimals` unless Chainlink has approved a reduced precision for the feed.
+Data Feeds on Stellar use a single proxy contract that serves every feed. Instead of a per-feed contract address, a consumer selects a feed by its 32-byte `data_id`, which is the **Feed ID** listed on the [Chainlink price feed addresses page][chainlink-price-feed-addresses-page] with Stellar selected. The proxy is not SEP-40 compatible. Consumers call `latest_round(data_id, decimals)` or `get_round(data_id, round_id, decimals)`, and each round returns a `round_id`, an `answer` (`I256`), and a `timestamp`. Answers are stored at 18 decimal places. Pass `18` as `decimals` unless Chainlink has approved a reduced precision for the feed.
 
 Data Streams uses a pull model. Applications fetch signed reports off-chain and verify them on-chain through the Chainlink Verifier contract. Using Data Streams requires an account allowlisted by Chainlink.
 
-To integrate, see [Using Data Feeds Offchain](https://docs.chain.link/data-feeds/stellar/using-data-feeds-off-chain), [Using Data Feeds Onchain](https://docs.chain.link/data-feeds/stellar/using-data-feeds-on-chain), and [Verify Data Streams reports onchain (Stellar)](https://docs.chain.link/data-streams/tutorials/stellar-onchain-report-verification). The proxy interface is defined in the [chainlink-stellar](https://github.com/smartcontractkit/chainlink-stellar) repository.
+To integrate, see [Using Data Feeds Offchain][using-data-feeds-offchain], [Using Data Feeds Onchain][using-data-feeds-onchain], and [Verify Data Streams reports onchain (Stellar)][chainlink-data-streams]. The proxy interface is defined in the [chainlink-stellar][chainlink-stellar-2] repository.
 
 ### Integrations
 
-- [XOXNO](https://xoxno.com) [Lending]
+- [XOXNO][xoxno-2] [Lending]
 
 ### Deployed Chainlink Data Feeds proxy contracts
 
 | Address | Contract | Network |
 | --- | --- | --- |
-| [`CDQBHEUGLDHMSUHG4IH33RJBUTMNCZOT4JIAQR4WZFRDZW6DR6S32ZLZ`](https://stellar.expert/explorer/public/contract/CDQBHEUGLDHMSUHG4IH33RJBUTMNCZOT4JIAQR4WZFRDZW6DR6S32ZLZ) | Data Feeds proxy (all feeds) | Mainnet |
-| [`CBUF6IADAWPWIDWRTHJNINKXHG2UTIQ6TU2F2HRAXWAI7OT3KJPKK6O4`](https://stellar.expert/explorer/testnet/contract/CBUF6IADAWPWIDWRTHJNINKXHG2UTIQ6TU2F2HRAXWAI7OT3KJPKK6O4) | Data Feeds proxy (all feeds) | Testnet |
+| [`CDQBHEUGLDHMSUHG4IH33RJBUTMNCZOT4JIAQR4WZFRDZW6DR6S32ZLZ`][cdqbheugldhmsuhg4ih33rjbutmnczot4jiaqr4wzfrdzw6d] | Data Feeds proxy (all feeds) | Mainnet |
+| [`CBUF6IADAWPWIDWRTHJNINKXHG2UTIQ6TU2F2HRAXWAI7OT3KJPKK6O4`][cbuf6iadawpwidwrthjninkxhg2utiq6tu2f2hraxwai7ot3] | Data Feeds proxy (all feeds) | Testnet |
+
+[redstone-2]: https://www.redstone.finance
+[sep-40-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0040.md
+[veridise-2]: https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/audits/RedStone%20Stellar%20Connector%20-%20Veridise%20Audit%20Report%20FINAL.pdf
+[zenith-2]: https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/audits/RedStone%20Stellar%20Connector%20-%20Zenith%20Audit%20Report%20FINAL.pdf
+[stellar-connector-2]: https://github.com/redstone-finance/redstone-oracles-monorepo/tree/main/packages/stellar-connector
+[redstone-rust-sdk]: https://github.com/redstone-finance/rust-sdk
+[redstone-stellar-documentation]: https://docs.redstone.finance/docs/technical-reference/non-evm-chains/stellar/
+[rust-tutorial]: https://docs.redstone.finance/docs/technical-reference/non-evm-chains/stellar/rust-tutorial/
+[typescript-tutorial]: https://docs.redstone.finance/docs/technical-reference/non-evm-chains/stellar/typescript-tutorial/
+[blend-2]: https://www.blend.capital
+[templar-2]: https://www.templarfi.org
+[xoxno-2]: https://xoxno.com
+[cbmglkuqzvsail5cpddawsuy7makxishmozevlmbuwbmfghr]: https://stellar.expert/explorer/public/contract/CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF
+[cblephlnptcw3dy2nf5byczvecip2k6ywba3jdtu3hmqv6ak]: https://stellar.expert/explorer/public/contract/CBLEPHLNPTCW3DY2NF5BYCZVECIP2K6YWBA3JDTU3HMQV6AKXB5GKTXA
+[cbc3s2vh7cm3dlgc62qxm4ud4ykcqulrlenaeeo7zz6u4omz]: https://stellar.expert/explorer/public/contract/CBC3S2VH7CM3DLGC62QXM4UD4YKCQULRLENAEEO7ZZ6U4OMZIQ5B777O
+[caxrdlybl7zne754ux33xtvgta7mntifwurtfjbtrkhptnp2]: https://stellar.expert/explorer/public/contract/CAXRDLYBL7ZNE754UX33XTVGTA7MNTIFWURTFJBTRKHPTNP2P36TU2ZF
+[cc2gb2tztx24xiam375ydwudxa3pr2gdmnful2z5vnxumkpp]: https://stellar.expert/explorer/public/contract/CC2GB2TZTX24XIAM375YDWUDXA3PR2GDMNFUL2Z5VNXUMKPPOBES3CXM
+[ca526y2nqwgwvvq7rffpgazmu66psyj3uc2mtvav4zu7om5b]: https://stellar.expert/explorer/public/contract/CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG
+[cbiht4hvrit5omvlsxz44j2zaxybddgoscn3ltn2doc6swhd]: https://stellar.expert/explorer/testnet/contract/CBIHT4HVRIT5OMVLSXZ44J2ZAXYBDDGOSCN3LTN2DOC6SWHDS5IP6BK3
+[ca4anrujlwrney6jt46lp2o7ym2r7hjwywwiqupw3wqeyxtv]: https://stellar.expert/explorer/testnet/contract/CA4ANRUJLWRNEY6JT46LP2O7YM2R7HJWYWWIQUPW3WQEYXTV7GHIPC3L
+[cbct7a5d5sbyunxyd223n7odzgenyjpek32xnvwm3dj4yfiw]: https://stellar.expert/explorer/testnet/contract/CBCT7A5D5SBYUNXYD223N7ODZGENYJPEK32XNVWM3DJ4YFIWQGZUHWIM
+[redstone-app]: https://app.redstone.finance/push-feeds?networks=stellar&amp;testnets=true
+[contact-redstone]: https://www.redstone.finance/
+[reflector-network]: https://reflector.network
+[in-their-documentation]: https://reflector.network/docs
+[reflector-subscriptions]: https://reflector.network/subscription
+[orbitcdp-2]: https://orbitcdp.finance
+[defindex-2]: https://www.defindex.io
+[laina-2]: https://laina-de.fi
+[equitx-2]: https://equitx.com
+[slender-2]: https://slender.fi
+[sorobandomains-2]: https://sorobandomains.org
+[cali2byu2je6wvrufyts6msbnehgj35p4avczyf3b6qoe3qk]: https://stellar.expert/explorer/public/contract/CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M
+[cafjzqwsed6yawzu3gwrtocnppcgbn32l7qv43xx5lzlftk6]: https://stellar.expert/explorer/public/contract/CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN
+[cbkgpwgkskzf52cfhmtrr23tbwtpmrdiyz4o2p5vs65bmhyh]: https://stellar.expert/explorer/public/contract/CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC
+[cavlp5dh2gjpzmvo7ijy4cvod5mweftjfvpd2yy2fqxoqhrg]: https://stellar.expert/explorer/testnet/contract/CAVLP5DH2GJPZMVO7IJY4CVOD5MWEFTJFVPD2YY2FQXOQHRGHK4D6HLP
+[ccyozjcopg34llqq7n24yxbm7ll62r7onmz3g6wzaaypb5oy]: https://stellar.expert/explorer/testnet/contract/CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63
+[ccssohtbl3lewucbbeb5njfc2okfrc74oweijizlrjbgaau4]: https://stellar.expert/explorer/testnet/contract/CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W
+[band-2]: https://www.bandprotocol.com
+[ccqxwmzvm3krtxtuptn53yhl272qgkf32l7xednz2s6osufk]: https://stellar.expert/explorer/public/contract/CCQXWMZVM3KRTXTUPTN53YHL272QGKF32L7XEDNZ2S6OSUFK3NFBGG5M
+[cbrv5zeqsscq4ffo64of46i3uasbvejne5c2mcfwvixl4z7d]: https://stellar.expert/explorer/testnet/contract/CBRV5ZEQSSCQ4FFO64OF46I3UASBVEJNE5C2MCFWVIXL4Z7DMD7PJJMF
+[docs-2]: https://docs.bandchain.org
+[github-2]: https://github.com/bandprotocol/band-std-reference-contracts-soroban
+[dia-oracles]: https://www.diadata.org
+[caedpezdrcejcf73asc5jgnkcijdv2qjqsw6dj6b74myalbn]: https://stellar.expert/explorer/testnet/contract/CAEDPEZDRCEJCF73ASC5JGNKCIJDV2QJQSW6DJ6B74MYALBNKCJ5IFP4
+[usdc-markets]: https://www.diadata.org/app/price/asset/Ethereum/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+[btc-markets]: https://www.diadata.org/app/price/asset/Bitcoin/0x0000000000000000000000000000000000000000
+[dia-markets]: https://www.diadata.org/app/price/asset/Ethereum/0x84cA8bc7997272c7CfB4D0Cd3D55cd942B3c9419
+[request-a-custom-oracle]: https://www.diadata.org/docs/guides/how-to-guides/request-a-custom-oracle
+[discord-2]: https://discord.com/invite/ZvGjVY5uvs
+[telegram-2]: https://t.me/diadata_org
+[stellar-integration-guide]: https://www.diadata.org/docs/guides/chain-specific-guide/stellar
+[dia-documentation]: https://www.diadata.org/docs
+[pyth-2]: https://www.pyth.com
+[pyth-pro]: https://docs.pyth.network/price-feeds/pro
+[pyth-lazer-stellar-sdk]: https://docs.rs/pyth-lazer-stellar-sdk
+[subscription-2]: https://app.pyth.com
+[zellic-2]: https://github.com/pyth-network/audit-reports/blob/main/2026_09_01/pyth_pro_stellar_zellic_audit_report.pdf
+[pyth-pro-stellar-integration-guide]: https://docs.pyth.network/price-feeds/pro/integrate-as-consumer/stellar
+[real-time-prices-for-stellar-s-4b-tokenized-asse]: https://stellar.org/blog/developers/real-time-prices-for-stellars-4b-tokenized-assets-economy
+[cacz3gbakupiafrilufo27j5ruh5gj2vsj46lp6gjyskgdrt]: https://stellar.expert/explorer/public/contract/CACZ3GBAKUPIAFRILUFO27J5RUH5GJ2VSJ46LP6GJYSKGDRTQ5MS3HCH
+[cayft5je3uqtkt4q6zozk4fxvyvt6re3mfc7sta4ub6waegb]: https://stellar.expert/explorer/testnet/contract/CAYFT5JE3UQTKT4Q6ZOZK4FXVYVT6RE3MFC7STA4UB6WAEGBT65MRU52
+[chainlink-2]: https://chain.link
+[chainlink-data-feeds]: https://docs.chain.link/data-feeds/stellar
+[chainlink-data-streams]: https://docs.chain.link/data-streams/tutorials/stellar-onchain-report-verification
+[launch-announcement]: https://stellar.org/blog/foundation-news/chainlink-is-now-live-on-stellar-unleashing-a-new-wave-of-defi-innovation
+[chainlink-price-feed-addresses-page]: https://docs.chain.link/data-feeds/price-feeds/addresses?network=stellar
+[using-data-feeds-offchain]: https://docs.chain.link/data-feeds/stellar/using-data-feeds-off-chain
+[using-data-feeds-onchain]: https://docs.chain.link/data-feeds/stellar/using-data-feeds-on-chain
+[chainlink-stellar-2]: https://github.com/smartcontractkit/chainlink-stellar
+[cdqbheugldhmsuhg4ih33rjbutmnczot4jiaqr4wzfrdzw6d]: https://stellar.expert/explorer/public/contract/CDQBHEUGLDHMSUHG4IH33RJBUTMNCZOT4JIAQR4WZFRDZW6DR6S32ZLZ
+[cbuf6iadawpwidwrthjninkxhg2utiq6tu2f2hraxwai7ot3]: https://stellar.expert/explorer/testnet/contract/CBUF6IADAWPWIDWRTHJNINKXHG2UTIQ6TU2F2HRAXWAI7OT3KJPKK6O4

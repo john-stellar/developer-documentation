@@ -5,7 +5,7 @@ description: Use Stellar RPC's getEvents method to query contract events and sto
 
 Stellar RPC provides a [`getEvents` method] which allows you to query events from a smart contract. However, an RPC keeps events only for a limited window of recent ledgers. Each RPC operator sets this window with the `history-retention-window` setting. The default is 120960 ledgers, about 7 days. The [`getHealth` method] returns the window and the oldest ledger that a given RPC serves. If you need access to a longer-lived record of these events you'll want to "ingest" the events as they are published, maintaining your own record or database as events are ingested.
 
-You can rely on one of the [indexers](/docs/data/indexers) that provide ingested event data, or ingest the events yourself.
+You can rely on one of the [indexers][indexers-2] that provide ingested event data, or ingest the events yourself.
 
 The approach we'll explore here is using a cron job to query Stellar RPC periodically and store the relevant events in a locally stored SQLite database. We are going to use an Object Relational Mapper (ORM), allowing us to write database query directly in JavaScript, Python, or Go. In Java, we use plain JDBC instead.
 
@@ -23,7 +23,7 @@ npm install @stellar/stellar-sdk @prisma/client@7 @prisma/adapter-better-sqlite3
 </Tab>
 <Tab title="Python">
 
-In a [virtual environment](https://docs.python.org/3/tutorial/venv.html), install the Python dependencies:
+In a [virtual environment][virtual-environment], install the Python dependencies:
 
 ```sh
 pip install sqlalchemy stellar-sdk
@@ -67,7 +67,7 @@ Create a Maven project (Java 17 or later) and add the Stellar SDK and the SQLite
 <Tabs>
 <Tab title="JavaScript">
 
-The finer details of choosing a Prisma configuration are beyond the scope of this document. You can get a lot more information in the [Prisma quickstart](https://www.prisma.io/docs/v7/prisma-orm/quickstart/sqlite). We use the `prisma-client-js` generator, which Prisma 7 still supports, because it generates JavaScript that the script imports from `@prisma/client`. Save our Prisma schema as `schema.prisma` in the project folder: a `generator` block, an SQLite `datasource`, and the model:
+The finer details of choosing a Prisma configuration are beyond the scope of this document. You can get a lot more information in the [Prisma quickstart][prisma-quickstart]. We use the `prisma-client-js` generator, which Prisma 7 still supports, because it generates JavaScript that the script imports from `@prisma/client`. Save our Prisma schema as `schema.prisma` in the project folder: a `generator` block, an SQLite `datasource`, and the model:
 
 ```text
 generator client {
@@ -112,7 +112,7 @@ npx prisma generate
 </Tab>
 <Tab title="Python">
 
-To access the database, we will use [SQLAlchemy](https://www.sqlalchemy.org), which is a frequently used Python library to query database.
+To access the database, we will use [SQLAlchemy][sqlalchemy-2], which is a frequently used Python library to query database.
 
 We are going to ingest events in a table named `StellarEvent`. In SQLAlchemy, this translates into a class, also called a database model:
 
@@ -175,7 +175,7 @@ COMMIT
 </Tab>
 <Tab title="Go">
 
-To access the database, we will use [GORM](https://gorm.io), a frequently used Go ORM. Our model is a struct with the same fields as the Prisma model. A topic field is empty when the event has fewer topics.
+To access the database, we will use [GORM][gorm-2], a frequently used Go ORM. Our model is a struct with the same fields as the Prisma model. A topic field is empty when the event has fewer topics.
 
 The Go snippets on this page are parts of one `main` package. Merge their imports into one block.
 
@@ -223,7 +223,7 @@ As with SQLAlchemy, another supported database only needs a different driver and
 </Tab>
 <Tab title="Java">
 
-To access the database, we will use plain [JDBC](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/package-summary.html) with the SQLite driver. We are going to ingest events in a table named `StellarEvent`, with one row per event. A topic column is `NULL` when the event has fewer topics.
+To access the database, we will use plain [JDBC][jdbc-2] with the SQLite driver. We are going to ingest events in a table named `StellarEvent`, with one row per event. A topic column is `NULL` when the event has fewer topics.
 
 The Java snippets on this page are methods of one `IngestEvents` class. Merge their imports into one block.
 
@@ -271,11 +271,11 @@ We'll use this model to create and query for the events stored in our database.
 
 First, we'll need to query the events from Stellar RPC. This simple example makes an RPC request using the [`getEvents` method], filtering for all `transfer` events that are emitted by the native XLM contract.
 
-A filter names the contract and the topics to match. Each topic is written as its value encoded as XDR in base64: `AAAADwAAAAh0cmFuc2Zlcg==` is the symbol `transfer`, which the JavaScript SDK writes with `nativeToScVal("transfer", { type: "symbol" }).toXdr("base64")`. `*` matches any one topic, and `**`, allowed only as the last segment, matches any number of further topics. A filter without `**` matches only events with exactly as many topics as it has segments: the filter below has four segments, and matches the asset contract's `transfer` events, which have four topics (`transfer`, the sender, the recipient, and the asset). [Publish events from a Rust contract](/docs/build/guides/events/publish#find-events) shows how a contract's event definition sets its topics.
+A filter names the contract and the topics to match. Each topic is written as its value encoded as XDR in base64: `AAAADwAAAAh0cmFuc2Zlcg==` is the symbol `transfer`, which the JavaScript SDK writes with `nativeToScVal("transfer", { type: "symbol" }).toXdr("base64")`. `*` matches any one topic, and `**`, allowed only as the last segment, matches any number of further topics. A filter without `**` matches only events with exactly as many topics as it has segments: the filter below has four segments, and matches the asset contract's `transfer` events, which have four topics (`transfer`, the sender, the recipient, and the asset). [Publish events from a Rust contract][publish-events-from-a-rust-contract] shows how a contract's event definition sets its topics.
 
 <Note>
 
-We are making some assumptions here. We'll assume that your contract sees enough activity, and that you are querying for events frequently enough that the most recent ledger in your database is still in the RPC's window. The approach we're taking is to find the largest (most recent) ledger sequence number in the database and query for events starting there. If that ledger has left the window, the events between it and the oldest ledger available are no longer on that RPC. They can be read from a source that keeps older ledgers: [Galexie](/docs/data/indexers/build-your-own/galexie) exports ledger metadata, which holds each transaction's contract events, to a data lake. A gap is easier to avoid than to fill: start ingesting when the contract is deployed, and run the script well inside the window.
+We are making some assumptions here. We'll assume that your contract sees enough activity, and that you are querying for events frequently enough that the most recent ledger in your database is still in the RPC's window. The approach we're taking is to find the largest (most recent) ledger sequence number in the database and query for events starting there. If that ledger has left the window, the events between it and the oldest ledger available are no longer on that RPC. They can be read from a source that keeps older ledgers: [Galexie][galexie-2] exports ledger metadata, which holds each transaction's contract events, to a data lake. A gap is easier to avoid than to fill: start ingesting when the contract is deployed, and run the script well inside the window.
 
 </Note>
 <Tabs>
@@ -545,7 +545,7 @@ await prisma.$disconnect();
 
 <Tip>
 
-Make your life easier with a SQLAlchemy [`sessionmaker`](https://docs.sqlalchemy.org/en/20/orm/session_basics.html#using-a-sessionmaker) when making transactions (e.g. add more than one record in a single database call.)
+Make your life easier with a SQLAlchemy [`sessionmaker`][sessionmaker] when making transactions (e.g. add more than one record in a single database call.)
 
 </Tip>
 
@@ -823,3 +823,13 @@ Here's another example that will run the script every 30 minutes:
 
 [`getEvents` method]: /docs/data/apis/rpc/api-reference/methods/getEvents
 [`getHealth` method]: /docs/data/apis/rpc/api-reference/methods/getHealth
+
+[indexers-2]: /docs/data/indexers
+[virtual-environment]: https://docs.python.org/3/tutorial/venv.html
+[prisma-quickstart]: https://www.prisma.io/docs/v7/prisma-orm/quickstart/sqlite
+[sqlalchemy-2]: https://www.sqlalchemy.org
+[gorm-2]: https://gorm.io
+[jdbc-2]: https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/package-summary.html
+[publish-events-from-a-rust-contract]: /docs/build/guides/events/publish#find-events
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[sessionmaker]: https://docs.sqlalchemy.org/en/20/orm/session_basics.html#using-a-sessionmaker

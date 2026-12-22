@@ -3,15 +3,15 @@ title: XDR
 description: "In the Stellar network, transactions are encoded using a standardized protocol called External Data Representation (XDR)."
 ---
 
-In the Stellar network, transactions are encoded using a standardized protocol called [External Data Representation](https://en.wikipedia.org/wiki/External_Data_Representation) (XDR).
+In the Stellar network, transactions are encoded using a standardized protocol called [External Data Representation][external-data-representation] (XDR).
 
-In Horizon, you will only encounter XDR when [posting](/docs/data/apis/horizon/api-reference/submit-a-transaction) and [getting](/docs/data/apis/horizon/api-reference/retrieve-a-transaction) transactions and in the [ledger](/docs/data/apis/horizon/api-reference/resources/ledgers) header.
+In Horizon, you will only encounter XDR when [posting][posting-2] and [getting][getting-2] transactions and in the [ledger][ledger-2] header.
 
 When you post a transaction, a client will encode the transaction as XDR before submitting it to Horizon.
 
 When you request a transaction, Horizon returns some data about the transaction in human-readable JSON. The full canonical data about the transaction is encoded in machine-readable XDR, available in XDR attributes at the end of the response.
 
-You can decode this XDR on the Stellar Lab’s [XDR page](https://lab.stellar.org/xdr/view?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;).
+You can decode this XDR on the Stellar Lab’s [XDR page][xdr-page].
 
 <ResponseField name="envelope_xdr" type="string">
 
@@ -47,3 +47,9 @@ The fees associated with the transaction encoded in XDR.
   // Response truncated to highlight XDR-related attributes
 }
 ```
+
+[external-data-representation]: https://en.wikipedia.org/wiki/External_Data_Representation
+[posting-2]: /docs/data/apis/horizon/api-reference/submit-a-transaction
+[getting-2]: /docs/data/apis/horizon/api-reference/retrieve-a-transaction
+[ledger-2]: /docs/data/apis/horizon/api-reference/resources/ledgers
+[xdr-page]: https://lab.stellar.org/xdr/view?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;

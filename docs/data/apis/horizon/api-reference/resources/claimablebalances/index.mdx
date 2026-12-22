@@ -3,11 +3,17 @@ title: Claimable Balances
 description: "A claimable balance transfers ownership of an amount of an asset that can be claimed later, so you can pay accounts that can't accept the payment yet."
 ---
 
-The [latest ledger](/docs/data/apis/horizon/api-reference/structure/consistency) known to Horizon is included as an HTTP header in the response.
+The [latest ledger][latest-ledger] known to Horizon is included as an HTTP header in the response.
 
 | Endpoints |  |
 | --- | --- |
-| GET | [/claimable_balances](/docs/data/apis/horizon/api-reference/list-all-claimable-balances) |
-| GET | [/claimable_balances/:claimable_balance_id](/docs/data/apis/horizon/api-reference/retrieve-a-claimable-balance) |
-| GET | [/claimable_balances/:claimable_balance_id/transactions](/docs/data/apis/horizon/api-reference/cb-retrieve-related-transactions) |
-| GET | [/claimable_balances/:claimable_balance_id/operations](/docs/data/apis/horizon/api-reference/cb-retrieve-related-operations) |
+| GET | [/claimable_balances][claimable-balances] |
+| GET | [/claimable_balances/:claimable_balance_id][claimable-balances-claimable-balance-id] |
+| GET | [/claimable_balances/:claimable_balance_id/transactions][claimable-balances-claimable-balance-id-transact] |
+| GET | [/claimable_balances/:claimable_balance_id/operations][claimable-balances-claimable-balance-id-operatio] |
+
+[latest-ledger]: /docs/data/apis/horizon/api-reference/structure/consistency
+[claimable-balances]: /docs/data/apis/horizon/api-reference/list-all-claimable-balances
+[claimable-balances-claimable-balance-id]: /docs/data/apis/horizon/api-reference/retrieve-a-claimable-balance
+[claimable-balances-claimable-balance-id-transact]: /docs/data/apis/horizon/api-reference/cb-retrieve-related-transactions
+[claimable-balances-claimable-balance-id-operatio]: /docs/data/apis/horizon/api-reference/cb-retrieve-related-operations

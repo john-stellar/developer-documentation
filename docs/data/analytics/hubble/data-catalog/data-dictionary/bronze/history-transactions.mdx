@@ -12,7 +12,7 @@ description: "Reference documentation for the History Transactions table in Hubb
 | Natural Key(s) | id |
 | Partition Field(s) | batch_run_date (MONTH partition) |
 | Clustered Field(s) | account, ledger_sequence, successful |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.history_transactions) |
+| Documentation | [dbt docs][dbt-docs] |
 
 ## Column Details
 
@@ -53,7 +53,7 @@ description: "Reference documentation for the History Transactions table in Hubb
 | soroban_resources_read_bytes | Number of bytes read by the Soroban transaction | integer |  | No |  |
 | soroban_resources_write_bytes | Number of bytes written by the Soroban transaction | integer |  | No |  |
 | closed_at | Timestamp in UTC when this ledger closed and committed to the network. Ledgers are expected to close ~every 5 seconds | timestamp |  | Yes | We aim to repartition the table by closed_at |
-| transaction_result_code | The detailed result code that outlines why a transaction failed. This code is only useful for failed transactions. The full list of domain values can be found [here](https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#TransactionResultCode) | string | <ul><li>TransactionResultCodeTxFeeBumpInnerSuccess</li><li>TransactionResultCodeTxSuccess</li><li>TransactionResultCodeTxFailed</li><li>TransactionResultCodeTxTooEarly</li><li>TransactionResultCodeTxTooLate</li><li>TransactionResultCodeTxMissingOperation</li><li>TransactionResultCodeTxBadSeq</li><li>TransactionResultCodeTxBadAuth</li><li>TransactionResultCodeTxInsufficientBalance</li><li>TransactionResultCodeTxNoAccount</li><li>TransactionResultCodeTxInsufficientFee</li><li>TransactionResultCodeTxBadAuthExtra</li><li>TransactionResultCodeTxInternalError</li><li>TransactionResultCodeTxNotSupported</li><li>TransactionResultCodeTxFeeBumpInnerFailed</li><li>TransactionResultCodeTxBadSponsorship</li><li>TransactionResultCodeTxBadMinSeqAgeOrGap</li><li>TransactionResultCodeTxMalformed</li><li>TransactionResultCodeTxSorobanInvalid</li></ul> | Yes |  |
+| transaction_result_code | The detailed result code that outlines why a transaction failed. This code is only useful for failed transactions. The full list of domain values can be found [here][here-2] | string | <ul><li>TransactionResultCodeTxFeeBumpInnerSuccess</li><li>TransactionResultCodeTxSuccess</li><li>TransactionResultCodeTxFailed</li><li>TransactionResultCodeTxTooEarly</li><li>TransactionResultCodeTxTooLate</li><li>TransactionResultCodeTxMissingOperation</li><li>TransactionResultCodeTxBadSeq</li><li>TransactionResultCodeTxBadAuth</li><li>TransactionResultCodeTxInsufficientBalance</li><li>TransactionResultCodeTxNoAccount</li><li>TransactionResultCodeTxInsufficientFee</li><li>TransactionResultCodeTxBadAuthExtra</li><li>TransactionResultCodeTxInternalError</li><li>TransactionResultCodeTxNotSupported</li><li>TransactionResultCodeTxFeeBumpInnerFailed</li><li>TransactionResultCodeTxBadSponsorship</li><li>TransactionResultCodeTxBadMinSeqAgeOrGap</li><li>TransactionResultCodeTxMalformed</li><li>TransactionResultCodeTxSorobanInvalid</li></ul> | Yes |  |
 | inclusion_fee_bid | The maximum bid the submitter is willing to pay for inclusion of the transaction. This fee is used to prioritize transactions that are included in the ledger. | integer |  | No |  |
 | inclusion_fee_charged | The fee charged for the transaction to be included in the ledger. This is a fixed fee for the entire ledger and starts at a minimum of 100 stroops. The fee increases based on demand | integer |  | No |  |
 | resource_fee_refund | The amount of the resource fee refunded to the transaction submitter. The refundable fees are calculated from rent, events and return value. Refundable fees are charged from the source account before the transaction is executed and then refunded based on the actual usage. | integer |  | No |  |
@@ -62,7 +62,11 @@ description: "Reference documentation for the History Transactions table in Hubb
 | rent_fee_charged | The rent fee charged to persist the contract or contract code | integer |  |  |  |
 | refundable_fee | The amount of resource fees that are refundable based on the actual usage of resources in the transaction | integer |  |  |  |
 | tx_signers | The public keys of the signers who authorized the transaction. This field lists all the signatories that validated and approved the transaction, ensuring it meets the required authorization thresholds | array[string] |  |  |  |
-| soroban_resources_disk_read_bytes | The number of bytes the Soroban transaction read from disk. | integer |  | No | Protocol 23 ([CAP-66](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md)) successor to `soroban_resources_read_bytes`, which now covers in-memory state only. |
+| soroban_resources_disk_read_bytes | The number of bytes the Soroban transaction read from disk. | integer |  | No | Protocol 23 ([CAP-66][cap-66-2]) successor to `soroban_resources_read_bytes`, which now covers in-memory state only. |
 | soroban_resources_archived_entries | The indexes of the footprint entries that were archived and restored as part of this transaction. | array[integer] |  | No | Protocol 23 automatic restore. Repeated field. |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.history_transactions
+[here-2]: https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#TransactionResultCode
+[cap-66-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md

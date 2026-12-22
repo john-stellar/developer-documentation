@@ -9,7 +9,7 @@ This guide shows how to measure what a contract call costs, in a unit test, in s
 
 A contract call pays an inclusion fee and a resource fee. The resource fee is charged on CPU instructions, entries read from disk, entries written, bytes read from disk and written, transaction size, events and return value, and rent. Memory is capped and never charged. The non-refundable part of the fee is computed from the resources the transaction declares, not from what the call ends up using, and simulation computes the declared resources and the fee before you send it.
 
-Part of the resource fee is non-refundable: instructions, disk reads, writes and transaction size. The rest is refundable: rent, events and the return value are charged on what the call used, and the unused part is returned. [Fees, Resource Limits, and Metering](/docs/learn/fundamentals/fees-resource-limits-metering#resource-fee) explains each part, and [Fit your contract in the resource limits](/docs/build/guides/fees/resource-limits) covers the per-transaction limits a call must stay under.
+Part of the resource fee is non-refundable: instructions, disk reads, writes and transaction size. The rest is refundable: rent, events and the return value are charged on what the call used, and the unused part is returned. [Fees, Resource Limits, and Metering][fees-resource-limits-and-metering] explains each part, and [Fit your contract in the resource limits][fit-your-contract-in-the-resource-limits] covers the per-transaction limits a call must stay under.
 
 ## Measure first {#measure}
 
@@ -17,7 +17,7 @@ Part of the resource fee is non-refundable: instructions, disk reads, writes and
 
 `env.cost_estimate().resources()` returns what the last top-level call used, and `.fee()` an estimate of its fee; the next call replaces both. `.budget()` breaks CPU and memory down by the host's cost types. Register the contract from its compiled Wasm when you measure: a contract registered natively runs as Rust without the Wasm virtual machine, and its figures leave out every cost of the VM.
 
-This test imports the Wasm of the `update_values` contract shown under [Loops](#loops), the version with one read and one write, and measures one call with 100 values.
+This test imports the Wasm of the `update_values` contract shown under [Loops][loops-2], the version with one read and one write, and measures one call with 100 values.
 
 Build the contract first with `stellar contract build`, and set the path below to the Wasm file it prints, relative to the test crate's `Cargo.toml`. Run the test with `cargo test -- --nocapture` to see the figures.
 
@@ -76,11 +76,11 @@ FeeEstimate {
 }
 ```
 
-The call wrote one entry of 80 bytes and paid rent once, for the entry it created. `fee()` splits its estimate by resource, which shows where the fee goes: here more than half of it is rent. The estimate also counts a disk read for each entry the call writes, which is why `fee()` shows a disk-read fee of 1,563 stroops while `resources()` shows no disk reads; since Protocol 23 the network charges that fee only for entries read from disk, which for contract entries means archived ones, so for a call that writes the test host's estimate overstates the read fee. Read its totals as a comparison between two versions of a function, not as the price on the network. soroban-sdk 30.0.0 prices `fee()` at a snapshot of mainnet's fee rates taken on 2026-07-10, before the [network settings change of October 22, 2026](/docs/networks/software-versions#network-settings-changes) cut every resource fee rate except rent in half, and its rent rate is set above the network's on purpose. The test host's default lifetimes are also shorter than mainnet's: a new persistent entry starts with 4,096 ledgers in a test and 2,073,600 on mainnet, so under the defaults the rent of a new entry comes out far too low. [Set mainnet's lifetimes](/docs/build/guides/archival/test-ttl-extension#test-settings) before you compare versions that create entries.
+The call wrote one entry of 80 bytes and paid rent once, for the entry it created. `fee()` splits its estimate by resource, which shows where the fee goes: here more than half of it is rent. The estimate also counts a disk read for each entry the call writes, which is why `fee()` shows a disk-read fee of 1,563 stroops while `resources()` shows no disk reads; since Protocol 23 the network charges that fee only for entries read from disk, which for contract entries means archived ones, so for a call that writes the test host's estimate overstates the read fee. Read its totals as a comparison between two versions of a function, not as the price on the network. soroban-sdk 30.0.0 prices `fee()` at a snapshot of mainnet's fee rates taken on 2026-07-10, before the [network settings change of October 22, 2026][network-settings-change-of-october-22-2026] cut every resource fee rate except rent in half, and its rent rate is set above the network's on purpose. The test host's default lifetimes are also shorter than mainnet's: a new persistent entry starts with 4,096 ledgers in a test and 2,073,600 on mainnet, so under the defaults the rent of a new entry comes out far too low. [Set mainnet's lifetimes][set-mainnet-s-lifetimes] before you compare versions that create entries.
 
 ### In simulation and on the network {#measure-on-the-network}
 
-Simulation ([`simulateTransaction`](/docs/data/apis/rpc/api-reference/methods/simulateTransaction)) runs the call against the network's current state without submitting it, and returns the resources and the resource fee to declare. With the [Stellar CLI](/docs/tools/cli/stellar-cli), build the transaction, simulate it and decode the result. The command assumes the contract is deployed under the alias `update_once` and that `alice` is a funded testnet key; `seq` and `paste` write out the hundred values:
+Simulation ([`simulateTransaction`][simulatetransaction]) runs the call against the network's current state without submitting it, and returns the resources and the resource fee to declare. With the [Stellar CLI][stellar-cli], build the transaction, simulate it and decode the result. The command assumes the contract is deployed under the alias `update_once` and that `alice` is a funded testnet key; `seq` and `paste` write out the hundred values:
 
 ```bash
 stellar contract invoke --id update_once --source-account alice --network testnet \
@@ -105,7 +105,7 @@ stellar contract invoke \
 
 `--cost` reports the fee the network actually charged, so it only produces output when a transaction is sent. Combining it with `--send=no` simulates the call and prints the result with no cost breakdown. `stellar tx fetch fee --hash <hash>` prints the same table for a transaction that your RPC server still holds, about the last seven days on the public Testnet server.
 
-Reference: [Stellar CLI Guides](/docs/tools/cli/cookbook).
+Reference: [Stellar CLI Guides][stellar-cli-guides].
 
 The `update_values` call simulated above, sent twice on testnet on 2026-12-02:
 
@@ -122,7 +122,7 @@ Complex contracts with numerous conditions, loops, and computations require more
 
 ### Ledger entries and bytes {#state-variables}
 
-Contract storage lives in ledger entries, and the fee counts each entry once per transaction, with the bytes of its final value. Live contract entries are read from memory and cost no per-entry fee, though each still counts toward the limit on the entries a transaction may touch; an entry whose [lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival) has ended is read from disk. Writes are charged per entry and per byte.
+Contract storage lives in ledger entries, and the fee counts each entry once per transaction, with the bytes of its final value. Live contract entries are read from memory and cost no per-entry fee, though each still counts toward the limit on the entries a transaction may touch; an entry whose [lifetime][lifetime-2] has ended is read from disk. Writes are charged per entry and per byte.
 
 Store data in entries keyed by what a call needs, so that each call reads and writes only those entries. Storing many items in a `Vec` can be inefficient due to the linear time complexity of membership checks. A contract that keeps every player's moves in one `Vec` loads and rewrites the whole list on every call, and searches it to find one player's moves. Keyed by player, each call touches one entry of one player:
 
@@ -192,19 +192,19 @@ impl GameContract {
 }
 ```
 
-[One entry per entity](/docs/build/guides/storage/storage-strategies#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum) in Storage strategies in production contracts explains the pattern and the limits a single entry meets.
+[One entry per entity][one-entry-per-entity] in Storage strategies in production contracts explains the pattern and the limits a single entry meets.
 
 ### Use of appropriate `env.storage` mechanisms {#5-use-of-appropriate-envstorage-mechanisms}
 
-[How to choose the right storage type](/docs/build/guides/storage/choosing-the-right-storage) compares instance, persistent and temporary storage, and [Storage strategies in production contracts](/docs/build/guides/storage/storage-strategies) shows how deployed contracts lay out their entries. Expired persistent entries can be restored but can't be recreated. Temporary entries stay in the ledger until their TTL expires: they are not cleared at the end of the contract invocation, and any function of the same contract can read them while they are live. (Contracts still can't read data stored by other contracts.)
+[How to choose the right storage type][how-to-choose-the-right-storage-type] compares instance, persistent and temporary storage, and [Storage strategies in production contracts][storage-strategies-in-production-contracts] shows how deployed contracts lay out their entries. Expired persistent entries can be restored but can't be recreated. Temporary entries stay in the ledger until their TTL expires: they are not cleared at the end of the contract invocation, and any function of the same contract can read them while they are live. (Contracts still can't read data stored by other contracts.)
 
 Instance storage is held in the contract instance entry, which is in the footprint of every call to the contract: read-only when the call does not write instance storage, read-write when it does. Keep it for small values most calls need, such as an admin address or a configuration, since every call loads all of it.
 
 ### Rent {#rent}
 
-Rent is the fee for an entry's lifetime, charged per byte of the entry and per ledger added to its lifetime. The fee payer of the transaction that creates, extends or restores an entry pays its rent, from the refundable part of the resource fee. Each extension also pays a fixed fee for writing the entry's lifetime record: one entry written and the record's bytes, whatever the entry's size and however many ledgers the extension adds. A temporary entry pays a lower rent rate than a persistent entry, by a ratio the network sets; [the ratio on mainnet](/docs/learn/fundamentals/fees-resource-limits-metering#rent) is on the fees page.
+Rent is the fee for an entry's lifetime, charged per byte of the entry and per ledger added to its lifetime. The fee payer of the transaction that creates, extends or restores an entry pays its rent, from the refundable part of the resource fee. Each extension also pays a fixed fee for writing the entry's lifetime record: one entry written and the record's bytes, whatever the entry's size and however many ledgers the extension adds. A temporary entry pays a lower rent rate than a persistent entry, by a ratio the network sets; [the ratio on mainnet][the-ratio-on-mainnet] is on the fees page.
 
-For a contract that creates an entry per user, rent can be most of the fee, as the measurement under [Measure first](#measure-on-the-network) shows for a single new entry. We recommend keeping entries small, putting data that only needs to live for a bounded time in temporary storage, and extending only the entries your contract still uses: rent grows with each entry's size and with each ledger added to its lifetime, and a temporary entry pays a lower rate. [Rent](/docs/learn/fundamentals/fees-resource-limits-metering#rent) on the fees page explains how the rate is set, and [Default lifetime policies](/docs/build/guides/storage/storage-strategies#default-policies) works through what a lifetime policy costs.
+For a contract that creates an entry per user, rent can be most of the fee, as the measurement under [Measure first][measure-first] shows for a single new entry. We recommend keeping entries small, putting data that only needs to live for a bounded time in temporary storage, and extending only the entries your contract still uses: rent grows with each entry's size and with each ledger added to its lifetime, and a temporary entry pays a lower rate. [Rent][the-ratio-on-mainnet] on the fees page explains how the rate is set, and [Default lifetime policies][default-lifetime-policies] works through what a lifetime policy costs.
 
 ### Loops {#loops}
 
@@ -476,7 +476,7 @@ In this optimized approach, we use events to store data that doesn't need to be 
 
 </Tip>
 
-An off-chain application reads these events through the RPC method [`getEvents`](/docs/data/apis/rpc/api-reference/methods/getEvents).
+An off-chain application reads these events through the RPC method [`getEvents`][getevents].
 
 #### Trade-offs:
 
@@ -517,7 +517,7 @@ To optimize the size of your `wasm` binary, you can:
 - Minimize the use of external dependencies
 - Use built-in tools to optimize the size of your `wasm` binary
 
-One way to control the size of your `wasm` binary is the `--optimize` flag of the [Stellar CLI](/docs/tools/cli/stellar-cli). It rewrites the binary to remove unnecessary code and reduce its size.
+One way to control the size of your `wasm` binary is the `--optimize` flag of the [Stellar CLI][stellar-cli]. It rewrites the binary to remove unnecessary code and reduce its size.
 
 Recent versions of the CLI run this optimization on every build, so `stellar contract build` already produces the optimized binary and no extra flag is needed. To keep the unoptimized output, for example when comparing instruction counts, pass the flag with an explicit `false`:
 
@@ -535,11 +535,11 @@ Check `stellar contract build --help` to see which behaviour your version has: t
 
 ### Memory and the `alloc` feature {#memory}
 
-Memory is capped per transaction and not charged. Each contract on the call stack holds its own linear memory, and Rust places the contract's stack inside it, 1 MiB by default. A contract's linear memory, its stack included, counts toward the limit until its call returns, when the host gives it back; what the host allocates for values stays counted; [Fit your contract in the resource limits](/docs/build/guides/fees/resource-limits#call-depth) shows how to build a contract with a smaller stack.
+Memory is capped per transaction and not charged. Each contract on the call stack holds its own linear memory, and Rust places the contract's stack inside it, 1 MiB by default. A contract's linear memory, its stack included, counts toward the limit until its call returns, when the host gives it back; what the host allocates for values stays counted; [Fit your contract in the resource limits][fit-your-contract-in-the-resource-limits-2] shows how to build a contract with a smaller stack.
 
 For a buffer of known size that only the contract uses, prefer a fixed-size array such as `[0; 100]`: it needs no allocator and no host calls. Use the SDK's `Vec`, `Map`, and `Bytes` for values that the contract stores, returns, or passes to another contract. They live in the host, and `push_back` copies the whole `Vec`, so don't build a large array in one, an element at a time. On the SDK's test host, pushing and summing 1,000 `u32` values took 4,326,980 instructions, against 873,907 with `alloc::vec!`.
 
-`alloc::vec!` needs the SDK's `alloc` feature, whose allocator never frees memory during a contract invocation, and the SDK describes the feature as the last choice for contracts with no better option. The [Allocator](/docs/build/smart-contracts/example-contracts/alloc) example shows a contract that uses it.
+`alloc::vec!` needs the SDK's `alloc` feature, whose allocator never frees memory during a contract invocation, and the SDK describes the feature as the last choice for contracts with no better option. The [Allocator][allocator-2] example shows a contract that uses it.
 
 ### Data kept off chain {#off-chain}
 
@@ -563,4 +563,24 @@ Resource fees apply to the data a transaction passes in, by its size and the ins
 
 ## Review and static analysis {#review}
 
-Read the contract for loops over storage, entries loaded and not used, and data written that no call reads. [Clippy](https://doc.rust-lang.org/clippy), the Rust linter, which you run with `cargo clippy`, warns about general patterns such as needless allocations and redundant code. On the first `update_values` above it raised no warning about its storage calls in a loop, under its default lints or with `clippy::pedantic` and `clippy::nursery` added. Measure again after each change, with the same test and the same input.
+Read the contract for loops over storage, entries loaded and not used, and data written that no call reads. [Clippy][clippy-2], the Rust linter, which you run with `cargo clippy`, warns about general patterns such as needless allocations and redundant code. On the first `update_values` above it raised no warning about its storage calls in a loop, under its default lints or with `clippy::pedantic` and `clippy::nursery` added. Measure again after each change, with the same test and the same input.
+
+[fees-resource-limits-and-metering]: /docs/learn/fundamentals/fees-resource-limits-metering#resource-fee
+[fit-your-contract-in-the-resource-limits]: /docs/build/guides/fees/resource-limits
+[loops-2]: #loops
+[network-settings-change-of-october-22-2026]: /docs/networks/software-versions#network-settings-changes
+[set-mainnet-s-lifetimes]: /docs/build/guides/archival/test-ttl-extension#test-settings
+[simulatetransaction]: /docs/data/apis/rpc/api-reference/methods/simulateTransaction
+[stellar-cli]: /docs/tools/cli/stellar-cli
+[stellar-cli-guides]: /docs/tools/cli/cookbook
+[lifetime-2]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[one-entry-per-entity]: /docs/build/guides/storage/storage-strategies#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum
+[how-to-choose-the-right-storage-type]: /docs/build/guides/storage/choosing-the-right-storage
+[storage-strategies-in-production-contracts]: /docs/build/guides/storage/storage-strategies
+[the-ratio-on-mainnet]: /docs/learn/fundamentals/fees-resource-limits-metering#rent
+[measure-first]: #measure-on-the-network
+[default-lifetime-policies]: /docs/build/guides/storage/storage-strategies#default-policies
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[fit-your-contract-in-the-resource-limits-2]: /docs/build/guides/fees/resource-limits#call-depth
+[allocator-2]: /docs/build/smart-contracts/example-contracts/alloc
+[clippy-2]: https://doc.rust-lang.org/clippy

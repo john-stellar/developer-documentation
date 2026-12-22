@@ -5,31 +5,31 @@ sidebarTitle: Introduction
 description: "An overview of Stellar smart contracts: how a contract lives on the network, the Soroban Rust SDK and the Stellar CLI, the host environment, and answers to commonly asked questions."
 ---
 
-Soroban is the smart contracts platform on the Stellar network. These contracts are small programs written in the [Rust language](https://www.rust-lang.org) and compiled as [WebAssembly](https://webassembly.org) (Wasm) for deployment.
+Soroban is the smart contracts platform on the Stellar network. These contracts are small programs written in the [Rust language][rust-language] and compiled as [WebAssembly][webassembly-2] (Wasm) for deployment.
 
 <Note>
 
-For a comprehensive introduction to Stellar smart contracts, view the [Smart Contract Learn Section](../../learn/fundamentals/contract-development/overview).
+For a comprehensive introduction to Stellar smart contracts, view the [Smart Contract Learn Section][smart-contract-learn-section].
 
 </Note>
 
-Write your first smart contract on Stellar using the [Getting Started Guide](./getting-started/setup).
+Write your first smart contract on Stellar using the [Getting Started Guide][getting-started-guide].
 
 ## How a contract lives on Stellar
 
-- **Code and instances.** A contract's Wasm is uploaded to the ledger once, as an entry named by the hash of the code. Deploying creates an instance at an address that starts with `C`: it runs that code and has storage of its own, and many instances can run one upload ([smart contract overview](/docs/learn/fundamentals/contract-development/overview)).
-- **Accounts sign and pay.** Every transaction is signed by an account, whose address starts with `G`, and an account pays its [fee](/docs/learn/fundamentals/fees-resource-limits-metering): for a contract transaction, a resource fee plus an inclusion fee. An account exists only once it is created with a [minimum balance](/docs/learn/fundamentals/lumens#minimum-balance) of XLM, which the account holds or a sponsor carries.
-- **Every entry has a lifetime.** The code, the instance, and each storage entry have a lifetime, which is paid for with [rent](/docs/learn/fundamentals/fees-resource-limits-metering#rent). When a lifetime ends, a temporary entry is deleted and any other entry is archived until it is restored ([State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival)).
-- **Finality.** A transaction is final when its ledger closes, so there are no further confirmations to wait for. The network agrees on each ledger before it closes, and the [Stellar Consensus Protocol](/docs/learn/fundamentals/stellar-consensus-protocol) puts safety ahead of liveness.
-- **No caller identity.** A contract is not told which account or contract called it, and it can't read the transaction's source account. A function that acts for an address takes the address as an argument and calls `require_auth()` on it. The host then checks that the address authorized the call ([Authorization](/docs/learn/fundamentals/contract-development/authorization)).
+- **Code and instances.** A contract's Wasm is uploaded to the ledger once, as an entry named by the hash of the code. Deploying creates an instance at an address that starts with `C`: it runs that code and has storage of its own, and many instances can run one upload ([smart contract overview][smart-contract-overview]).
+- **Accounts sign and pay.** Every transaction is signed by an account, whose address starts with `G`, and an account pays its [fee][fee-2]: for a contract transaction, a resource fee plus an inclusion fee. An account exists only once it is created with a [minimum balance][minimum-balance] of XLM, which the account holds or a sponsor carries.
+- **Every entry has a lifetime.** The code, the instance, and each storage entry have a lifetime, which is paid for with [rent][rent-2]. When a lifetime ends, a temporary entry is deleted and any other entry is archived until it is restored ([State Archival][state-archival]).
+- **Finality.** A transaction is final when its ledger closes, so there are no further confirmations to wait for. The network agrees on each ledger before it closes, and the [Stellar Consensus Protocol][stellar-consensus-protocol] puts safety ahead of liveness.
+- **No caller identity.** A contract is not told which account or contract called it, and it can't read the transaction's source account. A function that acts for an address takes the address as an argument and calls `require_auth()` on it. The host then checks that the address authorized the call ([Authorization][authorization-2]).
 
 ## Developing Smart Contracts
 
 Stellar smart contracts have several characteristics (such as resource limits, security considerations, and more) that force contracts to use only a narrow subset of the full Rust language and must use specialized libraries for most tasks.
 
-Learn more in the [Contract Rust Dialect section](../../learn/fundamentals/contract-development/rust-dialect).
+Learn more in the [Contract Rust Dialect section][contract-rust-dialect-section].
 
-In particular, the Rust standard library and most third-party libraries (called [crates](/docs/learn/migrate/evm/background/solidity-and-rust-advanced-concepts#crates)) will not be available for direct off-the-shelf use in contracts due to the abovementioned constraints. Some crates can be adapted for use in contracts, and others may be incorporated into the host environment as host objects or functions.
+In particular, the Rust standard library and most third-party libraries (called [crates][crates-2]) will not be available for direct off-the-shelf use in contracts due to the abovementioned constraints. Some crates can be adapted for use in contracts, and others may be incorporated into the host environment as host objects or functions.
 
 <Note>
 
@@ -39,7 +39,7 @@ Other languages may be supported in the future, but at this time, only Rust is s
 
 ## Soroban Rust SDK
 
-Contracts are developed using a software development kit (SDK). The [Soroban Rust SDK](/docs/tools/sdks/contract-sdks#soroban-rust-sdk) is a Rust crate, `soroban-sdk`. The [Stellar CLI](/docs/tools/cli) is a separate command-line tool.
+Contracts are developed using a software development kit (SDK). The [Soroban Rust SDK][soroban-rust-sdk] is a Rust crate, `soroban-sdk`. The [Stellar CLI][stellar-cli] is a separate command-line tool.
 
 The SDK crate acts as a substitute for the Rust standard library — providing data structures and utility functions for contracts — as well as providing access to smart-contract-specific functionality from the contract environment, like cryptographic hashing and signature verification, access to on-chain persistent storage, and location and invocation of secondary contracts via stable identifiers.
 
@@ -52,7 +52,7 @@ The Stellar CLI provides a developer-focused front-end for:
 - Reading its interface and its data (`stellar contract info`, `stellar contract read`)
 - Managing keys and networks (`stellar keys`, `stellar network`)
 
-Tests run with `cargo test` rather than the CLI. When it's compiled for a workstation, the SDK crate includes a complete implementation of the contract host environment that runs on-chain, which tests use in [local testing mode](/docs/learn/fundamentals/contract-development/errors-and-debugging/debugging#local-testing-mode). With this capability, contracts can be run locally on a developer's workstation and can be tested and debugged directly with a local debugger within a standard IDE, as well as a native test harness for fast-feedback unit testing and high-speed fuzzing or property testing.
+Tests run with `cargo test` rather than the CLI. When it's compiled for a workstation, the SDK crate includes a complete implementation of the contract host environment that runs on-chain, which tests use in [local testing mode][local-testing-mode]. With this capability, contracts can be run locally on a developer's workstation and can be tested and debugged directly with a local debugger within a standard IDE, as well as a native test harness for fast-feedback unit testing and high-speed fuzzing or property testing.
 
 ## Host environment
 
@@ -60,7 +60,7 @@ The host environment is a set of Rust crates compiled into stellar-core, Stellar
 
 Most contract developers will not frequently need to interact with the host environment directly — SDK functions wrap most of its facilities and provide richer and more ergonomic types and functions — but it is helpful to understand its structure to understand the conceptual model the SDK is presenting. Some parts of the host environment will likely be visible when testing or debugging contracts compiled natively on a local workstation.
 
-Learn more in the [Environment Concepts section](../../learn/fundamentals/contract-development/environment-concepts).
+Learn more in the [Environment Concepts section][environment-concepts-section].
 
 ## Stellar smart contract FAQs
 
@@ -72,17 +72,17 @@ Soroban is not a new blockchain. Soroban is a smart contract platform integrated
 </Accordion>
 <Accordion title="**How do I invoke a Soroban contract on Stellar?**">
 
-Invoke a Soroban contract by submitting a transaction that contains the new operation: [`InvokeHostFunctionOp`](../../learn/fundamentals/transactions/list-of-operations#invoke-host-function).
+Invoke a Soroban contract by submitting a transaction that contains the new operation: [`InvokeHostFunctionOp`][invokehostfunctionop].
 
 </Accordion>
 <Accordion title="**Can Soroban contracts use Stellar accounts for authentication?**">
 
-Yes. Stellar accounts are shared with Soroban. A contract can require a Stellar account's authorization by calling `require_auth` on its address, and the host environment checks the account's signatures. A contract can't read an account's signers, and it isn't told which account is the transaction's source. Check out the [Authorization section](/docs/learn/fundamentals/contract-development/authorization) for more information.
+Yes. Stellar accounts are shared with Soroban. A contract can require a Stellar account's authorization by calling `require_auth` on its address, and the host environment checks the account's signatures. A contract can't read an account's signers, and it isn't told which account is the transaction's source. Check out the [Authorization section][authorization-2] for more information.
 
 </Accordion>
 <Accordion title="**Can Soroban contracts interact with Stellar assets?**">
 
-Yes. Soroban contains a built-in [Stellar Asset Contract](../../tokens/stellar-asset-contract) that can interact with classic trustlines.
+Yes. Soroban contains a built-in [Stellar Asset Contract][stellar-asset-contract] that can interact with classic trustlines.
 
 </Accordion>
 <Accordion title="**Do issuers of Stellar assets maintain authorization over an asset sent to a non-account identifier in Soroban (`AUTH_REQUIRED`, `AUTH_REVOCABLE`, `AUTH_CLAWBACK`)?**">
@@ -97,26 +97,54 @@ No. Aside from the interactions with accounts and assets mentioned above. This m
 </Accordion>
 <Accordion title="**Does the Stellar base reserve apply to Soroban contracts?**">
 
-No. Soroban has a different [fee structure](../../learn/fundamentals/fees-resource-limits-metering), and ledger entries that are allocated by Soroban contracts do not add to an account's required minimal balance.
+No. Soroban has a different [fee structure][fee-structure], and ledger entries that are allocated by Soroban contracts do not add to an account's required minimal balance.
 
 </Accordion>
 <Accordion title="**Need help finding what you're looking for?**">
 
-Ask in the Developer channels in the [Stellar Developer Discord](https://discord.gg/stellardev).
+Ask in the Developer channels in the [Stellar Developer Discord][stellar-developer-discord].
 
 </Accordion>
 <Accordion title="**Should I issue my token as a Stellar asset or a Soroban contract token?**">
 
-To the greatest extent possible, we recommend issuing tokens as Stellar assets. These tokens will benefit from being interoperable with the existing tools available in the Stellar ecosystem and are more performant because the Stellar Asset Contract is built into the host. Read more in the [Tokens Overview](/docs/tokens).
+To the greatest extent possible, we recommend issuing tokens as Stellar assets. These tokens will benefit from being interoperable with the existing tools available in the Stellar ecosystem and are more performant because the Stellar Asset Contract is built into the host. Read more in the [Tokens Overview][tokens-overview].
 
 </Accordion>
 </AccordionGroup>
 
 ## Where to go next
 
-- [Getting Started](/docs/build/smart-contracts/getting-started): set up your environment, write a contract in Rust, and deploy it.
-- [Smart contract overview](/docs/learn/fundamentals/contract-development/overview): what a contract is on the ledger, its storage, and how it is invoked.
-- [Example Contracts](/docs/build/smart-contracts/example-contracts): example contracts from basic functions to advanced use cases, many with a tutorial.
-- [Contract Testing](/docs/build/guides/testing): guides to testing a contract.
-- [Security Best Practices](/docs/build/security-docs): guides to building safe and secure products on Stellar.
-- [5. Build a Hello World Frontend](/docs/build/smart-contracts/getting-started/hello-world-frontend): a web app that calls a contract through TypeScript bindings.
+- [Getting Started][getting-started]: set up your environment, write a contract in Rust, and deploy it.
+- [Smart contract overview][smart-contract-overview]: what a contract is on the ledger, its storage, and how it is invoked.
+- [Example Contracts][example-contracts]: example contracts from basic functions to advanced use cases, many with a tutorial.
+- [Contract Testing][contract-testing]: guides to testing a contract.
+- [Security Best Practices][security-best-practices]: guides to building safe and secure products on Stellar.
+- [5. Build a Hello World Frontend][5-build-a-hello-world-frontend]: a web app that calls a contract through TypeScript bindings.
+
+[rust-language]: https://www.rust-lang.org
+[webassembly-2]: https://webassembly.org
+[smart-contract-learn-section]: /docs/learn/fundamentals/contract-development/overview
+[getting-started-guide]: /docs/build/smart-contracts/getting-started/setup
+[smart-contract-overview]: /docs/learn/fundamentals/contract-development/overview
+[fee-2]: /docs/learn/fundamentals/fees-resource-limits-metering
+[minimum-balance]: /docs/learn/fundamentals/lumens#minimum-balance
+[rent-2]: /docs/learn/fundamentals/fees-resource-limits-metering#rent
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[stellar-consensus-protocol]: /docs/learn/fundamentals/stellar-consensus-protocol
+[authorization-2]: /docs/learn/fundamentals/contract-development/authorization
+[contract-rust-dialect-section]: /docs/learn/fundamentals/contract-development/rust-dialect
+[crates-2]: /docs/learn/migrate/evm/background/solidity-and-rust-advanced-concepts#crates
+[soroban-rust-sdk]: /docs/tools/sdks/contract-sdks#soroban-rust-sdk
+[stellar-cli]: /docs/tools/cli
+[local-testing-mode]: /docs/learn/fundamentals/contract-development/errors-and-debugging/debugging#local-testing-mode
+[environment-concepts-section]: /docs/learn/fundamentals/contract-development/environment-concepts
+[invokehostfunctionop]: /docs/learn/fundamentals/transactions/list-of-operations#invoke-host-function
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[fee-structure]: /docs/learn/fundamentals/fees-resource-limits-metering
+[stellar-developer-discord]: https://discord.gg/stellardev
+[tokens-overview]: /docs/tokens
+[getting-started]: /docs/build/smart-contracts/getting-started
+[example-contracts]: /docs/build/smart-contracts/example-contracts
+[contract-testing]: /docs/build/guides/testing
+[security-best-practices]: /docs/build/security-docs
+[5-build-a-hello-world-frontend]: /docs/build/smart-contracts/getting-started/hello-world-frontend

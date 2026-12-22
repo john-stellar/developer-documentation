@@ -7,7 +7,7 @@ description: A custom account contract that uses CAP-71 auth delegation to forwa
 
 This example shows **auth delegation**: a `ModularAccount` contract performs no signature verification itself. Instead, it stores a set of registered signer addresses and, when `__check_auth` is called, forwards the authorization context to whichever of those signers the user attached to the transaction. Each delegate runs its own `__check_auth` independently.
 
-Auth delegation was introduced in [Protocol 27](/docs/networks/software-versions) via [CAP-71](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md), and `soroban-sdk` supports it from v27. For a single-key account see the [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account), and for a multi-sig account with spend-limit policies see the [Complex Account example](/docs/build/smart-contracts/example-contracts/complex-account).
+Auth delegation was introduced in [Protocol 27][protocol-27] via [CAP-71][cap-71-2], and `soroban-sdk` supports it from v27. For a single-key account see the [Simple Account example][simple-account-example], and for a multi-sig account with spend-limit policies see the [Complex Account example][complex-account-example].
 
 <Danger>
 
@@ -16,7 +16,7 @@ Implementing a contract account requires a very good understanding of authentica
 </Danger>
 <Warning>
 
-Simulation works for contract accounts and returns the authorization entry the account must sign, but that entry has no delegates, and the default recording mode doesn't run `__check_auth`. The client adds the delegates to the entry, has each one sign it, then simulates again so the transaction's resources include the account's `__check_auth` and the delegates' checks. [Signing Soroban invocations](/docs/build/guides/transactions/signing-soroban-invocations#method-2-auth-entry-signing) covers signing an entry and simulating again, but not adding delegates. [Build the Entry from a Client](#build-the-entry-from-a-client) shows how to add the delegates.
+Simulation works for contract accounts and returns the authorization entry the account must sign, but that entry has no delegates, and the default recording mode doesn't run `__check_auth`. The client adds the delegates to the entry, has each one sign it, then simulates again so the transaction's resources include the account's `__check_auth` and the delegates' checks. [Signing Soroban invocations][signing-soroban-invocations] covers signing an entry and simulating again, but not adding delegates. [Build the Entry from a Client][build-the-entry-from-a-client] shows how to add the delegates.
 
 </Warning>
 
@@ -168,7 +168,7 @@ Each allowed delegate address is persisted individually at deployment. A product
 type Signature = ();
 ```
 
-`ModularAccount` verifies no signature of its own — it relies entirely on its delegates. Setting `Signature = ()` tells the Soroban host that no signature data needs to be passed to `__check_auth`. The user's wallet still builds a full `SorobanAddressCredentialsWithDelegates` auth entry (see the test and [Build the Entry from a Client](#build-the-entry-from-a-client)), but the account-level signature field is empty.
+`ModularAccount` verifies no signature of its own — it relies entirely on its delegates. Setting `Signature = ()` tells the Soroban host that no signature data needs to be passed to `__check_auth`. The user's wallet still builds a full `SorobanAddressCredentialsWithDelegates` auth entry (see the test and [Build the Entry from a Client][build-the-entry-from-a-client]), but the account-level signature field is empty.
 
 ### `__check_auth`: get → verify → forward {#\_\_check_auth-get--verify--forward}
 
@@ -344,8 +344,19 @@ target/wasm32v1-none/release/soroban_modular_account_contract.wasm
 
 ## Further Reading
 
-- [Simple Account example](./simple-account) — the minimal single-key baseline.
-- [Complex Account example](./complex-account) — multisig and spend-limit policies.
-- [ML-DSA Account example](/docs/build/smart-contracts/example-contracts/ml-dsa-account) — a single-key account with a post-quantum ML-DSA-65 key.
-- [CAP-71 specification](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md) — the protocol change that introduced auth delegation.
-- [`CustomAccount` API docs](https://docs.rs/soroban-sdk/latest/soroban_sdk/custom_account/struct.CustomAccount.html) — reference for `get_delegated_signers` and `delegate_auth`.
+- [Simple Account example][simple-account-example-2] — the minimal single-key baseline.
+- [Complex Account example][complex-account-example-2] — multisig and spend-limit policies.
+- [ML-DSA Account example][ml-dsa-account-example] — a single-key account with a post-quantum ML-DSA-65 key.
+- [CAP-71 specification][cap-71-2] — the protocol change that introduced auth delegation.
+- [`CustomAccount` API docs][customaccount-api-docs] — reference for `get_delegated_signers` and `delegate_auth`.
+
+[protocol-27]: /docs/networks/software-versions
+[cap-71-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md
+[simple-account-example]: /docs/build/smart-contracts/example-contracts/simple-account
+[complex-account-example]: /docs/build/smart-contracts/example-contracts/complex-account
+[signing-soroban-invocations]: /docs/build/guides/transactions/signing-soroban-invocations#method-2-auth-entry-signing
+[build-the-entry-from-a-client]: #build-the-entry-from-a-client
+[simple-account-example-2]: /docs/build/smart-contracts/example-contracts/simple-account
+[complex-account-example-2]: /docs/build/smart-contracts/example-contracts/complex-account
+[ml-dsa-account-example]: /docs/build/smart-contracts/example-contracts/ml-dsa-account
+[customaccount-api-docs]: https://docs.rs/soroban-sdk/latest/soroban_sdk/custom_account/struct.CustomAccount.html

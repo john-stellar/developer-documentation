@@ -3,7 +3,7 @@ title: "2026-11-19"
 description: "This week Olvis Gil Ríos of OG Technologies EU showed Stellar Go CLI, an open-source Go CLI and set of Go packages for Stellar, with an MCP server for AI agents."
 ---
 
-_November 19, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_November 19, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,19 +15,19 @@ _November 19, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Adv
 
 ## Meet Stellar Go CLI
 
-This week's topic was [Stellar Go CLI](https://github.com/stellar-go-cli/stellar-go-cli), an open-source CLI for Stellar, written in Go. In one binary, it covers wallets, payments, swaps, SEP-41 assets, W3C DIDs and Verifiable Credentials, a pure-Go Soroban RPC client, and an MCP server for AI agents. Follow the project even if you are not a Go developer. Also, hello to the Scopuly team in the chat.
+This week's topic was [Stellar Go CLI][stellar-go-cli], an open-source CLI for Stellar, written in Go. In one binary, it covers wallets, payments, swaps, SEP-41 assets, W3C DIDs and Verifiable Credentials, a pure-Go Soroban RPC client, and an MCP server for AI agents. Follow the project even if you are not a Go developer. Also, hello to the Scopuly team in the chat.
 
 Stellar Go CLI is a community project. Its README says: "This is not a Stellar Development Foundation project."
 
 ## Olvis and the Origin of the Project
 
-My guest was **Olvis Gil Ríos**, founder of **OG Technologies EU**. Olvis has been in the Stellar community for about eight years. His first Stellar project was a peer-to-peer travel platform. He also works on MozartPay, and one MozartPay product is [Orchestrated Agreements](https://github.com/mozartpay/OAs).
+My guest was **Olvis Gil Ríos**, founder of **OG Technologies EU**. Olvis has been in the Stellar community for about eight years. His first Stellar project was a peer-to-peer travel platform. He also works on MozartPay, and one MozartPay product is [Orchestrated Agreements][orchestrated-agreements].
 
 The CLI started inside that product. Olvis wanted the community to use it, and feedback told him to open-source it in its own repository. He did that. Orchestrated Agreements is now its first downstream user.
 
 The gap he saw: the ecosystem had no unified, pure-Go CLI. His target users are Go developers who deploy Soroban contracts, make payments, and do swaps. For enterprises, the angle is ISO 20022 reporting. So far the MCP server has the most traction, because it lets agents use the CLI. Olvis wants feedback and contributors.
 
-Stellar has a Go SDK, the [go-stellar-sdk](https://github.com/stellar/go-stellar-sdk). To my knowledge, Stellar had no Go CLI for Go developers until now. Open issues and leave comments on the repo. I also encouraged Olvis to apply to Drips Network as a maintainer.
+Stellar has a Go SDK, the [go-stellar-sdk][go-stellar-sdk-2]. To my knowledge, Stellar had no Go CLI for Go developers until now. Open issues and leave comments on the repo. I also encouraged Olvis to apply to Drips Network as a maintainer.
 
 ## What Stellar Go CLI Is
 
@@ -55,7 +55,7 @@ The facts from the slide: it needs Go 1.26 or later, it is Apache 2.0 licensed, 
 
 The CLI is modular and package-based. You can import one package into your own Go service. You do not need to adopt the whole CLI. The repository is a Go workspace with reusable packages, a CLI entry point, an MCP server, and signed container images.
 
-The packages under `pkg/` ([pkg.go.dev](https://pkg.go.dev/github.com/stellar-go-cli/stellar-go-cli)):
+The packages under `pkg/` ([pkg.go.dev][pkg-go-dev]):
 
 - `soroban`: a pure-Go Soroban RPC client. Upload Wasm, deploy, invoke, simulate, and query events.
 - `iso20022`: ISO 20022 XML generation, validated against the official XSDs.
@@ -93,17 +93,17 @@ Release 0.8.0 is about the **custodian signer daemon**:
 
 This work came out of a security assessment by Runtime Verification, dated October 13, 2026. The release also added an end-to-end test suite and differential fuzzing. The fuzzing compares the Go CLI with the official Stellar CLI, which is written in Rust. Olvis said the results did not lean to one side.
 
-For Olvis, any developer or user must be able to use an open-source public tool safely. The specs, the verification roadmaps, and the signed release artifacts are all in the repository. Start with the [security assessment documents](https://github.com/stellar-go-cli/stellar-go-cli/tree/main/docs/audit) and the [signer architecture](https://github.com/stellar-go-cli/stellar-go-cli/blob/main/docs/audit/mcp-signer-architecture.md).
+For Olvis, any developer or user must be able to use an open-source public tool safely. The specs, the verification roadmaps, and the signed release artifacts are all in the repository. Start with the [security assessment documents][security-assessment-documents] and the [signer architecture][signer-architecture].
 
 ## Use Cases
 
 - **Agentic payments.** The MCP server is for users and developers who work with AI agents. Olvis said OrbitLens called the CLI a "Swiss knife tool for AI agents".
 - **ISO 20022 for enterprises and NGOs.** NGOs can use it for humanitarian transfers. Enterprises and NGOs often give a `pain.001` and the bank confirmation to the bank, the donor, or the auditor, and today they do this by hand. The `iso20022` package turns Stellar payments into ISO 20022 XML that validates against the official XSDs.
-- **Builder integrations.** Use it as one scriptable Go binary, or embed the packages in Go services. Olvis named the [Stellar Disbursement Platform](/docs/platforms/stellar-disbursement-platform) and the Stellar [wallet backend](https://github.com/stellar/wallet-backend) as Go-based services where it fits.
+- **Builder integrations.** Use it as one scriptable Go binary, or embed the packages in Go services. Olvis named the [Stellar Disbursement Platform][stellar-disbursement-platform] and the Stellar [wallet backend][wallet-backend] as Go-based services where it fits.
 
 ## Live Demo
 
-Olvis ran the guided demo script from the repository, [`scripts/demo.sh`](https://github.com/stellar-go-cli/stellar-go-cli/blob/main/scripts/demo.sh). It runs in a throwaway sandbox and has seven sections:
+Olvis ran the guided demo script from the repository, [`scripts/demo.sh`][scripts-demo-sh]. It runs in a throwaway sandbox and has seven sections:
 
 1. **DID and Verifiable Credential, offline.** `did create` makes a DID document and stores it locally. `did attest` issues a KYC credential, here with the `did:ebsi` method. `did verify` checks the credential, and `did show` prints the DID and its method.
 2. **Configuration and system status.** `init` writes the config for the Stellar testnet. `status` showed the DID as linked and no wallet connected yet. Olvis also listed the current integrations.
@@ -113,7 +113,7 @@ Olvis ran the guided demo script from the repository, [`scripts/demo.sh`](https:
 6. **Compliance report.** An ISO 20022 export of the transaction.
 7. **Soroban contract.** Deploy and simulate on testnet, in pure Go.
 
-The CLI has many more features than the demo showed. For the exact commands and flags, read the [Quick Start](https://github.com/stellar-go-cli/stellar-go-cli#quick-start) in the README.
+The CLI has many more features than the demo showed. For the exact commands and flags, read the [Quick Start][quick-start] in the README.
 
 ## Q&A With Olvis
 
@@ -123,12 +123,26 @@ The CLI has many more features than the demo showed. For the exact commands and 
 
 ## Office Hours
 
-Stellar Go CLI Office Hours #1 is on Monday, November 30, 2026. Pick a slot on [Luma](https://luma.com/rz40hh3n). Bring your questions and feedback, or get support.
+Stellar Go CLI Office Hours #1 is on Monday, November 30, 2026. Pick a slot on [Luma][luma-2]. Bring your questions and feedback, or get support.
 
 Too shy for a call? Open an issue or a PR in the repo. Read `CONTRIBUTING.md` and `AGENTS.md` first.
 
 ## Closing
 
-About 300 of you watched live. Thank you, Olvis. The repo is at [github.com/stellar-go-cli/stellar-go-cli](https://github.com/stellar-go-cli/stellar-go-cli), and I think you will see it many times in the next six to nine months. For questions and feedback, go to the office hours.
+About 300 of you watched live. Thank you, Olvis. The repo is at [github.com/stellar-go-cli/stellar-go-cli][stellar-go-cli], and I think you will see it many times in the next six to nine months. For questions and feedback, go to the office hours.
 
-Last week's meeting was [2026-11-12](/meetings/2026/11/12), on Stellar Registry. See you next week at the Stellar Developers Meeting.
+Last week's meeting was [2026-11-12][2026-11-12-2], on Stellar Registry. See you next week at the Stellar Developers Meeting.
+
+[kaan-kacar]: https://github.com/kaankacar
+[stellar-go-cli]: https://github.com/stellar-go-cli/stellar-go-cli
+[orchestrated-agreements]: https://github.com/mozartpay/OAs
+[go-stellar-sdk-2]: https://github.com/stellar/go-stellar-sdk
+[pkg-go-dev]: https://pkg.go.dev/github.com/stellar-go-cli/stellar-go-cli
+[security-assessment-documents]: https://github.com/stellar-go-cli/stellar-go-cli/tree/main/docs/audit
+[signer-architecture]: https://github.com/stellar-go-cli/stellar-go-cli/blob/main/docs/audit/mcp-signer-architecture.md
+[stellar-disbursement-platform]: /docs/platforms/stellar-disbursement-platform
+[wallet-backend]: https://github.com/stellar/wallet-backend
+[scripts-demo-sh]: https://github.com/stellar-go-cli/stellar-go-cli/blob/main/scripts/demo.sh
+[quick-start]: https://github.com/stellar-go-cli/stellar-go-cli#quick-start
+[luma-2]: https://luma.com/rz40hh3n
+[2026-11-12-2]: /meetings/2026/11/12

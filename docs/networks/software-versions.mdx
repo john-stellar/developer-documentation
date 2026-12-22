@@ -15,14 +15,14 @@ Mainnet upgrades to a new protocol after Testnet. A contract built with a Smart 
 
 ## Network settings changes {#network-settings-changes}
 
-Validators can vote to change a network setting, such as a resource limit, a resource fee rate or the list of frozen ledger entries, without a protocol upgrade. Each proposal below took effect on Mainnet at the ledger shown, and the protocol version stayed the same. [Resource Limits & Fees](/docs/networks/resource-limits-fees) gives the values in force now and how to read them.
+Validators can vote to change a network setting, such as a resource limit, a resource fee rate or the list of frozen ledger entries, without a protocol upgrade. Each proposal below took effect on Mainnet at the ledger shown, and the protocol version stayed the same. [Resource Limits & Fees][resource-limits-fees] gives the values in force now and how to read them.
 
 | Proposal | What it changes |
 | --- | --- |
-| [SLP-0008](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/limits/slp-0008.md)<br/>November 2, 2026, 21:41 UTC, Mainnet ledger 65,273,932 | Freezes one account entry, using the frozen ledger keys setting of [CAP-77](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/core/cap-0077.md) |
-| [SLP-0007](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/limits/slp-0007.md)<br/>October 22, 2026, 17:00 UTC, Mainnet ledger 65,080,525 | Raises the per-ledger limits on entries read from disk, entries written, bytes written, transaction size and dependent transaction clusters, and cuts every resource fee rate except rent in half, rounded down to the nearest integer |
+| [SLP-0008][slp-0008-2]<br/>November 2, 2026, 21:41 UTC, Mainnet ledger 65,273,932 | Freezes one account entry, using the frozen ledger keys setting of [CAP-77][cap-77-2] |
+| [SLP-0007][slp-0007-2]<br/>October 22, 2026, 17:00 UTC, Mainnet ledger 65,080,525 | Raises the per-ledger limits on entries read from disk, entries written, bytes written, transaction size and dependent transaction clusters, and cuts every resource fee rate except rent in half, rounded down to the nearest integer |
 
-Earlier proposals are listed in the [Stellar Limits Proposals](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/limits/README.md#list-of-proposals).
+Earlier proposals are listed in the [Stellar Limits Proposals][stellar-limits-proposals].
 
 ## Protocol 30 (Mainnet, November 23, 2026)
 
@@ -56,11 +56,11 @@ Mainnet activated Protocol 30 on November 23, 2026 at 1700 UTC, at ledger 65,633
 
 New features in Bell, Protocol 30:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v30.0.0)
-- [Protocol 30 Upgrade Guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide)
-- Muxed Contract Addresses: [CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md)
-- Host Functions for ML-DSA Signature Verification: [CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)
-- Millisecond-Resolution Close Times: [CAP-88](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md)
+- [Release Notes][release-notes]
+- [Protocol 30 Upgrade Guide][protocol-30-upgrade-guide]
+- Muxed Contract Addresses: [CAP-84][cap-84-2]
+- Host Functions for ML-DSA Signature Verification: [CAP-87][cap-87-2]
+- Millisecond-Resolution Close Times: [CAP-88][cap-88-2]
 
 ## Protocol 30 (Testnet, November 3, 2026)
 
@@ -94,11 +94,11 @@ Testnet activated Protocol 30 on November 3, 2026 at 1700 UTC, at ledger 5,540,3
 
 New features in Bell, Protocol 30:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v30.0.0)
-- [Protocol 30 Upgrade Guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide)
-- Muxed Contract Addresses: [CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md)
-- Host Functions for ML-DSA Signature Verification: [CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)
-- Millisecond-Resolution Close Times: [CAP-88](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md)
+- [Release Notes][release-notes]
+- [Protocol 30 Upgrade Guide][protocol-30-upgrade-guide]
+- Muxed Contract Addresses: [CAP-84][cap-84-2]
+- Host Functions for ML-DSA Signature Verification: [CAP-87][cap-87-2]
+- Millisecond-Resolution Close Times: [CAP-88][cap-88-2]
 
 ## Protocol 29 (Mainnet, October 1, 2026)
 
@@ -130,8 +130,8 @@ New features in Bell, Protocol 30:
 
 Protocol 29 is a security-focused release that fixes vulnerabilities in Stellar Core. It introduces no new CAPs.
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v29.0.0)
-- Smart Contract Rust SDK [29.0.1](https://github.com/stellar/rs-soroban-sdk/releases/tag/v29.0.1) (recommended): `29.0.0` carried the Wasm runtime of `28`
+- [Release Notes][release-notes-2]
+- Smart Contract Rust SDK [29.0.1][29-0-1] (recommended): `29.0.0` carried the Wasm runtime of `28`
 
 ## Protocol 29 (Testnet, September 29, 2026)
 
@@ -163,7 +163,7 @@ Protocol 29 is a security-focused release that fixes vulnerabilities in Stellar 
 
 Protocol 29 is a security-focused release that fixes vulnerabilities in Stellar Core. It introduces no new CAPs.
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v29.0.0)
+- [Release Notes][release-notes-2]
 
 ## Protocol 28 (Mainnet, September 16, 2026)
 
@@ -195,11 +195,11 @@ Protocol 29 is a security-focused release that fixes vulnerabilities in Stellar 
 
 New features in Adapter, Protocol 28:
 
-- Release Notes: [v28.0.1](https://github.com/stellar/stellar-core/releases/tag/v28.0.1) (recommended) / [v28.0.0](https://github.com/stellar/stellar-core/releases/tag/v28.0.0) (protocol activation)
-- [Protocol 28 Upgrade Guide](https://stellar.org/blog/developers/adapter-protocol-28-upgrade-guide)
-- Allow Validators to Vote to Drop the Transaction Set from the Current Ledger: [CAP-83](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0083.md)
-- Externally Managed Contract Executables: [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md)
-- Host Functions for Sparse Symbol-Keyed Map Creation and Unpacking: [CAP-86](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0086.md)
+- Release Notes: [v28.0.1][v28-0-1] (recommended) / [v28.0.0][v28-0-0] (protocol activation)
+- [Protocol 28 Upgrade Guide][protocol-28-upgrade-guide]
+- Allow Validators to Vote to Drop the Transaction Set from the Current Ledger: [CAP-83][cap-83-2]
+- Externally Managed Contract Executables: [CAP-85][cap-85-2]
+- Host Functions for Sparse Symbol-Keyed Map Creation and Unpacking: [CAP-86][cap-86-2]
 
 ## Protocol 28 (Testnet, August 27, 2026)
 
@@ -231,11 +231,11 @@ New features in Adapter, Protocol 28:
 
 New features in Adapter, Protocol 28:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v28.0.0)
-- [Protocol 28 Upgrade Guide](https://stellar.org/blog/developers/adapter-protocol-28-upgrade-guide)
-- Allow Validators to Vote to Drop the Transaction Set from the Current Ledger: [CAP-83](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0083.md)
-- Externally Managed Contract Executables: [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md)
-- Host Functions for Sparse Symbol-Keyed Map Creation and Unpacking: [CAP-86](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0086.md)
+- [Release Notes][v28-0-0]
+- [Protocol 28 Upgrade Guide][protocol-28-upgrade-guide]
+- Allow Validators to Vote to Drop the Transaction Set from the Current Ledger: [CAP-83][cap-83-2]
+- Externally Managed Contract Executables: [CAP-85][cap-85-2]
+- Host Functions for Sparse Symbol-Keyed Map Creation and Unpacking: [CAP-86][cap-86-2]
 
 ## Protocol 27 (Mainnet, July 8, 2026)
 
@@ -268,9 +268,9 @@ New features in Adapter, Protocol 28:
 
 New features in Zipper, Protocol 27:
 
-- Release Notes: [v27.1.0](https://github.com/stellar/stellar-core/releases/tag/v27.1.0) (recommended) / [v27.0.0](https://github.com/stellar/stellar-core/releases/tag/v27.0.0) (protocol activation)
-- [Protocol 27 Upgrade Guide](https://stellar.org/blog/foundation-news/stellar-zipper-protocol-27-upgrade-guide)
-- Authentication Delegation and Address-Bound Soroban Credentials: [CAP-71](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md)
+- Release Notes: [v27.1.0][v27-1-0] (recommended) / [v27.0.0][v27-0-0] (protocol activation)
+- [Protocol 27 Upgrade Guide][protocol-27-upgrade-guide]
+- Authentication Delegation and Address-Bound Soroban Credentials: [CAP-71][cap-71-2]
 
 ## Protocol 27 (Testnet, June 18, 2026)
 
@@ -303,9 +303,9 @@ New features in Zipper, Protocol 27:
 
 New features in Zipper, Protocol 27:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v27.0.0)
-- [Protocol 27 Upgrade Guide](https://stellar.org/blog/foundation-news/stellar-zipper-protocol-27-upgrade-guide)
-- Authentication Delegation and Address-Bound Soroban Credentials: [CAP-71](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md)
+- [Release Notes][v27-0-0]
+- [Protocol 27 Upgrade Guide][protocol-27-upgrade-guide]
+- Authentication Delegation and Address-Bound Soroban Credentials: [CAP-71][cap-71-2]
 
 ## Protocol 26 (Mainnet, May 6, 2026)
 
@@ -338,14 +338,14 @@ New features in Zipper, Protocol 27:
 
 New features in Yardstick, Protocol 26:
 
-- Release Notes: [v26.1.0](https://github.com/stellar/stellar-core/releases/tag/v26.1.0) (recommended) / [v26.0.0](https://github.com/stellar/stellar-core/releases/tag/v26.0.0) (protocol activation)
-- [Protocol 26 Upgrade Guide](https://stellar.org/blog/foundation-news/stellar-yardstick-protocol-26-upgrade-guide)
-- Freeze Ledger Entries via Network Configuration: [CAP-77](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0077.md)
-- Allow SAC to Create G-Account Balances: [CAP-73](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0073.md)
-- Host Functions for Performing Limited TTL Extensions: [CAP-78](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0078.md)
-- Host Functions for Muxed Address Strkey Conversions: [CAP-79](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md)
-- Host Functions for Efficient ZK BN254 Use Cases: [CAP-80](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md)
-- Checked 256-bit Integer Arithmetic Host Functions: [CAP-82](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0082.md)
+- Release Notes: [v26.1.0][v26-1-0] (recommended) / [v26.0.0][v26-0-0] (protocol activation)
+- [Protocol 26 Upgrade Guide][protocol-26-upgrade-guide]
+- Freeze Ledger Entries via Network Configuration: [CAP-77][cap-77-3]
+- Allow SAC to Create G-Account Balances: [CAP-73][cap-73-2]
+- Host Functions for Performing Limited TTL Extensions: [CAP-78][cap-78-2]
+- Host Functions for Muxed Address Strkey Conversions: [CAP-79][cap-79-2]
+- Host Functions for Efficient ZK BN254 Use Cases: [CAP-80][cap-80-2]
+- Checked 256-bit Integer Arithmetic Host Functions: [CAP-82][cap-82-2]
 
 ## Protocol 26 (Testnet, April 16, 2026)
 
@@ -378,14 +378,14 @@ New features in Yardstick, Protocol 26:
 
 New features in Yardstick, Protocol 26:
 
-- Release Notes: [v26.1.0](https://github.com/stellar/stellar-core/releases/tag/v26.1.0) (recommended) / [v26.0.0](https://github.com/stellar/stellar-core/releases/tag/v26.0.0) (protocol activation)
-- [Protocol 26 Upgrade Guide](https://stellar.org/blog/foundation-news/stellar-yardstick-protocol-26-upgrade-guide)
-- Freeze Ledger Entries via Network Configuration: [CAP-77](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0077.md)
-- Allow SAC to Create G-Account Balances: [CAP-73](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0073.md)
-- Host Functions for Performing Limited TTL Extensions: [CAP-78](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0078.md)
-- Host Functions for Muxed Address Strkey Conversions: [CAP-79](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md)
-- Host Functions for Efficient ZK BN254 Use Cases: [CAP-80](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md)
-- Checked 256-bit Integer Arithmetic Host Functions: [CAP-82](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0082.md)
+- Release Notes: [v26.1.0][v26-1-0] (recommended) / [v26.0.0][v26-0-0] (protocol activation)
+- [Protocol 26 Upgrade Guide][protocol-26-upgrade-guide]
+- Freeze Ledger Entries via Network Configuration: [CAP-77][cap-77-3]
+- Allow SAC to Create G-Account Balances: [CAP-73][cap-73-2]
+- Host Functions for Performing Limited TTL Extensions: [CAP-78][cap-78-2]
+- Host Functions for Muxed Address Strkey Conversions: [CAP-79][cap-79-2]
+- Host Functions for Efficient ZK BN254 Use Cases: [CAP-80][cap-80-2]
+- Checked 256-bit Integer Arithmetic Host Functions: [CAP-82][cap-82-2]
 
 ## Protocol 25 (Mainnet, January 22, 2026)
 
@@ -418,9 +418,9 @@ New features in Yardstick, Protocol 26:
 
 New features in X-Ray, Protocol 25:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v25.0.0)
-- BN254 Elliptic Curve Operations: [CAP-74](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md)
-- Poseidon/Poseidon2 Permutation Primitives: [CAP-75](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md)
+- [Release Notes][release-notes-3]
+- BN254 Elliptic Curve Operations: [CAP-74][cap-74-2]
+- Poseidon/Poseidon2 Permutation Primitives: [CAP-75][cap-75-2]
 
 ## Protocol 25 (Testnet, January 7, 2026)
 
@@ -453,9 +453,9 @@ New features in X-Ray, Protocol 25:
 
 New features in X-Ray, Protocol 25:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v25.0.0)
-- BN254 Elliptic Curve Operations: [CAP-74](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md)
-- Poseidon/Poseidon2 Permutation Primitives: [CAP-75](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md)
+- [Release Notes][release-notes-3]
+- BN254 Elliptic Curve Operations: [CAP-74][cap-74-2]
+- Poseidon/Poseidon2 Permutation Primitives: [CAP-75][cap-75-2]
 
 ## Protocol 24 (Mainnet, October 22, 2025)
 
@@ -487,8 +487,8 @@ New features in X-Ray, Protocol 25:
 
 Protocol 24 is a stability upgrade following Whisk (Protocol 23). Read more about the upgrade here:
 
-- [Release Notes](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0076.md)
-- [Stability Upgrade After Whisk](https://stellar.org/blog/developers/addressing-state-archival-inconsistencies-protocol-upgrade-vote-next-week)
+- [Release Notes][release-notes-4]
+- [Stability Upgrade After Whisk][stability-upgrade-after-whisk]
 
 ## Protocol 24 (Testnet, October 21, 2025)
 
@@ -520,7 +520,7 @@ Protocol 24 is a stability upgrade following Whisk (Protocol 23). Read more abou
 
 Protocol 24 is a stability upgrade following Whisk (Protocol 23). Read more about the upgrade here:
 
-- [Stability Upgrade After Whisk](https://stellar.org/blog/developers/addressing-state-archival-inconsistencies-protocol-upgrade-vote-next-week)
+- [Stability Upgrade After Whisk][stability-upgrade-after-whisk]
 
 ## Whisk, Protocol 23 (Mainnet, September 3, 2025)
 
@@ -552,9 +552,9 @@ Protocol 24 is a stability upgrade following Whisk (Protocol 23). Read more abou
 
 New features in Whisk, Protocol 23:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v23.0.1)
-- Unified Events: [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md)
-- State Archival: [CAP-62](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0062.md) and [CAP-66](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md)
+- [Release Notes][release-notes-5]
+- Unified Events: [CAP-67][cap-67-2]
+- State Archival: [CAP-62][cap-62-2] and [CAP-66][cap-66-2]
 
 ## Protocol 23 (Testnet, August 14, 2025)
 
@@ -586,9 +586,9 @@ New features in Whisk, Protocol 23:
 
 New features in Whisk, Protocol 23:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v23.0.0rc4)
-- Unified Events: [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md)
-- State Archival: [CAP-62](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0062.md) and [CAP-66](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md)
+- [Release Notes][release-notes-6]
+- Unified Events: [CAP-67][cap-67-2]
+- State Archival: [CAP-62][cap-62-2] and [CAP-66][cap-66-2]
 
 ## Whisk, Protocol 23 Release Candidate (Testnet only, July 17, 2025)
 
@@ -617,9 +617,9 @@ New features in Whisk, Protocol 23:
 
 New features in Whisk, Protocol 23:
 
-- [Release Notes](https://github.com/stellar/stellar-core/releases/tag/v23.0.0rc4)
-- Unified Events: [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md)
-- State Archival: [CAP-62](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0062.md) and [CAP-66](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md)
+- [Release Notes][release-notes-6]
+- Unified Events: [CAP-67][cap-67-2]
+- State Archival: [CAP-62][cap-62-2] and [CAP-66][cap-66-2]
 
 ## Protocol 22 (Mainnet, December 5, 2024)
 
@@ -834,7 +834,7 @@ This is the first version of the Soroban SDK that supports protocol 21. It is ma
 
 | Software | Version |
 | --- | --- |
-| XDR | [3da6ebcbd8afa01d5c94dbc7f0475f4c00089420](https://github.com/stellar/rs-stellar-xdr/commit/3da6ebcbd8afa01d5c94dbc7f0475f4c00089420) |
+| XDR | [3da6ebcbd8afa01d5c94dbc7f0475f4c00089420][3da6ebcbd8afa01d5c94dbc7f0475f4c00089420-2] |
 | Soroban Environment | `v20.2.2` |
 | Soroban Interface Version | `0` |
 | Soroban Resource Limits | Phase 2 Limits |
@@ -846,8 +846,8 @@ This is the first version of the Soroban SDK that supports protocol 21. It is ma
 | Stellar Horizon | `v2.28.3` |
 | Stellar Friendbot | `TBD` |
 | Stellar Quickstart | `docker.io/stellar/quickstart:latest@sha256:1a82b17a4fae853d24189dd25d4e6b774fa7a1b6356a993e618c6e9bd2f3e04c` |
-| Stellar JS Stellar Base | [`v11.0.0`](https://github.com/stellar/js-stellar-base/releases/tag/v11.0.0) |
-| Stellar JS Stellar SDK | [`v11.2.2`](https://github.com/stellar/js-stellar-sdk/releases/tag/v11.2.2) |
+| Stellar JS Stellar Base | [`v11.0.0`][v11-0-0] |
+| Stellar JS Stellar SDK | [`v11.2.2`][v11-2-2] |
 | Freighter | `v5.17.0` |
 | Laboratory | `v4.1.0` |
 | Soroban React Payment dapp | `TBD` |
@@ -897,7 +897,7 @@ This is the first version of the Soroban SDK that supports protocol 21. It is ma
 
 | Software | Version |
 | --- | --- |
-| XDR | [8b9d623ef40423a8462442b86997155f2c04d3a1](https://github.com/stellar/rs-stellar-xdr/commit/8b9d623ef40423a8462442b86997155f2c04d3a1) |
+| XDR | [8b9d623ef40423a8462442b86997155f2c04d3a1][8b9d623ef40423a8462442b86997155f2c04d3a1-2] |
 | Soroban Environment | `v20.2.2` |
 | Soroban Interface Version | `0` |
 | Soroban Resource Limits | Phase 1 Limits |
@@ -909,8 +909,8 @@ This is the first version of the Soroban SDK that supports protocol 21. It is ma
 | Stellar Horizon | `v2.28.3` |
 | Stellar Friendbot | `TBD` |
 | Stellar Quickstart | `docker.io/stellar/quickstart:latest@sha256:1a82b17a4fae853d24189dd25d4e6b774fa7a1b6356a993e618c6e9bd2f3e04c` |
-| Stellar JS Stellar Base | [`v11.0.0`](https://github.com/stellar/js-stellar-base/releases/tag/v11.0.0) |
-| Stellar JS Stellar SDK | [`v11.2.2`](https://github.com/stellar/js-stellar-sdk/releases/tag/v11.2.2) |
+| Stellar JS Stellar Base | [`v11.0.0`][v11-0-0] |
+| Stellar JS Stellar SDK | [`v11.2.2`][v11-2-2] |
 | Freighter | `v5.17.0` |
 | Laboratory | `v4.1.0` |
 | Soroban React Payment dapp | `TBD` |
@@ -957,13 +957,13 @@ This is the first version of the Soroban SDK that supports protocol 21. It is ma
 
 ## Protocol 20: Soroban Phase 0 (Mainnet, February 20, 2024)
 
-Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase 0 limits and fees. The software in this snapshot released earlier: Stellar Core `v20.2.0` on February 5, 2024, and the remaining components through February 14. Read more in the [Protocol 20 Upgrade Guide](https://stellar.org/blog/developers/protocol-20-upgrade-guide).
+Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase 0 limits and fees. The software in this snapshot released earlier: Stellar Core `v20.2.0` on February 5, 2024, and the remaining components through February 14. Read more in the [Protocol 20 Upgrade Guide][protocol-20-upgrade-guide].
 
 ### Software
 
 | Software | Version |
 | --- | --- |
-| XDR | [8b9d623ef40423a8462442b86997155f2c04d3a1](https://github.com/stellar/rs-stellar-xdr/commit/8b9d623ef40423a8462442b86997155f2c04d3a1) |
+| XDR | [8b9d623ef40423a8462442b86997155f2c04d3a1][8b9d623ef40423a8462442b86997155f2c04d3a1-2] |
 | Soroban Environment | `v20.2.2` |
 | Soroban Interface Version | `0` |
 | Soroban Resource Limits | Phase 0 Limits |
@@ -975,8 +975,8 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 | Stellar Horizon | `v2.28.3` |
 | Stellar Friendbot | `TBD` |
 | Stellar Quickstart | `docker.io/stellar/quickstart:latest@sha256:8d6f6520ad3842042bfe4e271f8b2324ec2f128564487abedd3876cea83af4f1` |
-| Stellar JS Stellar Base | [`v11.0.0`](https://github.com/stellar/js-stellar-base/releases/tag/v11.0.0) |
-| Stellar JS Stellar SDK | [`v11.2.2`](https://github.com/stellar/js-stellar-sdk/releases/tag/v11.2.2) |
+| Stellar JS Stellar Base | [`v11.0.0`][v11-0-0] |
+| Stellar JS Stellar SDK | [`v11.2.2`][v11-2-2] |
 | Freighter | `5.16.0` |
 | Laboratory | `v4.1.0` |
 | Soroban React Payment dapp | `v3.0.0` |
@@ -1068,7 +1068,7 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 
 | Software | Version |
 | --- | --- |
-| XDR | [bb54e505f814386a3f45172e0b7e95b7badbe969](https://github.com/stellar/stellar-xdr/commit/bb54e505f814386a3f45172e0b7e95b7badbe969) |
+| XDR | [bb54e505f814386a3f45172e0b7e95b7badbe969][bb54e505f814386a3f45172e0b7e95b7badbe969-2] |
 | Soroban Environment | `v20.1.0` |
 | Soroban Interface Version | `0` |
 | Stellar Core | `v20.1.0` |
@@ -1078,8 +1078,8 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 | Stellar Horizon | `v2.27.0` |
 | Stellar Friendbot | `TBD` |
 | Stellar Quickstart | `docker.io/stellar/quickstart:soroban-dev@sha256:64b2d14b8a531c534560e287768846f538b2f063fc776aa9ca016c788e86c782` |
-| Stellar JS Stellar Base | [`v10.0.1`](https://github.com/stellar/js-stellar-base/releases/tag/v10.0.1) |
-| Stellar JS Stellar SDK | [`v11.2.0`](https://github.com/stellar/js-stellar-sdk/releases/tag/v11.2.0) |
+| Stellar JS Stellar Base | [`v10.0.1`][v10-0-1] |
+| Stellar JS Stellar SDK | [`v11.2.0`][v11-2-0] |
 | Freighter | `5.9.0` |
 | Laboratory | `TBD` |
 | Soroban React Payment dapp | `TBD` |
@@ -1103,7 +1103,7 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 
 | Software | Version |
 | --- | --- |
-| XDR | [bb54e505f814386a3f45172e0b7e95b7badbe969](https://github.com/stellar/stellar-xdr/commit/bb54e505f814386a3f45172e0b7e95b7badbe969) |
+| XDR | [bb54e505f814386a3f45172e0b7e95b7badbe969][bb54e505f814386a3f45172e0b7e95b7badbe969-2] |
 | Soroban Environment | `v20.0.0` |
 | Soroban Interface Version | `0` |
 | Stellar Core | `v20.0.1` |
@@ -1113,9 +1113,9 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 | Stellar Horizon | `v2.27.0` |
 | Stellar Friendbot | `TBD` |
 | Stellar Quickstart | `docker.io/stellar/quickstart:testing@sha256:3c7947f65db493f2ab8ca639753130ba4916c57d000d4a1f01ec530e3423853b` |
-| Stellar JS Stellar Base | [`v10.0.0`](https://github.com/stellar/js-stellar-base/releases/tag/v10.0.0) |
-| Stellar JS Stellar SDK | [`v11.0.1`](https://github.com/stellar/js-stellar-sdk/releases/tag/v11.0.1) |
-| Stellar JS Soroban Client | [`v1.0.0`](https://github.com/stellar/js-soroban-client/releases/tag/v1.0.0) (deprecated, prefer the Stellar SDK) |
+| Stellar JS Stellar Base | [`v10.0.0`][v10-0-0] |
+| Stellar JS Stellar SDK | [`v11.0.1`][v11-0-1] |
+| Stellar JS Soroban Client | [`v1.0.0`][v1-0-0] (deprecated, prefer the Stellar SDK) |
 | Freighter | `5.12.0` |
 | Laboratory | `4.11.0` |
 | Soroban React Payment dapp | `3.0.0` |
@@ -1528,7 +1528,7 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 
 | Software | Version |
 | --- | --- |
-| XDR | [9ac02641139e6717924fdad716f6e958d0168491](https://github.com/stellar/stellar-xdr/commit/9ac02641139e6717924fdad716f6e958d0168491) |
+| XDR | [9ac02641139e6717924fdad716f6e958d0168491][9ac02641139e6717924fdad716f6e958d0168491-2] |
 | Soroban Environment | `v20.0.0-rc2` |
 | Soroban Interface Version | `57` |
 | Stellar Core | `20.0.0-1504.rc2.22088c1f2.focal` |
@@ -1538,9 +1538,9 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 | Stellar Horizon | `2.27.0~rc2-384` |
 | Stellar Friendbot | `soroban-v0.0.2-alpha` |
 | Stellar Quickstart | `docker.io/stellar/quickstart:testing@sha256:0c756150e7b3c53603fe36bb932c4e7d7ceaef691906b2d3d952771ccc195559` |
-| Stellar JS Stellar Base | [`v10.0.0-beta.3`](https://github.com/stellar/js-stellar-base/releases/tag/v10.0.0-beta.3) |
-| Stellar JS Stellar SDK | [`v11.0.0-beta.5`](https://github.com/stellar/js-stellar-sdk/releases/tag/v11.0.0-beta.5) |
-| Stellar JS Soroban Client | [`v1.0.0-beta.3`](https://github.com/stellar/js-soroban-client/releases/tag/v1.0.0-beta.3) (deprecated, prefer the Stellar SDK) |
+| Stellar JS Stellar Base | [`v10.0.0-beta.3`][v10-0-0-beta-3] |
+| Stellar JS Stellar SDK | [`v11.0.0-beta.5`][v11-0-0-beta-5] |
+| Stellar JS Soroban Client | [`v1.0.0-beta.3`][v1-0-0-beta-3] (deprecated, prefer the Stellar SDK) |
 | Freighter | `5.6.1` |
 | Laboratory | `2.12.0` |
 | Soroban React Payment dapp | `2.0.0` |
@@ -1551,7 +1551,7 @@ Mainnet activated Protocol 20 on February 20, 2024 at 1700 UTC and ran the Phase
 
 <Note>
 
-The Soroban RPC version for Preview 11 is presently in Stellar's unstable and testing apt repositories. Additionally, its Docker image release can be accessed at [docker.io/stellar/soroban-rpc:20.0.0-rc3-39](https://hub.docker.com/layers/stellar/soroban-rpc/20.0.0-rc3-39/images/sha256-227170869bca74998e1b6cc1e07deb3aca8d03e36154b3da700d6669e19d485b?context=explore).
+The Soroban RPC version for Preview 11 is presently in Stellar's unstable and testing apt repositories. Additionally, its Docker image release can be accessed at [docker.io/stellar/soroban-rpc:20.0.0-rc3-39][docker-io-stellar-soroban-rpc-20-0-0-rc3-39].
 
 </Note>
 
@@ -1769,7 +1769,7 @@ The Soroban RPC version for Preview 11 is presently in Stellar's unstable and te
 
 | Software | Version |
 | --- | --- |
-| XDR | [e372df9f677961aac04c5a4cc80a3667f310b29f](https://github.com/stellar/stellar-xdr/commit/e372df9f677961aac04c5a4cc80a3667f310b29f) |
+| XDR | [e372df9f677961aac04c5a4cc80a3667f310b29f][e372df9f677961aac04c5a4cc80a3667f310b29f-2] |
 | Soroban Environment | `v0.0.17` |
 | Soroban Interface Version | `51` |
 | Stellar Core | `19.12.1-1406.b7d3a8f8d.focal~soroban` |
@@ -1884,7 +1884,7 @@ The Soroban RPC version for Preview 11 is presently in Stellar's unstable and te
 
 | Software | Version |
 | --- | --- |
-| XDR | [2f16687fdf6f4bcfb56805e2035f69997f4b34c4](https://github.com/stellar/stellar-xdr/commit/2f16687fdf6f4bcfb56805e2035f69997f4b34c4) |
+| XDR | [2f16687fdf6f4bcfb56805e2035f69997f4b34c4][2f16687fdf6f4bcfb56805e2035f69997f4b34c4-2] |
 | Soroban Environment | `v0.0.16` |
 | Soroban Interface Version | `37` |
 | Stellar Core | `19.10.1-1310.6649f5173.focal~soroban` |
@@ -1928,7 +1928,7 @@ See https://github.com/stellar/soroban-tools/releases v0.8.0 for more details.
 
 | Software | Version |
 | --- | --- |
-| XDR | [7356dc237ee0db5626561c129fb3fa4beaabbac6](https://github.com/stellar/stellar-xdr/commit/7356dc237ee0db5626561c129fb3fa4beaabbac6) |
+| XDR | [7356dc237ee0db5626561c129fb3fa4beaabbac6][7356dc237ee0db5626561c129fb3fa4beaabbac6-2] |
 | Soroban Environment | `v0.0.15` |
 | Soroban Interface Version | `32` |
 | Stellar Core | `19.8.1-1246.064a2787a.focal~soroban` |
@@ -1955,7 +1955,7 @@ This release includes a major overhaul of the value representation at the XDR le
 - Added `String` which is a `Bytes`-like object but displays as text
 - Enhanced `Symbol` to have a maximum size of 32 bytes (no more 10-char limit)
 
-SDK support has also been added/updated for these types. See [xdr](https://github.com/stellar/stellar-xdr/pull/70), [env](https://github.com/stellar/rs-soroban-env/pull/682) and [sdk](https://github.com/stellar/rs-soroban-sdk/pull/879) changes for more details.
+SDK support has also been added/updated for these types. See [xdr][xdr-2], [env][env-2] and [sdk][sdk-2] changes for more details.
 
 ### Changelog
 
@@ -2053,7 +2053,7 @@ See https://github.com/stellar/soroban-tools/releases v0.7.0 for more details.
 
 | Software | Version |
 | --- | --- |
-| XDR | [df18148747e807618acf4639db41c4fd6f0be9fc](https://github.com/stellar/stellar-xdr/commit/df18148747e807618acf4639db41c4fd6f0be9fc) |
+| XDR | [df18148747e807618acf4639db41c4fd6f0be9fc][df18148747e807618acf4639db41c4fd6f0be9fc-2] |
 | Soroban Environment | `v0.0.14` |
 | Soroban Interface Version | `29` |
 | Stellar Core | `19.7.1-1204.871accefc.focal~soroban` |
@@ -2071,7 +2071,7 @@ See https://github.com/stellar/soroban-tools/releases v0.7.0 for more details.
 
 ### Breaking changes note {#breaking-changes-note-1}
 
-This release comes with a revamp of authorization approach that is breaking for most of the contracts that did any sort of auth logic or used tokens. [example](../build/smart-contracts/example-contracts/auth) and [authorization overview](../learn/fundamentals/contract-development/authorization) for more details.
+This release comes with a revamp of authorization approach that is breaking for most of the contracts that did any sort of auth logic or used tokens. [example][example-2] and [authorization overview][authorization-overview] for more details.
 
 ### Changelog
 
@@ -2149,7 +2149,7 @@ See https://github.com/stellar/soroban-tools/releases v0.5.0 v0.6.0 for more det
 
 | Software | Version |
 | --- | --- |
-| XDR | [026c9cd074bdb28ddde8ee52f2a4502d9e518a09](https://github.com/stellar/stellar-xdr/tree/026c9cd074bdb28ddde8ee52f2a4502d9e518a09) |
+| XDR | [026c9cd074bdb28ddde8ee52f2a4502d9e518a09][026c9cd074bdb28ddde8ee52f2a4502d9e518a09-2] |
 | Soroban Environment | `v0.0.12` |
 | Soroban Interface Version | `27` |
 | Stellar Core | `19.6.1-1158.c0ad35aa1.focal~soroban` |
@@ -2222,7 +2222,7 @@ See https://github.com/stellar/soroban-tools/releases v0.4.0 for more details.
 
 | Software | Version |
 | --- | --- |
-| XDR | [026c9cd074bdb28ddde8ee52f2a4502d9e518a09](https://github.com/stellar/stellar-xdr/tree/026c9cd074bdb28ddde8ee52f2a4502d9e518a09) |
+| XDR | [026c9cd074bdb28ddde8ee52f2a4502d9e518a09][026c9cd074bdb28ddde8ee52f2a4502d9e518a09-2] |
 | Soroban Environment | `v0.0.11` |
 | Soroban Interface Version | `26` |
 | Stellar Core | `stellar-core_19.5.1-1137.b3a6bc281.focal~soroban` |
@@ -2388,3 +2388,71 @@ See https://stellar.org/blog/project-jump-cannon-soroban-preview-release.
 [@overcat]: https://github.com/overcat
 [@brson]: https://github.com/brson
 [@vinamogit]: https://github.com/vinamogit
+
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[slp-0008-2]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/limits/slp-0008.md
+[cap-77-2]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/core/cap-0077.md
+[slp-0007-2]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/limits/slp-0007.md
+[stellar-limits-proposals]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/limits/README.md#list-of-proposals
+[release-notes]: https://github.com/stellar/stellar-core/releases/tag/v30.0.0
+[protocol-30-upgrade-guide]: https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide
+[cap-84-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md
+[cap-87-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md
+[cap-88-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md
+[release-notes-2]: https://github.com/stellar/stellar-core/releases/tag/v29.0.0
+[29-0-1]: https://github.com/stellar/rs-soroban-sdk/releases/tag/v29.0.1
+[v28-0-1]: https://github.com/stellar/stellar-core/releases/tag/v28.0.1
+[v28-0-0]: https://github.com/stellar/stellar-core/releases/tag/v28.0.0
+[protocol-28-upgrade-guide]: https://stellar.org/blog/developers/adapter-protocol-28-upgrade-guide
+[cap-83-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0083.md
+[cap-85-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md
+[cap-86-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0086.md
+[v27-1-0]: https://github.com/stellar/stellar-core/releases/tag/v27.1.0
+[v27-0-0]: https://github.com/stellar/stellar-core/releases/tag/v27.0.0
+[protocol-27-upgrade-guide]: https://stellar.org/blog/foundation-news/stellar-zipper-protocol-27-upgrade-guide
+[cap-71-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md
+[v26-1-0]: https://github.com/stellar/stellar-core/releases/tag/v26.1.0
+[v26-0-0]: https://github.com/stellar/stellar-core/releases/tag/v26.0.0
+[protocol-26-upgrade-guide]: https://stellar.org/blog/foundation-news/stellar-yardstick-protocol-26-upgrade-guide
+[cap-77-3]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0077.md
+[cap-73-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0073.md
+[cap-78-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0078.md
+[cap-79-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md
+[cap-80-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md
+[cap-82-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0082.md
+[release-notes-3]: https://github.com/stellar/stellar-core/releases/tag/v25.0.0
+[cap-74-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md
+[cap-75-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md
+[release-notes-4]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0076.md
+[stability-upgrade-after-whisk]: https://stellar.org/blog/developers/addressing-state-archival-inconsistencies-protocol-upgrade-vote-next-week
+[release-notes-5]: https://github.com/stellar/stellar-core/releases/tag/v23.0.1
+[cap-67-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md
+[cap-62-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0062.md
+[cap-66-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md
+[release-notes-6]: https://github.com/stellar/stellar-core/releases/tag/v23.0.0rc4
+[3da6ebcbd8afa01d5c94dbc7f0475f4c00089420-2]: https://github.com/stellar/rs-stellar-xdr/commit/3da6ebcbd8afa01d5c94dbc7f0475f4c00089420
+[v11-0-0]: https://github.com/stellar/js-stellar-base/releases/tag/v11.0.0
+[v11-2-2]: https://github.com/stellar/js-stellar-sdk/releases/tag/v11.2.2
+[8b9d623ef40423a8462442b86997155f2c04d3a1-2]: https://github.com/stellar/rs-stellar-xdr/commit/8b9d623ef40423a8462442b86997155f2c04d3a1
+[protocol-20-upgrade-guide]: https://stellar.org/blog/developers/protocol-20-upgrade-guide
+[bb54e505f814386a3f45172e0b7e95b7badbe969-2]: https://github.com/stellar/stellar-xdr/commit/bb54e505f814386a3f45172e0b7e95b7badbe969
+[v10-0-1]: https://github.com/stellar/js-stellar-base/releases/tag/v10.0.1
+[v11-2-0]: https://github.com/stellar/js-stellar-sdk/releases/tag/v11.2.0
+[v10-0-0]: https://github.com/stellar/js-stellar-base/releases/tag/v10.0.0
+[v11-0-1]: https://github.com/stellar/js-stellar-sdk/releases/tag/v11.0.1
+[v1-0-0]: https://github.com/stellar/js-soroban-client/releases/tag/v1.0.0
+[9ac02641139e6717924fdad716f6e958d0168491-2]: https://github.com/stellar/stellar-xdr/commit/9ac02641139e6717924fdad716f6e958d0168491
+[v10-0-0-beta-3]: https://github.com/stellar/js-stellar-base/releases/tag/v10.0.0-beta.3
+[v11-0-0-beta-5]: https://github.com/stellar/js-stellar-sdk/releases/tag/v11.0.0-beta.5
+[v1-0-0-beta-3]: https://github.com/stellar/js-soroban-client/releases/tag/v1.0.0-beta.3
+[docker-io-stellar-soroban-rpc-20-0-0-rc3-39]: https://hub.docker.com/layers/stellar/soroban-rpc/20.0.0-rc3-39/images/sha256-227170869bca74998e1b6cc1e07deb3aca8d03e36154b3da700d6669e19d485b?context=explore
+[e372df9f677961aac04c5a4cc80a3667f310b29f-2]: https://github.com/stellar/stellar-xdr/commit/e372df9f677961aac04c5a4cc80a3667f310b29f
+[2f16687fdf6f4bcfb56805e2035f69997f4b34c4-2]: https://github.com/stellar/stellar-xdr/commit/2f16687fdf6f4bcfb56805e2035f69997f4b34c4
+[7356dc237ee0db5626561c129fb3fa4beaabbac6-2]: https://github.com/stellar/stellar-xdr/commit/7356dc237ee0db5626561c129fb3fa4beaabbac6
+[xdr-2]: https://github.com/stellar/stellar-xdr/pull/70
+[env-2]: https://github.com/stellar/rs-soroban-env/pull/682
+[sdk-2]: https://github.com/stellar/rs-soroban-sdk/pull/879
+[df18148747e807618acf4639db41c4fd6f0be9fc-2]: https://github.com/stellar/stellar-xdr/commit/df18148747e807618acf4639db41c4fd6f0be9fc
+[example-2]: /docs/build/smart-contracts/example-contracts/auth
+[authorization-overview]: /docs/learn/fundamentals/contract-development/authorization
+[026c9cd074bdb28ddde8ee52f2a4502d9e518a09-2]: https://github.com/stellar/stellar-xdr/tree/026c9cd074bdb28ddde8ee52f2a4502d9e518a09

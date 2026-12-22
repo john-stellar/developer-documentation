@@ -39,13 +39,13 @@ The timestamp at which the latest ledger was closed.
 
 <ResponseField name="headerXdr" type="string">
 
-The [LedgerHeader](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L100) structure for this ledger (base64-encoded string).
+The [LedgerHeader][ledgerheader-2] structure for this ledger (base64-encoded string).
 
 </ResponseField>
 
 <ResponseField name="metadataXdr" type="string">
 
-The [LedgerCloseMeta](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L695-L703) union for this ledger (base64-encoded string).
+The [LedgerCloseMeta][ledgerclosemeta-2] union for this ledger (base64-encoded string).
 
 </ResponseField>
 
@@ -126,8 +126,13 @@ print(json.dumps(res.json(), indent=4))
 
 ### Using the Lab
 
-You can check the **latest known ledger** on both **Testnet** and **Mainnet** using the `getLatestLedger` RPC method directly in the [Stellar Laboratory](https://laboratory.stellar.org).
+You can check the **latest known ledger** on both **Testnet** and **Mainnet** using the `getLatestLedger` RPC method directly in the [Stellar Laboratory][stellar-laboratory].
 
-👉 [View Testnet Latest Ledger on the Lab](https://lab.stellar.org/endpoints/rpc/get-latest-ledger?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;)
+👉 [View Testnet Latest Ledger on the Lab][view-testnet-latest-ledger-on-the-lab]
 
 ![Lab: getLatestLedger](/assets/api/rpc/getlatestledger.png)
+
+[ledgerheader-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L100
+[ledgerclosemeta-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L695-L703
+[stellar-laboratory]: https://laboratory.stellar.org
+[view-testnet-latest-ledger-on-the-lab]: https://lab.stellar.org/endpoints/rpc/get-latest-ledger?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;

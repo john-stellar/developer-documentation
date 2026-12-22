@@ -3,24 +3,24 @@ title: "Setup for Anchored Assets"
 description: "An anchor is a Stellar-specific term for the on and off-ramps that connect the Stellar network to traditional financial rails, such as financial..."
 ---
 
-An anchor is a Stellar-specific term for the on and off-ramps that connect the Stellar network to traditional financial rails, such as financial institutions or fintech companies. When a user deposits with an anchor, that anchor will credit their Stellar account with the equivalent amount of digital tokens. The user can then hold, transfer, or trade those tokens just like any other Stellar asset. When a user withdraws those tokens, the anchor redeems them for cash in hand or money in the bank. Read more about anchors in this [anchor section](../../../../learn/fundamentals/anchors).
+An anchor is a Stellar-specific term for the on and off-ramps that connect the Stellar network to traditional financial rails, such as financial institutions or fintech companies. When a user deposits with an anchor, that anchor will credit their Stellar account with the equivalent amount of digital tokens. The user can then hold, transfer, or trade those tokens just like any other Stellar asset. When a user withdraws those tokens, the anchor redeems them for cash in hand or money in the bank. Read more about anchors in this [anchor section][anchor-section].
 
-When a customer downloads a wallet application that is connected to an anchor service, their Stellar account can either be created by the wallet application or the anchor service. In this example, the account has been created by the wallet application, BasicPay. Account creation strategies are described more in-depth [here](../../application-design-considerations#account-creation-strategies).
+When a customer downloads a wallet application that is connected to an anchor service, their Stellar account can either be created by the wallet application or the anchor service. In this example, the account has been created by the wallet application, BasicPay. Account creation strategies are described more in-depth [here][here-2].
 
-In this example, we’ll use an anchor on Stellar’s Testnet to simulate a bank transfer into and out of the user’s wallet using [SEP-6: Deposit and Withdrawal API](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md) and/or [SEP-24: Hosted Deposit and Withdrawal](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md).
+In this example, we’ll use an anchor on Stellar’s Testnet to simulate a bank transfer into and out of the user’s wallet using [SEP-6: Deposit and Withdrawal API][sep-6-deposit-and-withdrawal-api] and/or [SEP-24: Hosted Deposit and Withdrawal][sep-24-hosted-deposit-and-withdrawal].
 
 <Info>
 
-SEPs define community-decided standards for interoperability on Stellar. Read more in our [SEPs section](../../../../learn/fundamentals/stellar-ecosystem-proposals).
+SEPs define community-decided standards for interoperability on Stellar. Read more in our [SEPs section][seps-section].
 
 </Info>
 
 Our integrations will also use the following SEPs:
 
-- [SEP-1: Stellar TOML](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) - a file that provides a place for the Internet to find information about an organization’s Stellar integration
-- [SEP-9: Standard KYC Fields](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0009.md) - defines a list of standard KYC fields for use in Stellar ecosystem protocols
-- [SEP-10: Stellar Web Authentication](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md) - defines the standard way for clients to create authenticated web sessions on behalf of a user who holds a Stellar account
-- [SEP-12: KYC API](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md) - defines a standard way for Stellar clients to upload KYC information to anchors
+- [SEP-1: Stellar TOML][sep-1-stellar-toml] - a file that provides a place for the Internet to find information about an organization’s Stellar integration
+- [SEP-9: Standard KYC Fields][sep-9-standard-kyc-fields] - defines a list of standard KYC fields for use in Stellar ecosystem protocols
+- [SEP-10: Stellar Web Authentication][sep-10-stellar-web-authentication] - defines the standard way for clients to create authenticated web sessions on behalf of a user who holds a Stellar account
+- [SEP-12: KYC API][sep-12-kyc-api] - defines a standard way for Stellar clients to upload KYC information to anchors
 
 ## Finding anchored assets
 
@@ -44,3 +44,13 @@ export async function load({ parent }) {
 **Source:** https://github.com/stellar/basic-payment-app/blob/main/src/routes/dashboard/transfers/+page.js
 
 Now we know if there are any assets the user holds that may have the necessary infrastructure for authenticated transfers and we can query the domain in question for the relevant details.
+
+[anchor-section]: /docs/learn/fundamentals/anchors
+[here-2]: /docs/build/apps/application-design-considerations#account-creation-strategies
+[sep-6-deposit-and-withdrawal-api]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md
+[sep-24-hosted-deposit-and-withdrawal]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+[seps-section]: /docs/learn/fundamentals/stellar-ecosystem-proposals
+[sep-1-stellar-toml]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
+[sep-9-standard-kyc-fields]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0009.md
+[sep-10-stellar-web-authentication]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
+[sep-12-kyc-api]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md

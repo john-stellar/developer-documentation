@@ -5,16 +5,16 @@ description: "Overview"
 
 ## Overview
 
-The Token Transfer Processor (TTP) is a [Go package](https://github.com/stellar/go-stellar-sdk/tree/main/processors/token_transfer) which uses the [ingest-sdk](/docs/data/indexers/build-your-own/ingest-sdk) to parse Stellar network transaction data and derive token transfer events. Before TTP, developers had to manually parse complex ledger data, operation results, and ledger entry changes to understand when and how value moved between accounts, contracts, and other entities on the network.
+The Token Transfer Processor (TTP) is a [Go package][go-package] which uses the [ingest-sdk][ingest-sdk-2] to parse Stellar network transaction data and derive token transfer events. Before TTP, developers had to manually parse complex ledger data, operation results, and ledger entry changes to understand when and how value moved between accounts, contracts, and other entities on the network.
 
-Prior to [CAP-67 Unified Events](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md), tracking token transfers required significant custom logic to handle different operation types, interpret ledger changes, and reconstruct the flow of assets. CAP-67 introduced a standardized event format that simplifies this process by providing a unified way to represent all token transfer activities.
+Prior to [CAP-67 Unified Events][cap-67-unified-events], tracking token transfers required significant custom logic to handle different operation types, interpret ledger changes, and reconstruct the flow of assets. CAP-67 introduced a standardized event format that simplifies this process by providing a unified way to represent all token transfer activities.
 
 TTP serves as a facade to CAP-67, automatically generating these standardized events from Stellar ledger data. It can operate in two modes:
 
 - **Standalone mode**: TTP analyzes operations, operation results, and ledger entry changes to derive transfer events
 - **Unified events mode**: TTP reads directly from CAP-67 compliant unified events when available in the ledger data
 
-For more details on operational modes, see the [Modes of Operation](#modes-of-operation) section.
+For more details on operational modes, see the [Modes of Operation][modes-of-operation] section.
 
 ## Key Features
 
@@ -28,7 +28,7 @@ For more details on operational modes, see the [Modes of Operation](#modes-of-op
   - Liquidity pool operations
   - Clawback operations
   - Stellar Asset Contract events
-  - [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) compliant token events
+  - [SEP-41][sep-41-2] compliant token events
 
 - Generates CAP-67 standardized token events:
   - Transfer: Movement of tokens between accounts
@@ -43,7 +43,7 @@ For more details on operational modes, see the [Modes of Operation](#modes-of-op
 
 ## Events
 
-TTP generates events in Go bindings based on [protobuf definitions](https://github.com/stellar/go-stellar-sdk/blob/main/protos/processors/token_transfer/token_transfer_event.proto). The definitions codify an IDL for the standardized token transfer event models put forth in CAP-67. Each event contains metadata and type-specific information structured as follows:
+TTP generates events in Go bindings based on [protobuf definitions][protobuf-definitions]. The definitions codify an IDL for the standardized token transfer event models put forth in CAP-67. Each event contains metadata and type-specific information structured as follows:
 
 | Event Type | Description | Key Fields | When Generated |
 | --- | --- | --- | --- |
@@ -84,18 +84,18 @@ Every token transfer event includes comprehensive metadata to provide context ab
 | --- | --- | --- |
 | `ledgerSequence` | `uint32` | The ledger number where this event occurred. This provides chronological ordering across the entire network. |
 | `txHash` | `string` | The transaction hash that generated this event. This allows you to trace events back to their originating transaction. |
-| `operationIndex` | `uint32*` | The one-based index of the operation within the transaction that caused this event as defined by [SEP-35](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md). This field is `nil` for transaction-level events like fees. |
+| `operationIndex` | `uint32*` | The one-based index of the operation within the transaction that caused this event as defined by [SEP-35][sep-35-2]. This field is `nil` for transaction-level events like fees. |
 | `contractAddress` | `string` | The contract address associated with the asset/token being moved. For classic operations or Stellar Asset Contract Events, this field will be the contractId of the underlying classic asset. This enables integration with Stellar's smart contract ecosystem. |
 
 <Note>
 
-The `toMuxedInfo` field is included in Transfer and Mint events when the destination uses a muxed account (M-address) or, from Protocol 30 ([CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md)), a muxed contract (W-address), and/or when transaction-level memo is set (in the case of non-smart contract transactions), providing additional routing information.
+The `toMuxedInfo` field is included in Transfer and Mint events when the destination uses a muxed account (M-address) or, from Protocol 30 ([CAP-84][cap-84-2]), a muxed contract (W-address), and/or when transaction-level memo is set (in the case of non-smart contract transactions), providing additional routing information.
 
 </Note>
 
-Please refer to [this](/docs/build/guides/transactions/pooled-accounts-muxed-accounts-memos) section for more information on muxed account/memo usage.
+Please refer to [this][this-2] section for more information on muxed account/memo usage.
 
-Please refer to [this](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md#prohibit-the-transaction-memo-and-muxed-source-accounts-from-being-set-on-soroban-transactions) section in CAP-67 to learn more on what to expect in the `toMuxedInfo` field.
+Please refer to [this][this-3] section in CAP-67 to learn more on what to expect in the `toMuxedInfo` field.
 
 <Note>
 
@@ -117,7 +117,7 @@ func (p *EventsProcessor) EventsFromLedger(lcm xdr.LedgerCloseMeta) ([]*TokenTra
 
 This function processes an entire ledger and returns a flattened list of `TokenTransferEvent` objects. The order of events in the returned slice represents the chronological ordering of debits, credits, and fees as they were applied to accounts, trustlines, and contracts during ledger processing.
 
-The chronological ordering is critical for applications that need to maintain accurate balance tracking or audit trails. For detailed information about how events are ordered, see the [Event Ordering](#event-ordering) section.
+The chronological ordering is critical for applications that need to maintain accurate balance tracking or audit trails. For detailed information about how events are ordered, see the [Event Ordering][event-ordering] section.
 
 ### EventsFromTransaction
 
@@ -225,7 +225,20 @@ The chronological ordering ensures that when you process events in the order ret
 
 ## References
 
-- [CAP-67: Unified Events](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md)
-- [SEP-41: Asset Token Contract Specification](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md)
-- [CAP-38: Automated Market Makers](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0038.md)
-- [SEP-35: ID Scheme for Stellar Operations](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md)
+- [CAP-67: Unified Events][cap-67-unified-events]
+- [SEP-41: Asset Token Contract Specification][sep-41-2]
+- [CAP-38: Automated Market Makers][cap-38-automated-market-makers]
+- [SEP-35: ID Scheme for Stellar Operations][sep-35-2]
+
+[go-package]: https://github.com/stellar/go-stellar-sdk/tree/main/processors/token_transfer
+[ingest-sdk-2]: /docs/data/indexers/build-your-own/ingest-sdk
+[cap-67-unified-events]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md
+[modes-of-operation]: #modes-of-operation
+[sep-41-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md
+[protobuf-definitions]: https://github.com/stellar/go-stellar-sdk/blob/main/protos/processors/token_transfer/token_transfer_event.proto
+[sep-35-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md
+[cap-84-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md
+[this-2]: /docs/build/guides/transactions/pooled-accounts-muxed-accounts-memos
+[this-3]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md#prohibit-the-transaction-memo-and-muxed-source-accounts-from-being-set-on-soroban-transactions
+[event-ordering]: #event-ordering
+[cap-38-automated-market-makers]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0038.md

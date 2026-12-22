@@ -3,7 +3,7 @@ title: Read a contract's storage from outside
 description: Read the values a smart contract stores, through its getter or straight from its ledger entries, with the Stellar SDKs, Stellar RPC, and the Stellar CLI.
 ---
 
-An application, a script, or an indexer can read the values a contract stores without sending a transaction. This guide shows two ways: call the contract's getter by simulation, or build the key of the ledger entry that holds the value and read the entry with Stellar RPC's [`getLedgerEntries`](/docs/data/apis/rpc/api-reference/methods/getLedgerEntries) or the Stellar CLI. It also shows what a read returns when the entry is missing or archived.
+An application, a script, or an indexer can read the values a contract stores without sending a transaction. This guide shows two ways: call the contract's getter by simulation, or build the key of the ledger entry that holds the value and read the entry with Stellar RPC's [`getLedgerEntries`][getledgerentries] or the Stellar CLI. It also shows what a read returns when the entry is missing or archived.
 
 ## Choose how to read
 
@@ -12,7 +12,7 @@ An application, a script, or an indexer can read the values a contract stores wi
 
 ## The example contract
 
-The examples on this page read this contract. It keeps one value in each [type of storage](/docs/build/guides/storage/choosing-the-right-storage):
+The examples on this page read this contract. It keeps one value in each [type of storage][type-of-storage]:
 
 ```rust
 #![no_std]
@@ -77,9 +77,9 @@ impl Points {
 | A user's balance | Persistent | `DataKey::Balance(user)` | A persistent entry of its own, one per user |
 | An allowance | Temporary | `AllowanceKey { owner, spender }` | A temporary entry of its own, one per pair |
 
-To run the examples, deploy this contract to testnet as [Deploy to testnet](/docs/build/smart-contracts/getting-started/deploy-to-testnet) shows, passing an `--admin` address to the constructor, then call `mint` and `approve`, and use the contract's address in place of `C...`. The runs below used such a deployment after a call to `mint` of 1000 for one user and a call to `approve` of 50.
+To run the examples, deploy this contract to testnet as [Deploy to testnet][deploy-to-testnet] shows, passing an `--admin` address to the constructor, then call `mint` and `approve`, and use the contract's address in place of `C...`. The runs below used such a deployment after a call to `mint` of 1000 for one user and a call to `approve` of 50.
 
-The example keeps the allowance in temporary storage to show all three types of storage, and the allowance is gone when that entry's lifetime ends. A token's allowance carries an expiration ledger, as [SEP-41](https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0041.md) describes.
+The example keeps the allowance in temporary storage to show all three types of storage, and the allowance is gone when that entry's lifetime ends. A token's allowance carries an expiration ledger, as [SEP-41][sep-41-2] describes.
 
 ## Read through a getter
 
@@ -127,7 +127,7 @@ A contract data entry is found by three parts: the contract's address, the key a
 | A `#[contracttype]` struct with named fields, such as `AllowanceKey { owner, spender }` | A map from each field's name, as a symbol, to its value, in the order of the names, whatever the order of the fields in the struct |
 | A `Symbol`, such as `symbol_short!("COUNTER")` | The symbol itself |
 
-Instance storage has no entries of its own: every instance value is inside the contract instance entry, whose key is the special value `LedgerKeyContractInstance`, as [Read instance storage](#instance) shows.
+Instance storage has no entries of its own: every instance value is inside the contract instance entry, whose key is the special value `LedgerKeyContractInstance`, as [Read instance storage][read-instance-storage] shows.
 
 No method of Stellar RPC lists a contract's entries: you read an entry by its key, so you need to know the keys the contract writes. The Stellar CLI can list them from a history archive: `stellar snapshot create --address C... --network testnet --output json --out snapshot.json` saves every contract data entry of the contract that is still in the live ledger state, its instance entry included, as of the archive's latest checkpoint. An entry already evicted to the archive is not in the file. It saves no contract code and writes 4294967295 as the live-until ledger of every entry, so read the lifetimes with `getLedgerEntries`. It also downloads the archive's bucket files to the CLI's data folder and searches them; some are over a gigabyte on testnet.
 
@@ -367,7 +367,7 @@ stellar ledger entry fetch contract-data --contract C... --key-xdr "$KEY" --netw
 
 ## Read several entries in one request
 
-`getLedgerEntries` takes a list of up to [200 ledger keys](/docs/data/apis/rpc/api-reference/methods/getLedgerEntries), and returns the entries it finds with the `latestLedger` it read them at. A server can also cap the size of a response, and then rejects a request whose entries exceed the cap with "request fewer keys". The entries come back in the order of the keys, and a key with no entry is left out, so match each entry to its key rather than to its position. Each key may appear only once: a request that repeats a key fails as a whole. This code goes on from the JavaScript code above, with its `server` and its two keys:
+`getLedgerEntries` takes a list of up to [200 ledger keys][getledgerentries], and returns the entries it finds with the `latestLedger` it read them at. A server can also cap the size of a response, and then rejects a request whose entries exceed the cap with "request fewer keys". The entries come back in the order of the keys, and a key with no entry is left out, so match each entry to its key rather than to its position. Each key may appear only once: a request that repeats a key fails as a whole. This code goes on from the JavaScript code above, with its `server` and its two keys:
 
 ```js
 function contractDataKey(contractId, key, durability) {
@@ -409,7 +409,7 @@ The output of one run, with its addresses and ledger numbers:
 latest ledger: 6287796
 ```
 
-The allowance, in temporary storage, lives until an earlier ledger than the balance: each entry has a lifetime of its own, which [State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival) explains.
+The allowance, in temporary storage, lives until an earlier ledger than the balance: each entry has a lifetime of its own, which [State Archival][state-archival] explains.
 
 ## Read instance storage {#instance}
 
@@ -433,7 +433,7 @@ The output of one run, with its address:
 ["Admin"] = GAFPLGEQCRL7BJZXD3QVWZRWVVOFUKOGW5U35OLIKCEDNCOAUL42763J
 ```
 
-On the command line, `stellar ledger entry fetch contract-data --contract C... --instance` prints the instance entry, its storage included. `stellar contract read --id C...` with no key reads the same entry, but prints only the hash of its Wasm, not its storage. The same entry names the contract's code, which [Retrieve a contract code ledger entry](/docs/build/guides/rpc/retrieve-contract-code) reads.
+On the command line, `stellar ledger entry fetch contract-data --contract C... --instance` prints the instance entry, its storage included. `stellar contract read --id C...` with no key reads the same entry, but prints only the hash of its Wasm, not its storage. The same entry names the contract's code, which [Retrieve a contract code ledger entry][retrieve-a-contract-code-ledger-entry] reads.
 
 ## When the entry is missing or archived
 
@@ -449,8 +449,20 @@ On the command line, `stellar ledger entry fetch contract-data --contract C... -
 | `stellar ledger entry fetch contract-data` | Prints `"entries": []` |
 | The getter, by simulation | Whatever the contract returns when nothing is stored: 0 for `balance` |
 
-**An archived entry.** When the lifetime of a persistent entry, or of the instance entry, ends, the entry is archived and stays readable: `getLedgerEntries` returns it with its value and a `liveUntilLedgerSeq` of 0. A getter still returns its value by simulation. The simulation marks the archived entries for restoration, so a transaction built from it restores them before the call runs, as [State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration) describes. For that reason `stellar contract invoke` sends a getter of an archived contract as a transaction, which needs a signing key and pays a fee; pass `--send=no` to print the simulated value and send nothing. Sent, the transaction restores the contract's instance and code entries with the [minimum TTL](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl), and most of its fee is the rent of that restoration; after it the getter is read-only again.
+**An archived entry.** When the lifetime of a persistent entry, or of the instance entry, ends, the entry is archived and stays readable: `getLedgerEntries` returns it with its value and a `liveUntilLedgerSeq` of 0. A getter still returns its value by simulation. The simulation marks the archived entries for restoration, so a transaction built from it restores them before the call runs, as [State Archival][state-archival-2] describes. For that reason `stellar contract invoke` sends a getter of an archived contract as a transaction, which needs a signing key and pays a fee; pass `--send=no` to print the simulated value and send nothing. Sent, the transaction restores the contract's instance and code entries with the [minimum TTL][minimum-ttl], and most of its fee is the rent of that restoration; after it the getter is read-only again.
 
 ## Past values
 
-`getLedgerEntries` has no ledger parameter: it returns each entry as of the latest ledger. To follow how a value changed, have the contract publish an event each time it changes the value, and read the events, as [Publish events from a Rust contract](/docs/build/guides/events/publish) and [Ingest events published from a contract](/docs/build/guides/events/ingest) describe.
+`getLedgerEntries` has no ledger parameter: it returns each entry as of the latest ledger. To follow how a value changed, have the contract publish an event each time it changes the value, and read the events, as [Publish events from a Rust contract][publish-events-from-a-rust-contract] and [Ingest events published from a contract][ingest-events-published-from-a-contract] describe.
+
+[getledgerentries]: /docs/data/apis/rpc/api-reference/methods/getLedgerEntries
+[type-of-storage]: /docs/build/guides/storage/choosing-the-right-storage
+[deploy-to-testnet]: /docs/build/smart-contracts/getting-started/deploy-to-testnet
+[sep-41-2]: https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0041.md
+[read-instance-storage]: #instance
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[retrieve-a-contract-code-ledger-entry]: /docs/build/guides/rpc/retrieve-contract-code
+[state-archival-2]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[minimum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl
+[publish-events-from-a-rust-contract]: /docs/build/guides/events/publish
+[ingest-events-published-from-a-contract]: /docs/build/guides/events/ingest

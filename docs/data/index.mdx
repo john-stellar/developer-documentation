@@ -9,7 +9,7 @@ Use the summaries below to determine which types of data tools are right for you
 
 SDF maintains four data products. Two are APIs and two are for bulk historical data, so start by picking the row that matches how you want to consume the data.
 
-|  | [RPC](/docs/data/apis/rpc) | [Horizon](/docs/data/apis/horizon) | [Hubble](/docs/data/analytics/hubble) | [Galexie](/docs/data/indexers/build-your-own/galexie) |
+|  | [RPC][rpc-2] | [Horizon][horizon-2] | [Hubble][hubble-2] | [Galexie][galexie-2] |
 | --- | --- | --- | --- | --- |
 | Type | API | API | Data warehouse | Ledger export tool |
 | Interface | JSON-RPC | REST | SQL (BigQuery) | XDR files in your data lake |
@@ -23,11 +23,11 @@ SDF maintains four data products. Two are APIs and two are for bulk historical d
 
 \*_The SDF-hosted Horizon keeps one year of history and is nearing end-of-life in favor of RPC. A self-hosted Horizon can serve full history, but Hubble or Galexie are the recommended tools for that._
 
-\*\*_SDF does not host a Galexie data lake, but [several providers](/docs/data/indexers/build-your-own/galexie/providers) make public ones available._
+\*\*_SDF does not host a Galexie data lake, but [several providers][several-providers] make public ones available._
 
-The [Ingest SDK](/docs/data/indexers/build-your-own/ingest-sdk) and [Processors](/docs/data/indexers/build-your-own/processors) are libraries for building on top of these products rather than data products themselves. Third-party APIs, indexers, and analytics platforms are listed on their own pages in each section below.
+The [Ingest SDK][ingest-sdk] and [Processors][processors-2] are libraries for building on top of these products rather than data products themselves. Third-party APIs, indexers, and analytics platforms are listed on their own pages in each section below.
 
-## [Analytics](/docs/data/analytics)
+## [Analytics][analytics-2]
 
 Explore and analyze Stellar network data to uncover trends, track activity, and generate insights for decision-making and reporting.
 
@@ -37,7 +37,7 @@ Explore and analyze Stellar network data to uncover trends, track activity, and 
 - You don't need to submit transactions to the network
 - You don't need real-time data
 
-## [APIs](/docs/data/apis)
+## [APIs][apis-2]
 
 Connect to the Stellar network in real-time, enabling seamless data retrieval, transaction submission, and application integration.
 
@@ -46,7 +46,7 @@ Connect to the Stellar network in real-time, enabling seamless data retrieval, t
 - You want to develop applications that interact with Stellar
 - You want real-time data access and transaction submission and processing
 
-## [Indexers](/docs/data/indexers)
+## [Indexers][indexers-2]
 
 Organize and optimize Stellar blockchain data for efficient querying, deeper analysis, and enhanced accessibility.
 
@@ -55,10 +55,22 @@ Organize and optimize Stellar blockchain data for efficient querying, deeper ana
 - You want structured and scalable access to historical and real-time blockchain data
 - You want easy access to processed and transformed raw ledger data for querying
 
-## [Oracles](/docs/data/oracles)
+## [Oracles][oracles-2]
 
 Integrate off-chain data with the Stellar network, enabling smart contracts and decentralized applications to interact with external information sources.
 
 **Why Use It:**
 
 - You want to use off-chain data in conjunction with Stellar smart contracts for expanded functionality and automation
+
+[rpc-2]: /docs/data/apis/rpc
+[horizon-2]: /docs/data/apis/horizon
+[hubble-2]: /docs/data/analytics/hubble
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[several-providers]: /docs/data/indexers/build-your-own/galexie/providers
+[ingest-sdk]: /docs/data/indexers/build-your-own/ingest-sdk
+[processors-2]: /docs/data/indexers/build-your-own/processors
+[analytics-2]: /docs/data/analytics
+[apis-2]: /docs/data/apis
+[indexers-2]: /docs/data/indexers
+[oracles-2]: /docs/data/oracles

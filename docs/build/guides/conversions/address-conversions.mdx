@@ -3,11 +3,11 @@ title: Convert an address to other types
 description: Convert an address to other types
 ---
 
-The `Address` is an opaque type that represents either a Stellar account, or a contract (that may also act as a contract account with its own authentication logic, see [authorization docs](/docs/learn/fundamentals/contract-development/authorization#account-abstraction) for details). For the smart contracts it normally doesn't matter which kind of `Address` is used. However, in some contexts it's useful to convert `Address` to/from different data types, such as string, XDR, or its [raw 32 bytes](#raw-32-byte-form). The conversions have distinctly different purpose depending on whether they happen in the smart contract itself, or in the client code.
+The `Address` is an opaque type that represents either a Stellar account, or a contract (that may also act as a contract account with its own authentication logic, see [authorization docs][authorization-docs] for details). For the smart contracts it normally doesn't matter which kind of `Address` is used. However, in some contexts it's useful to convert `Address` to/from different data types, such as string, XDR, or its [raw 32 bytes][raw-32-bytes]. The conversions have distinctly different purpose depending on whether they happen in the smart contract itself, or in the client code.
 
 ## String conversions
 
-The default string format for `Address` is a so called 'string key' (or 'strkey'), defined fully in [SEP-23](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md). The first character shows the kind of key: an account starts with `G`, a muxed account starts with `M`, and a contract starts with `C`. From Protocol 30 ([CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md)), a muxed contract starts with `W`. SEP-23 lists the other kinds.
+The default string format for `Address` is a so called 'string key' (or 'strkey'), defined fully in [SEP-23][sep-23-2]. The first character shows the kind of key: an account starts with `G`, a muxed account starts with `M`, and a contract starts with `C`. From Protocol 30 ([CAP-84][cap-84-2]), a muxed contract starts with `W`. SEP-23 lists the other kinds.
 
 In client code, do not branch on the first character. A matching prefix does not prove that the string is a valid address. Parse the string with the SDK instead: the JavaScript SDK throws on an invalid address and reports the kind in `Address.type`, for example `account`, `contract`, `muxedAccount`, or `muxedContract`. In Go, `strkey.DecodeAny` returns an error for an invalid string and returns the kind as a version byte. In Java, `new Address(...)` throws an `IllegalArgumentException` for an invalid string and reports the kind in `getAddressType()`, for example `ACCOUNT`, `CONTRACT`, `MUXED_ACCOUNT`, or `MUXED_CONTRACT`.
 
@@ -300,7 +300,7 @@ pub fn raw_to_address(env: &Env, raw: RawAddress) -> Address {
 }
 ```
 
-When a contract receives only the 32 bytes, from a client or from another chain, nothing in them says which kind they are: the function that receives them has to know it, for example because it takes only an account's key. Bytes that come from another chain may also be an address of that chain in a 32-byte format, which is not a Stellar key or hash. In client code, [Bytes to Address](/docs/build/guides/conversions/bytes-conversions#bytes-to-address) builds an account or a contract address from 32 bytes; in a contract, build it with `Address::from_payload`, as above.
+When a contract receives only the 32 bytes, from a client or from another chain, nothing in them says which kind they are: the function that receives them has to know it, for example because it takes only an account's key. Bytes that come from another chain may also be an address of that chain in a 32-byte format, which is not a Stellar key or hash. In client code, [Bytes to Address][bytes-to-address] builds an account or a contract address from 32 bytes; in a contract, build it with `Address::from_payload`, as above.
 
 ### Raw 32-Byte Form in Client SDKs
 
@@ -422,3 +422,9 @@ CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA
 ```
 
 For an account, `stellar strkey decode` prints the key under `public_key_ed25519`.
+
+[authorization-docs]: /docs/learn/fundamentals/contract-development/authorization#account-abstraction
+[raw-32-bytes]: #raw-32-byte-form
+[sep-23-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md
+[cap-84-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md
+[bytes-to-address]: /docs/build/guides/conversions/bytes-conversions#bytes-to-address

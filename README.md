@@ -1,21 +1,21 @@
 # Stellar Documentation and API Reference 🌌 <!-- omit in toc -->
 
-[![Apache 2.0 licensed](https://img.shields.io/badge/license-apache%202.0-blue.svg)](LICENSE)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/stellar/stellar-docs)
+[![Apache 2.0 licensed](https://img.shields.io/badge/license-apache%202.0-blue.svg)][link]
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)][link-2]
 
 Welcome to the official home repository for [Documentation][docs] for the [Stellar network][stellar].
 
 ## Table of Contents <!-- omit in toc -->
 
-- [Contributing](#contributing)
-- [Quick Start](#quick-start)
-  - [Prerequisites](#prerequisites)
-  - [Development](#development)
-- [Repository Structure](#repository-structure)
-- [Writing Content](#writing-content)
-  - [Markdown Basics](#markdown-basics)
-  - [Mintlify Components](#mintlify-components)
-    - [Code Groups](#code-groups)
+- [Contributing][contributing-2]
+- [Quick Start][quick-start]
+  - [Prerequisites][prerequisites-2]
+  - [Development][development-2]
+- [Repository Structure][repository-structure]
+- [Writing Content][writing-content]
+  - [Markdown Basics][markdown-basics]
+  - [Mintlify Components][mintlify-components-2]
+    - [Code Groups][code-groups]
 
 ## Contributing
 
@@ -24,7 +24,7 @@ Contributions are more than welcome! Thank you! 🎉
 Before diving in, please read our [Stellar Contribution Guide][contrib] for
 details on contributing to Stellar's various repositories. Please take special
 note of the [code of conduct][coc]. Then read this repo's
-[CONTRIBUTING.md](CONTRIBUTING.md) for how we work and the conventions we hold
+[CONTRIBUTING.md][contributing-md] for how we work and the conventions we hold
 the content to.
 
 Our documentation site is built with [Mintlify][mintlify]. The content is
@@ -37,14 +37,14 @@ always help fix typos, spelling, and broken links, too.
 > Mintlify, and a few long-standing habits changed. The one you'll notice most:
 > we now write internal links as root-relative paths with no extension
 > (`[fees](/docs/learn/fundamentals/fees-resource-limits-metering)`), not
-> relative `.mdx` paths. [MIGRATING.md](MIGRATING.md)
+> relative `.mdx` paths. [MIGRATING.md][migrating-md]
 > has the full "we used to do X, now do Y" list.
 
 You can contribute to the docs in several ways:
 
-- See something that needs to be fixed in the docs, like an error in the code or a typo? File a [pull request (PR)](https://github.com/stellar/stellar-docs/pulls) proposing to correct the error;
-- Think there is helpful content missing from the docs, like a specific how-to guide or piece of explanatory content? File an [issue](https://github.com/stellar/stellar-docs/issues) explaining what you’d like to see (be sure to search existing issues to avoid duplication);
-- Have an idea that could make the docs better, like a structural change or a new section idea? File an [issue](https://github.com/stellar/stellar-docs/issues) explaining what you’d like to see (these will be added to the Ideas section on the [Dev Docs board](https://github.com/orgs/stellar/projects/56/views/1) for discussion);
+- See something that needs to be fixed in the docs, like an error in the code or a typo? File a [pull request (PR)][pull-request-pr] proposing to correct the error;
+- Think there is helpful content missing from the docs, like a specific how-to guide or piece of explanatory content? File an [issue][issue-2] explaining what you’d like to see (be sure to search existing issues to avoid duplication);
+- Have an idea that could make the docs better, like a structural change or a new section idea? File an [issue][issue-2] explaining what you’d like to see (these will be added to the Ideas section on the [Dev Docs board][dev-docs-board] for discussion);
 - Want to complete an existing issue? Search through the issues to find something to work on! Issues without an assignee and labeled as a “Good First Issue” or with “Help Wanted” are great places to start! Once you’ve selected an issue to work on, file a PR with your proposed fix.
 
 No matter what you contribute, whether a PR or an issue, you can expect to receive a response from docs maintainers within one week.
@@ -58,7 +58,7 @@ No matter what you contribute, whether a PR or an issue, you can expect to recei
   - Blocked: these issues are being worked on but are blocked for some reason and need attention.
   - Done: these issues have been completed and can be closed.
 
-If you have questions, feel free to ask in the [Stellar Developer Discord](https://discord.gg/stellardev).
+If you have questions, feel free to ask in the [Stellar Developer Discord][stellar-developer-discord].
 
 ## Quick Start
 
@@ -124,7 +124,7 @@ link. For PRs from forks, a maintainer approves the preview first.
   `/assets/guestbook/foo.png`.
 - `openapi/` and `openrpc/` contain the API specifications that the Horizon,
   Anchor Platform, Stellar Disbursement Platform, and Stellar RPC reference
-  pages are built from. See [CONTRIBUTING.md](CONTRIBUTING.md#site-code-and-infrastructure).
+  pages are built from. See [CONTRIBUTING.md][contributing-md-2].
 - `style.css`, `sds-*.css`, and the `.js` files at the root are site-wide
   styling and scripts. Mintlify loads every `.css` and `.js` file in the repo on
   every page.
@@ -205,7 +205,7 @@ Code groups with the same tab titles stay in sync across a page, so a reader
 who picks Python sees Python everywhere. See Mintlify's [code block
 documentation][mintlify-code] for titles, line highlighting, and other options.
 
-**Remember that this is a community; we build together! 🫱🏻‍🫲🏽 Our code of conduct is [here](https://stellar.org/community/code-of-conduct) and our Privacy Policy is [here](https://stellar.org/privacy-policy).**
+**Remember that this is a community; we build together! 🫱🏻‍🫲🏽 Our code of conduct is [here][here-2] and our Privacy Policy is [here][here-3].**
 
 [docs]: https://developers.stellar.org/docs
 [stellar]: https://stellar.org
@@ -220,3 +220,24 @@ documentation][mintlify-code] for titles, line highlighting, and other options.
 [tutorial]: https://www.markdowntutorial.com/
 [guide]: https://www.markdownguide.org/
 [open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/stellar-docs&editor=web
+
+[link]: LICENSE
+[link-2]: https://deepwiki.com/stellar/stellar-docs
+[contributing-2]: #contributing
+[quick-start]: #quick-start
+[prerequisites-2]: #prerequisites
+[development-2]: #development
+[repository-structure]: #repository-structure
+[writing-content]: #writing-content
+[markdown-basics]: #markdown-basics
+[mintlify-components-2]: #mintlify-components
+[code-groups]: #code-groups
+[contributing-md]: CONTRIBUTING.md
+[migrating-md]: MIGRATING.md
+[pull-request-pr]: https://github.com/stellar/stellar-docs/pulls
+[issue-2]: https://github.com/stellar/stellar-docs/issues
+[dev-docs-board]: https://github.com/orgs/stellar/projects/56/views/1
+[stellar-developer-discord]: https://discord.gg/stellardev
+[contributing-md-2]: CONTRIBUTING.md#site-code-and-infrastructure
+[here-2]: https://stellar.org/community/code-of-conduct
+[here-3]: https://stellar.org/privacy-policy

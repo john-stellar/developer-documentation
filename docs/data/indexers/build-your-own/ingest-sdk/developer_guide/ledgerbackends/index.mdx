@@ -3,9 +3,9 @@ title: Ledger Backends
 description: "A ledger backend is a source of Stellar network ledger data. The ingest SDK supports two primary ledger backends, both implementing the ledgerbackend interface. This interface always returns ledger data as LedgerCloseMeta, which is XDR-encoded ledger metadata object."
 ---
 
-1. **[Captive Core](/docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/captivecore)** – Invokes the `stellar-core` binary as a subprocess which connects to the live Stellar network and fetches network data (i.e., ledgers).
-2. **[BufferedStorageBackend](/docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/bufferedstoragebackend)** – Retrieves ledger metadata from cloud storage.
-3. **[RPCLedgerBackend](/docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/rpcledgerbackend)** – Retrieves ledger metadata from an RPC server.
+1. **[Captive Core][captive-core]** – Invokes the `stellar-core` binary as a subprocess which connects to the live Stellar network and fetches network data (i.e., ledgers).
+2. **[BufferedStorageBackend][bufferedstoragebackend-2]** – Retrieves ledger metadata from cloud storage.
+3. **[RPCLedgerBackend][rpcledgerbackend-2]** – Retrieves ledger metadata from an RPC server.
 
 Each backend has its own setup and configuration requirements, which are covered in the following sections.
 
@@ -30,3 +30,7 @@ Each backend has its own setup and configuration requirements, which are covered
 - `ScpInfo` – Details of the consensus process that finalized this ledger.
 
 - `EvictedLedgerKeys` – Keys of ledger entries removed due to expiration.
+
+[captive-core]: /docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/captivecore
+[bufferedstoragebackend-2]: /docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/bufferedstoragebackend
+[rpcledgerbackend-2]: /docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/rpcledgerbackend

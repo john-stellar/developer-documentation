@@ -9,6 +9,10 @@ description: "Ingest SDK Structure"
 
 Ingest SDK is organized into three main components:
 
-1. **[Ledger Backends](/docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends)**: Used to stream ledgers from the Stellar network. `https://github.com/stellar/go-stellar-sdk/tree/main/ingest/ledgerbackend`
-2. **[Ledger Readers](./ledgerreaders)** : Iterators to extract individual changes or transactions from a ledger. `https://github.com/stellar/go-stellar-sdk/tree/main/ingest`
-3. **[Ledger Processors](https://github.com/stellar/go-stellar-sdk/tree/main/processors)** : Functions to process individual changes or transactions and extract meaningful data such as accounts, offers, claimable balance, etc. They are used in conjunction with `Ledger Readers` to interpret and transform ledger data.
+1. **[Ledger Backends][ledger-backends]**: Used to stream ledgers from the Stellar network. `https://github.com/stellar/go-stellar-sdk/tree/main/ingest/ledgerbackend`
+2. **[Ledger Readers][ledger-readers]** : Iterators to extract individual changes or transactions from a ledger. `https://github.com/stellar/go-stellar-sdk/tree/main/ingest`
+3. **[Ledger Processors][ledger-processors]** : Functions to process individual changes or transactions and extract meaningful data such as accounts, offers, claimable balance, etc. They are used in conjunction with `Ledger Readers` to interpret and transform ledger data.
+
+[ledger-backends]: /docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends
+[ledger-readers]: /docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerreaders
+[ledger-processors]: https://github.com/stellar/go-stellar-sdk/tree/main/processors

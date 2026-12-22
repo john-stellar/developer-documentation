@@ -6,7 +6,7 @@ keywords: [x402, x402 quickstart, x402 tutorial, 402]
 
 This tutorial shows how to build the simplest possible paid API with Node.js and Express using the x402 packages with settlement on the Stellar network.
 
-To follow this guide, you will need [Node.js](https://nodejs.org) installed locally. Recommend using the latest LTS version.
+To follow this guide, you will need [Node.js][node-js] installed locally. Recommend using the latest LTS version.
 
 ## Create A Project
 
@@ -29,7 +29,7 @@ npm install express dotenv @stellar/stellar-sdk @x402/core @x402/express @x402/f
 
 This installs everything needed for both `server.js` and `client.js`.
 
-The `client.js` example is tested with `@stellar/stellar-sdk` v17. For the v17 XDR changes, see the [XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/).
+The `client.js` example is tested with `@stellar/stellar-sdk` v17. For the v17 XDR changes, see the [XDR migration guide][xdr-migration-guide].
 
 ## Create `server.js` {#create-serverjs}
 
@@ -83,7 +83,7 @@ app.listen(Number(PORT), () => {
 });
 ```
 
-Update `PAY_TO` with the Stellar address that should receive USDC funds whenever a client pays for your service. Your wallet will need a testnet trustline setup for USDC. More information here: [Setting up a testnet wallet](#setting-up-a-testnet-wallet)
+Update `PAY_TO` with the Stellar address that should receive USDC funds whenever a client pays for your service. Your wallet will need a testnet trustline setup for USDC. More information here: [Setting up a testnet wallet][setting-up-a-testnet-wallet]
 
 `FACILITATOR_URL` points to a managed facilitator endpoint that handles verification and settlement. In this example, the facilitator is Coinbase's testnet facilitator.
 
@@ -219,9 +219,9 @@ if (response.status === 402) {
 
 Next, create a fresh account and fund it with testnet XLM and testnet USDC using Stellar Lab:
 
-- [Fund a testnet account in Stellar Lab](https://lab.stellar.org/account/fund)
+- [Fund a testnet account in Stellar Lab][fund-a-testnet-account-in-stellar-lab]
 
-1. Create a new keypair using [Stellar Lab](https://lab.stellar.org/account/create) or the CLI:
+1. Create a new keypair using [Stellar Lab][stellar-lab] or the CLI:
 
 ```bash
 stellar keys generate --network testnet my-x402-wallet
@@ -230,7 +230,7 @@ stellar keys secret my-x402-wallet   # Returns S... secret key
 ```
 
 2. Fund with testnet XLM (Native Stellar Token): https://lab.stellar.org/account/fund
-3. Create the USDC trustline (there's a button on the fund page above), sign and submit that transaction (for detailed instructions, [see below](#step-3-expanded-establish-usdc-trustline))
+3. Create the USDC trustline (there's a button on the fund page above), sign and submit that transaction (for detailed instructions, [see below][see-below])
 4. Visit the Circle faucet, select Stellar Testnet from the networks and add your public key for the wallet address input: https://faucet.circle.com
 
 Create a local environment file for the client and add your Stellar testnet secret key:
@@ -255,7 +255,7 @@ A trustline tells Stellar your account accepts USDC. Without it, you cannot rece
 
 #### Using Stellar Lab
 
-1. Go to [Transaction Builder](https://lab.stellar.org/transaction/build)
+1. Go to [Transaction Builder][transaction-builder]
 2. Enter your public key as source account
 3. Click "Fetch next sequence number"
 4. Add Operation → "Change Trust"
@@ -317,19 +317,40 @@ The server is set up as an MVP for machine-to-machine payments. If you want to e
 
 ## Additional Documentation
 
-- [OpenZeppelin x402 Facilitator Plugin Source Code](https://github.com/OpenZeppelin/relayer-plugin-x402-facilitator)
-- [OpenZeppelin x402 Facilitator Docs](https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide)
-- [OpenZeppelin Stellar Relayer SDK](https://github.com/OpenZeppelin/openzeppelin-relayer-sdk)
-- [OpenZeppelin Stellar Relayer Docs](https://docs.openzeppelin.com/relayer/1.4.x)
-- [OpenZeppelin Smart Account](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account)
+- [OpenZeppelin x402 Facilitator Plugin Source Code][openzeppelin-x402-facilitator-plugin-source-code]
+- [OpenZeppelin x402 Facilitator Docs][openzeppelin-x402-facilitator-docs]
+- [OpenZeppelin Stellar Relayer SDK][openzeppelin-stellar-relayer-sdk]
+- [OpenZeppelin Stellar Relayer Docs][openzeppelin-stellar-relayer-docs]
+- [OpenZeppelin Smart Account][openzeppelin-smart-account]
 
 ## Learn more
 
-- [x402 on Stellar (Landing page)](https://stellar.org/x402) - Stellar x402 overview and resources
-- [x402 on Stellar (Blog)](https://stellar.org/blog/foundation-news/x402-on-stellar) - Foundation news and announcement
-- [x402 on Coinbase Developer Platform](https://docs.cdp.coinbase.com/x402) - Coinbase's x402 documentation
-- [x402 protocol specification](https://www.x402.org) - x402 Specification and Whitepaper
-- [x402 GitHub](https://github.com/x402-foundation/x402) - Official x402 Protocol GitHub Repo
-- [@x402/stellar (npm)](https://www.npmjs.com/package/@x402/stellar) - npm package for x402 on Stellar
-- [x402-stellar (repo)](https://github.com/stellar/x402-stellar) - Tools, examples, and references for x402 on Stellar
-- [Signing Soroban invocations](../../guides/transactions/signing-soroban-invocations) - Auth-entry signing and transaction signing on Stellar
+- [x402 on Stellar (Landing page)][x402-on-stellar-landing-page] - Stellar x402 overview and resources
+- [x402 on Stellar (Blog)][x402-on-stellar-blog] - Foundation news and announcement
+- [x402 on Coinbase Developer Platform][x402-on-coinbase-developer-platform] - Coinbase's x402 documentation
+- [x402 protocol specification][x402-protocol-specification] - x402 Specification and Whitepaper
+- [x402 GitHub][x402-github] - Official x402 Protocol GitHub Repo
+- [@x402/stellar (npm)][x402-stellar-npm] - npm package for x402 on Stellar
+- [x402-stellar (repo)][x402-stellar-repo] - Tools, examples, and references for x402 on Stellar
+- [Signing Soroban invocations][signing-soroban-invocations] - Auth-entry signing and transaction signing on Stellar
+
+[node-js]: https://nodejs.org
+[xdr-migration-guide]: https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/
+[setting-up-a-testnet-wallet]: #setting-up-a-testnet-wallet
+[fund-a-testnet-account-in-stellar-lab]: https://lab.stellar.org/account/fund
+[stellar-lab]: https://lab.stellar.org/account/create
+[see-below]: #step-3-expanded-establish-usdc-trustline
+[transaction-builder]: https://lab.stellar.org/transaction/build
+[openzeppelin-x402-facilitator-plugin-source-code]: https://github.com/OpenZeppelin/relayer-plugin-x402-facilitator
+[openzeppelin-x402-facilitator-docs]: https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide
+[openzeppelin-stellar-relayer-sdk]: https://github.com/OpenZeppelin/openzeppelin-relayer-sdk
+[openzeppelin-stellar-relayer-docs]: https://docs.openzeppelin.com/relayer/1.4.x
+[openzeppelin-smart-account]: https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account
+[x402-on-stellar-landing-page]: https://stellar.org/x402
+[x402-on-stellar-blog]: https://stellar.org/blog/foundation-news/x402-on-stellar
+[x402-on-coinbase-developer-platform]: https://docs.cdp.coinbase.com/x402
+[x402-protocol-specification]: https://www.x402.org
+[x402-github]: https://github.com/x402-foundation/x402
+[x402-stellar-npm]: https://www.npmjs.com/package/@x402/stellar
+[x402-stellar-repo]: https://github.com/stellar/x402-stellar
+[signing-soroban-invocations]: /docs/build/guides/transactions/signing-soroban-invocations

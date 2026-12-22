@@ -11,9 +11,12 @@ where the content actually comes from before editing:
   (`docs/data/apis/rpc/api-reference/methods/*.mdx`) are generated from the
   OpenRPC spec in `openrpc/`. Don't hand-edit the generated part of a page
   (between the `rpc-method` comments); see
-  [`openrpc/README.md`](../../openrpc/README.md).
+  [`openrpc/README.md`][openrpc-readme-md].
 - Everything else here (guides, landing pages, and the prose around the
   generated parts) is edited directly.
 
-See [CONTRIBUTING.md](../../CONTRIBUTING.md#api-reference-pages-are-generated)
+See [CONTRIBUTING.md][contributing-md]
 for the full workflow.
+
+[openrpc-readme-md]: /openrpc/README
+[contributing-md]: /CONTRIBUTING#api-reference-pages-are-generated

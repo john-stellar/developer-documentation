@@ -11,7 +11,7 @@ Plugins are executables (scripts or binaries) that follow a simple naming conven
 
 ## Installing Plugins
 
-You can install plugins that are made available publicly. For example, you can install [rs-stellar-strkey](https://github.com/stellar/rs-stellar-strkey) using Rust's cargo:
+You can install plugins that are made available publicly. For example, you can install [rs-stellar-strkey][rs-stellar-strkey-2] using Rust's cargo:
 
 ```sh
 cargo install --locked stellar-strkey --features cli
@@ -100,7 +100,7 @@ The CLI converts spaces to dashes when searching for the plugin executable, so b
 
 <Tip>
 
-If you're using GitHub to host your plugin's repository, consider adding a `stellar-cli-plugin` [repository topic](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics). This way, your plugin will be listed by `stellar plugin search`.
+If you're using GitHub to host your plugin's repository, consider adding a `stellar-cli-plugin` [repository topic][repository-topic]. This way, your plugin will be listed by `stellar plugin search`.
 
 </Tip>
 
@@ -120,3 +120,6 @@ which stellar-hello
 ```
 
 If this returns a path, your plugin is accessible. If it returns nothing, the plugin's directory is not in your PATH.
+
+[rs-stellar-strkey-2]: https://github.com/stellar/rs-stellar-strkey
+[repository-topic]: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics

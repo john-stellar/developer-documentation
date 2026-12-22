@@ -30,12 +30,12 @@ A variant with a field gives each value of the field an entry of its own, so `Da
 Three things follow from the serialization:
 
 - **Two enums can write the same entry.** A variant of one enum and a variant of another with the same name and the same field types serialize to the same key. If one part of a contract sets `AdminKey::Owner` and another sets `FeeKey::Owner`, the second write replaces what the first reads. Variants with the same name and different field types, such as `Limit(u32)` and `Limit(u64)`, stay two entries. Keep the keys of a contract in one enum, where each variant name is a key of its own.
-- **A renamed variant is a different key.** Code that renames `Owner` to `Admin` reads nothing under `Admin`, and the old entry stays under `Owner`. A change of key or of layout is a data migration that the new code makes as an explicit step, as [Migrate contract storage data when upgrading data structures](/docs/build/guides/storage/migrate-contract-storage) shows.
+- **A renamed variant is a different key.** Code that renames `Owner` to `Admin` reads nothing under `Admin`, and the old entry stays under `Owner`. A change of key or of layout is a data migration that the new code makes as an explicit step, as [Migrate contract storage data when upgrading data structures][migrate-contract-storage-data-when-upgrading-dat] shows.
 - **A muxed address can't be a key.** A `MuxedAddress` that carries an ID fails the call when it is a key or part of one, such as a tuple. With diagnostic events off, a plain call fails with `Error(Storage, InvalidInput)` and a `try_` client returns `Error(Context, InvalidAction)`. The SDK's test host turns diagnostic events on by default, and there the test panics with `Error(Budget, ExceededLimit)` instead. In one run on Testnet, the simulation and the sent transaction both failed, with `Error(Storage, InvalidInput)` in the diagnostic events, and a diagnostic event named the cause: `muxed addresses should not be used in the storage keys`. Store the entry under its address part, `to.address()`.
 
-A serialized key and a whole entry, key included, each have a [maximum size](/docs/networks/resource-limits-fees#sizes) that the network sets, and a call that writes a key over its maximum fails.
+A serialized key and a whole entry, key included, each have a [maximum size][maximum-size] that the network sets, and a call that writes a key over its maximum fails.
 
-No host function lists a contract's keys, so a contract can't enumerate its own entries. A contract that needs the list keeps an index of its own, and an owner who extends entries from outside keeps the list of keys off-chain, as [Keep your contract's data alive](/docs/build/guides/archival/keep-data-alive#key-file) describes.
+No host function lists a contract's keys, so a contract can't enumerate its own entries. A contract that needs the list keeps an index of its own, and an owner who extends entries from outside keeps the list of keys off-chain, as [Keep your contract's data alive][keep-your-contract-s-data-alive] describes.
 
 ## Access Control {#access-control}
 
@@ -47,11 +47,11 @@ There is no access control for TTL extension operations. Any user may invoke `Ex
 
 A `CONTRACT_DATA` ledger entry is read or written from the ledger in its entirety; there is no way to read or write "only a part" of a `CONTRACT_DATA` ledger entry. There is also a fixed overhead cost to accessing any `CONTRACT_DATA` ledger entry. Contracts are therefore responsible for dividing logically "large" data structures into "pieces" with an appropriate size granularity, to use for reading and writing. If pieces are too large there may be unnecessary costs paid for reading and writing unused data, as well as unnecessary contention in parallel execution; but if pieces are too small there may be unnecessary costs paid for the fixed overhead of each entry.
 
-An unbounded collection is the usual way to get this wrong. A `Vec` or `Map` held under a single key is read and written in full on every update, so its cost grows with the whole collection, and the write fails once the entry passes the maximum contract-data entry size. Every caller that changes the collection writes that same entry, so their transactions contend and execute sequentially. A collection that contract callers can grow has no natural bound, so give each item its own ledger entry instead. The [storage strategies guide](../../../../build/guides/storage/storage-strategies) shows the layouts that do this, and its [red flags in review](../../../../build/guides/storage/storage-strategies#-red-flags-in-review) list the storage mistakes to look for.
+An unbounded collection is the usual way to get this wrong. A `Vec` or `Map` held under a single key is read and written in full on every update, so its cost grows with the whole collection, and the write fails once the entry passes the maximum contract-data entry size. Every caller that changes the collection writes that same entry, so their transactions contend and execute sequentially. A collection that contract callers can grow has no natural bound, so give each item its own ledger entry instead. The [storage strategies guide][storage-strategies-guide] shows the layouts that do this, and its [red flags in review][red-flags-in-review] list the storage mistakes to look for.
 
 ## Footprints and parallel contention
 
-Contracts are only allowed to access ledger entries specified in the footprint of their transaction. A footprint lists each entry as either read-only or read-write. Two transactions conflict, or contend, when one of them lists an entry as read-write and the other lists the same entry in either part of its footprint. Conflicting transactions execute sequentially with respect to one another. Transactions that do not conflict may execute in parallel, and this includes transactions that only read the same entries. How many transactions actually run in parallel also depends on a network setting that limits how many transaction clusters can run in parallel, as described in [CAP-63](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0063.md) and the [storage strategies guide](/docs/build/guides/storage/storage-strategies#appendix-mainnet-limits). This means that a finer granularity of `CONTRACT_DATA` ledger entries may reduce artificial contention among transactions using a contract, and thereby increase parallelism.
+Contracts are only allowed to access ledger entries specified in the footprint of their transaction. A footprint lists each entry as either read-only or read-write. Two transactions conflict, or contend, when one of them lists an entry as read-write and the other lists the same entry in either part of its footprint. Conflicting transactions execute sequentially with respect to one another. Transactions that do not conflict may execute in parallel, and this includes transactions that only read the same entries. How many transactions actually run in parallel also depends on a network setting that limits how many transaction clusters can run in parallel, as described in [CAP-63][cap-63-2] and the [storage strategies guide][storage-strategies-guide-2]. This means that a finer granularity of `CONTRACT_DATA` ledger entries may reduce artificial contention among transactions using a contract, and thereby increase parallelism.
 
 ## Contract Data Best Practices
 
@@ -87,7 +87,7 @@ In addition to the types of state, it is also helpful to consider the type of co
 ### Best Practices
 
 - Prefer `Temporary` over `Persistent` and `Instance` storage
-  - Anything that can have a timeout should be `Temporary` with TTL set to the timeout. See the [resource limits table](https://lab.stellar.org/network-limits) on the Stellar Lab for the current maximum TTL/timeout.
+  - Anything that can have a timeout should be `Temporary` with TTL set to the timeout. See the [resource limits table][resource-limits-table] on the Stellar Lab for the current maximum TTL/timeout.
   - Ideally, `Temporary` entries should be associated with an absolute ledger boundary and thus never need a TTL extension
     - Example: Soroban Auth signatures have an absolute expiration ledger, so nonces can be stored in `Temporary` entries without security risks
     - Example: SAC allowance that lives only until a given ledger (so that some old allowance signature can not be used in the future if not exhausted)
@@ -99,7 +99,7 @@ In addition to the types of state, it is also helpful to consider the type of co
   - Most users do not extend the TTL because it is not required, but still benefit from the benevolent client who does extend the TTL
 - Owners of owned contracts should subsidize shared state TTL extension fees by manually submitting extend operations
   - Owners should keep track of TTLs for all shared state
-  - This could be implemented via something like a cron job where a `ExtendFootprintTTLOp` for all relevant shared state is submitted periodically (i.e. once a month). [Keep your contract's data alive](/docs/build/guides/archival/keep-data-alive) builds such a job with `stellar contract extend`.
+  - This could be implemented via something like a cron job where a `ExtendFootprintTTLOp` for all relevant shared state is submitted periodically (i.e. once a month). [Keep your contract's data alive][keep-your-contract-s-data-alive-2] builds such a job with `stellar contract extend`.
   - Alternatively, this could also be implemented via an admin smart contract function routinely called by the owner
 - Clients (Wallets/Dapps) should identify the state that relates to their respective account, present TTL info to the users, and suggest TTL extensions when necessary
 - TTL extensions should never be relied on for functionality or safety
@@ -111,3 +111,13 @@ In addition to the types of state, it is also helpful to consider the type of co
   - Unsafe example: a nonce should expire in 7 days, so a contract creates a `Temporary` entry and extends the TTL to 7 days with no other lifetime enforcement in place.
   - Anyone can submit a TTL extension operation on any entry without authorization, meaning that the nonce can have its TTL extended indefinitely by any user
   - If an entry needs to be invalidated after a certain time period, this must be implemented manually by the contract
+
+[migrate-contract-storage-data-when-upgrading-dat]: /docs/build/guides/storage/migrate-contract-storage
+[maximum-size]: /docs/networks/resource-limits-fees#sizes
+[keep-your-contract-s-data-alive]: /docs/build/guides/archival/keep-data-alive#key-file
+[storage-strategies-guide]: /docs/build/guides/storage/storage-strategies
+[red-flags-in-review]: /docs/build/guides/storage/storage-strategies#-red-flags-in-review
+[cap-63-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0063.md
+[storage-strategies-guide-2]: /docs/build/guides/storage/storage-strategies#appendix-mainnet-limits
+[resource-limits-table]: https://lab.stellar.org/network-limits
+[keep-your-contract-s-data-alive-2]: /docs/build/guides/archival/keep-data-alive

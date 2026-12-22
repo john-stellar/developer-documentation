@@ -3,7 +3,7 @@ title: "2026-09-17 Protocol Discussion"
 description: "After the Stellar Private Payments AMA, Jay Geng from the core team presented CAP-87."
 ---
 
-_September 17, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_September 17, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -13,7 +13,7 @@ _September 17, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Ad
   allowFullScreen
 />
 
-After the [Stellar Private Payments AMA](/meetings/2026/09/17), Jay Geng from the core team presented [CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md). This is the CAP that audio problems pushed out of the [previous week's discussion](/meetings/2026/09/10).
+After the [Stellar Private Payments AMA][stellar-private-payments-ama], Jay Geng from the core team presented [CAP-87][cap-87-2]. This is the CAP that audio problems pushed out of the [previous week's discussion][previous-week-s-discussion].
 
 ## Why Post-Quantum Signatures
 
@@ -55,4 +55,10 @@ Jay shared early calibration numbers for ML-DSA-44: about 38k CPU instructions t
 - **Which library**: AWS has a formally verified implementation, but it is low-level C. The team prefers a pure Rust dependency. The two mature Rust options are RustCrypto and libcrux. RustCrypto is the likely choice: its code is simpler and cleaner, it is widely used, and its decode and verify steps are well separated. The interface does not depend on the library, so it can change later.
 - **Passkey smart accounts**: ML-DSA is a new option, not a replacement. Passkeys today use secp256r1, and post-quantum passkeys need support from the platform and wallet side, for example in the WebAuthn layer. Jay warned against adopting it too early: if you give up hardware signing just to get a post-quantum property, that is a step backward. More ecosystem work is needed here.
 
-Please add your comments to the [CAP-87 discussion thread](https://github.com/orgs/stellar/discussions/1915).
+Please add your comments to the [CAP-87 discussion thread][cap-87-discussion-thread].
+
+[kaan-kacar]: https://github.com/kaankacar
+[stellar-private-payments-ama]: /meetings/2026/09/17
+[cap-87-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md
+[previous-week-s-discussion]: /meetings/2026/09/10
+[cap-87-discussion-thread]: https://github.com/orgs/stellar/discussions/1915

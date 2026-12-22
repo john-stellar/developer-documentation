@@ -3,7 +3,7 @@ title: Clawbacks
 description: Use clawbacks to burn a specific amount of a clawback-enabled asset from a trustline, or a whole claimable balance of it.
 ---
 
-Clawbacks were introduced in [CAP-35: Asset Clawback](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0035.md) and allow an asset issuer to burn a specific amount of a clawback-enabled asset from a trustline, or a whole claimable balance of it, effectively destroying it and removing it from a recipient's balance.
+Clawbacks were introduced in [CAP-35: Asset Clawback][cap-35-asset-clawback] and allow an asset issuer to burn a specific amount of a clawback-enabled asset from a trustline, or a whole claimable balance of it, effectively destroying it and removing it from a recipient's balance.
 
 They were designed to allow asset issuers to meet securities regulations, which in many jurisdictions require asset issuers (or designated transfer agents) to have the ability to revoke assets in the event of a mistaken or fraudulent transaction or other regulatory action regarding a specific person or asset.
 
@@ -23,15 +23,15 @@ If an issuing account wants to set the `AUTH_CLAWBACK_ENABLED_FLAG`, it must hav
 
 ### Clawback
 
-The issuing account uses this operation to claw back some or all of an asset. Once an account holds a particular asset for which clawbacks have been enabled, the issuing account can claw it back, burning it. You need to provide the asset, a quantity, and the account from which you're clawing back the asset. For more details, refer the [Clawback operation](../../../learn/fundamentals/transactions/list-of-operations#clawback).
+The issuing account uses this operation to claw back some or all of an asset. Once an account holds a particular asset for which clawbacks have been enabled, the issuing account can claw it back, burning it. You need to provide the asset, a quantity, and the account from which you're clawing back the asset. For more details, refer the [Clawback operation][clawback-operation].
 
 ### Clawback Claimable Balance
 
-This operation claws back a claimable balance, returning the asset to the issuer account, burning it. You must claw back the entire claimable balance, not just part of it. Once a claimable balance has been claimed, use the regular clawback operation to claw it back. Clawback claimable balances require the claimable balance ID. For more details, refer the [Clawback Claimable Balance operation](../../../learn/fundamentals/transactions/list-of-operations#clawback-claimable-balance).
+This operation claws back a claimable balance, returning the asset to the issuer account, burning it. You must claw back the entire claimable balance, not just part of it. Once a claimable balance has been claimed, use the regular clawback operation to claw it back. Clawback claimable balances require the claimable balance ID. For more details, refer the [Clawback Claimable Balance operation][clawback-claimable-balance-operation].
 
 ### Set Trust Line Flag
 
-The issuing account uses this operation to remove clawback capabilities on a specific trustline by removing the `TRUSTLINE_CLAWBACK_ENABLED_FLAG` via the [**SetTrustLineFlags**](../../../learn/fundamentals/transactions/list-of-operations#set-trustline-flags) operation.
+The issuing account uses this operation to remove clawback capabilities on a specific trustline by removing the `TRUSTLINE_CLAWBACK_ENABLED_FLAG` via the [**SetTrustLineFlags**][link] operation.
 
 You can only clear a flag, not set it. So clearing a clawback flag on a trustline is irreversible. This is done so that you don't retroactively change the rules on your asset holders. If you'd like to enable clawbacks again, holders must reissue their trustlines.
 
@@ -2328,18 +2328,18 @@ GCTYN2SA (Account A): 0 CLAW
 
 ## Clawback through the Stellar Asset Contract {#stellar-asset-contract}
 
-An issued asset's [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) has a function `clawback(from, amount)`, which takes `amount` from the balance of `from` and burns it. The contract's administrator authorizes the call, and the holder does not. The issuer is the administrator when the contract is deployed, and `set_admin` can transfer the role to another address. The function does not check whether the holder's balance is authorized, so the administrator can claw back from a holder it has deauthorized with `set_authorized`.
+An issued asset's [Stellar Asset Contract][stellar-asset-contract] has a function `clawback(from, amount)`, which takes `amount` from the balance of `from` and burns it. The contract's administrator authorizes the call, and the holder does not. The issuer is the administrator when the contract is deployed, and `set_admin` can transfer the role to another address. The function does not check whether the holder's balance is authorized, so the administrator can claw back from a holder it has deauthorized with `set_authorized`.
 
-The function reaches only what is available: an account's trustline balance minus the amount in its open sell offers, or a contract address's balance. Deauthorizing with `set_authorized` doesn't release the rest, because offers and pool shares stay in place. To claw back everything from an account, the issuer first clears both authorization flags with the [Set Trustline Flags operation](/docs/learn/fundamentals/transactions/list-of-operations#set-trustline-flags). That removes the offers and turns pool shares into claimable balances, which the issuer takes back with the Clawback Claimable Balance operation.
+The function reaches only what is available: an account's trustline balance minus the amount in its open sell offers, or a contract address's balance. Deauthorizing with `set_authorized` doesn't release the rest, because offers and pool shares stay in place. To claw back everything from an account, the issuer first clears both authorization flags with the [Set Trustline Flags operation][set-trustline-flags-operation]. That removes the offers and turns pool shares into claimable balances, which the issuer takes back with the Clawback Claimable Balance operation.
 
 The balance being clawed back must be clawback enabled, and where that is recorded depends on the holder:
 
 - An account holds the asset in its trustline. `clawback` needs the trustline's clawback flag, which a trustline has when it was opened after the issuer set `AUTH_CLAWBACK_ENABLED_FLAG`, as for the Clawback operation above.
 - A contract address holds the asset in a balance entry in the contract's data. The entry records whether the issuer's clawback flag was set when the entry was created, and `clawback` reads that record, so a balance created before the issuer set the flag can't be clawed back.
 
-Set `AUTH_CLAWBACK_ENABLED_FLAG` before the first trustline is opened and before any contract address receives the asset or is authorized with `set_authorized`, if you need to claw back from every holder, because neither kind of balance created earlier can be clawed back. An account can close its trustline and open a new one to get the flag. A contract address has no way to do the same. [Asset Design Considerations](/docs/tokens/control-asset-access#flags-and-contracts) names, for each issuer flag the Stellar Asset Contract acts on, the function that acts on it.
+Set `AUTH_CLAWBACK_ENABLED_FLAG` before the first trustline is opened and before any contract address receives the asset or is authorized with `set_authorized`, if you need to claw back from every holder, because neither kind of balance created earlier can be clawed back. An account can close its trustline and open a new one to get the flag. A contract address has no way to do the same. [Asset Design Considerations][asset-design-considerations] names, for each issuer flag the Stellar Asset Contract acts on, the function that acts on it.
 
-Each failure in the table below is a contract error. The table gives each code and message as the plain call and the host's diagnostic events show them (test host, soroban-sdk 30.0.0, soroban-env-host 30.0.1): the call fails with `Error(Contract, #<code>)`, and the host records the message in a diagnostic event. Through a client's `try_clawback`, the same error arrives as `Err(Ok(Error(Contract, #<code>)))`. The Stellar Asset Contract's [error table](/docs/tokens/stellar-asset-contract#contract-errors) lists each code the contract raises with the functions that raise it.
+Each failure in the table below is a contract error. The table gives each code and message as the plain call and the host's diagnostic events show them (test host, soroban-sdk 30.0.0, soroban-env-host 30.0.1): the call fails with `Error(Contract, #<code>)`, and the host records the message in a diagnostic event. Through a client's `try_clawback`, the same error arrives as `Err(Ok(Error(Contract, #<code>)))`. The Stellar Asset Contract's [error table][error-table] lists each code the contract raises with the functions that raise it.
 
 | Case | Code | Message |
 | --- | --- | --- |
@@ -2363,3 +2363,12 @@ clawback from a trustline without the clawback flag
   try_ result: Err(Ok(Error(Contract, #10)))
   plain call: HostError: Error(Contract, #10), "trustline isn't clawbackable"
 ```
+
+[cap-35-asset-clawback]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0035.md
+[clawback-operation]: /docs/learn/fundamentals/transactions/list-of-operations#clawback
+[clawback-claimable-balance-operation]: /docs/learn/fundamentals/transactions/list-of-operations#clawback-claimable-balance
+[link]: /docs/learn/fundamentals/transactions/list-of-operations#set-trustline-flags
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[set-trustline-flags-operation]: /docs/learn/fundamentals/transactions/list-of-operations#set-trustline-flags
+[asset-design-considerations]: /docs/tokens/control-asset-access#flags-and-contracts
+[error-table]: /docs/tokens/stellar-asset-contract#contract-errors

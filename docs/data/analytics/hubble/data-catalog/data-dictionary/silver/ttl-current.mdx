@@ -12,10 +12,13 @@ description: "Column details are equivalent to the bronze TTL table."
 | Natural Key(s) | key_hash, closed_at |
 | Partition Field(s) | N/A |
 | Clustered Field(s) | key_hash |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.ttl_current) |
+| Documentation | [dbt docs][dbt-docs] |
 
 ## Column Details
 
-Column details are equivalent to the bronze [TTL](../bronze/ttl) table. Filters down to only latest state information.
+Column details are equivalent to the bronze [TTL][ttl-2] table. Filters down to only latest state information.
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.ttl_current
+[ttl-2]: /docs/data/analytics/hubble/data-catalog/data-dictionary/bronze/ttl

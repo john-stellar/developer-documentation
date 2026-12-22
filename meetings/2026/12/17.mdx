@@ -3,7 +3,7 @@ title: "2026-12-17"
 description: "Thi Nguyen, founder of Fystack, showed how MPC wallets sign on Stellar, paired a server co-signer, and signed a message with a threshold ML-DSA prototype."
 ---
 
-_December 17, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_December 17, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,30 +15,30 @@ _December 17, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Adv
 
 ## News Since the Last Meeting
 
-This was the second to last Stellar Developers Meeting of the year. The last one was two hours later: a [Varial AMA with Jake Urban](/meetings/2026/12/17/varial). Our previous meeting was on [2026-11-19](/meetings/2026/11/19).
+This was the second to last Stellar Developers Meeting of the year. The last one was two hours later: a [Varial AMA with Jake Urban][varial-ama-with-jake-urban]. Our previous meeting was on [2026-11-19][2026-11-19-2].
 
 A lot happened since then:
 
-- On November 23, validators approved Protocol 30 ("Bell") on mainnet. Contracts can now verify post-quantum ML-DSA signatures. Contracts can also use muxed contract addresses, so one shared contract can tell its customers apart. See [Software Versions](/docs/networks/software-versions) and [Quantum Readiness](/docs/build/quantum-readiness).
-- The [Soroban Rust SDK v30](https://stellar.org/blog/developers/soroban-rust-sdk-v30) shipped with it.
-- SDF moved post-quantum signers for classic accounts up to Q1 2027. Read the [Quantum Preparedness Update](https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update).
+- On November 23, validators approved Protocol 30 ("Bell") on mainnet. Contracts can now verify post-quantum ML-DSA signatures. Contracts can also use muxed contract addresses, so one shared contract can tell its customers apart. See [Software Versions][software-versions] and [Quantum Readiness][quantum-readiness].
+- The [Soroban Rust SDK v30][soroban-rust-sdk-v30] shipped with it.
+- SDF moved post-quantum signers for classic accounts up to Q1 2027. Read the [Quantum Preparedness Update][quantum-preparedness-update].
 - The Soroswap aggregator now routes swaps through Curve StableSwap pools.
 - LI.FI added the Stellar DEX (SDEX) as a trading venue.
 - Allbridge Core now moves native USDC through Circle's CCTP, Stellar included.
-- OpenZeppelin [reports](https://www.openzeppelin.com/customer-stories/stellar) that more than 80% of deployed Stellar smart contracts use its library.
-- In November, [53 projects across eight ambassador chapters](https://stellar.org/blog/developers/stellar-ambassador-program-november-2026) received Instawards.
+- OpenZeppelin [reports][reports-2] that more than 80% of deployed Stellar smart contracts use its library.
+- In November, [53 projects across eight ambassador chapters][53-projects-across-eight-ambassador-chapters] received Instawards.
 
 If your country has an ambassador chapter, contact it. Ask how SDF programs can help you build.
 
 ## Meet Fystack
 
-My guest was **Thi Nguyen**, founder of [Fystack](https://fystack.io/). Fystack came to Stellar through an Instaward from the Stellar Vietnam chapter.
+My guest was **Thi Nguyen**, founder of [Fystack][fystack-2]. Fystack came to Stellar through an Instaward from the Stellar Vietnam chapter.
 
 Fystack is a wallet infrastructure company from Vietnam. It helps fintechs and payment companies hold and move stablecoins, and no single private key sits on one server. MPC in one line: the key is split into shares across several machines, and a signature needs a threshold of them.
 
-The signing engine, [mpcium](https://github.com/fystack/mpcium), is open source under Apache 2.0. With the Instaward, the team built an open-source [Stellar MPC wallet](https://github.com/fystack/stellar-wallet) on top of mpcium. It is a normal Stellar account whose key never exists in one place. Two of three cluster nodes sign each transaction. Its README says the code is unaudited and for testnet only.
+The signing engine, [mpcium][mpcium-2], is open source under Apache 2.0. With the Instaward, the team built an open-source [Stellar MPC wallet][stellar-mpc-wallet] on top of mpcium. It is a normal Stellar account whose key never exists in one place. Two of three cluster nodes sign each transaction. Its README says the code is unaudited and for testnet only.
 
-On December 16, [Fystack release v0.5.0](https://docs.fystack.io/changelog/v0.5.0) added Stellar to the Fystack platform, with trustlines for assets such as USDC, memos, and co-signed wallets.
+On December 16, [Fystack release v0.5.0][fystack-release-v0-5-0] added Stellar to the Fystack platform, with trustlines for assets such as USDC, memos, and co-signed wallets.
 
 The agenda: how MPC signing works on Stellar, how a phone can be a signer, and how Fystack prepares for post-quantum cryptography.
 
@@ -90,7 +90,7 @@ With their scripts, a local cluster takes a few minutes to start. Production nee
 
 ## Post-Quantum MPC
 
-Fystack's roadmap has two parts: ML-KEM for the messaging layer between components, and threshold MPC for ML-DSA. Thi pointed to Stellar's plan to support ML-DSA for classic accounts, probably in Q1 2027. Fystack wants its wallets to use ML-DSA on mainnet after that. For the contract side, see the [2026-09-17 Protocol Discussion](/meetings/2026/09/17/protocol) on CAP-87.
+Fystack's roadmap has two parts: ML-KEM for the messaging layer between components, and threshold MPC for ML-DSA. Thi pointed to Stellar's plan to support ML-DSA for classic accounts, probably in Q1 2027. Fystack wants its wallets to use ML-DSA on mainnet after that. For the contract side, see the [2026-09-17 Protocol Discussion][2026-09-17-protocol-discussion] on CAP-87.
 
 ML-DSA is lattice-based. Its keys and signatures are much bigger than elliptic curve ones. Per FIPS 204, an ML-DSA-65 public key is 1,952 bytes and a signature is 3,309 bytes. That brings two challenges:
 
@@ -99,11 +99,11 @@ ML-DSA is lattice-based. Its keys and signatures are much bigger than elliptic c
 
 Fystack has a working proof of concept.
 
-On the same day, MoneyGram [completed a post-quantum transaction on Stellar mainnet](https://www.crossmint.com/announcement/post-quantum-signers-stellar-moneygram) with Crossmint Wallets.
+On the same day, MoneyGram [completed a post-quantum transaction on Stellar mainnet][completed-a-post-quantum-transaction-on-stellar-] with Crossmint Wallets.
 
 ## Demo: Co-Signers
 
-I asked Thi: since [Fystack v0.4.0](https://docs.fystack.io/changelog/v0.4.0), a phone can be a signer. What changes for the end user when a key share lives on a phone and not on a server?
+I asked Thi: since [Fystack v0.4.0][fystack-v0-4-0], a phone can be a signer. What changes for the end user when a key share lives on a phone and not on a server?
 
 Thi showed the Fystack dashboard. It has two wallet types:
 
@@ -115,7 +115,7 @@ If you pick no network, the wallet supports all chains. Thi picked Stellar. The 
 A **server co-signer** is for payments that must run with no human in the loop:
 
 1. Register a server co-signer in the dashboard. You get a pairing token.
-2. Run the [co-signer CLI](https://github.com/fystack/cosigner-cli) with the token.
+2. Run the [co-signer CLI][co-signer-cli] with the token.
 3. The CLI asks you to back up a passphrase. The passphrase encrypts the key share.
 4. The CLI starts a Docker container that runs the co-signer.
 5. Thi created a Stellar wallet with the server co-signer. The logs showed that DKG completed.
@@ -142,10 +142,31 @@ Then it worked:
 - He generated an MPC wallet with ML-DSA-65. The public key is very long.
 - He signed the message "hello post-quantum" with ML-DSA-65 across the cluster.
 
-The example code is in Go. Fystack also has a TypeScript client, [mpcium-client-ts](https://github.com/fystack/mpcium-client-ts). The next goal is to sign a real Stellar transaction with ML-DSA through MPC.
+The example code is in Go. Fystack also has a TypeScript client, [mpcium-client-ts][mpcium-client-ts-2]. The next goal is to sign a real Stellar transaction with ML-DSA through MPC.
 
 ## Closing
 
-The demo showed how a post-quantum MPC wallet works under the hood, and how big ML-DSA keys are. Find Fystack on X at [@fystack](https://x.com/fystack). Its DMs are open. You can also ask in the [Stellar Developers Discord](https://discord.gg/stellardev). I hope to see Fystack in an upcoming SCF round.
+The demo showed how a post-quantum MPC wallet works under the hood, and how big ML-DSA keys are. Find Fystack on X at [@fystack][fystack-3]. Its DMs are open. You can also ask in the [Stellar Developers Discord][stellar-developers-discord]. I hope to see Fystack in an upcoming SCF round.
 
-About 450 of you watched live. Thank you, Thi. The [Varial AMA with Jake Urban](/meetings/2026/12/17/varial) started an hour after this call ended. It covered Varial and how to get on the Discover page.
+About 450 of you watched live. Thank you, Thi. The [Varial AMA with Jake Urban][varial-ama-with-jake-urban] started an hour after this call ended. It covered Varial and how to get on the Discover page.
+
+[kaan-kacar]: https://github.com/kaankacar
+[varial-ama-with-jake-urban]: /meetings/2026/12/17/varial
+[2026-11-19-2]: /meetings/2026/11/19
+[software-versions]: /docs/networks/software-versions
+[quantum-readiness]: /docs/build/quantum-readiness
+[soroban-rust-sdk-v30]: https://stellar.org/blog/developers/soroban-rust-sdk-v30
+[quantum-preparedness-update]: https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update
+[reports-2]: https://www.openzeppelin.com/customer-stories/stellar
+[53-projects-across-eight-ambassador-chapters]: https://stellar.org/blog/developers/stellar-ambassador-program-november-2026
+[fystack-2]: https://fystack.io/
+[mpcium-2]: https://github.com/fystack/mpcium
+[stellar-mpc-wallet]: https://github.com/fystack/stellar-wallet
+[fystack-release-v0-5-0]: https://docs.fystack.io/changelog/v0.5.0
+[2026-09-17-protocol-discussion]: /meetings/2026/09/17/protocol
+[completed-a-post-quantum-transaction-on-stellar-]: https://www.crossmint.com/announcement/post-quantum-signers-stellar-moneygram
+[fystack-v0-4-0]: https://docs.fystack.io/changelog/v0.4.0
+[co-signer-cli]: https://github.com/fystack/cosigner-cli
+[mpcium-client-ts-2]: https://github.com/fystack/mpcium-client-ts
+[fystack-3]: https://x.com/fystack
+[stellar-developers-discord]: https://discord.gg/stellardev

@@ -152,7 +152,7 @@ impl CustomAccountInterface for AccountContract {
 #### Authentication logic
 
 1. Verifies that the signatures are in the correct order and that each signer is authorized
-2. Uses [ed25519_verify](https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/struct.Crypto.html#method.ed25519_verify) function to verify each signature
+2. Uses [ed25519_verify][ed25519-verify] function to verify each signature
 
 ```rust
  fn authenticate(
@@ -587,7 +587,7 @@ Imagine a world where traditional passwords are obsolete. In this world, WebAuth
 
 <Warning>
 
-This contract is an unaudited teaching example. Do not use it to hold real funds. For a production wallet, use [passkey-kit](https://github.com/stellar/passkey-kit) or [OpenZeppelin Smart Accounts](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account), which the [guestbook tutorial](/docs/build/apps/guestbook) uses.
+This contract is an unaudited teaching example. Do not use it to hold real funds. For a production wallet, use [passkey-kit][passkey-kit-2] or [OpenZeppelin Smart Accounts][openzeppelin-smart-accounts], which the [guestbook tutorial][guestbook-tutorial] uses.
 
 </Warning>
 
@@ -604,7 +604,7 @@ The WebAuthn wallet implemented in this tutorial will be able to:
 
 <Info>
 
-This tutorial is a simplified version of the [`smart-wallet` contract](https://github.com/stellar/passkey-kit/tree/main/contracts/smart-wallet) in [stellar/passkey-kit](https://github.com/stellar/passkey-kit).
+This tutorial is a simplified version of the [`smart-wallet` contract][smart-wallet-contract] in [stellar/passkey-kit][passkey-kit-2].
 
 </Info>
 
@@ -675,7 +675,7 @@ pub enum Error {
 
 #### Event definitions
 
-These typed events are published when a signer is added or removed. Their topics start with `sw_v1` and the action name, then the fields marked `#[topic]`. The event data is the one remaining field, or `void` when there is none. See [Publish events from a Rust contract](/docs/build/guides/events/publish) for more about `#[contractevent]`.
+These typed events are published when a signer is added or removed. Their topics start with `sw_v1` and the action name, then the fields marked `#[topic]`. The event data is the one remaining field, or `void` when there is none. See [Publish events from a Rust contract][publish-events-from-a-rust-contract] for more about `#[contractevent]`.
 
 ```rust
 // Event published when a signer is added
@@ -696,7 +696,7 @@ pub struct SignerRemoved {
 }
 ```
 
-A `SignerAdded` event looks like this in the XDR JSON form. The [`getEvents`](/docs/data/apis/rpc/api-reference/methods/getEvents) RPC method returns the same shape in `topicJson` and `valueJson` when you request `xdrFormat: "json"`.
+A `SignerAdded` event looks like this in the XDR JSON form. The [`getEvents`][getevents] RPC method returns the same shape in `topicJson` and `valueJson` when you request `xdrFormat: "json"`.
 
 ```json
 {
@@ -1199,7 +1199,7 @@ This WebAuthn wallet implementation provides a secure and user-friendly way to m
 
 #### Complete code {#complete-code-1}
 
-Here are all the snippets stacked together in a single file for convenience. The file needs the `serde` and `serde-json-core` dependencies from [Contract structure and imports](#contract-structure-and-imports-1).
+Here are all the snippets stacked together in a single file for convenience. The file needs the `serde` and `serde-json-core` dependencies from [Contract structure and imports][contract-structure-and-imports].
 
 ```rust
 #![no_std]
@@ -1701,3 +1701,12 @@ mod test {
     }
 }
 ```
+
+[ed25519-verify]: https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/struct.Crypto.html#method.ed25519_verify
+[passkey-kit-2]: https://github.com/stellar/passkey-kit
+[openzeppelin-smart-accounts]: https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account
+[guestbook-tutorial]: /docs/build/apps/guestbook
+[smart-wallet-contract]: https://github.com/stellar/passkey-kit/tree/main/contracts/smart-wallet
+[publish-events-from-a-rust-contract]: /docs/build/guides/events/publish
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[contract-structure-and-imports]: #contract-structure-and-imports-1

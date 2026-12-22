@@ -24,7 +24,7 @@ Create a Stellar contract project called my-project, build it, deploy it to test
 
 ## Before you start
 
-- Follow the [Quickstart](/docs/tools/cli/agent-cli/quickstart) first. `stellar contract init` writes `AGENTS.md` from `stellar-cli` 28.0.0 on.
+- Follow the [Quickstart][quickstart-2] first. `stellar contract init` writes `AGENTS.md` from `stellar-cli` 28.0.0 on.
 - Install Rust 1.84 or later and the `wasm32v1-none` target with `rustup target add wasm32v1-none`. Rust 1.82 and 1.83 cannot build contracts.
 - Fund a testnet identity, for example `agent-1` from the Quickstart.
 
@@ -55,7 +55,7 @@ Create a Stellar contract project called my-project, build it, deploy it to test
 
    stdout is the contract ID alone, on one line. `--alias` saves that ID under the name `hello_world`, so later steps pass `--id hello_world` instead of the ID. `--alias` replaces an existing alias of the same name without asking, and warns about it on stderr.
 
-   Do not save the ID in a shell variable or a `.env` file. [`stellar skill`](/docs/tools/cli/agent-cli/skills) tells agents to use aliases instead. When a tool needs the ID itself, read it from the alias:
+   Do not save the ID in a shell variable or a `.env` file. [`stellar skill`][stellar-skill] tells agents to use aliases instead. When a tool needs the ID itself, read it from the alias:
 
    ```bash
    stellar contract alias show hello_world --network testnet
@@ -79,7 +79,7 @@ Create a Stellar contract project called my-project, build it, deploy it to test
 
 ## Read stdout, not `--output json`
 
-`contract init`, `contract build`, `contract deploy`, and `contract invoke` have no `--output` flag. [Output and errors](/docs/tools/cli/agent-cli/reference/output-and-errors) lists the commands that do. Parse these four by stream:
+`contract init`, `contract build`, `contract deploy`, and `contract invoke` have no `--output` flag. [Output and errors][output-and-errors] lists the commands that do. Parse these four by stream:
 
 | Command | stdout | stderr |
 | --- | --- | --- |
@@ -101,13 +101,13 @@ Keep the two streams apart. `2>&1` mixes progress lines into the value you parse
 - **Deploy and invoke:** testnet commands for the sample `hello` function, and `-- -h` to list a deployed contract's functions.
 - **Further reading:** links to the smart contract docs and soroban-examples.
 
-The template lives in the CLI source at [`contract-workspace-template/AGENTS.md`](https://github.com/stellar/stellar-cli/blob/v28.1.0/cmd/soroban-cli/src/utils/contract-workspace-template/AGENTS.md).
+The template lives in the CLI source at [`contract-workspace-template/AGENTS.md`][contract-workspace-template-agents-md].
 
-`AGENTS.md` describes this project. [`stellar skill`](/docs/tools/cli/agent-cli/skills) describes the CLI itself. Give your agent both.
+`AGENTS.md` describes this project. [`stellar skill`][stellar-skill] describes the CLI itself. Give your agent both.
 
 ### How agents pick it up
 
-`AGENTS.md` follows the [AGENTS.md](https://agents.md) convention. Agents that support it read the file when they work in the project, so there is nothing to install or run. If your agent reads a different instructions file, add a line there that points to `AGENTS.md`.
+`AGENTS.md` follows the [AGENTS.md][agents-md] convention. Agents that support it read the file when they work in the project, so there is nothing to install or run. If your agent reads a different instructions file, add a line there that points to `AGENTS.md`.
 
 The file is a copy made when you ran `init`. It does not change when you upgrade the CLI.
 
@@ -119,13 +119,22 @@ The file is a copy made when you ran `init`. It does not change when you upgrade
 - Name the identity and network the agent must use, for example `--source agent-1 --network testnet`.
 - Add your own rules, for example "run `cargo test` before every deploy".
 
-A rule in `AGENTS.md` is an instruction to the agent, not a limit the CLI enforces. To limit what an agent can spend, see [Delegate spending](/docs/tools/cli/agent-cli/guides/delegate-spending).
+A rule in `AGENTS.md` is an instruction to the agent, not a limit the CLI enforces. To limit what an agent can spend, see [Delegate spending][delegate-spending].
 
 Running `init` again keeps your edits. For example, `stellar contract init . --name increment` adds a contract and skips every file that already exists, `AGENTS.md` included. `--overwrite` replaces every template file, `AGENTS.md` included, so save your changes before you use it.
 
 ## Related pages
 
-- [Skills](/docs/tools/cli/agent-cli/skills)
-- [Output and errors](/docs/tools/cli/agent-cli/reference/output-and-errors)
-- [Hello World](/docs/build/smart-contracts/getting-started/hello-world)
-- [Stellar CLI Manual](/docs/tools/cli/stellar-cli)
+- [Skills][stellar-skill]
+- [Output and errors][output-and-errors]
+- [Hello World][hello-world]
+- [Stellar CLI Manual][stellar-cli-manual]
+
+[quickstart-2]: /docs/tools/cli/agent-cli/quickstart
+[stellar-skill]: /docs/tools/cli/agent-cli/skills
+[output-and-errors]: /docs/tools/cli/agent-cli/reference/output-and-errors
+[contract-workspace-template-agents-md]: https://github.com/stellar/stellar-cli/blob/v28.1.0/cmd/soroban-cli/src/utils/contract-workspace-template/AGENTS.md
+[agents-md]: https://agents.md
+[delegate-spending]: /docs/tools/cli/agent-cli/guides/delegate-spending
+[hello-world]: /docs/build/smart-contracts/getting-started/hello-world
+[stellar-cli-manual]: /docs/tools/cli/stellar-cli

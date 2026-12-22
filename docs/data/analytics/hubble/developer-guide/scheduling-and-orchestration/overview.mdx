@@ -3,9 +3,9 @@ title: "Overview"
 description: "Hubble uses stellar-etl-airflow to schedule and orchestrate all its workflows. This includes the scheduling and running of stellar-etl and stellar-dbt."
 ---
 
-Hubble uses [stellar-etl-airflow](https://github.com/stellar/stellar-etl-airflow) to schedule and orchestrate all its workflows. This includes the scheduling and running of stellar-etl and stellar-dbt.
+Hubble uses [stellar-etl-airflow][stellar-etl-airflow-2] to schedule and orchestrate all its workflows. This includes the scheduling and running of stellar-etl and stellar-dbt.
 
-It is worth noting that most users will not need to standup and run their own Hubble. The Stellar Development Foundation provides public access to the data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting](/docs/data/analytics/hubble/developer-guide/connecting-to-bigquery) section.
+It is worth noting that most users will not need to standup and run their own Hubble. The Stellar Development Foundation provides public access to the data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting][connecting-2] section.
 
 ## Why Run stellar-etl-airflow?
 
@@ -13,3 +13,6 @@ Running stellar-etl-airflow within your own infrastructure provides a number of 
 
 - Have full operational control without dependency on the Stellar Development Foundation for network data
 - Run modified ETL/ELT pipelines that fit your individual business needs
+
+[stellar-etl-airflow-2]: https://github.com/stellar/stellar-etl-airflow
+[connecting-2]: /docs/data/analytics/hubble/developer-guide/connecting-to-bigquery

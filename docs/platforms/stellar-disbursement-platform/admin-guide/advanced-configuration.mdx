@@ -162,7 +162,7 @@ For local development with Docker Compose you must map specific tenant subdomain
 
 In multi-tenant mode, you provision new tenants using the Admin API (port `8003` by default). Each tenant will have its own isolated data.
 
-**Endpoint**: [POST /tenants](/docs/platforms/stellar-disbursement-platform/api-reference/create-tenant) **Example Request:**
+**Endpoint**: [POST /tenants][post-tenants] **Example Request:**
 
 ```bash
 curl --location 'http://localhost:8003/tenants' \
@@ -193,12 +193,12 @@ This is determined by the field `distribution_account_type` in the API call abov
 - **Key/Secret Isolation**: Segregated per tenant
 - **Appropriate for**: Multi-tenant and single-tenant
 - **How is it configured?**: The distribution account is randomly generated and funded during the provisioning process, and the secret is encrypted and safely stored in the database. The account is funded from the HOST distribution account by an amount defined in `TENANT_XLM_BOOTSTRAP_AMOUNT`.
-- **Multiple accounts**: This is the only account type that supports more than one distribution account per tenant. The account created here becomes the tenant's default, and Owners can add more from the dashboard. See [Distribution Accounts](./design-and-architecture#distribution-accounts).
+- **Multiple accounts**: This is the only account type that supports more than one distribution account per tenant. The account created here becomes the tenant's default, and Owners can add more from the dashboard. See [Distribution Accounts][distribution-accounts].
 
 - `DISTRIBUTION_ACCOUNT.CIRCLE.DB_VAULT`
-- **Platform**: [Circle](https://www.circle.com)
+- **Platform**: [Circle][circle-2]
 - **Secret Storage Location**: Database, encrypted with `DISTRIBUTION_ACCOUNT_ENCRYPTION_PASSPHRASE`
-- **Assets Supported**: [USDC](https://www.circle.com/en/usdc)/[EURC](https://www.circle.com/en/eurc)
+- **Assets Supported**: [USDC][usdc-2]/[EURC][eurc-2]
 - **Key/Secret Isolation**: Segregated per tenant
 - **Appropriate for**: Multi-tenant and single-tenant
 - **How is it configured?**: The Circle API key is provided by the tenant themselves once they have access to the dashboard. The secret is encrypted and safely stored in the database.
@@ -221,7 +221,7 @@ Once a tenant is created, the `distribution_account_type` cannot be changed. If 
 
 Embedded Wallets allow receivers to receive disbursements without downloading a separate wallet application. Instead, the SDP creates lightweight, passkey-secured smart contract wallets on the Stellar network. This feature requires configuration across the SDP backend, Transaction Submission Service (TSS), and frontend dashboard.
 
-For a complete guide on using Embedded Wallets, see the [Embedded Wallets](./embedded-wallets) documentation.
+For a complete guide on using Embedded Wallets, see the [Embedded Wallets][embedded-wallets] documentation.
 
 ### Overview
 
@@ -283,3 +283,10 @@ Embedded Wallets use passkeys (WebAuthn) for authentication. **Passkeys only wor
 If your frontend is not served over HTTPS, receivers will not be able to create passkeys or authenticate with their embedded wallets.
 
 </Danger>
+
+[post-tenants]: /docs/platforms/stellar-disbursement-platform/api-reference/create-tenant
+[distribution-accounts]: /docs/platforms/stellar-disbursement-platform/admin-guide/design-and-architecture#distribution-accounts
+[circle-2]: https://www.circle.com
+[usdc-2]: https://www.circle.com/en/usdc
+[eurc-2]: https://www.circle.com/en/eurc
+[embedded-wallets]: /docs/platforms/stellar-disbursement-platform/admin-guide/embedded-wallets

@@ -14,9 +14,9 @@ This file covers setup and the core workflow. The deep dives are included below 
 
 | Task | Section |
 |------|------|
-| Storage/TTL, authorization, constructors, cross-contract calls, tokens, events, errors, upgrades, factories, governance/DeFi patterns, fees/resources, troubleshooting | [Development Patterns](#development-patterns) |
-| Unit, integration, fuzz, property, fork, and mutation testing | [Testing](#testing) |
-| Security review, vulnerability classes, checklists, audit prep, tooling | [Security](#security) |
+| Storage/TTL, authorization, constructors, cross-contract calls, tokens, events, errors, upgrades, factories, governance/DeFi patterns, fees/resources, troubleshooting | [Development Patterns][development-patterns] |
+| Unit, integration, fuzz, property, fork, and mutation testing | [Testing][testing-2] |
+| Security review, vulnerability classes, checklists, audit prep, tooling | [Security][security-2] |
 
 ## When to use this skill
 - Writing a Stellar smart contract in Rust
@@ -38,9 +38,9 @@ This skill was written against **protocol 29** (`soroban-sdk` v29, `rs-soroban-e
 
 - **`soroban-sdk` major version tracks the protocol version** (SDK 29 ↔ protocol 29). This rule outlives any specific release.
 - **Build with `stellar contract build`** (`stellar-cli` v25.2.0+; `soroban-sdk` 30 needs v30.0.0+). From `soroban-sdk` 28, a plain `cargo build` for a Wasm target stops with an error, because the CLI must strip unreachable spec entries after compiling. Native `cargo test` is unaffected.
-- Latest SDK release: [crates.io/crates/soroban-sdk](https://crates.io/crates/soroban-sdk) (or `cargo add soroban-sdk`, which resolves it). Pre-releases (`-rc.x`) exist only during a protocol rollout and must be pinned with the exact version string; [GitHub releases](https://github.com/stellar/rs-soroban-sdk/releases) lists them with changelogs.
-- Networks upgrade by validator vote, testnet before mainnet — pin the SDK major matching the network you deploy to. Live protocol version: RPC `getVersionInfo` or [Stellar Lab](https://lab.stellar.org).
-- Numeric network limits quoted here are mainnet settings at time of writing; they change by vote — [Stellar Lab's Network Limits page](https://lab.stellar.org/network-limits) and `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (the CLI has no built-in mainnet RPC, so `--network mainnet` fails until you configure one) show the live values.
+- Latest SDK release: [crates.io/crates/soroban-sdk][crates-io-crates-soroban-sdk] (or `cargo add soroban-sdk`, which resolves it). Pre-releases (`-rc.x`) exist only during a protocol rollout and must be pinned with the exact version string; [GitHub releases][github-releases] lists them with changelogs.
+- Networks upgrade by validator vote, testnet before mainnet — pin the SDK major matching the network you deploy to. Live protocol version: RPC `getVersionInfo` or [Stellar Lab][stellar-lab].
+- Numeric network limits quoted here are mainnet settings at time of writing; they change by vote — [Stellar Lab's Network Limits page][stellar-lab-s-network-limits-page] and `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (the CLI has no built-in mainnet RPC, so `--network mainnet` fails until you configure one) show the live values.
 
 ## Platform constraints
 
@@ -50,8 +50,8 @@ Contracts are Rust compiled to WebAssembly, run in a sandboxed host:
 - Compile for the **`wasm32v1-none`** target (Rust ≥ 1.84) — the only Wasm target the Stellar runtime supports
 - 128KB compiled contract size limit (network-configured)
 - `Symbol` is limited to 32 characters (`a-zA-Z0-9_`); `symbol_short!()` covers up to 9
-- Storage is rented: every entry has a TTL and can be archived — see [development.md](#storage)
-- No `delegatecall`, and cross-contract reentrancy is blocked by the host — see [Security](#security)
+- Storage is rented: every entry has a TTL and can be archived — see [development.md][development-md]
+- No `delegatecall`, and cross-contract reentrancy is blocked by the host — see [Security][security-2]
 - No I/O, no networking, no clock beyond the ledger timestamp — everything a contract can do hangs off `Env`
 
 ## Project setup
@@ -158,7 +158,7 @@ impl CounterContract {
 }
 ```
 
-Full patterns (three storage types, auth variants, cross-contract calls, tokens, custom types): [Development Patterns](#development-patterns).
+Full patterns (three storage types, auth variants, cross-contract calls, tokens, custom types): [Development Patterns][development-patterns].
 
 ## Build, deploy, invoke
 
@@ -191,14 +191,14 @@ To upload WASM without instantiating (e.g. for factories or upgrades), use `stel
 
 ## Verify your build
 
-Nothing on-chain ties a deployed WASM to its source. [SEP-0055](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) (Draft) closes that gap: build in GitHub Actions, stamp the source repository into the WASM's `contractmetav0` section, and publish a [GitHub build attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) over the binary — anyone can then walk from the on-chain WASM hash back to the commit and the workflow run that produced it. Verifiers read the attestation from `api.github.com/repos/<owner>/<repo>/attestations/sha256:<wasm-hash>` unauthenticated, so the source repository has to be public for that "anyone" to hold. On the Free, Pro, and Team plans a private or internal repo cannot publish an attestation at all. Enterprise Cloud can, but only accounts with repository access read it, so no user of your contract can. Make it a standard step before **any** mainnet deploy; it costs one workflow file, so there's no reason to reserve it for user-facing contracts.
+Nothing on-chain ties a deployed WASM to its source. [SEP-0055][sep-0055-2] (Draft) closes that gap: build in GitHub Actions, stamp the source repository into the WASM's `contractmetav0` section, and publish a [GitHub build attestation][github-build-attestation] over the binary — anyone can then walk from the on-chain WASM hash back to the commit and the workflow run that produced it. Verifiers read the attestation from `api.github.com/repos/<owner>/<repo>/attestations/sha256:<wasm-hash>` unauthenticated, so the source repository has to be public for that "anyone" to hold. On the Free, Pro, and Team plans a private or internal repo cannot publish an attestation at all. Enterprise Cloud can, but only accounts with repository access read it, so no user of your contract can. Make it a standard step before **any** mainnet deploy; it costs one workflow file, so there's no reason to reserve it for user-facing contracts.
 
 Two metadata entries carry it (`stellar contract build --meta key=value`, read back with `stellar contract info meta --wasm <file>`):
 
 - `source_repo=github:<owner>/<repo>` — where the source lives
 - `home_domain=<domain>` — domain serving your SEP-1 `stellar.toml`, for org/token lookup (optional; bare domain, no scheme or path)
 
-[soroban-build-workflow](https://github.com/stellar-expert/soroban-build-workflow) does the whole job — build with the metadata, optimize, attest, publish a release with the WASM attached, and register the build with stellar.expert's contract validation.
+[soroban-build-workflow][soroban-build-workflow-2] does the whole job — build with the metadata, optimize, attest, publish a release with the WASM attached, and register the build with stellar.expert's contract validation.
 
 Resolve its version yourself instead of copying a pin out of any documentation, this file included. Pins go stale, and the newest tag in that repo is not always a published release:
 
@@ -240,7 +240,7 @@ jobs:
 
 Then deploy **the WASM attached to that release**, not a local rebuild — compilation environments vary, and a hash that differs by one byte matches no attestation.
 
-The result shows up in [Stellar Lab's contract explorer](https://developers.stellar.org/docs/tools/lab/smart-contracts/contract-explorer#build-info) and on stellar.expert. Be precise with users about what it proves: a specific workflow run built this binary from this commit. It says nothing about whether that code is safe or was ever reviewed.
+The result shows up in [Stellar Lab's contract explorer][stellar-lab-s-contract-explorer] and on stellar.expert. Be precise with users about what it proves: a specific workflow run built this binary from this commit. It says nothing about whether that code is safe or was ever reviewed.
 
 ## Minimal test
 
@@ -263,24 +263,24 @@ fn test_increment() {
 }
 ```
 
-Auth mocking, event assertions, fuzzing, fork tests, and CI setup: [Testing](#testing).
+Auth mocking, event assertions, fuzzing, fork tests, and CI setup: [Testing][testing-2].
 
 ## Before mainnet
 
-Work through the checklists in [Security](#security) — authorization, reinitialization, arithmetic, storage TTLs, and cross-contract validation are the recurring failure modes. Ship the deploy through a [verified build](#verify-your-build) so the on-chain WASM hash traces back to a reviewable commit.
+Work through the checklists in [Security][security-2] — authorization, reinitialization, arithmetic, storage TTLs, and cross-contract validation are the recurring failure modes. Ship the deploy through a [verified build][verified-build] so the on-chain WASM hash traces back to a reviewable commit.
 
 ## Documentation
 
-- [Smart contract docs](https://developers.stellar.org/docs/build/smart-contracts)
-- [Example contracts](https://github.com/stellar/soroban-examples)
-- [soroban-sdk API reference](https://docs.rs/soroban-sdk)
-- [Stellar CLI manual](https://developers.stellar.org/docs/tools/cli/stellar-cli)
+- [Smart contract docs][smart-contract-docs]
+- [Example contracts][example-contracts]
+- [soroban-sdk API reference][soroban-sdk-api-reference]
+- [Stellar CLI manual][stellar-cli-manual]
 
 ---
 
 # Development Patterns
 
-Core and advanced patterns for Stellar smart contracts. For setup and the basic workflow, start at [SKILL.md](#stellar-smart-contracts); for tests see [Testing](#testing); for security review see [Security](#security).
+Core and advanced patterns for Stellar smart contracts. For setup and the basic workflow, start at [SKILL.md][skill-md]; for tests see [Testing][testing-2]; for security review see [Security][security-2].
 
 ## Execution model
 
@@ -471,7 +471,7 @@ Rules: always verify `signature_payload` (verifying anything else authorizes arb
 
 Protocol 27 (CAP-71) adds **auth delegation** for modular accounts: inside `__check_auth`, `env.custom_account().get_delegated_signers()` returns the delegate addresses the transaction supplied (unsanitized — check they are registered delegates of this account), and `env.custom_account().delegate_auth(&addr)` forwards the current authorization check to that G- or C-address. This lets an account delegate authentication to signer contracts without a separate auth entry per delegate; delegation can nest.
 
-Auth semantics reference: [authorization docs](https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization).
+Auth semantics reference: [authorization docs][authorization-docs].
 
 ## Constructors
 
@@ -484,9 +484,9 @@ pub fn __constructor(env: Env, admin: Address, initial_value: u32) {
 }
 ```
 
-Rules: exact name `__constructor`; runs only at creation (not on upgrade); failure aborts the deployment atomically; pass args at deploy time after the `--` separator (see [SKILL.md](#build-deploy-invoke)). A contract deployed without a constructor can't retroactively gain one, so plan initialization at deploy time.
+Rules: exact name `__constructor`; runs only at creation (not on upgrade); failure aborts the deployment atomically; pass args at deploy time after the `--` separator (see [SKILL.md][skill-md-2]). A contract deployed without a constructor can't retroactively gain one, so plan initialization at deploy time.
 
-If you must support a guarded `initialize` instead (legacy patterns), check-and-set an `Initialized` flag — see [security.md](#3-reinitialization-attacks).
+If you must support a guarded `initialize` instead (legacy patterns), check-and-set an `Initialized` flag — see [security.md][security-md].
 
 ## Cross-contract calls
 
@@ -515,7 +515,7 @@ let token = TokenClient::new(&env, &token_address);
 token.transfer(&from, &to, &amount);
 ```
 
-Untyped dynamic calls exist for when the interface isn't known at compile time: `env.invoke_contract::<i128>(&target, &symbol, args)`. Errors from a callee bubble up and abort unless you call through `try_` client methods. There is no `msg.sender` — pass the acting `Address` explicitly and `require_auth` it (see [Authorization](#authorization) for how auth traverses call trees).
+Untyped dynamic calls exist for when the interface isn't known at compile time: `env.invoke_contract::<i128>(&target, &symbol, args)`. Errors from a callee bubble up and abort unless you call through `try_` client methods. There is no `msg.sender` — pass the acting `Address` explicitly and `require_auth` it (see [Authorization][authorization-2] for how auth traverses call trees).
 
 ## Events
 
@@ -589,7 +589,7 @@ What to internalize:
 - Amounts are `i128`; reject negatives explicitly. `transfer`'s destination is a `MuxedAddress`, letting exchanges attach sub-account IDs; pass an `&Address` directly (`&to`), never `&to.into()`, which fails to compile (E0283).
 - Auth pattern: `transfer`/`approve`/`burn` auth `from`; `transfer_from`/`burn_from` auth the `spender` (the allowance pre-authorized the `from` side). Reads need no auth. `mint`/`clawback`/`set_admin`/`set_authorized` are SAC/admin surface, not SEP-41. The SAC's `trust` isn't SEP-41 either, but it needs the holder's authorization, not the admin's.
 - **Allowances expire**: `approve(from, spender, amount, expiration_ledger)`. Convention is temporary storage keyed `(from, spender)` with TTL matching the expiration. Re-approving overwrites — the classic race applies (spender can front-run an allowance reduction and spend old + new); mitigate by approving to 0 first or using exact-amount auth instead of standing allowances.
-- **SAC carries classic-asset semantics into contracts**: account (`G...`) balances live in trustlines (missing or unauthorized trustline → transfer fails; 64-bit balance cap), contract (`C...`) balances live in contract storage (full i128). Issuer flags apply — `AUTH_REQUIRED`, freezes via `AUTH_REVOCABLE`, clawback. Transfers to the issuer burn; from the issuer mint. A protocol that accepts arbitrary token addresses must survive all of this — see [Security](#security) for the token-consumer review checklist.
+- **SAC carries classic-asset semantics into contracts**: account (`G...`) balances live in trustlines (missing or unauthorized trustline → transfer fails; 64-bit balance cap), contract (`C...`) balances live in contract storage (full i128). Issuer flags apply — `AUTH_REQUIRED`, freezes via `AUTH_REVOCABLE`, clawback. Transfers to the issuer burn; from the issuer mint. A protocol that accepts arbitrary token addresses must survive all of this — see [Security][security-2] for the token-consumer review checklist.
 - Emit the standard token event shapes exactly — wallets and indexers depend on them (`soroban-token-sdk` ships these as ready-made `#[contractevent]` structs):
 
 | Event | Topics | Data |
@@ -602,7 +602,7 @@ What to internalize:
 
   The SAC emits these same shapes with one addition: the SEP-0011 asset string (`CODE:ISSUER` or `native`) as a trailing topic.
 
-Custom token implementations, asset issuance, and SAC deployment: `/.well-known/agent-skills/assets/skill.md`. Interface spec: [SEP-41](https://stellar.org/protocol/sep-41), [token interface docs](https://developers.stellar.org/docs/tokens/token-interface).
+Custom token implementations, asset issuance, and SAC deployment: `/.well-known/agent-skills/assets/skill.md`. Interface spec: [SEP-41][sep-41-2], [token interface docs][token-interface-docs].
 
 ## Upgradeability
 
@@ -624,7 +624,7 @@ pub fn upgrade(env: Env, new_wasm_hash: BytesN<32>) {
 - Upload the new WASM first (`stellar contract upload`), pass its hash here. The contract address and all storage survive; only the executable changes. `__constructor` does not re-run.
 - `update_current_contract` takes a `ContractExecutable` since `soroban-sdk` 28 (CAP-85). The older `update_current_contract_wasm(hash)` still works but is deprecated.
 - **Storage schema is your problem.** New code can fail to decode an old value whose `#[contracttype]` shape changed. Since `soroban-sdk` 28, a struct field added as an `Option` reads as `None` and a removed field is ignored; other changes, such as adding a required field, still fail. Patterns: store a schema version and branch on it; add enum variants rather than reshaping existing ones; ship an idempotent, admin-gated `migrate` entrypoint enforcing `new_version > current_version`.
-- SEP-0049 standardizes upgradeable-contract interfaces; OpenZeppelin's [stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts) ships audited implementations.
+- SEP-0049 standardizes upgradeable-contract interfaces; OpenZeppelin's [stellar-contracts][stellar-contracts-2] ships audited implementations.
 
 ## Factories
 
@@ -664,13 +664,13 @@ Condensed design rules — the details are application-specific:
 - **Oracles**: enforce freshness bounds, prefer multi-source/median feeds, add circuit breakers.
 - **Regulated tokens**: isolate allowlist/denylist and freeze/forced-transfer logic in dedicated entrypoints with strong auth, emit policy-decision events, never store PII on-chain.
 
-Worked examples: [soroban-examples](https://github.com/stellar/soroban-examples) (liquidity pool, atomic swap, timelock, single-offer).
+Worked examples: [soroban-examples][example-contracts] (liquidity pool, atomic swap, timelock, single-offer).
 
 ## Fees and resource limits
 
 Contract transactions pay an inclusion fee (classic surge-priced mechanic) plus a resource fee based on declared consumption: CPU instructions, ledger reads/writes (entries and bytes), transaction size, events size, and rent. Rent/events are refundable if unused; instructions and I/O are charged as declared — so submitters simulate first to size the declaration, and a transaction that exceeds its declaration fails. If actual state diverges from simulation (concurrent writes), costs can shift — leave headroom.
 
-Current mainnet per-transaction ceilings (network-configured, change by validator vote — check the live values on [Stellar Lab's Network Limits page](https://lab.stellar.org/network-limits) or with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (the CLI has no built-in mainnet RPC, so `--network mainnet` fails until you configure one)):
+Current mainnet per-transaction ceilings (network-configured, change by validator vote — check the live values on [Stellar Lab's Network Limits page][stellar-lab-s-network-limits-page] or with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (the CLI has no built-in mainnet RPC, so `--network mainnet` fails until you configure one)):
 
 | Resource | Limit |
 |---|---|
@@ -693,11 +693,11 @@ Optimization rules that actually move the needle:
 - Reduce cross-contract calls in hot paths; each is full invocation overhead
 - Use events instead of storage for data that only needs off-chain visibility
 - Crypto verifications are the expensive primitive in `__check_auth` — bound signature counts
-- Profile before optimizing: simulate the call and decode the resources it declares ([command](#resource-profiling)). `stellar contract invoke ... --send=no` prints only the return value and events
+- Profile before optimizing: simulate the call and decode the resources it declares ([command][command-2]). `stellar contract invoke ... --send=no` prints only the return value and events
 
 ## Contract size
 
-The 128KB limit is real and the release profile in [SKILL.md](#project-setup) is mandatory (`stellar contract build` also optimizes the WASM by default). If you still exceed it:
+The 128KB limit is real and the release profile in [SKILL.md][skill-md-3] is mandatory (`stellar contract build` also optimizes the WASM by default). If you still exceed it:
 
 ```bash
 ls -la target/wasm32v1-none/release/*.wasm       # check size
@@ -713,10 +713,10 @@ Rows are keyed by the text the CLI or the compiler actually prints — search th
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `contract exceeds maximum size` | WASM > 128KB | See [Contract size](#contract-size) |
+| `contract exceeds maximum size` | WASM > 128KB | See [Contract size][contract-size] |
 | `cannot find macro println` / `std` errors | Missing `#![no_std]` | Add as first line of `lib.rs`; use SDK types |
 | `can't find crate for core` targeting wasm | Missing target | `rustup target add wasm32v1-none` |
-| `reading file target/wasm32v1-none/release/my_contract.wasm: No such file or directory (os error 2)` | The `--wasm` path isn't where the build wrote the artifact — or nothing was built at all | Diagnose both branches: [No wasm at the path you passed](#no-wasm-at-the-path-you-passed) |
+| `reading file target/wasm32v1-none/release/my_contract.wasm: No such file or directory (os error 2)` | The `--wasm` path isn't where the build wrote the artifact — or nothing was built at all | Diagnose both branches: [No wasm at the path you passed][no-wasm-at-the-path-you-passed] |
 | ``linker `link.exe` not found`` plus ``the msvc targets depend on the msvc linker but `link.exe` was not found`` (Windows) | Host-target linking. The wasm itself links with the bundled `rust-lld`, but a contract build still compiles `soroban-sdk`'s proc-macro crate and build script *for the host* — so this hits `stellar contract build` as well as `cargo test` and `cargo install stellar-cli` | Install Visual Studio 2017+ or Build Tools for Visual Studio with the Visual C++ ("Desktop development with C++") workload — VS Code alone is not sufficient. For the CLI itself, take the prebuilt binary instead: `winget install --id Stellar.StellarCLI` |
 | `cargo test` fails inside `soroban-env-host` (`ed25519_dalek` trait errors) | A semver-loose transitive dep resolved to an incompatible major (e.g. ed25519-dalek 3.x, mid-2026) | Pin it back: `cargo update ed25519-dalek@3.0.0 --precise 2.2.0` |
 | Calls fail after inactivity, data "missing" | Storage TTL expired → archived | Extend TTLs proactively; simulation auto-restores archived persistent entries |
@@ -727,7 +727,7 @@ Rows are keyed by the text the CLI or the compiler actually prints — search th
 | `Unable to fund account alice on …`, **and the command still exits 0** | Friendbot request failed. The key *was* saved; the account was never created, so the next command fails on a nonexistent account | Retry against the network the error names — `stellar keys fund alice --network testnet` — which exits non-zero and prints the real cause (`funding failed: …`). Friendbot only exists on testnet/futurenet/local — on mainnet, fund from an already-funded account |
 | `invalid argument format` on invoke | Wrong CLI arg syntax | Plain strings for addresses; JSON for complex types |
 | `transaction simulation failed: HostError: ...` | Simulation ran and the call itself failed | Fix the host error after the colon; rerun the CLI command with `-v` to see the diagnostic events |
-| Auth fails only in cross-contract flows | Signed auth tree doesn't match actual call path | Rebuild the tree from simulation; re-auth at each layer (see [Authorization](#authorization)) |
+| Auth fails only in cross-contract flows | Signed auth tree doesn't match actual call path | Rebuild the tree from simulation; re-auth at each layer (see [Authorization][authorization-2]) |
 | `tx_bad_auth` | Wrong network passphrase or signer | Match passphrase to network; check signing identity |
 | `tx_bad_seq` | Stale sequence number | Reload the account before building the tx |
 
@@ -736,7 +736,7 @@ Rows are keyed by the text the CLI or the compiler actually prints — search th
 `stellar contract build` reports the artifact it wrote as `Wasm File:` under `Build Summary:`. That path — not a reconstructed one — is what `--wasm` takes. When it doesn't exist, decide which of two things happened:
 
 - **A wasm was built, somewhere else.** In a Cargo workspace artifacts land in the *workspace-root* `target/` by default, not in the package's own directory, and the filename is the package name with `-` replaced by `_` (package `my-contract` → `my_contract.wasm`). `CARGO_TARGET_DIR` or `build.target-dir` moves that root elsewhere, which is why the printed `Wasm File:` path is the one to trust. Deploying from inside `contracts/my-contract/` with a relative `target/...` path is the usual version of this.
-- **No wasm was built at all, and the build still exited 0.** Run from the workspace root, the build compiles only workspace *default members* whose `[lib]` declares `crate-type = [..., "cdylib"]` — every other package is skipped silently. Add the `cdylib` crate type (see [SKILL.md](#project-setup)) and check the package is a *default* member: if the root `Cargo.toml` sets `workspace.default-members`, a package listed only in `workspace.members` is skipped. `stellar contract build --package my-contract` (or running from that package's own directory) selects by name instead, and fails loudly — `package my-contract not found` — rather than quietly building nothing.
+- **No wasm was built at all, and the build still exited 0.** Run from the workspace root, the build compiles only workspace *default members* whose `[lib]` declares `crate-type = [..., "cdylib"]` — every other package is skipped silently. Add the `cdylib` crate type (see [SKILL.md][skill-md-3]) and check the package is a *default* member: if the root `Cargo.toml` sets `workspace.default-members`, a package listed only in `workspace.members` is skipped. `stellar contract build --package my-contract` (or running from that package's own directory) selects by name instead, and fails loudly — `package my-contract not found` — rather than quietly building nothing.
 
 Inside a workspace you can skip the path entirely: `stellar contract deploy` with neither `--wasm` nor `--wasm-hash` builds the project and uses its own output.
 
@@ -746,7 +746,7 @@ Client-side issues (wallet detection, trustlines, transaction building from JS) 
 
 # Testing
 
-Testing strategy for Stellar smart contracts, from fast native unit tests to mainnet-fork tests. Companion to [SKILL.md](#stellar-smart-contracts), [Development Patterns](#development-patterns), and [Security](#security).
+Testing strategy for Stellar smart contracts, from fast native unit tests to mainnet-fork tests. Companion to [SKILL.md][skill-md], [Development Patterns][development-patterns], and [Security][security-2].
 
 Layers, fastest first:
 
@@ -946,7 +946,7 @@ fuzz_target!(|amount: i128| {
 });
 ```
 
-Run with `cargo +nightly fuzz run fuzz_deposit`. For token contracts there's a reusable harness: [soroban-token-fuzzer](https://github.com/brson/soroban-token-fuzzer). Docs: [fuzzing guide](https://developers.stellar.org/docs/build/guides/testing/fuzzing).
+Run with `cargo +nightly fuzz run fuzz_deposit`. For token contracts there's a reusable harness: [soroban-token-fuzzer][soroban-token-fuzzer-2]. Docs: [fuzzing guide][fuzzing-guide].
 
 ## Property-based testing
 
@@ -970,9 +970,9 @@ Workflow: fuzz interactively to find deep bugs → convert findings to proptest 
 
 Three techniques worth knowing; each is one command plus a doc link:
 
-- **Test snapshots**: every test writes a JSON snapshot of the last call's events + final ledger state to `test_snapshots/`. Events from earlier calls aren't in it, so assert those in the test. Commit them — diffs expose unintended behavioral changes. (Disable per-env with `Env::new_with_config` if they're noise.) [Docs](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots)
-- **Fork testing**: `stellar snapshot create --address C... --output json --out snapshot.json`, then `Env::from_ledger_snapshot_file("snapshot.json")` to test against real network state. Also useful for upgrade rehearsals: `stellar contract fetch --id C... --out-file deployed.wasm`, register both old and new versions, compare behavior. [Docs](https://developers.stellar.org/docs/build/guides/testing/fork-testing)
-- **Mutation testing**: `cargo install --locked cargo-mutants && cargo mutants` — mutates your source and reports `MISSED` where tests didn't notice. [Docs](https://developers.stellar.org/docs/build/guides/testing/mutation-testing)
+- **Test snapshots**: every test writes a JSON snapshot of the last call's events + final ledger state to `test_snapshots/`. Events from earlier calls aren't in it, so assert those in the test. Commit them — diffs expose unintended behavioral changes. (Disable per-env with `Env::new_with_config` if they're noise.) [Docs][docs-2]
+- **Fork testing**: `stellar snapshot create --address C... --output json --out snapshot.json`, then `Env::from_ledger_snapshot_file("snapshot.json")` to test against real network state. Also useful for upgrade rehearsals: `stellar contract fetch --id C... --out-file deployed.wasm`, register both old and new versions, compare behavior. [Docs][docs-3]
+- **Mutation testing**: `cargo install --locked cargo-mutants && cargo mutants` — mutates your source and reports `MISSED` where tests didn't notice. [Docs][docs-4]
 
 ## Resource profiling
 
@@ -1024,7 +1024,7 @@ For integration jobs, run `stellar/quickstart` as a service container and deploy
 
 # Security
 
-Security review guide for Stellar smart contracts. Companion to [SKILL.md](#stellar-smart-contracts), [Development Patterns](#development-patterns), and [Testing](#testing).
+Security review guide for Stellar smart contracts. Companion to [SKILL.md][skill-md], [Development Patterns][development-patterns], and [Testing][testing-2].
 
 ## Threat model
 
@@ -1061,7 +1061,7 @@ pub fn withdraw(env: Env, to: Address, amount: i128) {
 }
 ```
 
-Every privileged path needs `require_auth()` on the right address — and "right" means the address with policy authority, loaded from storage, not a caller-supplied parameter (`who.require_auth()` on an arbitrary `who` proves nothing). Auth variants: [development.md](#authorization).
+Every privileged path needs `require_auth()` on the right address — and "right" means the address with policy authority, loaded from storage, not a caller-supplied parameter (`who.require_auth()` on an arbitrary `who` proves nothing). Auth variants: [development.md][authorization-2].
 
 ### 2. Auth replay through middleware (missing outer `require_auth`)
 
@@ -1074,7 +1074,7 @@ pub fn settle(env: Env, user: Address, amount: i128) {
 }
 ```
 
-If `user` has pre-signed an auth tree that includes the inner `token.transfer`, *anyone* can call `settle(user, ...)` and consume it. Re-authorize at **every** layer that exercises an address's authority, not just the deepest call. Review rule: for each entry point, enumerate every `Address` argument and ask whose authority each state change consumes. Auth-tree semantics: [development.md](#auth-trees-and-cross-contract-propagation).
+If `user` has pre-signed an auth tree that includes the inner `token.transfer`, *anyone* can call `settle(user, ...)` and consume it. Re-authorize at **every** layer that exercises an address's authority, not just the deepest call. Review rule: for each entry point, enumerate every `Address` argument and ask whose authority each state change consumes. Auth-tree semantics: [development.md][development-md-2].
 
 ### 3. Reinitialization attacks
 
@@ -1122,7 +1122,7 @@ Also validate sign and range on inputs — `i128` amounts can be negative, and `
 
 ### 6. Storage key collisions
 
-Untyped keys can silently overwrite unrelated data. Always use a `#[contracttype]` key enum, and only one per contract: two enums with a variant of the same name and fields write the same entry — see [development.md](#typed-storage-keys).
+Untyped keys can silently overwrite unrelated data. Always use a `#[contracttype]` key enum, and only one per contract: two enums with a variant of the same name and fields write the same entry — see [development.md][development-md-3].
 
 ### 7. Check-then-act races
 
@@ -1145,7 +1145,7 @@ The token-allowance variant: `approve` overwrites, so reducing a non-zero allowa
 
 Two distinct failure modes:
 
-- **Critical state expires**: a temporary entry silently disappears (permanently), or persistent entries archive and add restoration friction. Extend TTLs in hot paths; monitor entry TTLs in production — see [development.md](#ttl-management).
+- **Critical state expires**: a temporary entry silently disappears (permanently), or persistent entries archive and add restoration friction. Extend TTLs in hot paths; monitor entry TTLs in production — see [development.md][development-md-4].
 - **TTL used as a security mechanism**: anyone can extend any entry's TTL via `ExtendFootprintTTLOp`, so "this entry expires, therefore the permission ends" is broken by design. Store an explicit deadline in the value and check it.
 
 ### 9. Trusting cross-contract return values
@@ -1161,18 +1161,18 @@ if price <= 0 || price > MAX_REASONABLE_PRICE {
 
 ### 10. Resource exhaustion / fee griefing
 
-A function whose worst-case cost on attacker-shaped input exceeds network limits is a denial of service on legitimate users. Hunt for: loops bounded by user-controlled collections or entry counts, per-iteration storage reads or events, unbounded signature counts in `__check_auth`. Cap iteration counts explicitly and keep footprints small — limits and costs: [development.md](#fees-and-resource-limits).
+A function whose worst-case cost on attacker-shaped input exceeds network limits is a denial of service on legitimate users. Hunt for: loops bounded by user-controlled collections or entry counts, per-iteration storage reads or events, unbounded signature counts in `__check_auth`. Cap iteration counts explicitly and keep footprints small — limits and costs: [development.md][development-md-5].
 
 ### 11. Custom account (`__check_auth`) pitfalls
 
 - Verify `signature_payload` itself — verifying any other message authorizes arbitrary calls.
 - Enforce policies from `auth_contexts` (spend limits, function allowlists); ignoring it makes "policy" wallets decorative.
 - CAP-71 delegation: `get_delegated_signers()` returns **unsanitized** user input — verify each address is actually a registered delegate before calling `delegate_auth`.
-- Details: [development.md](#custom-accounts-__check_auth).
+- Details: [development.md][development-md-6].
 
 ### 12. Malformed and short byte inputs
 
-Raw byte operations trap on bad input instead of returning an error. The caller gets a generic failure, never your `#[contracterror]` code: a `try_` call sees `Err(Err(InvokeError::Abort))`, or `Err(Ok(Error(Context, InvalidAction)))` when the function does not return `Result` (shapes: [development.md](#error-handling)).
+Raw byte operations trap on bad input instead of returning an error. The caller gets a generic failure, never your `#[contracterror]` code: a `try_` call sees `Err(Err(InvokeError::Abort))`, or `Err(Ok(Error(Context, InvalidAction)))` when the function does not return `Result` (shapes: [development.md][development-md-7]).
 
 - `Bytes::slice` traps with `Error(Object, IndexBounds)` when the range runs past `len()`.
 - `Bytes::copy_into_slice` panics when the target buffer length differs from `len()`.
@@ -1216,7 +1216,7 @@ Any contract that takes a token address must assume it may be native XLM's SAC, 
 - [ ] Which tokens are accepted — allowlisted or permissionless? (Permissionless ⇒ class #4 applies)
 - [ ] Decimals handled? Query and store at registration; never assume 7.
 - [ ] Received amount re-checked after `transfer` where it matters? (Fee-on-transfer or non-standard tokens deliver less than requested)
-- [ ] SAC/classic quirks survivable — recipient missing a trustline, `AUTH_REQUIRED` assets, frozen accounts, issuer clawback? (Semantics: [development.md](#tokens-from-the-contract-side))
+- [ ] SAC/classic quirks survivable — recipient missing a trustline, `AUTH_REQUIRED` assets, frozen accounts, issuer clawback? (Semantics: [development.md][development-md-8])
 - [ ] `transfer_from` flows: does UX coordinate the allowance, and does the code auth the `spender` (not `from`)?
 - [ ] Standard token event shapes emitted, so indexers/wallets see the flows?
 
@@ -1236,7 +1236,7 @@ Any contract that takes a token address must assume it may be native XLM's SAC, 
 - [ ] Events emitted for auditable state changes (and error codes never renumbered)
 - [ ] Upgrade path gated, tested (happy + failure), and replay-safe
 - [ ] Emergency controls (pause) and incident runbook defined for value-bearing contracts
-- [ ] Deployed WASM traceable to its source — SEP-55 build metadata plus a GitHub attestation from a public repo, deployed from the release artifact ([SKILL.md](#verify-your-build))
+- [ ] Deployed WASM traceable to its source — SEP-55 build metadata plus a GitHub attestation from a public repo, deployed from the release artifact ([SKILL.md][verified-build])
 
 ### Client-side
 
@@ -1250,22 +1250,73 @@ Any contract that takes a token address must assume it may be native XLM's SAC, 
 
 **Static analysis**
 
-- [Scout](https://github.com/CoinFabrik/scout-soroban) (CoinFabrik): `cargo install cargo-scout-audit && cargo scout-audit` — 20+ detectors (missing overflow checks, unprotected WASM update, unrestricted transfers, unsafe unwrap, DoS-unbounded ops). SARIF output for CI; VSCode extension available.
-- [Security Detectors SDK](https://github.com/OpenZeppelin/soroban-security-detectors-sdk) (OpenZeppelin): pre-built detectors (`auth_missing`, `unchecked_ft_transfer`, improper TTL extension) plus a framework for writing custom ones.
+- [Scout][scout-2] (CoinFabrik): `cargo install cargo-scout-audit && cargo scout-audit` — 20+ detectors (missing overflow checks, unprotected WASM update, unrestricted transfers, unsafe unwrap, DoS-unbounded ops). SARIF output for CI; VSCode extension available.
+- [Security Detectors SDK][security-detectors-sdk] (OpenZeppelin): pre-built detectors (`auth_missing`, `unchecked_ft_transfer`, improper TTL extension) plus a framework for writing custom ones.
 
 **Formal verification**
 
-- [Certora Sunbeam](https://docs.certora.com/en/latest/docs/sunbeam/index.html): specs as Rust macros (`cvlr_assert!`), operates on WASM bytecode.
-- [Komet](https://docs.runtimeverification.com/komet) (Runtime Verification): property tests + formal verification via KWasm semantics.
+- [Certora Sunbeam][certora-sunbeam]: specs as Rust macros (`cvlr_assert!`), operates on WASM bytecode.
+- [Komet][komet-2] (Runtime Verification): property tests + formal verification via KWasm semantics.
 
-**Monitoring**: [OpenZeppelin Monitor](https://www.openzeppelin.com/news/monitor-and-relayers-are-now-open-source) — self-hosted contract monitoring with Stellar support.
+**Monitoring**: [OpenZeppelin Monitor][openzeppelin-monitor] — self-hosted contract monitoring with Stellar support.
 
-**Knowledge base**: [sorobansecurity.com](https://sorobansecurity.com) — searchable audit reports and vulnerability database.
+**Knowledge base**: [sorobansecurity.com][sorobansecurity-com] — searchable audit reports and vulnerability database.
 
 ## Audits and bounties
 
-- **[Audit Bank](https://stellar.org/grants-and-funding/soroban-audit-bank)** — SDF-subsidized audits for SCF-funded protocols ($3M+ across 43+ audits to date). Partner firms include OtterSec, Veridise, Runtime Verification, CoinFabrik, Certora, Zellic, Code4rena. Follow-up audits trigger at TVL milestones.
-- **[Immunefi — Stellar](https://immunefi.com/bug-bounty/stellar/)** — up to $250K for core/SDK/CLI vulnerabilities (PoC required, local forks only).
-- **[Immunefi — OpenZeppelin on Stellar](https://immunefi.com/bug-bounty/openzeppelin-stellar/)** — up to $25K for the audited contracts library.
+- **[Audit Bank][audit-bank]** — SDF-subsidized audits for SCF-funded protocols ($3M+ across 43+ audits to date). Partner firms include OtterSec, Veridise, Runtime Verification, CoinFabrik, Certora, Zellic, Code4rena. Follow-up audits trigger at TVL milestones.
+- **[Immunefi — Stellar][immunefi-stellar]** — up to $250K for core/SDK/CLI vulnerabilities (PoC required, local forks only).
+- **[Immunefi — OpenZeppelin on Stellar][immunefi-openzeppelin-on-stellar]** — up to $25K for the audited contracts library.
 
-Before requesting an audit: run the static analyzers, complete the checklists above, document your threat model and trust assumptions, and have the test suite from [Testing](#testing) green — auditors' time is better spent on logic than on lint.
+Before requesting an audit: run the static analyzers, complete the checklists above, document your threat model and trust assumptions, and have the test suite from [Testing][testing-2] green — auditors' time is better spent on logic than on lint.
+
+[development-patterns]: #development-patterns
+[testing-2]: #testing
+[security-2]: #security
+[crates-io-crates-soroban-sdk]: https://crates.io/crates/soroban-sdk
+[github-releases]: https://github.com/stellar/rs-soroban-sdk/releases
+[stellar-lab]: https://lab.stellar.org
+[stellar-lab-s-network-limits-page]: https://lab.stellar.org/network-limits
+[development-md]: #storage
+[sep-0055-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md
+[github-build-attestation]: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
+[soroban-build-workflow-2]: https://github.com/stellar-expert/soroban-build-workflow
+[stellar-lab-s-contract-explorer]: https://developers.stellar.org/docs/tools/lab/smart-contracts/contract-explorer#build-info
+[verified-build]: #verify-your-build
+[smart-contract-docs]: https://developers.stellar.org/docs/build/smart-contracts
+[example-contracts]: https://github.com/stellar/soroban-examples
+[soroban-sdk-api-reference]: https://docs.rs/soroban-sdk
+[stellar-cli-manual]: https://developers.stellar.org/docs/tools/cli/stellar-cli
+[skill-md]: #stellar-smart-contracts
+[authorization-docs]: https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization
+[skill-md-2]: #build-deploy-invoke
+[security-md]: #3-reinitialization-attacks
+[authorization-2]: #authorization
+[sep-41-2]: https://stellar.org/protocol/sep-41
+[token-interface-docs]: https://developers.stellar.org/docs/tokens/token-interface
+[stellar-contracts-2]: https://github.com/OpenZeppelin/stellar-contracts
+[command-2]: #resource-profiling
+[skill-md-3]: #project-setup
+[contract-size]: #contract-size
+[no-wasm-at-the-path-you-passed]: #no-wasm-at-the-path-you-passed
+[soroban-token-fuzzer-2]: https://github.com/brson/soroban-token-fuzzer
+[fuzzing-guide]: https://developers.stellar.org/docs/build/guides/testing/fuzzing
+[docs-2]: https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots
+[docs-3]: https://developers.stellar.org/docs/build/guides/testing/fork-testing
+[docs-4]: https://developers.stellar.org/docs/build/guides/testing/mutation-testing
+[development-md-2]: #auth-trees-and-cross-contract-propagation
+[development-md-3]: #typed-storage-keys
+[development-md-4]: #ttl-management
+[development-md-5]: #fees-and-resource-limits
+[development-md-6]: #custom-accounts-__check_auth
+[development-md-7]: #error-handling
+[development-md-8]: #tokens-from-the-contract-side
+[scout-2]: https://github.com/CoinFabrik/scout-soroban
+[security-detectors-sdk]: https://github.com/OpenZeppelin/soroban-security-detectors-sdk
+[certora-sunbeam]: https://docs.certora.com/en/latest/docs/sunbeam/index.html
+[komet-2]: https://docs.runtimeverification.com/komet
+[openzeppelin-monitor]: https://www.openzeppelin.com/news/monitor-and-relayers-are-now-open-source
+[sorobansecurity-com]: https://sorobansecurity.com
+[audit-bank]: https://stellar.org/grants-and-funding/soroban-audit-bank
+[immunefi-stellar]: https://immunefi.com/bug-bounty/stellar/
+[immunefi-openzeppelin-on-stellar]: https://immunefi.com/bug-bounty/openzeppelin-stellar/

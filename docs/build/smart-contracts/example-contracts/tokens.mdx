@@ -9,7 +9,7 @@ The [token example] demonstrates how to write a token contract that implements t
 
 <Tip>
 
-This example shows how to build a token from scratch using only the `soroban-sdk` and `soroban-token-sdk` crates. For many use cases, issuing a Stellar asset and using its built-in [Stellar Asset Contract (SAC)](/docs/tokens/stellar-asset-contract) is all you need. If you want a custom token contract, the fastest path is the audited [OpenZeppelin Stellar Contracts](https://github.com/OpenZeppelin/stellar-contracts) library, which has easy-to-follow examples in its docs for [fungible tokens](https://docs.openzeppelin.com/stellar-contracts/tokens/fungible/fungible) and [non-fungible tokens (NFTs)](https://docs.openzeppelin.com/stellar-contracts/tokens/non-fungible/non-fungible).
+This example shows how to build a token from scratch using only the `soroban-sdk` and `soroban-token-sdk` crates. For many use cases, issuing a Stellar asset and using its built-in [Stellar Asset Contract (SAC)][stellar-asset-contract-sac] is all you need. If you want a custom token contract, the fastest path is the audited [OpenZeppelin Stellar Contracts][openzeppelin-stellar-contracts] library, which has easy-to-follow examples in its docs for [fungible tokens][fungible-tokens] and [non-fungible tokens (NFTs)][non-fungible-tokens-nfts].
 
 </Tip>
 
@@ -23,7 +23,7 @@ This example shows how to build a token from scratch using only the `soroban-sdk
 
 **Whisk Changes**
 
-With the release of Whisk, Protocol 23, the [token interface] has seen some changes to incorporate the `MuxedAddress` type into the `transfer` function. Please see the [Rust SDK documentation](https://docs.rs/soroban-token-sdk/latest/soroban_token_sdk/_migrating/v23_token_transfer/index.html) for more details.
+With the release of Whisk, Protocol 23, the [token interface] has seen some changes to incorporate the `MuxedAddress` type into the `transfer` function. Please see the [Rust SDK documentation][rust-sdk-documentation] for more details.
 
 </Info>
 
@@ -535,7 +535,7 @@ This same convention is used to separate from the "main" contract code the metad
 
 ### Allowances Expire
 
-`approve(from, spender, amount, live_until_ledger)` lets `spender` move up to `amount` of `from`'s balance with `transfer_from` or `burn_from`, through the ledger `live_until_ledger`. The example keeps the allowance in temporary storage, and `read_allowance` in `allowance.rs` returns 0 once the current ledger is past `live_until_ledger`, so a `transfer_from` after that ledger fails. An `approve` with an amount above 0 and a `live_until_ledger` that has already passed fails as well. No allowance lasts forever: each one has its last ledger, at most the network's [maximum TTL](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl) from now, and the holder approves again to extend it.
+`approve(from, spender, amount, live_until_ledger)` lets `spender` move up to `amount` of `from`'s balance with `transfer_from` or `burn_from`, through the ledger `live_until_ledger`. The example keeps the allowance in temporary storage, and `read_allowance` in `allowance.rs` returns 0 once the current ledger is past `live_until_ledger`, so a `transfer_from` after that ledger fails. An `approve` with an amount above 0 and a `live_until_ledger` that has already passed fails as well. No allowance lasts forever: each one has its last ledger, at most the network's [maximum TTL][maximum-ttl] from now, and the holder approves again to extend it.
 
 ```text
 ledger 0: approve(alice, bob, 500, live_until_ledger 100)
@@ -546,7 +546,7 @@ ledger 101: transfer_from(bob, alice, bob, 100): Err(Ok(Error(Context, InvalidAc
 
 ### Balances and Their Lifetime
 
-Each balance is a persistent storage entry with the key `DataKey::Balance(address)`. `read_balance` and `write_balance` in `balance.rs` call `extend_ttl` on that entry with `BALANCE_LIFETIME_THRESHOLD` and `BALANCE_BUMP_AMOUNT`, which `storage_types.rs` sets to 29 and 30 days of ledgers, at the example's `DAY_IN_LEDGERS` of 17,280. So each `balance`, `transfer`, `transfer_from`, `mint`, `burn` or `burn_from` that touches an entry whose remaining lifetime is 29 days or less extends it to 30 days; above 29 days, the lifetime is left as it is. `mint`, `set_admin` and every token function other than `decimals`, `name` and `symbol` also extend the contract instance, with a threshold of 6 days and an extension of 7. An address with no balance entry reads 0, and `balance` writes no entry for it. [State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival) covers what happens to an entry whose lifetime runs out.
+Each balance is a persistent storage entry with the key `DataKey::Balance(address)`. `read_balance` and `write_balance` in `balance.rs` call `extend_ttl` on that entry with `BALANCE_LIFETIME_THRESHOLD` and `BALANCE_BUMP_AMOUNT`, which `storage_types.rs` sets to 29 and 30 days of ledgers, at the example's `DAY_IN_LEDGERS` of 17,280. So each `balance`, `transfer`, `transfer_from`, `mint`, `burn` or `burn_from` that touches an entry whose remaining lifetime is 29 days or less extends it to 30 days; above 29 days, the lifetime is left as it is. `mint`, `set_admin` and every token function other than `decimals`, `name` and `symbol` also extend the contract instance, with a threshold of 6 days and an extension of 7. An address with no balance entry reads 0, and `balance` writes no entry for it. [State Archival][state-archival] covers what happens to an entry whose lifetime runs out.
 
 The output below comes from a test with the SDK's default settings, where a new entry's lifetime is short. On Mainnet a new persistent entry starts with about 120 days, so these calls extend nothing until 29 days or less are left. A `balance` call that is only simulated, as the CLI does by default, extends nothing.
 
@@ -606,7 +606,7 @@ Of course, you will want your token to behave in an _intuitive_ and _transparent
 
 ## Tests
 
-Open the [`token/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/token/src/test.rs) file to follow along.
+Open the [`token/src/test.rs`][token-src-test-rs] file to follow along.
 
 ```rust title="token/src/test.rs"
 #![cfg(test)]
@@ -1081,3 +1081,12 @@ These calls fail, with the Stellar CLI 30.0.1 on testnet:
 | `transfer` with `--amount -1` | The same error | `check_nonnegative_amount` in `contract.rs` panics on a negative amount |
 
 [`stellar-cli`]: ../../../tools/cli/stellar-cli
+
+[stellar-asset-contract-sac]: /docs/tokens/stellar-asset-contract
+[openzeppelin-stellar-contracts]: https://github.com/OpenZeppelin/stellar-contracts
+[fungible-tokens]: https://docs.openzeppelin.com/stellar-contracts/tokens/fungible/fungible
+[non-fungible-tokens-nfts]: https://docs.openzeppelin.com/stellar-contracts/tokens/non-fungible/non-fungible
+[rust-sdk-documentation]: https://docs.rs/soroban-token-sdk/latest/soroban_token_sdk/_migrating/v23_token_transfer/index.html
+[maximum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[token-src-test-rs]: https://github.com/stellar/soroban-examples/tree/main/token/src/test.rs

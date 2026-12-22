@@ -17,11 +17,11 @@ keywords:
   ]
 ---
 
-This guide picks up where the [x402 Quickstart Guide](/docs/build/agentic-payments/x402/quickstart-guide) leaves off. You'll make a paid endpoint discoverable, build an agent that finds a paid resource through a facilitator's Bazaar and pays for it (within a spending cap), and look at what changes when you move to mainnet. Everything here uses the stock x402 packages.
+This guide picks up where the [x402 Quickstart Guide][x402-quickstart-guide] leaves off. You'll make a paid endpoint discoverable, build an agent that finds a paid resource through a facilitator's Bazaar and pays for it (within a spending cap), and look at what changes when you move to mainnet. Everything here uses the stock x402 packages.
 
 ## Before you start
 
-You'll need [Node.js](https://nodejs.org) and two testnet accounts (a buyer and a seller), each with a USDC trustline. The buyer's account also needs some testnet USDC. The [quickstart](/docs/build/agentic-payments/x402/quickstart-guide#setting-up-a-testnet-wallet) walks through setting these up. The commands below were tested with Node.js 24 and `@x402/*` 2.30.0.
+You'll need [Node.js][node-js] and two testnet accounts (a buyer and a seller), each with a USDC trustline. The buyer's account also needs some testnet USDC. The [quickstart][quickstart-2] walks through setting these up. The commands below were tested with Node.js 24 and `@x402/*` 2.30.0.
 
 ## Networks, assets, and trustlines
 
@@ -30,7 +30,7 @@ You'll need [Node.js](https://nodejs.org) and two testnet accounts (a buyer and 
 | Testnet | `stellar:testnet` | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` |
 | Mainnet | `stellar:pubnet` | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` |
 
-A dollar price such as `"$0.01"` is converted to USDC on whichever network you register. On `stellar:testnet`, that's `amount: "100000"` of the testnet USDC contract; on `stellar:pubnet`, it's the same amount of the mainnet contract. To charge in a different [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) token, set the price as `{ asset: "<contract id>", amount: "<base units>" }` instead (the facilitator must support that asset).
+A dollar price such as `"$0.01"` is converted to USDC on whichever network you register. On `stellar:testnet`, that's `amount: "100000"` of the testnet USDC contract; on `stellar:pubnet`, it's the same amount of the mainnet contract. To charge in a different [SEP-41][sep-41-2] token, set the price as `{ asset: "<contract id>", amount: "<base units>" }` instead (the facilitator must support that asset).
 
 A classic `G…` account needs a USDC trustline before it can hold USDC. That goes for both the buyer (who sends USDC) and the seller's `payTo` account (which receives it). If `payTo` doesn't have a trustline, the payment fails. Contract addresses (`C…`, such as a smart wallet) don't need trustlines.
 
@@ -114,7 +114,7 @@ Sellers don't need to register anywhere. When a payment carrying the `bazaar` ex
 
 ## Build an agent that discovers and pays
 
-Facilitators that implement the x402 [Bazaar extension](https://docs.x402.org/extensions/bazaar) can serve their catalog at `GET /discovery/resources` and `GET /discovery/search`:
+Facilitators that implement the x402 [Bazaar extension][bazaar-extension] can serve their catalog at `GET /discovery/resources` and `GET /discovery/search`:
 
 ```bash
 curl -s "<DISCOVERY_URL>/discovery/search?query=current%20weather%20for%20a%20city&network=stellar:testnet"
@@ -189,7 +189,7 @@ if (receipt !== null) console.log(decodePaymentResponseHeader(receipt));
 BUYER_SECRET=S... DISCOVERY_URL=https://... node agent.js "current weather for a city"
 ```
 
-Set `DISCOVERY_URL` to any facilitator whose `/supported` endpoint lists the `bazaar` extension. The [community facilitators](/docs/build/agentic-payments/x402#community-facilitators) list notes which ones catalog resources.
+Set `DISCOVERY_URL` to any facilitator whose `/supported` endpoint lists the `bazaar` extension. The [community facilitators][community-facilitators] list notes which ones catalog resources.
 
 The receipt's `transaction` field is the settlement transaction hash. Look it up on a block explorer to see the buyer's USDC move to `payTo`, with the fee paid by the facilitator.
 
@@ -205,13 +205,13 @@ The buyer signs a Soroban authorization entry for exactly one call: `transfer(fr
 
 ## Fee sponsorship
 
-When `extra.areFeesSponsored` is `true`, the facilitator pays the network fee for the settlement transaction, so the buyer doesn't need any XLM to cover it. This is fee sponsorship only, not [sponsored reserves](/docs/build/guides/transactions/sponsored-reserves). A classic account still needs its own base reserve plus the reserve for its USDC trustline (see [Lumens](/docs/learn/fundamentals/lumens#minimum-balance)).
+When `extra.areFeesSponsored` is `true`, the facilitator pays the network fee for the settlement transaction, so the buyer doesn't need any XLM to cover it. This is fee sponsorship only, not [sponsored reserves][sponsored-reserves]. A classic account still needs its own base reserve plus the reserve for its USDC trustline (see [Lumens][lumens-2]).
 
 ## Moving to mainnet
 
 - **Network.** Use `stellar:pubnet` on both sides. A `"$0.01"` price then resolves to mainnet USDC.
 - **Facilitator.** Choose one whose `/supported` endpoint lists `exact` on `stellar:pubnet`. Some require an API key, which the seller sends using the `createAuthHeaders` option on `HTTPFacilitatorClient`.
-- **RPC.** On mainnet, the stock client has no default RPC endpoint and throws an error if you don't provide one. Pick one from the [RPC providers](/docs/data/apis/rpc/providers) list and pass it in: `new ExactStellarScheme(signer, { url: "<mainnet RPC URL>" })`.
+- **RPC.** On mainnet, the stock client has no default RPC endpoint and throws an error if you don't provide one. Pick one from the [RPC providers][rpc-providers] list and pass it in: `new ExactStellarScheme(signer, { url: "<mainnet RPC URL>" })`.
 - **Accounts.** The buyer and any `G…` `payTo` account need a trustline to mainnet USDC (issuer `GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN`), plus enough XLM for their reserves.
 - **Keys and limits.** Keep secret keys out of your code, give agents a separate low-balance account, and set `spendControls` to the most you're willing to lose on a single payment.
 
@@ -227,7 +227,20 @@ When `extra.areFeesSponsored` is `true`, the facilitator pays the network fee fo
 
 ## Learn more
 
-- [x402 on Stellar](/docs/build/agentic-payments/x402): wallets, assets, facilitators, and examples
-- [x402 `exact` scheme on Stellar](https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_stellar.md): what facilitators must check
-- [Bazaar extension](https://docs.x402.org/extensions/bazaar): discovery metadata and endpoints
-- [Signing Soroban invocations](/docs/build/guides/transactions/signing-soroban-invocations): authorization entries in depth
+- [x402 on Stellar][x402-on-stellar]: wallets, assets, facilitators, and examples
+- [x402 `exact` scheme on Stellar][x402-exact-scheme-on-stellar]: what facilitators must check
+- [Bazaar extension][bazaar-extension]: discovery metadata and endpoints
+- [Signing Soroban invocations][signing-soroban-invocations]: authorization entries in depth
+
+[x402-quickstart-guide]: /docs/build/agentic-payments/x402/quickstart-guide
+[node-js]: https://nodejs.org
+[quickstart-2]: /docs/build/agentic-payments/x402/quickstart-guide#setting-up-a-testnet-wallet
+[sep-41-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md
+[bazaar-extension]: https://docs.x402.org/extensions/bazaar
+[community-facilitators]: /docs/build/agentic-payments/x402#community-facilitators
+[sponsored-reserves]: /docs/build/guides/transactions/sponsored-reserves
+[lumens-2]: /docs/learn/fundamentals/lumens#minimum-balance
+[rpc-providers]: /docs/data/apis/rpc/providers
+[x402-on-stellar]: /docs/build/agentic-payments/x402
+[x402-exact-scheme-on-stellar]: https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_stellar.md
+[signing-soroban-invocations]: /docs/build/guides/transactions/signing-soroban-invocations

@@ -3,7 +3,7 @@ title: Transaction Failed
 description: "The transaction_failed error returns a 400 error code and occurs when a client submits a transaction that was well-formed but was not included in the ledger due to some other failure."
 ---
 
-The `transaction_failed` error returns a [`400` error code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400) and occurs when a client submits a transaction that was well-formed but was not included in the ledger due to some other failure.
+The `transaction_failed` error returns a [`400` error code][400-error-code] and occurs when a client submits a transaction that was well-formed but was not included in the ledger due to some other failure.
 
 For example, a transaction may fail if:
 
@@ -28,3 +28,5 @@ In almost every case, this error indicates that the transaction submitted in the
   }
 }
 ```
+
+[400-error-code]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400

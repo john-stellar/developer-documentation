@@ -4,7 +4,7 @@ title: 2. Deploy to Testnet
 description: "Create a funded Testnet identity, deploy a Stellar smart contract to Testnet using the CLI, and invoke it."
 ---
 
-To recap what we've done so far, in [Setup](/docs/build/smart-contracts/getting-started/setup) and [Hello World](/docs/build/smart-contracts/getting-started/hello-world):
+To recap what we've done so far, in [Setup][setup-2] and [Hello World][hello-world]:
 
 - we set up our local environment to write Rust smart contracts
 - installed the stellar-cli
@@ -16,7 +16,7 @@ In this guide, we’ll generate a Testnet-funded identity, deploy the contract t
 
 When you deploy a smart contract to a network, you need to specify a source account's keypair that will be used to sign the transactions.
 
-Let's generate a keypair called `alice`. You can use any name you want, but it might be nice to have some named keys that you can use for testing, such as [`alice`, `bob`, and `carol`](https://en.wikipedia.org/wiki/Alice_and_Bob). Notice that the keypair's account will be funded using [Friendbot](/docs/networks#friendbot).
+Let's generate a keypair called `alice`. You can use any name you want, but it might be nice to have some named keys that you can use for testing, such as [`alice`, `bob`, and `carol`][alice-bob-and-carol]. Notice that the keypair's account will be funded using [Friendbot][friendbot-2].
 
 ```sh
 stellar keys generate alice --network testnet --fund
@@ -85,23 +85,23 @@ A contract on Stellar is two things on the ledger: its Wasm code, uploaded once 
 1. **Upload the Wasm.** The CLI sends the bytes of `hello_world.wasm` to the ledger. When the ledger already holds the same bytes, it prints `Skipping install because wasm already installed` and sends no upload. The Wasm of this tutorial's contract may already be on Testnet, uploaded by someone before you.
 2. **Create the instance.** The CLI sends a transaction that creates an instance pointing to the Wasm's hash, and prints the instance's `C` address.
 
-`alice`, the source account, signs each transaction and pays its fee in XLM. A contract transaction's fee is a resource fee, for the work and storage the transaction uses, plus an inclusion fee. [Fees, Resource Limits, and Metering](/docs/learn/fundamentals/fees-resource-limits-metering) explains both. To see what one transaction was charged, pass the hash the CLI printed after `Signing transaction:` to `stellar tx fetch fee`:
+`alice`, the source account, signs each transaction and pays its fee in XLM. A contract transaction's fee is a resource fee, for the work and storage the transaction uses, plus an inclusion fee. [Fees, Resource Limits, and Metering][fees-resource-limits-and-metering] explains both. To see what one transaction was charged, pass the hash the CLI printed after `Signing transaction:` to `stellar tx fetch fee`:
 
 ```sh
 stellar tx fetch fee --hash <TRANSACTION_HASH> --network testnet
 ```
 
-After the deploy, the ledger holds two entries for the contract: the contract code, keyed by the Wasm's hash, and the contract instance. Each has a lifetime. An entry whose lifetime has ended is archived, and must be restored before the contract runs. [State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival) gives the lifetimes and how to extend them. When the code is already on the ledger but archived, the deploy restores it in the same transaction that creates the instance, and that transaction costs more.
+After the deploy, the ledger holds two entries for the contract: the contract code, keyed by the Wasm's hash, and the contract instance. Each has a lifetime. An entry whose lifetime has ended is archived, and must be restored before the contract runs. [State Archival][state-archival] gives the lifetimes and how to extend them. When the code is already on the ledger but archived, the deploy restores it in the same transaction that creates the instance, and that transaction costs more.
 
-Testnet is reset from time to time, with notice given ahead, and a reset clears every account, contract, and entry on it. After a reset, fund `alice` again with `stellar keys fund alice --network testnet` and deploy again. The [Networks](/docs/networks#testnet-and-futurenet-data-reset) page gives the schedule.
+Testnet is reset from time to time, with notice given ahead, and a reset clears every account, contract, and entry on it. After a reset, fund `alice` again with `stellar keys fund alice --network testnet` and deploy again. The [Networks][networks-2] page gives the schedule.
 
 ## Interact
 
-Using the code we wrote in [Write a Contract](./hello-world#contract-source-code) and the resulting `.wasm` file we built in [Build](/docs/build/smart-contracts/getting-started/hello-world#build-the-contract), run the following command to invoke the `hello` function.
+Using the code we wrote in [Write a Contract][write-a-contract] and the resulting `.wasm` file we built in [Build][build-2], run the following command to invoke the `hello` function.
 
 <Info>
 
-In the background, the CLI is making RPC calls. For information on that, check out the [RPC](/docs/data/apis/rpc/api-reference) reference page.
+In the background, the CLI is making RPC calls. For information on that, check out the [RPC][rpc-2] reference page.
 
 </Info>
 <Tabs>
@@ -163,7 +163,7 @@ You don't need `--send=yes` for **state-changing functions** either. The CLI fir
 
 The `--` double-dash is required!
 
-This is a general [CLI pattern](https://unix.stackexchange.com/questions/11376/what-does-double-dash-mean) used by other commands like [cargo run](https://doc.rust-lang.org/cargo/commands/cargo-run.html). Everything after the `--`, sometimes called [slop](https://github.com/clap-rs/clap/issues/971), is passed to a child process. In this case, `stellar contract invoke` builds an _implicit CLI_ on-the-fly for the `hello` method in your contract. It can do this because Soroban SDK embeds your contract's schema / interface types right in the `.wasm` file that gets deployed on-chain. You can also try:
+This is a general [CLI pattern][cli-pattern] used by other commands like [cargo run][cargo-run]. Everything after the `--`, sometimes called [slop][slop-2], is passed to a child process. In this case, `stellar contract invoke` builds an _implicit CLI_ on-the-fly for the `hello` method in your contract. It can do this because Soroban SDK embeds your contract's schema / interface types right in the `.wasm` file that gets deployed on-chain. You can also try:
 
 ```sh
 stellar contract invoke ... -- --help
@@ -186,3 +186,17 @@ In this lesson, we learned how to:
 - interact with a deployed contract
 
 Next we'll add a new contract to this project, and see how our workspace can accommodate a multi-contract project. The new contract will show off a little bit of Soroban's storage capabilities.
+
+[setup-2]: /docs/build/smart-contracts/getting-started/setup
+[hello-world]: /docs/build/smart-contracts/getting-started/hello-world
+[alice-bob-and-carol]: https://en.wikipedia.org/wiki/Alice_and_Bob
+[friendbot-2]: /docs/networks#friendbot
+[fees-resource-limits-and-metering]: /docs/learn/fundamentals/fees-resource-limits-metering
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[networks-2]: /docs/networks#testnet-and-futurenet-data-reset
+[write-a-contract]: /docs/build/smart-contracts/getting-started/hello-world#contract-source-code
+[build-2]: /docs/build/smart-contracts/getting-started/hello-world#build-the-contract
+[rpc-2]: /docs/data/apis/rpc/api-reference
+[cli-pattern]: https://unix.stackexchange.com/questions/11376/what-does-double-dash-mean
+[cargo-run]: https://doc.rust-lang.org/cargo/commands/cargo-run.html
+[slop-2]: https://github.com/clap-rs/clap/issues/971

@@ -5,27 +5,27 @@ description: "The SDK is composed of several published Golang packages under git
 
 ## What is the Ingest SDK?
 
-The SDK is composed of several published Golang packages under `github.com/stellar/go-stellar-sdk` for acquiring and parsing data from the Stellar network. It provides language level bindings which convert the [binary XDR encoded](/docs/learn/fundamentals/data-format/xdr) streams emitted from the network into fluent programmatic data model bindings.
+The SDK is composed of several published Golang packages under `github.com/stellar/go-stellar-sdk` for acquiring and parsing data from the Stellar network. It provides language level bindings which convert the [binary XDR encoded][binary-xdr-encoded] streams emitted from the network into fluent programmatic data model bindings.
 
 ## Why use the Ingest SDK?
 
-Applications can leverage the SDK to rapidly develop ingestion pipelines capable of acquiring real-time or historical Stellar network data and deriving custom data models. The SDK enables applications to traverse the hierarchal data structures of the network: [history archives](/docs/validators/admin-guide/environment-preparation#history-archives), [ledgers](/docs/learn/fundamentals/stellar-data-structures/ledgers), transactions, operations, ledger state changes, and events.
+Applications can leverage the SDK to rapidly develop ingestion pipelines capable of acquiring real-time or historical Stellar network data and deriving custom data models. The SDK enables applications to traverse the hierarchal data structures of the network: [history archives][history-archives], [ledgers][ledgers-2], transactions, operations, ledger state changes, and events.
 
 Use the SDK for an intuitive, compile-time, type-safe developer experience to work with the main types of network data:
 
 ### Ledger Entries
 
-Obtain the final state of [ledger entries](/docs/learn/fundamentals/stellar-data-structures/ledgers) on the network at close of any recent or historically aged checkpoint ledger sequence. A Checkpoint ledger occurs once every 64 ledgers, during which the network will publish this data to [history archives](/docs/validators/admin-guide/environment-preparation#history-archives) in the format of compressed files which contain lists of `BucketEntry`, wherein each contains one `LedgerEntry` and the `LedgerKey`.
+Obtain the final state of [ledger entries][ledgers-2] on the network at close of any recent or historically aged checkpoint ledger sequence. A Checkpoint ledger occurs once every 64 ledgers, during which the network will publish this data to [history archives][history-archives] in the format of compressed files which contain lists of `BucketEntry`, wherein each contains one `LedgerEntry` and the `LedgerKey`.
 
-Ledger entries are cryptographically signed as part of each ledger and therefore represent the trusted, cumulative state at a point in time for [assets](/docs/learn/fundamentals/stellar-data-structures/assets) related to an [account](/docs/learn/fundamentals/stellar-data-structures/accounts) or [contract](/docs/learn/fundamentals/contract-development/storage/persisting-data). Examples of asset types:
+Ledger entries are cryptographically signed as part of each ledger and therefore represent the trusted, cumulative state at a point in time for [assets][assets-2] related to an [account][account-2] or [contract][contract-2]. Examples of asset types:
 
 - trustlines which hold token balances
-- offers which hold bid and asks on the [Stellar DEX](/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#sdex)
+- offers which hold bid and asks on the [Stellar DEX][stellar-dex]
 - contract data which holds key/value stores for contracts
 
 ### Ledger Metadata
 
-Gain access to all transactions and their nested operations which were included in each closed ledger. It also contains the changes(pre/post) for each ledger entry when it is changed due to transaction activity and all [Soroban contract events](/docs/learn/fundamentals/stellar-data-structures/events) emitted as a result of [contract](/docs/learn/fundamentals/stellar-data-structures/contracts) invocations during transaction execution. It is effectively a commit log for ledger entries.
+Gain access to all transactions and their nested operations which were included in each closed ledger. It also contains the changes(pre/post) for each ledger entry when it is changed due to transaction activity and all [Soroban contract events][soroban-contract-events] emitted as a result of [contract][contract-3] invocations during transaction execution. It is effectively a commit log for ledger entries.
 
 Use the metadata to detect incremental changes in ledger entries that occur as a result of each transaction. These changes and the events emitted after each transaction represent valuabe data models specific to a point in time(expressed as a ledger sequence on the network), some real world examples:
 
@@ -36,3 +36,13 @@ Use the metadata to detect incremental changes in ledger entries that occur as a
 The SDK provides packages which clients can use to acquire and parse the metadata in streaming data format, with readers and callback functions.
 
 The streams of ledger metadata can be sourced in unbounded fashion as ongoing real-time ledgers close on the Stellar network, and also in a historical replay mode with a bounded range of past ledger sequences.
+
+[binary-xdr-encoded]: /docs/learn/fundamentals/data-format/xdr
+[history-archives]: /docs/validators/admin-guide/environment-preparation#history-archives
+[ledgers-2]: /docs/learn/fundamentals/stellar-data-structures/ledgers
+[assets-2]: /docs/learn/fundamentals/stellar-data-structures/assets
+[account-2]: /docs/learn/fundamentals/stellar-data-structures/accounts
+[contract-2]: /docs/learn/fundamentals/contract-development/storage/persisting-data
+[stellar-dex]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#sdex
+[soroban-contract-events]: /docs/learn/fundamentals/stellar-data-structures/events
+[contract-3]: /docs/learn/fundamentals/stellar-data-structures/contracts

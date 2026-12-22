@@ -8,7 +8,7 @@ description: "Deploy the SDP on Kubernetes with the Stellar Helm chart or on a s
 ### Minimum System Requirements
 
 - **Stellar Accounts**: You will need a **Distribution Account** (funded) and a **SEP-10 Signing Account**.
-- **Certificates**: When running the SDP in a multi-tenant configuration, you will need to acquire wildcard TLS certificates to facilitate tenant provisioning as the SDP relies on subdomains to differentiate between tenants. This will allow you to provision tenants without having to manually configure TLS certificates for each tenant. You can use a service like [Let's Encrypt](https://letsencrypt.org) or [Namecheap](https://www.namecheap.com/security/ssl-certificates) to acquire these certificates.
+- **Certificates**: When running the SDP in a multi-tenant configuration, you will need to acquire wildcard TLS certificates to facilitate tenant provisioning as the SDP relies on subdomains to differentiate between tenants. This will allow you to provision tenants without having to manually configure TLS certificates for each tenant. You can use a service like [Let's Encrypt][let-s-encrypt] or [Namecheap][namecheap-2] to acquire these certificates.
 
 | Component | Requirement | Notes |
 | :-- | :-- | :-- |
@@ -43,11 +43,11 @@ The following parameters can be set in the `minimal-values.yaml` file or overrid
 - `global.sep10PrivateKey`: Private key for SEP-10 authentication.
 - `global.isPubnet`: Set to `true` for Mainnet.
 
-Refer to the [Helm Chart README](https://github.com/stellar/stellar-disbursement-platform-backend/blob/develop/helmchart/sdp/README.md#parameters) for a complete list of parameters.
+Refer to the [Helm Chart README][helm-chart-readme] for a complete list of parameters.
 
 <Tip>
 
-There is a more detailed explanation of how to configure the SDP in the [Configuration Guide](/docs/platforms/stellar-disbursement-platform/admin-guide/configuring-sdp).
+There is a more detailed explanation of how to configure the SDP in the [Configuration Guide][configuration-guide].
 
 </Tip>
 
@@ -126,7 +126,7 @@ Explicitly configure environment variables and secrets in your mainnet `.env` fi
 
 </Warning>
 
-Refer to the [Configuration Guide](/docs/platforms/stellar-disbursement-platform/admin-guide/configuring-sdp) for more details on configuring environment variables.
+Refer to the [Configuration Guide][configuration-guide] for more details on configuring environment variables.
 
 #### 4. Start the Services
 
@@ -141,3 +141,8 @@ docker compose -f dev/docker-compose.yml -f dev/docker-compose-https-frontend.ym
 ```
 
 This serves only the dashboard over HTTPS, on port 3443, with mkcert certificates from `dev/certs`.
+
+[let-s-encrypt]: https://letsencrypt.org
+[namecheap-2]: https://www.namecheap.com/security/ssl-certificates
+[helm-chart-readme]: https://github.com/stellar/stellar-disbursement-platform-backend/blob/develop/helmchart/sdp/README.md#parameters
+[configuration-guide]: /docs/platforms/stellar-disbursement-platform/admin-guide/configuring-sdp

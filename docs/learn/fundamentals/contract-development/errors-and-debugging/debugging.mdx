@@ -19,11 +19,11 @@ This configuration is referred to as **"local-testing mode"** and since it elimi
 
 - Tests run much faster since there is no VM interpreting them, and will execute in parallel by default on multiple threads.
 - Tests can use numerous standard testing and debugging techniques:
-  - [The standard Rust `#[test]` harness](https://doc.rust-lang.org/reference/attributes/testing.html), including push-button IDE support for running and re-running single tests.
-  - [Standard IDE-supported debuggers](https://code.visualstudio.com/docs/languages/rust#_debugging), including IDE support for setting breakpoints and inspecting values in both contract and host.
-  - Lightweight debugging via [standard logging](https://docs.rs/log/latest/log) or [tracing](https://docs.rs/tracing/latest/tracing).
-  - Systematic testing such as [fuzzing](https://crates.io/crates/cargo-fuzz), [property-testing](https://crates.io/crates/proptest), or even [model checking](https://crates.io/crates/kani-verifier) or [formal verification](https://github.com/xldenis/creusot).
-  - The simplest of all debugging approaches, [printing to standard error](https://doc.rust-lang.org/std/macro.eprintln.html).
+  - [The standard Rust `#[test]` harness][the-standard-rust-test-harness], including push-button IDE support for running and re-running single tests.
+  - [Standard IDE-supported debuggers][standard-ide-supported-debuggers], including IDE support for setting breakpoints and inspecting values in both contract and host.
+  - Lightweight debugging via [standard logging][standard-logging] or [tracing][tracing-2].
+  - Systematic testing such as [fuzzing][fuzzing-2], [property-testing][property-testing-2], or even [model checking][model-checking] or [formal verification][formal-verification].
+  - The simplest of all debugging approaches, [printing to standard error][printing-to-standard-error].
 
 Local-testing mode is the **default** configuration when compiling code targeting your local computer's CPU and operating system, which is what cargo will do if you set up a new Rust project and don't specify a target.
 
@@ -36,12 +36,24 @@ If on the other hand you wish to compile for deployment, you must tell cargo to 
 Building for Wasm will _disable_ many of the debugging facilities described above, typically for one of three reasons:
 
 - The Wasm VM simply can't (or the VM we've chosen doesn't) provide them.
-- The Wasm VM _could_ provide them but doing so would violate constraints of the [contract Rust dialect](../rust-dialect).
+- The Wasm VM _could_ provide them but doing so would violate constraints of the [contract Rust dialect][contract-rust-dialect].
 - The Wasm VM _could_ provide them but doing so would make the resulting Wasm code impractically large.
 
 While we encourage most testing to happen in local-testing mode, some problems will obviously only arise in deployment and some debugging facilities thus remain available even there:
 
 - A local network, which you start with `stellar container start`.
 - Ledger snapshots, which you create with `stellar snapshot create` and load in a test with `Env::from_ledger_snapshot_file`.
-- A general logging system that allows contracts to log values of the [shared host/guest "value" type](/docs/learn/fundamentals/contract-development/environment-concepts), if the Wasm is built with `debug-assertions` enabled. A standard release build logs nothing.
+- A general logging system that allows contracts to log values of the [shared host/guest "value" type][shared-host-guest-value-type], if the Wasm is built with `debug-assertions` enabled. A standard release build logs nothing.
 - User-extensible `Error` codes that can be returned from any contract call to indicate problems.
+
+[the-standard-rust-test-harness]: https://doc.rust-lang.org/reference/attributes/testing.html
+[standard-ide-supported-debuggers]: https://code.visualstudio.com/docs/languages/rust#_debugging
+[standard-logging]: https://docs.rs/log/latest/log
+[tracing-2]: https://docs.rs/tracing/latest/tracing
+[fuzzing-2]: https://crates.io/crates/cargo-fuzz
+[property-testing-2]: https://crates.io/crates/proptest
+[model-checking]: https://crates.io/crates/kani-verifier
+[formal-verification]: https://github.com/xldenis/creusot
+[printing-to-standard-error]: https://doc.rust-lang.org/std/macro.eprintln.html
+[contract-rust-dialect]: /docs/learn/fundamentals/contract-development/rust-dialect
+[shared-host-guest-value-type]: /docs/learn/fundamentals/contract-development/environment-concepts

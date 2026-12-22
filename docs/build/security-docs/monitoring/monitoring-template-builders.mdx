@@ -3,7 +3,7 @@ title: On-Chain Monitoring Plan Template (Builders)
 description: For Builders - turn your threat model into a monitoring plan
 ---
 
-This template turns a completed [threat model](/docs/build/security-docs/threat-modeling) into an operational monitoring plan for a protocol or set of smart contracts on Stellar. Where the threat model asks _what could go wrong and how will we design against it_, this plan asks _how will we watch for it in production_. Each threat identified in the threat model becomes one or more observable on-chain effects, and each effect becomes a rule that the monitoring solution watches while the contracts are live.
+This template turns a completed [threat model][threat-model] into an operational monitoring plan for a protocol or set of smart contracts on Stellar. Where the threat model asks _what could go wrong and how will we design against it_, this plan asks _how will we watch for it in production_. Each threat identified in the threat model becomes one or more observable on-chain effects, and each effect becomes a rule that the monitoring solution watches while the contracts are live.
 
 **Directions**: Fill out each section below to the best of your ability. Carry the threat identifiers over from the STRIDE threat model so the two documents stay linked. Work through the sections in order; every threat should leave the exercise with at least one monitor and a defined response.
 
@@ -97,3 +97,5 @@ Each monitor can be stated in a single line:
 - Were any threats found that only surface off-chain, needing a different kind of monitoring?
 
 Treat this plan as a living document: revisit it whenever the contracts, addresses, or threat model change.
+
+[threat-model]: /docs/build/security-docs/threat-modeling

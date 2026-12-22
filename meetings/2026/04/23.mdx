@@ -3,7 +3,7 @@ title: "2026-04-23"
 description: "Messari published their State of Stellar Q1 2026 report ahead of this meeting, and there are numbers in it that every developer building on Stellar should..."
 ---
 
-_April 23, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_April 23, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -25,7 +25,7 @@ Messari published their State of Stellar Q1 2026 report ahead of this meeting, a
 
 The synthesis: Stellar is executing a compounding flywheel that is now clearly visible. Institutional capital flows in via RWAs, higher TVL attracts more DeFi protocols, more DeFi protocols drive more Soroban invocations, more on-chain activity attracts more developers, more developers build more user-facing applications, more users generate more stablecoin and payment volume — and all of that makes Stellar more compelling for the next wave of institutional adoption.
 
-The full report is on [messari.io](https://messari.io) and is worth reading in detail.
+The full report is on [messari.io][messari-io] and is worth reading in detail.
 
 ## MoneyGram and SDF Extend Partnership
 
@@ -41,7 +41,7 @@ The real-world scale here: MoneyGram operates nearly half a million retail locat
 
 Aquarius, the decentralized liquidity management platform built on Stellar, crossed $50 million in total value locked. Aquarius is Stellar's answer to DeFi liquidity infrastructure — AMMs, liquidity pools, reward systems — and it is designed to be a foundational liquidity layer that other Stellar protocols build on top of. When Aquarius TVL grows, the entire Stellar DeFi ecosystem becomes more liquid and more efficient.
 
-For developers asking where to start: Aquarius has been investing in documentation. Their docs at [docs.aqua.network](https://docs.aqua.network) now include real code examples — how to execute swaps through the optimal path, how to claim LP rewards, how to add fee configurations to swaps for building routers into existing applications. If you are building anything on Stellar that involves swapping assets, yield strategies, or liquidity-adjacent features, the Aquarius docs are a solid reference for what production-quality Stellar DeFi integration looks like.
+For developers asking where to start: Aquarius has been investing in documentation. Their docs at [docs.aqua.network][docs-aqua-network] now include real code examples — how to execute swaps through the optimal path, how to claim LP rewards, how to add fee configurations to swaps for building routers into existing applications. If you are building anything on Stellar that involves swapping assets, yield strategies, or liquidity-adjacent features, the Aquarius docs are a solid reference for what production-quality Stellar DeFi integration looks like.
 
 ## Stellar Agents Hackathon: 260+ Projects {#stellar-agents-hackathon-260-projects}
 
@@ -51,7 +51,7 @@ The following are standout submissions, highlighted not to endorse any specific 
 
 ### Stellar 8004 — On-Chain Identity and Reputation for AI Agents {#stellar-8004--on-chain-identity-and-reputation-for-ai-agents}
 
-[stellar8004.com](https://stellar8004.com) addresses one of the most important unsolved problems in the emerging AI agent economy: there is no standard way to find agents, verify who built them, or evaluate whether they are reliable. You cannot search for a trustworthy A2A agent for a given task and get a verifiable answer. Every platform has its own walled garden, and there is no portable reputation.
+[stellar8004.com][stellar8004-com] addresses one of the most important unsolved problems in the emerging AI agent economy: there is no standard way to find agents, verify who built them, or evaluate whether they are reliable. You cannot search for a trustworthy A2A agent for a given task and get a verifiable answer. Every platform has its own walled garden, and there is no portable reputation.
 
 Stellar 8004 takes its name from ERC-8004 on Ethereum (now going multi-chain) and gives every AI agent a blockchain-backed identity, a discoverable endpoint, and a reputation system you can verify on-chain. Think of it as LinkedIn for agents, except the reputation is not self-reported — it is attested on-chain.
 
@@ -61,7 +61,7 @@ The stack is built on three Soroban contracts:
 - **Reputation registry contract** — users leave feedback with average scoring
 - **Validation registry contract** — third-party organizations can endorse agents through on-chain attestations
 
-The live explorer at [stellar8004.com](https://stellar8004.com) lets you browse registered agents, check reputation scores, interact with them, and leave feedback. Registered agents can also advertise x402 and MPP payment support in their metadata, so agents can be discovered and paid per query in USDC.
+The live explorer at [stellar8004.com][stellar8004-com] lets you browse registered agents, check reputation scores, interact with them, and leave feedback. Registered agents can also advertise x402 and MPP payment support in their metadata, so agents can be discovered and paid per query in USDC.
 
 For builders, the team also published a TypeScript SDK at `tryon.lab/stellar8004` and a Claude Code skill with slash commands for building on top of the registry with AI assistance.
 
@@ -71,7 +71,7 @@ One note for anyone building in this space: distribution is everything for infra
 
 ### MPP Router (Rozo)
 
-[mpprouter.dev](https://mpprouter.dev) is a payment network router specifically designed for agent-to-agent micropayments. On Tempo, there are over 400 MPP endpoints. This router makes it possible for users and agents on Stellar to reach and use those endpoints by paying on Stellar.
+[mpprouter.dev][mpprouter-dev] is a payment network router specifically designed for agent-to-agent micropayments. On Tempo, there are over 400 MPP endpoints. This router makes it possible for users and agents on Stellar to reach and use those endpoints by paying on Stellar.
 
 It's on mainnet. The problem it solves is real and concrete: 400 agents on another network, and this project makes them reachable from Stellar. The way to find good project ideas is to find the pain points of a network — this one found a clear one.
 
@@ -107,4 +107,12 @@ Mexico City was particularly significant for two reasons: the MoneyGram announce
 
 ## Stellar AI Guide MX
 
-For developers building on Stellar with AI tooling, a new open-source resource is available at [github.com/kaankacar/stellar-ai-guide-mx](https://github.com/kaankacar/stellar-ai-guide-mx). Check the building with AI section at [developers.stellar.org](https://developers.stellar.org) for the full set of AI resources, including the `llms.txt` file for feeding Stellar context into LLMs and Stella, the AI assistant trained on Stellar documentation.
+For developers building on Stellar with AI tooling, a new open-source resource is available at [github.com/kaankacar/stellar-ai-guide-mx][github-com-kaankacar-stellar-ai-guide-mx]. Check the building with AI section at [developers.stellar.org][developers-stellar-org] for the full set of AI resources, including the `llms.txt` file for feeding Stellar context into LLMs and Stella, the AI assistant trained on Stellar documentation.
+
+[kaan-kacar]: https://github.com/kaankacar
+[messari-io]: https://messari.io
+[docs-aqua-network]: https://docs.aqua.network
+[stellar8004-com]: https://stellar8004.com
+[mpprouter-dev]: https://mpprouter.dev
+[github-com-kaankacar-stellar-ai-guide-mx]: https://github.com/kaankacar/stellar-ai-guide-mx
+[developers-stellar-org]: https://developers.stellar.org

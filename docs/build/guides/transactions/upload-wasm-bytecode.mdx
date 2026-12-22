@@ -7,14 +7,14 @@ description: Upload the Wasm of a contract using a Stellar SDK.
 
 ## Upload WebAssembly (Wasm) bytecode using code {#install-webassembly-wasm-bytecode-using-code}
 
-This process uploads the contract code to the Stellar Testnet in a transaction, the uploaded Wasm blob is a [contract source](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-02.md#contract-source), which can be thought of as a 'class' of a contract. Multiple [instances of a contract can be deployed](../conventions/deploy-contract) which share the same source, but have their own state.
+This process uploads the contract code to the Stellar Testnet in a transaction, the uploaded Wasm blob is a [contract source][contract-source], which can be thought of as a 'class' of a contract. Multiple [instances of a contract can be deployed][instances-of-a-contract-can-be-deployed] which share the same source, but have their own state.
 
 ## Prerequisites
 
 Before you begin, ensure you have the following installed to compile a smart contract:
 
-1. [Rust](https://www.rust-lang.org) and Cargo (for compiling smart contracts)
-2. The [Stellar CLI](https://github.com/stellar/stellar-cli)
+1. [Rust][rust-2] and Cargo (for compiling smart contracts)
+2. The [Stellar CLI][stellar-cli]
 
 ## Initialize and build a sample Rust contract
 
@@ -32,12 +32,12 @@ After building the contract for release, the generated .wasm file is at the path
 
 ## Upload Wasm to the Stellar blockchain
 
-We can use one of the [client SDKs](../../../tools/sdks/client-sdks), install necessary dependencies for your chosen programming language:
+We can use one of the [client SDKs][client-sdks], install necessary dependencies for your chosen programming language:
 
-- JavaScript SDK: [Node.js](https://nodejs.org/en) and npm
-- Python SDK: [pip](https://pip.pypa.io/en/stable/installation)
-- Go SDK: [Go](https://go.dev/doc/install)
-- Java SDK: [Java 17 or later](https://adoptium.net) and [Maven](https://maven.apache.org)
+- JavaScript SDK: [Node.js][node-js] and npm
+- Python SDK: [pip][pip-2]
+- Go SDK: [Go][go-2]
+- Java SDK: [Java 17 or later][java-17-or-later] and [Maven][maven-2]
 
 Create a new directory for your project and navigate into it:
 
@@ -54,7 +54,7 @@ Different programming languages can be used to upload the `.wasm` file, its SHA2
 
 <Tab title="JavaScript">
 
-This guide will walk you through uploading the Wasm of the contract using the JavaScript SDK: [js-stellar-sdk](https://github.com/stellar/js-stellar-sdk).
+This guide will walk you through uploading the Wasm of the contract using the JavaScript SDK: [js-stellar-sdk][js-stellar-sdk-2].
 
 Create a new Node.js project with a JavaScript file, and install necessary dependencies:
 
@@ -158,7 +158,7 @@ try {
 </Tab>
 <Tab title="Python">
 
-This guide will walk you through uploading the Wasm of the contract using the Python SDK: [py-stellar-base](https://stellar-sdk.readthedocs.io/en/soroban).
+This guide will walk you through uploading the Wasm of the contract using the Python SDK: [py-stellar-base][py-stellar-base-2].
 
 Create a new Python script, and install the necessary dependencies:
 
@@ -282,7 +282,7 @@ asyncio.run(main())
 </Tab>
 <Tab title="Go">
 
-This guide will walk you through uploading the Wasm of the contract using the Go SDK: [go-stellar-sdk](https://github.com/stellar/go-stellar-sdk).
+This guide will walk you through uploading the Wasm of the contract using the Go SDK: [go-stellar-sdk][go-stellar-sdk-2].
 
 Create a new Go module, and install the necessary dependencies:
 
@@ -486,7 +486,7 @@ func prepareTransaction(ctx context.Context, params txnbuild.TransactionParams) 
 </Tab>
 <Tab title="Java">
 
-This guide will walk you through uploading the Wasm of the contract using the Java SDK: [java-stellar-sdk](https://github.com/lightsail-network/java-stellar-sdk).
+This guide will walk you through uploading the Wasm of the contract using the Java SDK: [java-stellar-sdk][java-stellar-sdk-2].
 
 Create a new Maven project, and add the SDK to the `<dependencies>` section of its `pom.xml`:
 
@@ -602,7 +602,7 @@ public final class UploadWasm {
 </Tab>
 <Tab title="Rust">
 
-This guide will walk you through uploading the Wasm of the contract using the Rust SDK: [rs-soroban-client](https://github.com/rahul-soshte/rs-soroban-client).
+This guide will walk you through uploading the Wasm of the contract using the Rust SDK: [rs-soroban-client][rs-soroban-client-2].
 
 Create a new Cargo project, and install the necessary dependencies:
 
@@ -716,9 +716,9 @@ Transaction successful.
 Wasm hash: 275405755441e4be59555bb5c5fd81e84ed21659015d8f3594796c1cf3f380db
 ```
 
-The returned upload transaction hash can be viewed with online tools: [stellar.expert/explorer/testnet/tx/cef7a63667fe5b0ddcde5562d90e0a40bc04c69616916d1d7fa74a8571bbd82f](https://stellar.expert/explorer/testnet/tx/cef7a63667fe5b0ddcde5562d90e0a40bc04c69616916d1d7fa74a8571bbd82f)
+The returned upload transaction hash can be viewed with online tools: [stellar.expert/explorer/testnet/tx/cef7a63667fe5b0ddcde5562d90e0a40bc04c69616916d1d7fa74a8571bbd82f][stellar-expert-explorer-testnet-tx-cef7a63667fe5]
 
-[Uploaded contracts are stored in ContractCodeEntry ledger entries.](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-02.md#uploading-wasm-sources-using-invokehostfunctionop) These entries are keyed by the hash of the Wasm used to upload them.
+[Uploaded contracts are stored in ContractCodeEntry ledger entries.][uploaded-contracts-are-stored-in-contractcodeent] These entries are keyed by the hash of the Wasm used to upload them.
 
 You may use the Wasm hash for deployment with the Stellar CLI:
 
@@ -730,4 +730,23 @@ stellar contract deploy \
 # CC6NAQE3ZHRQV3NPQB3F3NYEFBAMEABA4KQTM6A2V5V7PBR5H3UEU3MW
 ```
 
-View the deployed contract using the returned identifier with online tools: [stellar.expert/explorer/testnet/contract/CC6NAQE3ZHRQV3NPQB3F3NYEFBAMEABA4KQTM6A2V5V7PBR5H3UEU3MW](https://stellar.expert/explorer/testnet/contract/CC6NAQE3ZHRQV3NPQB3F3NYEFBAMEABA4KQTM6A2V5V7PBR5H3UEU3MW)
+View the deployed contract using the returned identifier with online tools: [stellar.expert/explorer/testnet/contract/CC6NAQE3ZHRQV3NPQB3F3NYEFBAMEABA4KQTM6A2V5V7PBR5H3UEU3MW][stellar-expert-explorer-testnet-contract-cc6naqe]
+
+[contract-source]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-02.md#contract-source
+[instances-of-a-contract-can-be-deployed]: /docs/build/guides/conventions/deploy-contract
+[rust-2]: https://www.rust-lang.org
+[stellar-cli]: https://github.com/stellar/stellar-cli
+[client-sdks]: /docs/tools/sdks/client-sdks
+[node-js]: https://nodejs.org/en
+[pip-2]: https://pip.pypa.io/en/stable/installation
+[go-2]: https://go.dev/doc/install
+[java-17-or-later]: https://adoptium.net
+[maven-2]: https://maven.apache.org
+[js-stellar-sdk-2]: https://github.com/stellar/js-stellar-sdk
+[py-stellar-base-2]: https://stellar-sdk.readthedocs.io/en/soroban
+[go-stellar-sdk-2]: https://github.com/stellar/go-stellar-sdk
+[java-stellar-sdk-2]: https://github.com/lightsail-network/java-stellar-sdk
+[rs-soroban-client-2]: https://github.com/rahul-soshte/rs-soroban-client
+[stellar-expert-explorer-testnet-tx-cef7a63667fe5]: https://stellar.expert/explorer/testnet/tx/cef7a63667fe5b0ddcde5562d90e0a40bc04c69616916d1d7fa74a8571bbd82f
+[uploaded-contracts-are-stored-in-contractcodeent]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-02.md#uploading-wasm-sources-using-invokehostfunctionop
+[stellar-expert-explorer-testnet-contract-cc6naqe]: https://stellar.expert/explorer/testnet/contract/CC6NAQE3ZHRQV3NPQB3F3NYEFBAMEABA4KQTM6A2V5V7PBR5H3UEU3MW

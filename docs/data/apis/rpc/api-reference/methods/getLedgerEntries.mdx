@@ -25,7 +25,7 @@ Array containing the keys of the ledger entries you wish to retrieve. (an array 
 
 An array of LedgerKeys. The maximum number of ledger keys accepted is 200.
 
-The [LedgerKey](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L588) union corresponding to an existing ledger entry you want to retrieve (base64-encoded string).
+The [LedgerKey][ledgerkey-2] union corresponding to an existing ledger entry you want to retrieve (base64-encoded string).
 
 </ParamField>
 
@@ -56,12 +56,12 @@ Object containing information about an existing ledger entry.
   <Expandable title="items">
     <ResponseField name="key" type="string">
 
-      The [LedgerKey](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L588) corresponding to the ledger entry (base64 string).
+      The [LedgerKey][ledgerkey-2] corresponding to the ledger entry (base64 string).
 
     </ResponseField>
     <ResponseField name="xdr" type="string">
 
-      The key's current [LedgerEntryData](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L552-L575) value (base64 string).
+      The key's current [LedgerEntryData][ledgerentrydata-2] value (base64 string).
 
     </ResponseField>
     <ResponseField name="lastModifiedLedgerSeq" type="number">
@@ -384,20 +384,20 @@ print(json.dumps(res.json(), indent=4))
 
 ## Building ledger keys
 
-The Stellar ledger is, on some level, essentially a key-value store. The keys are instances of [`LedgerKey`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L588) and the values are instances of [`LedgerEntry`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L548). An interesting product of the store's internal design is that the key is a _subset_ of the entry: we'll see more of this later.
+The Stellar ledger is, on some level, essentially a key-value store. The keys are instances of [`LedgerKey`][ledgerkey-2] and the values are instances of [`LedgerEntry`][ledgerentry]. An interesting product of the store's internal design is that the key is a _subset_ of the entry: we'll see more of this later.
 
 The `getLedgerEntries` method returns the "values" (or "entries") for a given set of "keys". Ledger keys come in a lot of forms, and we'll go over the commonly used ones on this page alongside tutorials on how to build and use them.
 
 ## Types of `LedgerKey`s
 
-The source of truth should always be the XDR defined in the protocol. `LedgerKey`s are a union type defined in [Stellar-ledger-entries.x](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L588). There are 10 different forms a ledger key can take:
+The source of truth should always be the XDR defined in the protocol. `LedgerKey`s are a union type defined in [Stellar-ledger-entries.x][ledgerkey-2]. There are 10 different forms a ledger key can take:
 
-1. **Account:** holistically defines a Stellar account, including its balance, signers, etc. (see [Accounts](../../../../../learn/fundamentals/stellar-data-structures/accounts))
-2. **Trustline:** defines a balance line to a non-native asset issued on the network (see [`changeTrustOp`](../../../../../learn/fundamentals/transactions/list-of-operations#change-trust))
-3. **Offer:** defines an offer made on the Stellar DEX (see [Liquidity on Stellar](../../../../../learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools))
-4. **Account Data:** defines key-value data entries attached to an account (see [`manageDataOp`](../../../../../learn/fundamentals/transactions/list-of-operations#manage-data))
-5. **Claimable Balance:** defines a balance that may or may not actively be claimable (see [Claimable Balances](../../../../../build/guides/transactions/claimable-balances))
-6. **Liquidity Pool:** defines the configuration of a native constant liquidity pool between two assets (see [Liquidity on Stellar](../../../../../learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools))
+1. **Account:** holistically defines a Stellar account, including its balance, signers, etc. (see [Accounts][accounts-2])
+2. **Trustline:** defines a balance line to a non-native asset issued on the network (see [`changeTrustOp`][changetrustop])
+3. **Offer:** defines an offer made on the Stellar DEX (see [Liquidity on Stellar][liquidity-on-stellar])
+4. **Account Data:** defines key-value data entries attached to an account (see [`manageDataOp`][managedataop])
+5. **Claimable Balance:** defines a balance that may or may not actively be claimable (see [Claimable Balances][claimable-balances])
+6. **Liquidity Pool:** defines the configuration of a native constant liquidity pool between two assets (see [Liquidity on Stellar][liquidity-on-stellar])
 7. **Contract Data:** defines a piece of data being stored in a contract under a key
 8. **Contract Code:** defines the Wasm bytecode of a contract
 9. **Config Setting:** defines the currently active network configuration
@@ -457,7 +457,7 @@ account_entry_data = xdr.LedgerEntryData.from_xdr(
 
 </CodeGroup>
 
-If you just want to take a look at the structure, you can pass the raw base64 value we logged above to the [Laboratory](https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&endpoints$params$xdrFormat=json;;) (or via `curl` if you pass `"xdrFormat": "json"` as an additional parameter to `getLedgerEntries`) and see all of the possible fields. You can also dig into them in code, of course:
+If you just want to take a look at the structure, you can pass the raw base64 value we logged above to the [Laboratory][laboratory-2] (or via `curl` if you pass `"xdrFormat": "json"` as an additional parameter to `getLedgerEntries`) and see all of the possible fields. You can also dig into them in code, of course:
 
 <CodeGroup>
 
@@ -477,7 +477,7 @@ print(
 
 ### Trustlines
 
-A trustline is a balance entry for any non-native asset (such as [Circle's USDC](https://stellar.expert/explorer/public/asset/USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN)). To fetch one, you need the trustline owner (a public key like for [Accounts](#accounts)) and the asset in question:
+A trustline is a balance entry for any non-native asset (such as [Circle's USDC][circle-s-usdc]). To fetch one, you need the trustline owner (a public key like for [Accounts][accounts-3]) and the asset in question:
 
 <CodeGroup>
 
@@ -516,7 +516,7 @@ trustline_entry_data = xdr.LedgerEntryData.from_xdr(
 
 </CodeGroup>
 
-Much like an [account](#accounts), the resulting entry has a balance, but it also has a limit and flags to control how much of that asset can be held. The asset, however, can be either an issued asset or a liquidity pool:
+Much like an [account][accounts-3], the resulting entry has a balance, but it also has a limit and flags to control how much of that asset can be held. The asset, however, can be either an issued asset or a liquidity pool:
 
 <CodeGroup>
 
@@ -678,7 +678,7 @@ print(get_ledger_key_contract_code(
 
 </CodeGroup>
 
-Once we have the ledger entry (via `getLedgerEntries`, see [below](#actually-fetching-the-ledger-entry-data)), we can extract the Wasm hash:
+Once we have the ledger entry (via `getLedgerEntries`, see [below][below-2]), we can extract the Wasm hash:
 
 #### 2. Request the `ContractCode` using the retrieved `LedgerKey`
 
@@ -807,11 +807,11 @@ Now, finally we have a `LedgerKey` that correspond to the Wasm byte-code that ha
 }
 ```
 
-Then you can inspect them accordingly. Each of the above entries follows the XDR for that `LedgerEntryData` structure precisely. For example, the `AccountEntry` is in [`Stellar-ledger-entries.x#L190`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L190) and you can read its `seqNum` field to get its current sequence number, as we've shown. In JavaScript, XDR fields are plain properties and unions expose `.type` and `.value`; the [v17 XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/) shows these shapes.
+Then you can inspect them accordingly. Each of the above entries follows the XDR for that `LedgerEntryData` structure precisely. For example, the `AccountEntry` is in [`Stellar-ledger-entries.x#L190`][stellar-ledger-entries-x-l190] and you can read its `seqNum` field to get its current sequence number, as we've shown. In JavaScript, XDR fields are plain properties and unions expose `.type` and `.value`; the [v17 XDR migration guide][v17-xdr-migration-guide] shows these shapes.
 
 ## Viewing and understanding XDR
 
-If you don't want to parse the XDR out programmatically, you can also leverage both the [Stellar CLI](../../../../../tools/cli/stellar-cli) and the [Stellar Lab](https://lab.stellar.org/xdr/view) to get a human-readable view of ledger keys and entries. For example,
+If you don't want to parse the XDR out programmatically, you can also leverage both the [Stellar CLI][stellar-cli] and the [Stellar Lab][stellar-lab] to get a human-readable view of ledger keys and entries. For example,
 
 ```bash
 echo 'AAAAAAAAAAAL76GC5jcgEGfLG9+nptaB9m+R44oweeN3EcqhstdzhQ==' | stellar xdr decode --type LedgerKey --output json-formatted
@@ -833,13 +833,13 @@ It's especially useful for inspecting a contract's **current state**, **deployed
 
 To retrieve a contract’s WASM byte-code, use the `ContractCode` ledger entry key.
 
-👉 [View getLedgerEntries on the Lab](https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;)
+👉 [View getLedgerEntries on the Lab][view-getledgerentries-on-the-lab]
 
-Using the [Stellar XDR to JSON library](https://github.com/stellar/js-stellar-xdr-json), the `getLedgerEntries` method can dynamically generate input fields based on XDR-encoded data. For example, consider the following XDR string:
+Using the [Stellar XDR to JSON library][stellar-xdr-to-json-library], the `getLedgerEntries` method can dynamically generate input fields based on XDR-encoded data. For example, consider the following XDR string:
 
 `AAAABgAAAAHMA/50/Q+w3Ni8UXWm/trxFBfAfl6De5kFttaMT0/ACwAAABAAAAABAAAAAgAAAA8AAAAHQ291bnRlcgAAAAASAAAAAAAAAAAg4dbAxsGAGICfBG3iT2cKGYQ6hK4sJWzZ6or1C5v6GAAAAAE=`
 
-Try it in [the Lab](https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&endpoints$params$ledgerKeyEntries=%5B%22AAAABgAAAAHMA//50//Q+w3Ni8UXWm//trxFBfAfl6De5kFttaMT0//ACwAAABAAAAABAAAAAgAAAA8AAAAHQ291bnRlcgAAAAASAAAAAAAAAAAg4dbAxsGAGICfBG3iT2cKGYQ6hK4sJWzZ6or1C5v6GAAAAAE=%22%5D;;)
+Try it in [the Lab][the-lab]
 
 ![Lab: getledgerentries](/assets/api/rpc/getledgerentries-01.gif)
 
@@ -847,6 +847,27 @@ Let's submit `getLedgerEntries` for the following XDR string:
 
 `AAAABgAAAAGUvl2TPOjIsxuZgSyt3Lf0d6R2iNYu4rKDuULTaMKUSgAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAAAAAABdOuyYDwLteYrby3aOykd5c12LYrui/nhbXOgtejCSYAAAAAE=`
 
-Try it in [the Lab](https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&endpoints$params$ledgerKeyEntries=%5B%22AAAABgAAAAGUvl2TPOjIsxuZgSyt3Lf0d6R2iNYu4rKDuULTaMKUSgAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAAAAAABdOuyYDwLteYrby3aOykd5c12LYrui//nhbXOgtejCSYAAAAAE=%22%5D&xdrFormat=json;;)
+Try it in [the Lab][the-lab-2]
 
 ![Lab: getledgerentries-02](/assets/api/rpc/getledgerentries-02.gif)
+
+[ledgerkey-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L588
+[ledgerentrydata-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L552-L575
+[ledgerentry]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L548
+[accounts-2]: /docs/learn/fundamentals/stellar-data-structures/accounts
+[changetrustop]: /docs/learn/fundamentals/transactions/list-of-operations#change-trust
+[liquidity-on-stellar]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools
+[managedataop]: /docs/learn/fundamentals/transactions/list-of-operations#manage-data
+[claimable-balances]: /docs/build/guides/transactions/claimable-balances
+[laboratory-2]: https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;&amp;endpoints$params$xdrFormat=json;;
+[circle-s-usdc]: https://stellar.expert/explorer/public/asset/USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+[accounts-3]: #accounts
+[below-2]: #actually-fetching-the-ledger-entry-data
+[stellar-ledger-entries-x-l190]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger-entries.x#L190
+[v17-xdr-migration-guide]: https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/
+[stellar-cli]: /docs/tools/cli/stellar-cli
+[stellar-lab]: https://lab.stellar.org/xdr/view
+[view-getledgerentries-on-the-lab]: https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;
+[stellar-xdr-to-json-library]: https://github.com/stellar/js-stellar-xdr-json
+[the-lab]: https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;&amp;endpoints$params$ledgerKeyEntries=%5B%22AAAABgAAAAHMA//50//Q+w3Ni8UXWm//trxFBfAfl6De5kFttaMT0//ACwAAABAAAAABAAAAAgAAAA8AAAAHQ291bnRlcgAAAAASAAAAAAAAAAAg4dbAxsGAGICfBG3iT2cKGYQ6hK4sJWzZ6or1C5v6GAAAAAE=%22%5D;;
+[the-lab-2]: https://lab.stellar.org/endpoints/rpc/get-ledger-entries?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;&amp;endpoints$params$ledgerKeyEntries=%5B%22AAAABgAAAAGUvl2TPOjIsxuZgSyt3Lf0d6R2iNYu4rKDuULTaMKUSgAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAAAAAABdOuyYDwLteYrby3aOykd5c12LYrui//nhbXOgtejCSYAAAAAE=%22%5D&amp;xdrFormat=json;;

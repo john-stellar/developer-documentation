@@ -5,7 +5,7 @@ description: "We offer three alternatives to deploy your own RPC instance."
 
 We offer three alternatives to deploy your own RPC instance:
 
-1. Run the [stellar-rpc docker image](https://hub.docker.com/r/stellar/stellar-rpc)
+1. Run the [stellar-rpc docker image][stellar-rpc-docker-image]
 2. Install a Debian package.
 3. Install from source.
 
@@ -15,11 +15,11 @@ This is the preferred way to deploy your own RPC instance.
 
 <Warning>
 
-Although we have a [Quickstart Image](https://github.com/stellar/quickstart), it's for local development and testing only. It is not suitable for production-grade deployments.
+Although we have a [Quickstart Image][quickstart-image], it's for local development and testing only. It is not suitable for production-grade deployments.
 
 </Warning>
 
-Pull the image at the version you'd like to run from [the tags](https://hub.docker.com/r/stellar/stellar-rpc/tags):
+Pull the image at the version you'd like to run from [the tags][the-tags]:
 
 ```bash
 docker pull stellar/stellar-rpc
@@ -40,8 +40,14 @@ apt-get update && apt-get install -y --no-install-recommends ca-certificates cur
 
 ### Build From Source
 
-Instructions for building Stellar RPC from source can be found [here](https://github.com/stellar/stellar-rpc/blob/main/cmd/stellar-rpc/README.md).
+Instructions for building Stellar RPC from source can be found [here][here-2].
 
 ## Next Step
 
-After installation is complete, you are now ready to proceed to [Configuring RPC](./configuring)!
+After installation is complete, you are now ready to proceed to [Configuring RPC][configuring-rpc]!
+
+[stellar-rpc-docker-image]: https://hub.docker.com/r/stellar/stellar-rpc
+[quickstart-image]: https://github.com/stellar/quickstart
+[the-tags]: https://hub.docker.com/r/stellar/stellar-rpc/tags
+[here-2]: https://github.com/stellar/stellar-rpc/blob/main/cmd/stellar-rpc/README.md
+[configuring-rpc]: /docs/data/apis/rpc/admin-guide/configuring

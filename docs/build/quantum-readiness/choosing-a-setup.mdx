@@ -18,7 +18,7 @@ Before you add an ML-DSA signer to a contract account, there are a few decisions
 
 ## Pick a parameter set
 
-ML-DSA comes in three parameter sets: ML-DSA-44, ML-DSA-65, and ML-DSA-87, at NIST security categories 2, 3, and 5. Stellar has a host function for each one, and higher security levels mean larger keys and signatures. [ML-DSA and post-quantum signatures](/docs/learn/fundamentals/contract-development/authorization#ml-dsa) lists the key and signature sizes for each.
+ML-DSA comes in three parameter sets: ML-DSA-44, ML-DSA-65, and ML-DSA-87, at NIST security categories 2, 3, and 5. Stellar has a host function for each one, and higher security levels mean larger keys and signatures. [ML-DSA and post-quantum signatures][ml-dsa-and-post-quantum-signatures] lists the key and signature sizes for each.
 
 Choosing one is a tradeoff between security margin and cost, and the right answer depends on your application. ML-DSA-65 is a common default. ML-DSA-87 has the largest security margin, but every signature adds more bytes to the transaction, and every stored key takes more ledger space, so it costs more to use. ML-DSA-44 is the smallest and cheapest, at a lower security level.
 
@@ -26,7 +26,7 @@ Whichever you start with, build your account so it can move to a higher paramete
 
 <Tip>
 
-Simulate a transaction with your account's signed authorization entry to see what an ML-DSA signature costs in your setup. The first simulation, before signing, doesn't run `__check_auth`, so it leaves the signature cost out. Always simulate again after signing and submit with those resources, or the transaction can fail even with a valid signature ([Simulation modes](/docs/build/guides/transactions/signing-soroban-invocations#simulation-modes-recording-vs-enforcing)). [Fees, Resource Limits, and Metering](/docs/learn/fundamentals/fees-resource-limits-metering) explains how transaction size and storage affect fees.
+Simulate a transaction with your account's signed authorization entry to see what an ML-DSA signature costs in your setup. The first simulation, before signing, doesn't run `__check_auth`, so it leaves the signature cost out. Always simulate again after signing and submit with those resources, or the transaction can fail even with a valid signature ([Simulation modes][simulation-modes]). [Fees, Resource Limits, and Metering][fees-resource-limits-and-metering] explains how transaction size and storage affect fees.
 
 </Tip>
 
@@ -46,13 +46,13 @@ There are a few common ways to set this up.
 
 ML-DSA signatures include a FIPS 204 _context_: a domain separation string of 0 to 255 bytes. The signer and the contract that verifies must use exactly the same bytes, or every signature fails.
 
-There's no Stellar-wide standard context string yet, and projects differ. The [ML-DSA Account example](/docs/build/smart-contracts/example-contracts/ml-dsa-account) uses an empty context and explains why that's safe for Soroban authorization, while other projects use their own labels. Signatures made with one context won't verify against an account that expects another. Whatever you choose, document it next to your key and signature formats, so wallets and tools that integrate with your account can match it.
+There's no Stellar-wide standard context string yet, and projects differ. The [ML-DSA Account example][ml-dsa-account-example] uses an empty context and explains why that's safe for Soroban authorization, while other projects use their own labels. Signatures made with one context won't verify against an account that expects another. Whatever you choose, document it next to your key and signature formats, so wallets and tools that integrate with your account can match it.
 
 ## Plan key custody and recovery
 
 An ML-DSA key pair is generated from a 32-byte seed, and anyone with the seed can recreate the private key and sign with it. Back it up and protect it the way you would any other secret key.
 
-ML-DSA support in hardware wallets and passkey authenticators is still early. Native ML-DSA passkeys are starting to appear: [Manatee Wallet](/docs/build/quantum-readiness/ecosystem#manatee-wallet) uses them where the password manager supports them. Still, you should expect most ML-DSA keys to live in software for now. Decide early on where the seed is stored, how it's encrypted, and who can reach it.
+ML-DSA support in hardware wallets and passkey authenticators is still early. Native ML-DSA passkeys are starting to appear: [Manatee Wallet][manatee-wallet] uses them where the password manager supports them. Still, you should expect most ML-DSA keys to live in software for now. Decide early on where the seed is stored, how it's encrypted, and who can reach it.
 
 Stellar can't recover a lost key for you. Your account's own rules decide what happens when a user loses their ML-DSA seed, so plan for it.
 
@@ -74,3 +74,9 @@ Stellar can't recover a lost key for you. Your account's own rules decide what h
 
   </Card>
 </Columns>
+
+[ml-dsa-and-post-quantum-signatures]: /docs/learn/fundamentals/contract-development/authorization#ml-dsa
+[simulation-modes]: /docs/build/guides/transactions/signing-soroban-invocations#simulation-modes-recording-vs-enforcing
+[fees-resource-limits-and-metering]: /docs/learn/fundamentals/fees-resource-limits-metering
+[ml-dsa-account-example]: /docs/build/smart-contracts/example-contracts/ml-dsa-account
+[manatee-wallet]: /docs/build/quantum-readiness/ecosystem#manatee-wallet

@@ -42,8 +42,8 @@ Beyond the table:
 - **`tx send` has no `--output` flag.** Passing one exits `2`. It always writes the indented multi-line shape, around 11 KB for a one-operation payment, so the compact `json` this page tells you to prefer is not available on the one command that returns a submission receipt. Parse the indented form, or take the hash from `token transfer` or the stderr signing line instead.
 - `tx fetch fee` defaults to `table`, not `json`, unlike every other `tx fetch` subcommand. Pass `--output json` explicitly if your agent needs to parse it.
 - **On `tx fetch`, use `--output json` to parse.** `json-formatted` on `result`, `meta`, `fee`, and `events` adds a human-readable header (`Transaction Status` and `Transaction Ledger`) above the JSON, so a JSON parser will not accept it. On the `token` family and `ledger`, `json-formatted` is plain indented JSON.
-- None of the 22 `stellar tx new <operation>` commands has an `--output` flag at all, and a successful submission writes nothing to stdout. See [`tx new` has no machine-readable receipt](#tx-new-has-no-machine-readable-receipt) below.
-- To parse `contract read` output, use `--output xdr`. See [Parsing `contract read`](#parsing-contract-read) below.
+- None of the 22 `stellar tx new <operation>` commands has an `--output` flag at all, and a successful submission writes nothing to stdout. See [`tx new` has no machine-readable receipt][tx-new-has-no-machine-readable-receipt] below.
+- To parse `contract read` output, use `--output xdr`. See [Parsing `contract read`][parsing-contract-read] below.
 
 ## Parsing `contract read`
 
@@ -295,6 +295,12 @@ Running `keys fund` on a `#6` you have not scoped creates a real, separate accou
 
 ## Related pages
 
-- [Quickstart](/docs/tools/cli/agent-cli/quickstart)
-- [Troubleshooting](/docs/tools/cli/agent-cli/reference/troubleshooting)
-- [Authority model](/docs/tools/cli/agent-cli/reference/authority-model)
+- [Quickstart][quickstart-2]
+- [Troubleshooting][troubleshooting-2]
+- [Authority model][authority-model]
+
+[tx-new-has-no-machine-readable-receipt]: #tx-new-has-no-machine-readable-receipt
+[parsing-contract-read]: #parsing-contract-read
+[quickstart-2]: /docs/tools/cli/agent-cli/quickstart
+[troubleshooting-2]: /docs/tools/cli/agent-cli/reference/troubleshooting
+[authority-model]: /docs/tools/cli/agent-cli/reference/authority-model

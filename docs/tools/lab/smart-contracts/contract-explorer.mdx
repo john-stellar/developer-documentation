@@ -3,11 +3,11 @@ title: "Contract Explorer"
 description: "Explore and interact with deployed Stellar smart contracts through a browser-based interface. View contract specs, source code, storage, build info, version history, and invoke contract methods directly."
 ---
 
-The [Contract Explorer](https://lab.stellar.org/smart-contracts/contract-explorer) is your primary interface for examining deployed smart contracts on the Stellar network. Through an intuitive browser-based interface, you can access comprehensive insights into [contract specifications](#contract-spec), [source code](#source-code), [storage state](#contract-storage), [build information](#build-info), [version history](#version-history), and [client bindings](#bindings) — plus [invoke contract](#invoke-contract) methods directly without any command-line tools.
+The [Contract Explorer][contract-explorer] is your primary interface for examining deployed smart contracts on the Stellar network. Through an intuitive browser-based interface, you can access comprehensive insights into [contract specifications][contract-specifications], [source code][source-code], [storage state][storage-state], [build information][build-information], [version history][version-history], and [client bindings][client-bindings] — plus [invoke contract][invoke-contract] methods directly without any command-line tools.
 
 <Warning>
 
-RPC URL is required to view the contract information. You can update or set the RPC URL in the network selector in the top right corner. See [RPC Providers](../../../data/apis/rpc/providers).
+RPC URL is required to view the contract information. You can update or set the RPC URL in the network selector in the top right corner. See [RPC Providers][rpc-providers].
 
 </Warning>
 
@@ -17,7 +17,7 @@ RPC URL is required to view the contract information. You can update or set the 
 
 To explore a contract:
 
-1. Navigate to the [Contract Explorer](https://lab.stellar.org/smart-contracts/contract-explorer)
+1. Navigate to the [Contract Explorer][contract-explorer]
 2. Select your network `Testnet` or `Mainnet`
 3. Enter a contract ID
 4. Browse through the tabs to familiarize yourself with the contract's structure and capabilities
@@ -32,7 +32,7 @@ In the "Contract Info" section, we can view the date when the contract was creat
 
 ## Contract Spec
 
-In this section, you can view [Contract Meta](../../../learn/fundamentals/contract-development/overview#contract-meta), [Contract Env Meta](../../../learn/fundamentals/contract-development/overview#environment-meta), and [Contract Spec](../../../learn/fundamentals/contract-development/overview#contract-spec) from the Wasm file. You can view each section in `Interface`, `JSON` or `XDR` formats, by selecting the type from the dropdown in the top-right corner of the editor view. You can also download each section individually in the chosen format (the download button is located next to the type dropdown), or download the entire Wasm file by clicking the "Download Wasm" button at the bottom of the section.
+In this section, you can view [Contract Meta][contract-meta], [Contract Env Meta][contract-env-meta], and [Contract Spec][contract-spec] from the Wasm file. You can view each section in `Interface`, `JSON` or `XDR` formats, by selecting the type from the dropdown in the top-right corner of the editor view. You can also download each section individually in the chosen format (the download button is located next to the type dropdown), or download the entire Wasm file by clicking the "Download Wasm" button at the bottom of the section.
 
 ![Lab: Contract Explorer: Contract Spec](/assets/lab/lab-contract-explorer-spec.png)
 
@@ -54,7 +54,7 @@ Archived storage entries can be restored by clicking the `Restore` button next t
 
 ![Lab: Contract Explorer: Contract Storage Restore](/assets/lab/stellar-lab-restore.png)
 
-This action redirects you to the [Build Transactions page](https://lab.stellar.org/transaction/build) with a `RestoreFootprintOp` operation automatically configured with the necessary parameters to restore the archived footprint.
+This action redirects you to the [Build Transactions page][build-transactions-page] with a `RestoreFootprintOp` operation automatically configured with the necessary parameters to restore the archived footprint.
 
 ![Lab: Contract Explorer: Contract Storage Restore in action](/assets/lab/restore-footprint.gif)
 
@@ -66,7 +66,7 @@ Verify that the prepared Soroban Transaction XDR includes the contract data you 
 
 ## Build Info
 
-If the smart contract has build verification configured (following [SEP-55: Contract Build Verification](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md)), this section displays information from the GitHub attestation.
+If the smart contract has build verification configured (following [SEP-55: Contract Build Verification][sep-55-contract-build-verification]), this section displays information from the GitHub attestation.
 
 <Info>
 
@@ -86,7 +86,7 @@ In this section, you can find the Wasm history of changes.
 
 Bindings are fully typed client libraries for your smart contracts. They make it easy to integrate Stellar contracts into your application as if they were native modules. Each binding provides type-safe functions corresponding to your contract’s methods.
 
-The Bindings tab generates TypeScript bindings for the loaded contract. It runs in your browser with the JavaScript Stellar SDK’s [`BindingGenerator`](https://stellar.github.io/js-stellar-sdk/reference/contracts-bindings/#bindinggenerator), and the result is a typed npm package. This also works for a [Stellar Asset Contract](/docs/tokens/stellar-asset-contract). In the tab, you can:
+The Bindings tab generates TypeScript bindings for the loaded contract. It runs in your browser with the JavaScript Stellar SDK’s [`BindingGenerator`][bindinggenerator], and the result is a typed npm package. This also works for a [Stellar Asset Contract][stellar-asset-contract]. In the tab, you can:
 
 - Set the npm package name in the "Package name" field. It defaults to `my-contract`, or `stellar-asset-contract` for a Stellar Asset Contract.
 - Select a file from the dropdown to view it in the code editor, such as `src/client.ts`, `src/index.ts`, or `package.json`.
@@ -96,11 +96,11 @@ If the contract declares more than one event with the same name, or a generated 
 
 Other tools generate bindings too:
 
-- The [Stellar CLI](/docs/tools/cli) generates Rust bindings.
-- The [JavaScript Stellar SDK generator](https://github.com/stellar/js-stellar-sdk#cli) generates TypeScript bindings from the command line or a script. Use it instead of the CLI’s TypeScript command, which is deprecated.
-- Python, Java, and other languages need an [external plugin](/docs/tools/cli/plugins-list).
+- The [Stellar CLI][stellar-cli] generates Rust bindings.
+- The [JavaScript Stellar SDK generator][javascript-stellar-sdk-generator] generates TypeScript bindings from the command line or a script. Use it instead of the CLI’s TypeScript command, which is deprecated.
+- Python, Java, and other languages need an [external plugin][external-plugin].
 
-To learn more about generating bindings, see the [Stellar CLI’s bindings command](/docs/tools/cli/stellar-cli#stellar-contract-bindings).
+To learn more about generating bindings, see the [Stellar CLI’s bindings command][stellar-cli-s-bindings-command].
 
 ## Invoke Contract
 
@@ -118,7 +118,7 @@ A connected wallet is required to invoke the contract.
 2. **Select the network**: `Testnet` or `Mainnet` in the top right corner.
 3. **Enter Contract Details**: Provide the contract ID
 4. **Select a Function**: Choose which contract function you want to invoke from the available options.
-5. **Fill in Parameters**: Enter the required parameters for your selected function. Lab provides type hints based on the [Contract Spec](#contract-spec).
+5. **Fill in Parameters**: Enter the required parameters for your selected function. Lab provides type hints based on the [Contract Spec][contract-specifications].
 6. **Simulate**: Simulate the transaction to get the correct fee amount and see the result before submitting to the network. By default, you'll see the result of the invoked function. If you want the full response of the invoke contract, simply toggle "Show full response".
 7. **Submit**: Only use this when it's a `Write` operation and you want to change the data on the network.
 
@@ -136,3 +136,24 @@ Once you simulate the function, you will see a tooltip that says either `Read` o
 - **Debugging**: Investigate issues by invoking functions with different parameters and examining outputs
 - **Education**: Learn how contracts work by exploring and invoking public contracts
 - **Prototyping**: Experiment with contract interactions before building full applications
+
+[contract-explorer]: https://lab.stellar.org/smart-contracts/contract-explorer
+[contract-specifications]: #contract-spec
+[source-code]: #source-code
+[storage-state]: #contract-storage
+[build-information]: #build-info
+[version-history]: #version-history
+[client-bindings]: #bindings
+[invoke-contract]: #invoke-contract
+[rpc-providers]: /docs/data/apis/rpc/providers
+[contract-meta]: /docs/learn/fundamentals/contract-development/overview#contract-meta
+[contract-env-meta]: /docs/learn/fundamentals/contract-development/overview#environment-meta
+[contract-spec]: /docs/learn/fundamentals/contract-development/overview#contract-spec
+[build-transactions-page]: https://lab.stellar.org/transaction/build
+[sep-55-contract-build-verification]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md
+[bindinggenerator]: https://stellar.github.io/js-stellar-sdk/reference/contracts-bindings/#bindinggenerator
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[stellar-cli]: /docs/tools/cli
+[javascript-stellar-sdk-generator]: https://github.com/stellar/js-stellar-sdk#cli
+[external-plugin]: /docs/tools/cli/plugins-list
+[stellar-cli-s-bindings-command]: /docs/tools/cli/stellar-cli#stellar-contract-bindings

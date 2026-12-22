@@ -5,7 +5,7 @@ description: Returns transaction details
 
 {/* rpc-method: generated from the OpenRPC spec */}
 
-The getTransaction method provides details about the specified transaction. Clients are expected to periodically query this method to ascertain when a transaction has been successfully recorded on the blockchain. The stellar-rpc system maintains a bounded history of recently processed transactions and events, configured by a single history-retention-window setting expressed in ledgers, with a stock default of 120960 ledgers (about 7 days, depending on ledger cadence). Operators of private stellar-rpc instances can adjust this value. The effective time span and the range of ledgers currently available can be inspected via the getHealth method (ledgerRetentionWindow, oldestLedger, latestLedger). For debugging needs that extend beyond the retained window, it is advisable to index this data yourself, employ a third-party [indexer](https://developers.stellar.org/docs/tools/developer-tools/data-indexers), or query [Hubble](https://developers.stellar.org/docs/data/hubble) (our public BigQuery data set).
+The getTransaction method provides details about the specified transaction. Clients are expected to periodically query this method to ascertain when a transaction has been successfully recorded on the blockchain. The stellar-rpc system maintains a bounded history of recently processed transactions and events, configured by a single history-retention-window setting expressed in ledgers, with a stock default of 120960 ledgers (about 7 days, depending on ledger cadence). Operators of private stellar-rpc instances can adjust this value. The effective time span and the range of ledgers currently available can be inspected via the getHealth method (ledgerRetentionWindow, oldestLedger, latestLedger). For debugging needs that extend beyond the retained window, it is advisable to index this data yourself, employ a third-party [indexer][indexer-2], or query [Hubble][hubble-2] (our public BigQuery data set).
 
 ## Params (2)
 
@@ -128,14 +128,14 @@ Contains all events emitted during transaction execution.
   <Expandable title="properties">
     <ResponseField name="transactionEventsXdr" type="string[]">
 
-      An array of base64-encoded [xdr.TransactionEvent](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L529-L532). These include events such as fees being charged or refunded.
+      An array of base64-encoded [xdr.TransactionEvent][xdr-transactionevent]. These include events such as fees being charged or refunded.
 
     </ResponseField>
     <ResponseField name="contractEventsXdr" type="string[][]">
 
-      A nested array of base64-encoded [xdr.ContractEvent](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416). Each inner array represents the contract events emitted by a single operation within the transaction.
+      A nested array of base64-encoded [xdr.ContractEvent][xdr-contractevent]. Each inner array represents the contract events emitted by a single operation within the transaction.
 
-      Base64-encoded [xdr.ContractEvent](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416) emitted by a single operation within the transaction.
+      Base64-encoded [xdr.ContractEvent][xdr-contractevent] emitted by a single operation within the transaction.
 
     </ResponseField>
 
@@ -528,10 +528,18 @@ public class GetTransactionExample {
 
 ### Using the Lab
 
-You can use the `getTransaction` method in the [Stellar Laboratory](https://laboratory.stellar.org) to **retrieve details about a specific transaction**. This is especially useful for checking the status of a transaction to determine whether it has been successfully recorded on the blockchain.
+You can use the `getTransaction` method in the [Stellar Laboratory][stellar-laboratory] to **retrieve details about a specific transaction**. This is especially useful for checking the status of a transaction to determine whether it has been successfully recorded on the blockchain.
 
-`stellar-rpc` retains a bounded, ledger-denominated history of recent transactions and events, configured by a single `history-retention-window` setting. The stock default is **120960 ledgers** (about **7 days**, depending on ledger cadence), and operators of private instances can adjust it. You can inspect the active window and the range of ledgers available on an instance with the [`getHealth`](./getHealth) method (`ledgerRetentionWindow`, `oldestLedger`, `latestLedger`). For transaction debugging beyond the retained window, consider indexing the data yourself, using a third-party indexer, or querying **Hubble**—Stellar’s public BigQuery dataset.
+`stellar-rpc` retains a bounded, ledger-denominated history of recent transactions and events, configured by a single `history-retention-window` setting. The stock default is **120960 ledgers** (about **7 days**, depending on ledger cadence), and operators of private instances can adjust it. You can inspect the active window and the range of ledgers available on an instance with the [`getHealth`][gethealth] method (`ledgerRetentionWindow`, `oldestLedger`, `latestLedger`). For transaction debugging beyond the retained window, consider indexing the data yourself, using a third-party indexer, or querying **Hubble**—Stellar’s public BigQuery dataset.
 
-👉 [View getTransaction on the Lab](https://lab.stellar.org/endpoints/rpc/get-transaction?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;)
+👉 [View getTransaction on the Lab][view-gettransaction-on-the-lab]
 
 (The following transaction hash is a random one I picked from the latest at the time of writing this doc) ![Lab: getTransaction](/assets/api/rpc/gettransaction.gif)
+
+[indexer-2]: https://developers.stellar.org/docs/tools/developer-tools/data-indexers
+[hubble-2]: https://developers.stellar.org/docs/data/hubble
+[xdr-transactionevent]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L529-L532
+[xdr-contractevent]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416
+[stellar-laboratory]: https://laboratory.stellar.org
+[gethealth]: /docs/data/apis/rpc/api-reference/methods/getHealth
+[view-gettransaction-on-the-lab]: https://lab.stellar.org/endpoints/rpc/get-transaction?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;

@@ -165,7 +165,7 @@ pub fn get_state(env: Env) -> State {
 }
 ```
 
-An addition on `u32` values that does not fit in a `u32` fails the call, and `state.count += incr` is such an addition. This holds because `stellar contract build` requires `overflow-checks = true` in the release profile. [Integer Arithmetic](/docs/learn/fundamentals/contract-development/types/integer-arithmetic#overflow) covers overflow in more detail.
+An addition on `u32` values that does not fit in a `u32` fails the call, and `state.count += incr` is such an addition. This holds because `stellar contract build` requires `overflow-checks = true` in the release profile. [Integer Arithmetic][integer-arithmetic] covers overflow in more detail.
 
 ## Tests
 
@@ -294,3 +294,5 @@ stellar contract invoke --id CONTRACT_ID --source-account alice --network testne
 
 [`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli
 [deploy]: ../getting-started/deploy-to-testnet
+
+[integer-arithmetic]: /docs/learn/fundamentals/contract-development/types/integer-arithmetic#overflow

@@ -13,13 +13,13 @@ A unique identifier for this ledger.
 
 <ResponseField name="paging_token" type="number">
 
-A cursor value for use in [pagination](/docs/data/apis/horizon/api-reference/structure/pagination).
+A cursor value for use in [pagination][pagination-2].
 
 </ResponseField>
 
 <ResponseField name="hash" type="string">
 
-A hex-encoded SHA-256 hash of this ledger’s [XDR](../../../../../../learn/fundamentals/data-format/xdr)-encoded form.
+A hex-encoded SHA-256 hash of this ledger’s [XDR][xdr-2]-encoded form.
 
 </ResponseField>
 
@@ -61,7 +61,7 @@ The number of total operations in the transaction set (including failed transact
 
 <ResponseField name="closed_at" type="string">
 
-An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatted string of when this ledger was closed.
+An [ISO 8601][iso-8601] formatted string of when this ledger was closed.
 
 </ResponseField>
 
@@ -91,7 +91,7 @@ The reserve the network uses when calculating an account’s minimum balance.
 
 <ResponseField name="max_tx_set_size" type="number">
 
-The maximum number of operations validators have agreed to process in a given ledger. Since Protocol 11, ledger capacity has been measured in operations rather than transactions. For more info on that decision, see [CAP-5](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0005.md#repurposing-ledgerheadermaxtxsetsize).
+The maximum number of operations validators have agreed to process in a given ledger. Since Protocol 11, ledger capacity has been measured in operations rather than transactions. For more info on that decision, see [CAP-5][cap-5-2].
 
 </ResponseField>
 
@@ -149,3 +149,8 @@ A base64 encoded string of the raw `LedgerHeader` xdr struct for this ledger.
   "header_xdr": "AAAADERtbsqB3W222vUNk8qdKXvWCxIzuR3jdlzM31A8//ywoQieYsSc05/BpgEqnLR7fKXz7t0K42V7NOjbGZA/wTEAAAAAXdLwmQAAAAAAAAAAplf68mTg/Z/DDyEZeLCoNbJnMZm4SYsYWjUjuDOSfPeRNFE4n9Hm19yKutjwVurFjk72JKVHI8J+ELwLZgWsywGZ0KIOoh6z7HlbYQAAEG9XKhRBAAABFgAAAAAH9M6YAAAAZABMS0AAAAPop9+CeMs1/7BHgFltiQPH+VT+ACYb5P0lSXh7RpBLtd34kEpeL8qKJxYz4ufmkQ2lEv/HMR/i3bi1Rt0PYj185/0kAZ3ZRbmm2mVRMzmaCOak1rn2vejHXDh+MGlr6D6vI2tc/M6VIumTKUa7SgumWDyW0r5FcJTbu/FXDQ/6C4YAAAAA"
 }
 ```
+
+[pagination-2]: /docs/data/apis/horizon/api-reference/structure/pagination
+[xdr-2]: /docs/learn/fundamentals/data-format/xdr
+[iso-8601]: https://en.wikipedia.org/wiki/ISO_8601
+[cap-5-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0005.md#repurposing-ledgerheadermaxtxsetsize

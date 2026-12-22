@@ -8,17 +8,17 @@ description: "Explore a comprehensive glossary of blockchain terms. Learn key co
 
 A central Stellar data structure to hold balances, sign transactions, and issue assets.
 
-See the [Accounts section](./fundamentals/stellar-data-structures/accounts) to learn more.
+See the [Accounts section][accounts-section] to learn more.
 
 ### Account ID
 
-The public key used to create an account. This key persists across different key assignments. It is [represented](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md) in base32.
+The public key used to create an account. This key persists across different key assignments. It is [represented][represented-2] in base32.
 
 ### Anchor
 
 The on and off-ramps on the Stellar network that facilitate one-to-one conversion of off-chain representations to and from tokenized assets, for example, digital tokens representing bank deposits.
 
-Read more in the [Anchors section](./fundamentals/anchors).
+Read more in the [Anchors section][anchors-section].
 
 ### Application (app) {#app}
 
@@ -28,13 +28,13 @@ A software program designed for users to carry out a specific task (other than o
 
 Fiat, physical, or other tokens of value that are tracked, held, or transferred by the Stellar distributed network.
 
-See the [Assets section](./fundamentals/stellar-data-structures/assets) to learn more.
+See the [Assets section][assets-section] to learn more.
 
 ### Atomic Swap
 
 A decentralized method of exchanging one asset for another without the need for a trusted third-party intermediary. Atomic swaps allow the interchange to either complete fully for both parties or not at all, hence the term "atomic," meaning indivisible. If one party fails to fulfill the required conditions, the trade is automatically canceled and both parties retain their assets.
 
-Learn more in the default [Liquidity on Stellar section](./fundamentals/liquidity-on-stellar-sdex-liquidity-pools) or an [Atomic Swap example contract](../build/smart-contracts/example-contracts/atomic-swap).
+Learn more in the default [Liquidity on Stellar section][liquidity-on-stellar-section] or an [Atomic Swap example contract][atomic-swap-example-contract].
 
 ### Balance
 
@@ -42,7 +42,7 @@ The amount of a given asset an account holds. Each asset has its own balance and
 
 ### BalanceID
 
-Parameter required when claiming a newly created entry via the [Claim claimable balance](/docs/learn/fundamentals/transactions/list-of-operations#claim-claimable-balance) operation. Learn more under [ClaimableBalanceID](#claimablebalanceid).
+Parameter required when claiming a newly created entry via the [Claim claimable balance][claim-claimable-balance] operation. Learn more under [ClaimableBalanceID][claimablebalanceid-2].
 
 ### Base Fee
 
@@ -50,13 +50,13 @@ The fee you’re willing to pay per operation in a transaction.
 
 This differs from the Effective Base Fee which is the actual fee paid per operation for a transaction to make it to the ledger. When the network is in surge pricing mode, the effective base fee varies based on an auction mechanism. When it's not, the effective base fee defaults to the network minimum currently at 100 stroops per operation.
 
-Learn more in our [Fees section](./fundamentals/fees-resource-limits-metering).
+Learn more in our [Fees section][fees-section].
 
 ### Base Reserve
 
 A unit of measurement used to calculate an account’s minimum balance. One base reserve is currently 0.5 XLM.
 
-Learn more in our [Lumens section](./fundamentals/lumens#base-reserves).
+Learn more in our [Lumens section][lumens-section].
 
 ### Burn
 
@@ -68,23 +68,23 @@ A recursive data structure used to construct complex conditionals with different
 
 ### ClaimableBalanceID
 
-A SHA-256 hash of the [OperationID](#operationid) for claimable balances.
+A SHA-256 hash of the [OperationID][operationid-2] for claimable balances.
 
 ### Claimant
 
-An object that holds both the destination account that can claim the [ClaimableBalanceEntry](/docs/build/guides/transactions/claimable-balances) and a [ClaimPredicate](#claim-predicate) that must evaluate to true for the claim to succeed.
+An object that holds both the destination account that can claim the [ClaimableBalanceEntry][claimablebalanceentry-2] and a [ClaimPredicate][claimpredicate-2] that must evaluate to true for the claim to succeed.
 
 ### Clawback
 
 An amount of asset from a trustline or claimable balance removed (clawed back) from a recipient’s balance sheet.
 
-Learn more in our [Clawback guide](../build/guides/transactions/clawbacks).
+Learn more in our [Clawback guide][clawback-guide].
 
 ### Composable Data Platform {#cdp}
 
 An architecture for building custom Stellar data pipelines from raw ledger metadata. CDP uses tools such as Galexie to export ledger metadata to external storage, then lets downstream consumers use the Ingest SDK or other processors to transform that data into application-specific models, analytics, indexes, or streams.
 
-Learn more in our [Ingest SDK tutorial](../build/apps/ingest-sdk/overview) and the [Composable Data Platform announcement](https://stellar.org/blog/developers/composable-data-platform).
+Learn more in our [Ingest SDK tutorial][ingest-sdk-tutorial] and the [Composable Data Platform announcement][composable-data-platform-announcement].
 
 ### Contract Account
 
@@ -104,13 +104,13 @@ Contract tokens used to be referred to as "custom tokens", which has been deprec
 
 Proposals of standards to improve the Stellar protocol. CAPs deal with changes to the core protocol of the Stellar network.
 
-Learn more in the [list of draft, accepted, implemented, and rejected CAPs](https://github.com/stellar/stellar-protocol/tree/master/core).
+Learn more in the [list of draft, accepted, implemented, and rejected CAPs][list-of-draft-accepted-implemented-and-rejected-].
 
 ### Create account operation
 
-Makes a payment to a 0-balance public key (Stellar address), thereby creating the account. You must use this operation to initialize an account rather than a standard [payment](/docs/learn/fundamentals/transactions/list-of-operations#payment) operation.
+Makes a payment to a 0-balance public key (Stellar address), thereby creating the account. You must use this operation to initialize an account rather than a standard [payment][payment-2] operation.
 
-Learn more in the [Create account](/docs/learn/fundamentals/transactions/list-of-operations#create-account) operation reference.
+Learn more in the [Create account][create-account] operation reference.
 
 ### Cross-Asset Payments
 
@@ -118,13 +118,13 @@ A payment that automatically handles the conversion of dissimilar assets.
 
 ### Custom Token
 
-This term has been deprecated in favor of [contract tokens](#contract-token).
+This term has been deprecated in favor of [contract tokens][contract-tokens].
 
 ### Decentralized Exchange
 
 A distributed exchange that allows the trading and conversion of assets on the network.
 
-Learn more in our [Liquidity on Stellar](./fundamentals/liquidity-on-stellar-sdex-liquidity-pools#sdex) section.
+Learn more in our [Liquidity on Stellar][liquidity-on-stellar] section.
 
 ### External Data Representation (XDR)
 
@@ -134,17 +134,17 @@ The type of encoding used for operations and data running on stellar-core.
 
 The Stellar federation protocol maps Stellar addresses to an email-like identifier that provides more information about a given user. It’s a way for Stellar client software to resolve email-like addresses such as name\*yourdomain.com into `G...` account IDs. Federated addresses provide an easy way for users to share payment details by using a syntax that interoperates across different domains and providers.
 
-Learn more in [SEP-2: Federation Protocol](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md).
+Learn more in [SEP-2: Federation Protocol][sep-2-federation-protocol].
 
 ### Flags
 
-Flags control access to an asset on the account level. Learn more about flags in our [Controlling Access to an Asset section](../tokens/control-asset-access#controlling-access-to-an-asset-with-flags).
+Flags control access to an asset on the account level. Learn more about flags in our [Controlling Access to an Asset section][controlling-access-to-an-asset-section].
 
 ### Fuzzing
 
 An automated test that rapidly stuffs massive amounts of randomized, malformed data into a system to reveal adverse or unexpected results that indicate vulnerabilities.
 
-Read more in the [Fuzz Testing Tutorial](../build/smart-contracts/example-contracts/fuzzing).
+Read more in the [Fuzz Testing Tutorial][fuzz-testing-tutorial].
 
 ### GitHub
 
@@ -152,17 +152,17 @@ An online repository for documents that can be accessed and shared among multipl
 
 ### Home Domain
 
-A fully qualified domain name (FQDN) linked to a Stellar account, used to generate an on-chain link to a [Stellar Info File](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md), which holds off-chain metadata. It can be up to 32 characters long.
+A fully qualified domain name (FQDN) linked to a Stellar account, used to generate an on-chain link to a [Stellar Info File][stellar-info-file], which holds off-chain metadata. It can be up to 32 characters long.
 
-Learn more in the [Set Options](/docs/learn/fundamentals/transactions/list-of-operations#set-options) operation reference.
+Learn more in the [Set Options][set-options] operation reference.
 
 ### Inflation
 
-The inflation operation is deprecated because it wasn’t working as intended. Most users either ignored it or used it for personal gain, and the costs kept rising, so the network voted to disable it in Protocol 12 through [CAP-26: Disable Inflation Mechanism](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0026.md).
+The inflation operation is deprecated because it wasn’t working as intended. Most users either ignored it or used it for personal gain, and the costs kept rising, so the network voted to disable it in Protocol 12 through [CAP-26: Disable Inflation Mechanism][cap-26-disable-inflation-mechanism].
 
-Read about the implementation [here](https://github.com/stellar/stellar-core/releases/tag/v12.0.0).
+Read about the implementation [here][here-2].
 
-Read the related blog [here](https://stellar.org/blog/foundation-news/our-proposal-to-disable-inflation).
+Read the related blog [here][here-3].
 
 ### JSON
 
@@ -170,7 +170,7 @@ A standardized human-readable and machine-readable format for the exchange of st
 
 ### Keypair
 
-A combined public and private key used to secure transactions. You can use any Stellar wallet, SDK, or the [Stellar Lab](https://lab.stellar.org) to generate a valid keypair.
+A combined public and private key used to secure transactions. You can use any Stellar wallet, SDK, or the [Stellar Lab][stellar-lab] to generate a valid keypair.
 
 ### Keystore
 
@@ -180,7 +180,7 @@ An encrypted store or file that serves as a repository of private keys, certific
 
 A representation of the state of the Stellar universe at a given point in time, shared across all network nodes.
 
-Learn more in the [Ledgers section](./fundamentals/stellar-data-structures/ledgers).
+Learn more in the [Ledgers section][ledgers-section].
 
 ### LedgerKey
 
@@ -194,13 +194,13 @@ A buying or selling obligation, required to satisfy (selling) or accommodate (bu
 
 The native, built-in token on the Stellar network.
 
-Learn more about lumens in our [Lumens section](./fundamentals/lumens).
+Learn more about lumens in our [Lumens section][lumens-section-2].
 
 ### Mainnet or Pubnet
 
 The Stellar Public Network, aka mainnet, the main network used by applications in production.
 
-Read more in our [Networks section](/docs/networks).
+Read more in our [Networks section][networks-section].
 
 ### Master key
 
@@ -210,11 +210,11 @@ The private key used in initial account creation.
 
 The smallest permissible balance in lumens for a Stellar account, currently 1 lumen.
 
-Learn more in our [Lumens section](./fundamentals/lumens#minimum-balance).
+Learn more in our [Lumens section][lumens-section-3].
 
 ### Network capacity
 
-The maximum number of operations per ledger, as determined by validator vote. As of July 2026, the limit is 1,000 operations for the mainnet and 200 operations for the testnet; check current values on Stellar Lab's [Network Limits](https://lab.stellar.org/network-limits) page.
+The maximum number of operations per ledger, as determined by validator vote. As of July 2026, the limit is 1,000 operations for the mainnet and 200 operations for the testnet; check current values on Stellar Lab's [Network Limits][network-limits] page.
 
 ### Number of subentries
 
@@ -224,23 +224,23 @@ The number of entries owned by an account, used to calculate the account’s min
 
 An individual command that modifies the ledger.
 
-Learn more in our [Operations and Transactions](./fundamentals/transactions/operations-and-transactions) section.
+Learn more in our [Operations and Transactions][operations-and-transactions] section.
 
 ### OperationID
 
-A unique identifier for an operation, derived from the transaction source [Account ID](#account-id), the transaction sequence number, and the operation's index within the transaction.
+A unique identifier for an operation, derived from the transaction source [Account ID][account-id], the transaction sequence number, and the operation's index within the transaction.
 
 ### Order
 
 An offer to buy or sell an asset.
 
-Learn more in our [Liquidity on Stellar: SDEX and Liquidity Pools section](./fundamentals/liquidity-on-stellar-sdex-liquidity-pools#orders).
+Learn more in our [Liquidity on Stellar: SDEX and Liquidity Pools section][liquidity-on-stellar-sdex-and-liquidity-pools-se].
 
 ### Orderbook
 
 A record of outstanding orders on the Stellar network.
 
-Learn more in our [Liquidity on Stellar: SDEX and Liquidity Pools section](./fundamentals/liquidity-on-stellar-sdex-liquidity-pools#order-books).
+Learn more in our [Liquidity on Stellar: SDEX and Liquidity Pools section][liquidity-on-stellar-sdex-and-liquidity-pools-se-2].
 
 ### Passive Order
 
@@ -250,13 +250,13 @@ An order that does not execute against a marketable counter order with the same 
 
 The Mainnet and Testnet each have their own unique passphrase, which are used to validate signatures on a given transaction.
 
-Learn more about network passphrases in the [Networks section](/docs/networks#network-passphrases).
+Learn more about network passphrases in the [Networks section][networks-section-2].
 
 ### Pathfinding
 
 The process of determining the best path of a payment, evaluating the current orderbooks, and finding the series of conversions to achieve the best rate.
 
-It happens during [Stellar Core](#stellar-core)'s market-order execution and in [Horizon aggregation](/docs/data/apis/horizon/api-reference/aggregations).
+It happens during [Stellar Core][stellar-core]'s market-order execution and in [Horizon aggregation][horizon-aggregation].
 
 ### Payment Channel
 
@@ -266,7 +266,7 @@ Allows two parties who frequently transact with one another to move the bulk of 
 
 Optional requirements you can add to control a transaction’s validity.
 
-See the [Operation and Transaction Validity section](./fundamentals/transactions/operations-and-transactions#preconditions) for more information.
+See the [Operation and Transaction Validity section][operation-and-transaction-validity-section] for more information.
 
 ### Price
 
@@ -284,13 +284,13 @@ The private key is part of a keypair, which is associated with an account. Do no
 
 Used to identify and verify the order of transactions with the source account.
 
-A transaction’s sequence number must always increase by one (unless [minimum sequence number preconditions](/docs/learn/fundamentals/transactions/operations-and-transactions#minimum-sequence-number) are set or a [bump sequence](/docs/learn/fundamentals/transactions/list-of-operations#bump-sequence) operation is used). SDKs and the [Stellar Lab](https://lab.stellar.org) automatically increment the account’s sequence number by one when you build a transaction.
+A transaction’s sequence number must always increase by one (unless [minimum sequence number preconditions][minimum-sequence-number-preconditions] are set or a [bump sequence][bump-sequence] operation is used). SDKs and the [Stellar Lab][stellar-lab] automatically increment the account’s sequence number by one when you build a transaction.
 
 ### Signer
 
 Refers to the master key or to any other signing keys added later. A signer is defined as the pair: public key + weight. Signers can be set with the Set Options operation.
 
-Learn more in the [Set Options](/docs/learn/fundamentals/transactions/list-of-operations#set-options) operation reference and our [Signatures and Multisig section](/docs/learn/fundamentals/transactions/signatures-multisig).
+Learn more in the [Set Options][set-options] operation reference and our [Signatures and Multisig section][signatures-and-multisig-section].
 
 ### Smart Contract
 
@@ -308,11 +308,11 @@ The account that originates a transaction. This account also provides the fee an
 
 Short for Scalable, Parallelizable, and Economically Efficient Distributed EXchange, SPEEDEX is a proposed fully on-chain decentralized exchange design that processes trades in batches at shared exchange rates. This approach makes trades parallelizable, eliminates internal arbitrage opportunities, and prevents certain risk-free front-running attacks. SPEEDEX has been prototyped for Stellar but is not currently deployed on the network.
 
-Learn more in the [SPEEDEX research paper](https://arxiv.org/abs/2111.02719), [SDF blog post](https://stellar.org/blog/developers/building-speedex-a-novel-design-for-decentralized-exchanges), and [CAP-44 configuration proposal](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0044.md).
+Learn more in the [SPEEDEX research paper][speedex-research-paper], [SDF blog post][sdf-blog-post], and [CAP-44 configuration proposal][cap-44-configuration-proposal].
 
 ### Starlight
 
-An experimental layer 2 payment channel protocol for Stellar that allowed for bi-directional payment channels. The project is no longer maintained, and its [repository](https://github.com/stellar-deprecated/starlight) has been archived since April 2024.
+An experimental layer 2 payment channel protocol for Stellar that allowed for bi-directional payment channels. The project is no longer maintained, and its [repository][repository-2] has been archived since April 2024.
 
 ### Stellar
 
@@ -322,7 +322,7 @@ A decentralized, federated peer-to-peer network that allows people to send payme
 
 Provides a way to reach consensus without relying on a closed system to accurately record financial transactions.
 
-See our [SCP section](./fundamentals/stellar-consensus-protocol) to learn more.
+See our [SCP section][scp-section] to learn more.
 
 ### Stellar Core
 
@@ -332,7 +332,7 @@ A replicated state machine that maintains a local copy of a cryptographic ledger
 
 An always-on native marketplace for asset conversions. Pay what you want for something else, and trade when someone agrees on price. Or farm yield with deposits that help network liquidity.
 
-Learn more in our [Liquidity on Stellar section](./fundamentals/liquidity-on-stellar-sdex-liquidity-pools).
+Learn more in our [Liquidity on Stellar section][liquidity-on-stellar-section].
 
 ### Stellar Development Foundation (SDF) {#sdf}
 
@@ -342,7 +342,7 @@ A non-profit organization founded to support the development and growth of the S
 
 Standards and protocols to allow the Stellar ecosystem to interoperate.
 
-Learn more in our [SEPs section](./fundamentals/stellar-ecosystem-proposals).
+Learn more in our [SEPs section][seps-section].
 
 ### Stellar RPC
 
@@ -350,7 +350,7 @@ A node that provides an interface for submitting transactions and reading data f
 
 ### Stellar.toml {#stellar-toml}
 
-A formatted configuration file containing published information about a node and an organization. For more, see the [Stellar Info File spec (SEP-1)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md).
+A formatted configuration file containing published information about a node and an organization. For more, see the [Stellar Info File spec (SEP-1)][stellar-info-file].
 
 ### Stroop
 
@@ -360,7 +360,7 @@ As cents are to dollars, stroops are to assets: the smallest unit of an asset, o
 
 The Stellar Test Network is maintained by the Stellar Development Foundation, which developers can use to test applications. Testnet is free to use and provides the same functionality as the main (public) network.
 
-Read more in our [Networks](/docs/networks).
+Read more in our [Networks][networks-section].
 
 ### Threshold
 
@@ -368,21 +368,21 @@ The level of access for an operation.
 
 Also used to describe the ratio of validator nodes in a quorum set that must agree in order to reach consensus as part of the Stellar Consensus Protocol.
 
-Read more about operation thresholds in the [Operations and Transactions section](./fundamentals/transactions/operations-and-transactions#operations).
+Read more about operation thresholds in the [Operations and Transactions section][operations-and-transactions-section].
 
-Learn more about quorum set validators in our [Stellar Consensus Protocol section](./fundamentals/stellar-consensus-protocol).
+Learn more about quorum set validators in our [Stellar Consensus Protocol section][scp-section].
 
 ### Time Bounds
 
 An optional feature you can apply to a transaction to enforce a time limit on the transaction; either the transaction makes it to the ledger or times out (fails) depending on your time parameters.
 
-Read more about time bounds in our [Operation and Transaction Validity section](./fundamentals/transactions/operations-and-transactions#transaction-and-operation-validity).
+Read more about time bounds in our [Operation and Transaction Validity section][operation-and-transaction-validity-section-2].
 
 ### Transaction
 
 A group of 1 to 100 operations that modify the ledger state.
 
-Read more in the [Operations and Transactions section](./fundamentals/transactions/operations-and-transactions#transactions).
+Read more in the [Operations and Transactions section][operations-and-transactions-section-2].
 
 ### Transaction Envelope
 
@@ -392,19 +392,19 @@ A transaction plus its signature(s) is called a transaction envelope.
 
 Stellar requires a small fee for all transactions to prevent ledger spam and prioritize transactions during surge pricing.
 
-Learn more in our [Lumens section](./fundamentals/lumens#transaction-fees).
+Learn more in our [Lumens section][lumens-section-4].
 
 ### Trustline
 
 An explicit opt-in for an account to hold a particular asset that tracks liabilities, the balance of the asset, and can also limit the amount of an asset that an account can hold.
 
-Learn more in our [Accounts section](./fundamentals/stellar-data-structures/accounts#trustlines).
+Learn more in our [Accounts section][accounts-section-2].
 
 ### TTL (Time To Live) {#ttl}
 
 A smart contract's TTL is how many ledgers remain until the data entry is no longer live.
 
-Read more in the [State Archival section](./fundamentals/contract-development/storage/state-archival#ttl).
+Read more in the [State Archival section][state-archival-section].
 
 ### Type
 
@@ -425,3 +425,62 @@ An interface that gives a user access to an account stored on the ledger; that a
 ### XLM (lumens)
 
 The native currency of the Stellar network.
+
+[accounts-section]: /docs/learn/fundamentals/stellar-data-structures/accounts
+[represented-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md
+[anchors-section]: /docs/learn/fundamentals/anchors
+[assets-section]: /docs/learn/fundamentals/stellar-data-structures/assets
+[liquidity-on-stellar-section]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools
+[atomic-swap-example-contract]: /docs/build/smart-contracts/example-contracts/atomic-swap
+[claim-claimable-balance]: /docs/learn/fundamentals/transactions/list-of-operations#claim-claimable-balance
+[claimablebalanceid-2]: #claimablebalanceid
+[fees-section]: /docs/learn/fundamentals/fees-resource-limits-metering
+[lumens-section]: /docs/learn/fundamentals/lumens#base-reserves
+[operationid-2]: #operationid
+[claimablebalanceentry-2]: /docs/build/guides/transactions/claimable-balances
+[claimpredicate-2]: #claim-predicate
+[clawback-guide]: /docs/build/guides/transactions/clawbacks
+[ingest-sdk-tutorial]: /docs/build/apps/ingest-sdk/overview
+[composable-data-platform-announcement]: https://stellar.org/blog/developers/composable-data-platform
+[list-of-draft-accepted-implemented-and-rejected-]: https://github.com/stellar/stellar-protocol/tree/master/core
+[payment-2]: /docs/learn/fundamentals/transactions/list-of-operations#payment
+[create-account]: /docs/learn/fundamentals/transactions/list-of-operations#create-account
+[contract-tokens]: #contract-token
+[liquidity-on-stellar]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#sdex
+[sep-2-federation-protocol]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md
+[controlling-access-to-an-asset-section]: /docs/tokens/control-asset-access#controlling-access-to-an-asset-with-flags
+[fuzz-testing-tutorial]: /docs/build/smart-contracts/example-contracts/fuzzing
+[stellar-info-file]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
+[set-options]: /docs/learn/fundamentals/transactions/list-of-operations#set-options
+[cap-26-disable-inflation-mechanism]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0026.md
+[here-2]: https://github.com/stellar/stellar-core/releases/tag/v12.0.0
+[here-3]: https://stellar.org/blog/foundation-news/our-proposal-to-disable-inflation
+[stellar-lab]: https://lab.stellar.org
+[ledgers-section]: /docs/learn/fundamentals/stellar-data-structures/ledgers
+[lumens-section-2]: /docs/learn/fundamentals/lumens
+[networks-section]: /docs/networks
+[lumens-section-3]: /docs/learn/fundamentals/lumens#minimum-balance
+[network-limits]: https://lab.stellar.org/network-limits
+[operations-and-transactions]: /docs/learn/fundamentals/transactions/operations-and-transactions
+[account-id]: #account-id
+[liquidity-on-stellar-sdex-and-liquidity-pools-se]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#orders
+[liquidity-on-stellar-sdex-and-liquidity-pools-se-2]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#order-books
+[networks-section-2]: /docs/networks#network-passphrases
+[stellar-core]: #stellar-core
+[horizon-aggregation]: /docs/data/apis/horizon/api-reference/aggregations
+[operation-and-transaction-validity-section]: /docs/learn/fundamentals/transactions/operations-and-transactions#preconditions
+[minimum-sequence-number-preconditions]: /docs/learn/fundamentals/transactions/operations-and-transactions#minimum-sequence-number
+[bump-sequence]: /docs/learn/fundamentals/transactions/list-of-operations#bump-sequence
+[signatures-and-multisig-section]: /docs/learn/fundamentals/transactions/signatures-multisig
+[speedex-research-paper]: https://arxiv.org/abs/2111.02719
+[sdf-blog-post]: https://stellar.org/blog/developers/building-speedex-a-novel-design-for-decentralized-exchanges
+[cap-44-configuration-proposal]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0044.md
+[repository-2]: https://github.com/stellar-deprecated/starlight
+[scp-section]: /docs/learn/fundamentals/stellar-consensus-protocol
+[seps-section]: /docs/learn/fundamentals/stellar-ecosystem-proposals
+[operations-and-transactions-section]: /docs/learn/fundamentals/transactions/operations-and-transactions#operations
+[operation-and-transaction-validity-section-2]: /docs/learn/fundamentals/transactions/operations-and-transactions#transaction-and-operation-validity
+[operations-and-transactions-section-2]: /docs/learn/fundamentals/transactions/operations-and-transactions#transactions
+[lumens-section-4]: /docs/learn/fundamentals/lumens#transaction-fees
+[accounts-section-2]: /docs/learn/fundamentals/stellar-data-structures/accounts#trustlines
+[state-archival-section]: /docs/learn/fundamentals/contract-development/storage/state-archival#ttl

@@ -5,7 +5,7 @@ description: Quickstart can operate in different modes for different use cases
 
 ## Background vs. Interactive containers
 
-Docker containers can be run interactively (using the `-it` flags) or in a detached, background state (using the `-d` flag). Many of the example commands below use the `-it` flags to aid in debugging but in many cases, you will simply want to run a node in the background. It's recommended that you use the [guides](https://docs.docker.com/get-started) at docker to familiarize yourself with using docker.
+Docker containers can be run interactively (using the `-it` flags) or in a detached, background state (using the `-d` flag). Many of the example commands below use the `-it` flags to aid in debugging but in many cases, you will simply want to run a node in the background. It's recommended that you use the [guides][guides-2] at docker to familiarize yourself with using docker.
 
 ## Ephemeral mode
 
@@ -57,4 +57,7 @@ With manual close enabled, ledgers only advance when you explicitly trigger a cl
 curl "http://localhost:11626/manualclose"
 ```
 
-Each `manualclose` invocation advances the ledger by one. For a complete example of starting a local network with the flag enabled, see [Run Commands](./run-command-examples).
+Each `manualclose` invocation advances the ledger by one. For a complete example of starting a local network with the flag enabled, see [Run Commands][run-commands].
+
+[guides-2]: https://docs.docker.com/get-started
+[run-commands]: /docs/tools/quickstart/advanced-usage/run-command-examples

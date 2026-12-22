@@ -5,7 +5,7 @@ og:description: "Understand, find, and create your own frontend templates for us
 description: Understand, find, and create your own frontend templates for use with Stellar CLI's `stellar contract init` command
 ---
 
-This guide picks up where [Build a Dapp Frontend](../../apps/dapp-frontend) left off. From there, we'll:
+This guide picks up where [Build a Dapp Frontend][build-a-dapp-frontend] left off. From there, we'll:
 
 1. Search GitHub for other Soroban templates
 1. Build our own simple template
@@ -14,7 +14,7 @@ Building our own template will be a great way to learn how they work. They're no
 
 ## Search GitHub for other Soroban templates
 
-The official template maintained by Stellar Development Foundation (SDF), as used in [Build a Dapp Frontend](../../apps/dapp-frontend), lives on GitHub at [stellar/soroban-template-astro](https://github.com/stellar/soroban-astro-template). It uses the [Astro](https://astro.build) web framework. While Astro works with React, Vue, Svelte, and any other UI library, the template opts not to use them, preferring Astro's own templating language, which uses vanilla JavaScript with no UI library.
+The official template maintained by Stellar Development Foundation (SDF), as used in [Build a Dapp Frontend][build-a-dapp-frontend], lives on GitHub at [stellar/soroban-template-astro][stellar-soroban-template-astro]. It uses the [Astro][astro-2] web framework. While Astro works with React, Vue, Svelte, and any other UI library, the template opts not to use them, preferring Astro's own templating language, which uses vanilla JavaScript with no UI library.
 
 (You may wonder why it makes this unpopular choice. A fair question! The team wanted to balance actual utility with broad approachability. Not everyone learning Stellar and Soroban is familiar with React, or any other UI library. It also demonstrates that core Soroban libraries all work with any JavaScript project.)
 
@@ -31,7 +31,7 @@ So how can you find other valid frontend templates?
 
 At some point we may set up a DAO or other voting system to curate a list of high-quality templates, but for now... search GitHub! And GitLab. And any other source code site you know about.
 
-In GitHub, in the main search bar, search for `"soroban-template-"`. With the quotes. Here's a direct link to the search results: [github.com/search?q=%22soroban-template-%22](https://github.com/search?q=%22soroban-template-%22)
+In GitHub, in the main search bar, search for `"soroban-template-"`. With the quotes. Here's a direct link to the search results: [github.com/search?q=%22soroban-template-%22][github-com-search-q-22soroban-template-22]
 
 You can copy this approach for any other source code website, such as GitLab.
 
@@ -51,7 +51,7 @@ So keep that in mind. We're making a fairly simple Node project, and telling it 
 
 ### 1. Initialize an NPM project
 
-So let's make a simple Node project! Rather than initializing an Astro project, like the official frontend template, let's try something new. The [State of JS survey](https://2022.stateofjs.com/en-US/libraries/front-end-frameworks/#front_end_frameworks_experience_linechart) tells me that something called "Solid" is fairly new and well-loved. [What does it say to do?](https://www.solidjs.com)
+So let's make a simple Node project! Rather than initializing an Astro project, like the official frontend template, let's try something new. The [State of JS survey][state-of-js-survey] tells me that something called "Solid" is fairly new and well-loved. [What does it say to do?][what-does-it-say-to-do]
 
 ```bash
 npx degit solidjs/templates/ts soroban-template-solid
@@ -74,7 +74,7 @@ git commit -m "init from solid ts template"
 
 ### 3. Copy in the `initialize.js` script {#3-copy-in-the-initializejs-script}
 
-The SDF-maintained `soroban-template-astro` has [an `initialize.js` script](https://github.com/stellar/soroban-astro-template/blob/main/initialize.js) in its project root. Copy-paste it into your project.
+The SDF-maintained `soroban-template-astro` has [an `initialize.js` script][an-initialize-js-script] in its project root. Copy-paste it into your project.
 
 If you're familiar with Node scripting, you should be able to figure out what it's doing. If not, it's a great way to learn! Tip: start at the bottom, where it does the `generateAccount(); buildAll(); deployAll();` stuff.
 
@@ -104,7 +104,7 @@ npm install --save-dev dotenv glob
 
 #### B. `.env`
 
-The [`dotenv` package](https://www.npmjs.com/package/dotenv) installed above parses environment variables from a `.env` file. The official template includes [a `.env.example`](https://github.com/stellar/soroban-astro-template/blob/main/.env.example). Go ahead and copy it into your own project. To set you up for testing it all out, you can also copy it to a local `.env`.
+The [`dotenv` package][dotenv-package] installed above parses environment variables from a `.env` file. The official template includes [a `.env.example`][a-env-example]. Go ahead and copy it into your own project. To set you up for testing it all out, you can also copy it to a local `.env`.
 
 ```bash
 cp .env.example .env
@@ -112,7 +112,7 @@ cp .env.example .env
 
 #### C. `.gitignore`
 
-You'll want to ignore the `.env` file you created above, as well as some other build artifacts created by the `initialize.js` script. Paste the bottom of [the official template's `.gitignore`](https://github.com/stellar/soroban-astro-template/blob/main/.gitignore) into your template's `.gitignore`:
+You'll want to ignore the `.env` file you created above, as well as some other build artifacts created by the `initialize.js` script. Paste the bottom of [the official template's `.gitignore`][the-official-template-s-gitignore] into your template's `.gitignore`:
 
 ```gitignore
 # environment variables
@@ -145,7 +145,7 @@ Make sure users of your template don't forget to run the `initialize.js` script.
 +    "serve": "npm run init && vite preview"
 ```
 
-Alternatively, rather than adding the repetitive `npm run init` statements, you could opt to add [a `postinstall` script](https://docs.npmjs.com/cli/v7/using-npm/scripts#life-cycle-operation-order) where you `npm run init`, or just `node initialize.js` in there.
+Alternatively, rather than adding the repetitive `npm run init` statements, you could opt to add [a `postinstall` script][a-postinstall-script] where you `npm run init`, or just `node initialize.js` in there.
 
 You also need to tell NPM to treat this as a workspace. Yes, this project is a Cargo workspace _and_ an NPM workspace! The `bindAll` step of `initialize.js` puts the generated NPM packages in `packages/*`. At the bottom of `package.json`, add:
 
@@ -172,13 +172,13 @@ While you're here, you can also update the `name` (maybe `"soroban-template-soli
 
 #### E. `src/contracts/util.ts` {#e-srccontractsutilts}
 
-In the `.gitignore` above, you may have noticed that this file is explicitly included. Copy it in from [the official template](https://github.com/stellar/soroban-astro-template/blob/main/src/contracts/util.ts). You'll need to create the `src/contracts` folder.
+In the `.gitignore` above, you may have noticed that this file is explicitly included. Copy it in from [the official template][the-official-template]. You'll need to create the `src/contracts` folder.
 
 As you can see, it just makes it easy to `import { rpcUrl, networkPassphrase } from 'util'` in the files generated in the `importAll` step.
 
 #### F. README
 
-You might want to start by copying [the official template's README](https://github.com/stellar/soroban-astro-template/blob/main/README.md) to explain how to `cp .env.example .env`. From there, this might also be a good time to explain anything else that makes your template unique! Why might people want to use it?
+You might want to start by copying [the official template's README][the-official-template-s-readme] to explain how to `cp .env.example .env`. From there, this might also be a good time to explain anything else that makes your template unique! Why might people want to use it?
 
 ### 4. `git commit`
 
@@ -199,7 +199,7 @@ Let's try it. First, make sure you're running a local Stellar network. Start Doc
 stellar container start local
 ```
 
-Let's include one extra contract. Go to [the increment example](https://github.com/stellar/soroban-examples/tree/main/increment) and copy increment files into the root directory.
+Let's include one extra contract. Go to [the increment example][the-increment-example] and copy increment files into the root directory.
 
 Then we'll run the `dev` script (which, remember, will run the `initialize.js` script firs).
 
@@ -223,7 +223,7 @@ Q: Should you commit this stuff?<br />A: **_NO!_**
 
 Q: Should you _gitignore_ this stuff?<br />A: **_NO!_**
 
-The `.soroban` and `target` folders [are gitignored by the core Rust/Cargo template](https://github.com/stellar/stellar-cli/tree/main/cmd/soroban-cli/src/utils/contract-template). In projects that specify yours as their `--frontend-template`, that `.gitignore` will be merged with yours. No need to include those lines twice.
+The `.soroban` and `target` folders [are gitignored by the core Rust/Cargo template][are-gitignored-by-the-core-rust-cargo-template]. In projects that specify yours as their `--frontend-template`, that `.gitignore` will be merged with yours. No need to include those lines twice.
 
 And projects that use yours will want to commit the `Cargo.*` files and `contracts`, but your _template_ should not include them. That can cause problems with project initialization later. Nor should it gitignore them, because your `.gitignore` will be part of projects started with your template! It would cause problems and confusion, if people didn't realize that some of their most important files were gitignored!
 
@@ -280,5 +280,23 @@ Some things we did in this section:
 
 After you're done building your own frontend template, what's next? You choose! You can:
 
-- See more complex example contracts in the [Example Contracts](/docs/build/smart-contracts/example-contracts) section.
-- Learn more about the [internal architecture and design](/docs/learn/fundamentals/contract-development) of Soroban.
+- See more complex example contracts in the [Example Contracts][example-contracts] section.
+- Learn more about the [internal architecture and design][internal-architecture-and-design] of Soroban.
+
+[build-a-dapp-frontend]: /docs/build/apps/dapp-frontend
+[stellar-soroban-template-astro]: https://github.com/stellar/soroban-astro-template
+[astro-2]: https://astro.build
+[github-com-search-q-22soroban-template-22]: https://github.com/search?q=%22soroban-template-%22
+[state-of-js-survey]: https://2022.stateofjs.com/en-US/libraries/front-end-frameworks/#front_end_frameworks_experience_linechart
+[what-does-it-say-to-do]: https://www.solidjs.com
+[an-initialize-js-script]: https://github.com/stellar/soroban-astro-template/blob/main/initialize.js
+[dotenv-package]: https://www.npmjs.com/package/dotenv
+[a-env-example]: https://github.com/stellar/soroban-astro-template/blob/main/.env.example
+[the-official-template-s-gitignore]: https://github.com/stellar/soroban-astro-template/blob/main/.gitignore
+[a-postinstall-script]: https://docs.npmjs.com/cli/v7/using-npm/scripts#life-cycle-operation-order
+[the-official-template]: https://github.com/stellar/soroban-astro-template/blob/main/src/contracts/util.ts
+[the-official-template-s-readme]: https://github.com/stellar/soroban-astro-template/blob/main/README.md
+[the-increment-example]: https://github.com/stellar/soroban-examples/tree/main/increment
+[are-gitignored-by-the-core-rust-cargo-template]: https://github.com/stellar/stellar-cli/tree/main/cmd/soroban-cli/src/utils/contract-template
+[example-contracts]: /docs/build/smart-contracts/example-contracts
+[internal-architecture-and-design]: /docs/learn/fundamentals/contract-development

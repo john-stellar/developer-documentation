@@ -3,24 +3,24 @@ title: Smart Contract Development with Soroban and Hardhat
 description: Explore advanced Solidity and Soroban concepts, craft secure and efficient Soroban smart contracts and deploy and test your contracts in a testnet environment.
 ---
 
-In this tutorial, we will discover the similarities in smart contract deployment by examining workflows with Soroban and [Hardhat](https://hardhat.org). We will dive into the intricacies of Hardhat and the Soroban tools, learn to write secure and efficient smart contract code, and harness the power of Rust and Soroban to create customized contract logic.
+In this tutorial, we will discover the similarities in smart contract deployment by examining workflows with Soroban and [Hardhat][hardhat-2]. We will dive into the intricacies of Hardhat and the Soroban tools, learn to write secure and efficient smart contract code, and harness the power of Rust and Soroban to create customized contract logic.
 
 ## Table of Contents
 
-1. [Soroban and Hardhat Comparison](#soroban-and-hardhat-comparison)
-2. [Hardhat vs Soroban SDKs](#hardhat-vs-soroban-sdks)
-3. [Using Rust and Soroban for Smart Contract Development](#developing-smart-contracts-with-rust-and-soroban)
-4. [Vault Contract Deployment and Interaction](#vault-contract-deployment-and-interaction)
+1. [Soroban and Hardhat Comparison][soroban-and-hardhat-comparison]
+2. [Hardhat vs Soroban SDKs][hardhat-vs-soroban-sdks]
+3. [Using Rust and Soroban for Smart Contract Development][using-rust-and-soroban-for-smart-contract-develo]
+4. [Vault Contract Deployment and Interaction][vault-contract-deployment-and-interaction]
 
 ## Soroban and Hardhat Comparison
 
 ### Introduction
 
-Hardhat is a framework that enables developers to build, test, and deploy smart contracts. Soroban is the smart contract platform on the Stellar network, not a framework. The closest match to Hardhat is a set of tools: the [Soroban Rust SDK](/docs/tools/sdks/contract-sdks#soroban-rust-sdk), the [Stellar CLI](/docs/tools/cli/stellar-cli), and [Stellar Scaffold](/docs/tools/stellar-scaffold). In this section, we will delve into the similarities and distinctions between Hardhat and these tools.
+Hardhat is a framework that enables developers to build, test, and deploy smart contracts. Soroban is the smart contract platform on the Stellar network, not a framework. The closest match to Hardhat is a set of tools: the [Soroban Rust SDK][soroban-rust-sdk], the [Stellar CLI][stellar-cli], and [Stellar Scaffold][stellar-scaffold]. In this section, we will delve into the similarities and distinctions between Hardhat and these tools.
 
 ### Soroban Tools {#soroban-framework}
 
-Developers write Soroban contracts in Rust with the Soroban Rust SDK, then build, deploy, and call them with the Stellar CLI. Stellar Scaffold sets up a project with contracts and a frontend. Other [tools to support developers](/docs/tools/developer-tools) are also available.
+Developers write Soroban contracts in Rust with the Soroban Rust SDK, then build, deploy, and call them with the Stellar CLI. Stellar Scaffold sets up a project with contracts and a frontend. Other [tools to support developers][tools-to-support-developers] are also available.
 
 ### Hardhat
 
@@ -38,7 +38,7 @@ Hardhat is a single development environment for the Ethereum Virtual Machine, wi
 
 Hardhat offers a streamlined workflow for deploying smart contracts on the Ethereum Virtual Machine, with key components such as `ethers.js`, `scripts`, and `testing` playing crucial roles.
 
-On the other hand, Soroban presents a compelling alternative, boasting powerful SDKs that facilitate smart contract development and deployment. In the upcoming section, we will delve into [Soroban's SDKs](/docs/tools/sdks), drawing comparisons with Hardhat components, and highlighting the unique advantages each platform brings to the table.
+On the other hand, Soroban presents a compelling alternative, boasting powerful SDKs that facilitate smart contract development and deployment. In the upcoming section, we will delve into [Soroban's SDKs][soroban-s-sdks], drawing comparisons with Hardhat components, and highlighting the unique advantages each platform brings to the table.
 
 ### Ethers.js {#ethersjs}
 
@@ -56,7 +56,7 @@ async function main() {
 
 ### Soroban Client
 
-Soroban offers a comparable library, [`stellar-sdk`](/docs/tools/sdks/client-sdks#javascript-sdk), that enables seamless interaction smart contracts deployed on the Stellar Network. This library supplies a comprehensive networking layer API for Stellar RPC methods as well as the Horizon API (nearing end-of-life), simplifying the process of building and signing transactions. Additionally, `stellar-sdk` streamlines communication with RPC instances and supports submitting transactions or querying network state with ease.
+Soroban offers a comparable library, [`stellar-sdk`][stellar-sdk], that enables seamless interaction smart contracts deployed on the Stellar Network. This library supplies a comprehensive networking layer API for Stellar RPC methods as well as the Horizon API (nearing end-of-life), simplifying the process of building and signing transactions. Additionally, `stellar-sdk` streamlines communication with RPC instances and supports submitting transactions or querying network state with ease.
 
 ### Scripts
 
@@ -83,7 +83,7 @@ main()
 
 ### Soroban Scripts
 
-Soroban offers an extensive collection of SDKs that include scripting capabilities, ensuring a smooth workflow for deploying and managing smart contracts. Developers can automate tasks such as compiling, deploying, and interacting with smart contracts using a variety of SDKs that support scripting in languages like [`JavaScript`, `TypeScript`, `Python`, and others](/docs/tools/sdks/client-sdks).
+Soroban offers an extensive collection of SDKs that include scripting capabilities, ensuring a smooth workflow for deploying and managing smart contracts. Developers can automate tasks such as compiling, deploying, and interacting with smart contracts using a variety of SDKs that support scripting in languages like [`JavaScript`, `TypeScript`, `Python`, and others][javascript-typescript-python-and-others].
 
 ```python
 # This example shows how to deploy a compiled contract to the Stellar network.
@@ -178,7 +178,7 @@ We've learned that Smart contracts are self-executing contracts that can be prog
 
 ### Setup
 
-If you haven't already set up the dev environment for Soroban, you can get started by following the steps on the [Setup Page](/docs/build/smart-contracts/getting-started/setup).
+If you haven't already set up the dev environment for Soroban, you can get started by following the steps on the [Setup Page][setup-page].
 
 This project requires using the `soroban_token_contract.wasm` file which you will need to import manually.
 
@@ -275,7 +275,7 @@ In this project we will need to create 3 files:
 - `src/test.rs` - This is where we will write our tests.
 - `src/token.rs` - This is file inherits the token contact that we imported earlier. It's also where we will write our token creation logic.
 
-To interact with the token contract, we'll use a built in interface that you can find in the `token_interface.rs` tab. The token sets its admin and metadata in a `__constructor` function, which the host runs as part of the deployment itself, and exposes a `mint` function that we will use to mint tokens for our vault contract. Because the constructor runs at deployment, there is no separate initialization call to make — or to front-run. If you want to see the full code of the token contract, you can check it out [here](https://github.com/stellar/soroban-examples/tree/main/token/src).
+To interact with the token contract, we'll use a built in interface that you can find in the `token_interface.rs` tab. The token sets its admin and metadata in a `__constructor` function, which the host runs as part of the deployment itself, and exposes a `mint` function that we will use to mint tokens for our vault contract. Because the constructor runs at deployment, there is no separate initialization call to make — or to front-run. If you want to see the full code of the token contract, you can check it out [here][here-2].
 
 <Tabs>
 <Tab title="src/lib.rs">
@@ -616,7 +616,7 @@ pub fn create_contract(
 
 <Tab title="src/token_interface.rs">
 
-This tab is a reference excerpt. It uses modules that aren't shown here, so don't add it to the `vault` project. The current [token example](https://github.com/stellar/soroban-examples/tree/main/token/src) doesn't include every function in it, such as `set_authorized` and `clawback`.
+This tab is a reference excerpt. It uses modules that aren't shown here, so don't add it to the `vault` project. The current [token example][here-2] doesn't include every function in it, such as `set_authorized` and `clawback`.
 
 ```rust
 //! This contract demonstrates a sample implementation of the Soroban token
@@ -939,7 +939,7 @@ test test::test ... ok
 
 Now that we have a working vault contract, we can deploy it to a network and interact with it.
 
-This section requires you to have a funded Keypair to use with Stellar's Testnet. You can create and fund one using the [Stellar Lab](https://lab.stellar.org/account/create).
+This section requires you to have a funded Keypair to use with Stellar's Testnet. You can create and fund one using the [Stellar Lab][stellar-lab].
 
 Below you will find a series of commands that will help you build, deploy and interact with the vault and token contracts. You can use them to follow along as we walk through the process of building, deploying, and interacting with the contracts. It may behoove you to keep these commands in a `scripts` directory in your project. This way, you can easily run them from your terminal.
 
@@ -1264,3 +1264,19 @@ We should see the reserves of the vault have decreased by the amount we withdrew
 And there you have it! You have successfully deployed and interacted with the vault contract!
 
 Its important to note that this is not a production ready contract and is only meant to demonstrate the capabilities of the Soroban smart contract platform. We hope to see much more complex yield contracts deployed with Soroban in the future, and we hope you will be a part of it!
+
+[hardhat-2]: https://hardhat.org
+[soroban-and-hardhat-comparison]: #soroban-and-hardhat-comparison
+[hardhat-vs-soroban-sdks]: #hardhat-vs-soroban-sdks
+[using-rust-and-soroban-for-smart-contract-develo]: #developing-smart-contracts-with-rust-and-soroban
+[vault-contract-deployment-and-interaction]: #vault-contract-deployment-and-interaction
+[soroban-rust-sdk]: /docs/tools/sdks/contract-sdks#soroban-rust-sdk
+[stellar-cli]: /docs/tools/cli/stellar-cli
+[stellar-scaffold]: /docs/tools/stellar-scaffold
+[tools-to-support-developers]: /docs/tools/developer-tools
+[soroban-s-sdks]: /docs/tools/sdks
+[stellar-sdk]: /docs/tools/sdks/client-sdks#javascript-sdk
+[javascript-typescript-python-and-others]: /docs/tools/sdks/client-sdks
+[setup-page]: /docs/build/smart-contracts/getting-started/setup
+[here-2]: https://github.com/stellar/soroban-examples/tree/main/token/src
+[stellar-lab]: https://lab.stellar.org/account/create

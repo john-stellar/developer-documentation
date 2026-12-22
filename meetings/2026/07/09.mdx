@@ -3,7 +3,7 @@ title: "2026-07-09"
 description: "This week was a protocol discussion."
 ---
 
-_July 9, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_July 9, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -13,7 +13,7 @@ _July 9, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
   allowFullScreen
 />
 
-This week was a protocol discussion. Dmytro Kozhevin (Dima) from the core team presented two CAPs: [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) and [CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md). He started with CAP-85, because CAP-84 had already drawn some concerns and was likely to take longer.
+This week was a protocol discussion. Dmytro Kozhevin (Dima) from the core team presented two CAPs: [CAP-85][cap-85-2] and [CAP-84][cap-84-2]. He started with CAP-85, because CAP-84 had already drawn some concerns and was likely to take longer.
 
 ## CAP-85: Externally Managed Contract Executables
 
@@ -50,7 +50,7 @@ The reference entry is persistent storage, so state archival works as usual. If 
 
 ## CAP-84: Muxed Contract Addresses
 
-[CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md) brought muxed addresses to Soroban, but only for classic `G` accounts. A muxed address bakes an off-chain identifier into the address. A custodian such as an exchange can serve thousands of users from a handful of on-chain accounts, and the identifier appears in the token events.
+[CAP-67][cap-67-2] brought muxed addresses to Soroban, but only for classic `G` accounts. A muxed address bakes an off-chain identifier into the address. A custodian such as an exchange can serve thousands of users from a handful of on-chain accounts, and the identifier appears in the token events.
 
 CAP-84 extends the same idea to contracts. A muxed contract address is the 32-byte contract ID plus a 64-bit ID, and it gets its own strkey. The existing muxed address object and host functions cover the new type, so:
 
@@ -59,7 +59,7 @@ CAP-84 extends the same idea to contracts. A muxed contract address is the 32-by
 
 ### Is there demand?
 
-George raised the main concern in the [discussion thread](https://github.com/stellar/stellar-protocol/discussions/1950). The XDR change is small, but a new strkey type is a large ecosystem change. Every SDK, and every wallet or backend that handles addresses, has to support it. George asked for concrete use cases from builders, and asked whether Soroban's programmability could solve the problem without a protocol change. He gave claimable balances as an example of a feature that shipped before the need was clear.
+George raised the main concern in the [discussion thread][discussion-thread]. The XDR change is small, but a new strkey type is a large ecosystem change. Every SDK, and every wallet or backend that handles addresses, has to support it. George asked for concrete use cases from builders, and asked whether Soroban's programmability could solve the problem without a protocol change. He gave claimable balances as an example of a feature that shipped before the need was clear.
 
 Dima's answers:
 
@@ -71,4 +71,11 @@ Dima's answers:
 
 Dima's view: the CAP is not guaranteed to be merged, but if the protocol supports muxed contract addresses, this is the cleanest way to do it. George agreed that the implementation details matter and asked for a concrete picture of how a custodial contract account would work with SEP-24 without the CAP. The discussion moved to the thread and continued the next week.
 
-Please add your comments to the [CAP-85](https://github.com/orgs/stellar/discussions/1969) and [CAP-84](https://github.com/stellar/stellar-protocol/discussions/1950) discussion threads.
+Please add your comments to the [CAP-85][cap-85-3] and [CAP-84][discussion-thread] discussion threads.
+
+[kaan-kacar]: https://github.com/kaankacar
+[cap-85-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md
+[cap-84-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md
+[cap-67-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md
+[discussion-thread]: https://github.com/stellar/stellar-protocol/discussions/1950
+[cap-85-3]: https://github.com/orgs/stellar/discussions/1969

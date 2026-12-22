@@ -5,24 +5,40 @@ sidebarTitle: Introduction
 description: "Build a wallet application on Stellar with the Wallet SDK using TypeScript, Flutter, or Swift. Explore key features, setup steps, and best practices."
 ---
 
-Stellar is an open-source distributed ledger that you can use as a backend to power various applications and services, such as wallets, payment apps, currency exchanges, micropayment services, platforms for in-game purchases, and more — check out projects being built on Stellar: [Stellar Ecosystem Projects](https://stellar.org/ecosystem/projects#Projects).
+Stellar is an open-source distributed ledger that you can use as a backend to power various applications and services, such as wallets, payment apps, currency exchanges, micropayment services, platforms for in-game purchases, and more — check out projects being built on Stellar: [Stellar Ecosystem Projects][stellar-ecosystem-projects].
 
 Stellar has built-in logic for key storage, creating accounts, signing transactions, tracking balances, and queries to the Stellar database, and anyone can use the network to issue, store, transfer, and trade assets.
 
-This documentation includes sections on how to build applications without smart contracts with the [Wallet SDK](./wallet/overview) or the [JS SDK](./example-application-tutorial/overview), building with smart contracts with the [dapp frontend tutorial](./dapp-frontend), and all information regarding experimentation with [passkey / contract account wallets](../guides/contract-accounts/smart-wallets).
+This documentation includes sections on how to build applications without smart contracts with the [Wallet SDK][wallet-sdk] or the [JS SDK][js-sdk], building with smart contracts with the [dapp frontend tutorial][dapp-frontend-tutorial], and all information regarding experimentation with [passkey / contract account wallets][passkey-contract-account-wallets].
 
 ## Anchors
 
-Many Stellar assets connect to real-world currencies, and Stellar has open protocols for integrating deposits and withdrawals of these assets via the [anchor network](https://stellar.org/learn/anchor-basics). Because of this, a Stellar-based application can take advantage of real banking rails and connect to real money.
+Many Stellar assets connect to real-world currencies, and Stellar has open protocols for integrating deposits and withdrawals of these assets via the [anchor network][anchor-network]. Because of this, a Stellar-based application can take advantage of real banking rails and connect to real money.
 
-Read more about anchors in our [Anchors section](../../learn/fundamentals/anchors).
+Read more about anchors in our [Anchors section][anchors-section].
 
-Set up an anchor using the [Anchor Platform](/docs/platforms/anchor-platform).
+Set up an anchor using the [Anchor Platform][anchor-platform].
 
-Integrate MoneyGram Ramps into an existing application with the [Integrate with MoneyGram Ramps tutorial](https://developer.moneygram.com/moneygram-developer/docs/integrate-moneygram-ramps).
+Integrate MoneyGram Ramps into an existing application with the [Integrate with MoneyGram Ramps tutorial][integrate-with-moneygram-ramps-tutorial].
 
 ## Stellar Ecosystem Proposals (SEPs)
 
-Stellar-based products and services interoperate by implementing various Stellar Ecosystem Proposals (SEPs), which are publicly created, open-source documents that live in a [GitHub repository](https://github.com/stellar/stellar-protocol/tree/master/ecosystem#stellar-ecosystem-proposals-seps) and define how asset issuers, anchors, wallets, and other service providers interact with each other.
+Stellar-based products and services interoperate by implementing various Stellar Ecosystem Proposals (SEPs), which are publicly created, open-source documents that live in a [GitHub repository][github-repository] and define how asset issuers, anchors, wallets, and other service providers interact with each other.
 
-As a wallet, the most important SEPs are [SEP-24: Hosted Deposit and Withdrawal](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md), and [SEP-31: Cross Border Payments API](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md), [SEP-10: Stellar Authentication](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md), [SEP-12: KYC API](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md), and [SEP-38: Anchor RFQ API](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md).
+As a wallet, the most important SEPs are [SEP-24: Hosted Deposit and Withdrawal][sep-24-hosted-deposit-and-withdrawal], and [SEP-31: Cross Border Payments API][sep-31-cross-border-payments-api], [SEP-10: Stellar Authentication][sep-10-stellar-authentication], [SEP-12: KYC API][sep-12-kyc-api], and [SEP-38: Anchor RFQ API][sep-38-anchor-rfq-api].
+
+[stellar-ecosystem-projects]: https://stellar.org/ecosystem/projects#Projects
+[wallet-sdk]: /docs/build/apps/wallet/overview
+[js-sdk]: /docs/build/apps/example-application-tutorial/overview
+[dapp-frontend-tutorial]: /docs/build/apps/dapp-frontend
+[passkey-contract-account-wallets]: /docs/build/guides/contract-accounts/smart-wallets
+[anchor-network]: https://stellar.org/learn/anchor-basics
+[anchors-section]: /docs/learn/fundamentals/anchors
+[anchor-platform]: /docs/platforms/anchor-platform
+[integrate-with-moneygram-ramps-tutorial]: https://developer.moneygram.com/moneygram-developer/docs/integrate-moneygram-ramps
+[github-repository]: https://github.com/stellar/stellar-protocol/tree/master/ecosystem#stellar-ecosystem-proposals-seps
+[sep-24-hosted-deposit-and-withdrawal]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+[sep-31-cross-border-payments-api]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md
+[sep-10-stellar-authentication]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
+[sep-12-kyc-api]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md
+[sep-38-anchor-rfq-api]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md

@@ -7,7 +7,7 @@ description: "SEP-10 (Stellar Web Authentication) enables wallet applications to
 
 SEP-10 (Stellar Web Authentication) enables wallet applications to create authenticated sessions with Stellar anchors by proving control over a Stellar account. Once authenticated, wallets receive a JSON Web Token (JWT) that they use in subsequent requests to the anchor's standardized services.
 
-For the complete specification, see [SEP-10: Stellar Web Authentication](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md).
+For the complete specification, see [SEP-10: Stellar Web Authentication][sep-10].
 
 The Anchor Platform implements SEP-10 with support for:
 
@@ -223,7 +223,7 @@ WEB_AUTH_ENDPOINT = "http://localhost:8080/auth"
 
 </CodeGroup>
 
-These fields should match the configuration options set in the [Enable SEP-10](#enable-sep-10) section above.
+These fields should match the configuration options set in the [Enable SEP-10][enable-sep-10] section above.
 
 `WEB_AUTH_ENDPOINT` - The URL where the authentication service is running. This is the URL that clients will use to authenticate with the anchor. The endpoint must support:
 
@@ -256,7 +256,7 @@ The JWT token should be included in subsequent API requests as a Bearer token in
 
 <Tip>
 
-**Testing Your Configuration**: You can test SEP-10 authentication using curl and Stellar CLI. For more information about Stellar CLI, see the [Stellar CLI documentation](/docs/tools/cli).
+**Testing Your Configuration**: You can test SEP-10 authentication using curl and Stellar CLI. For more information about Stellar CLI, see the [Stellar CLI documentation][stellar-cli-documentation].
 
 ```bash
 # Verify if `stellar` command line is installed
@@ -289,3 +289,6 @@ curl -X POST "http://localhost:8080/auth" \
 
 [sep1-ap]: /docs/platforms/anchor-platform/sep-guide/sep1
 [sep-10]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
+
+[enable-sep-10]: #enable-sep-10
+[stellar-cli-documentation]: /docs/tools/cli

@@ -2,7 +2,7 @@
 title: "2024-04-25"
 ---
 
-_April 25, 2024_ · [Naman Kumar](https://github.com/namankumar), Product Manager
+_April 25, 2024_ · [Naman Kumar][naman-kumar], Product Manager
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -18,8 +18,12 @@ _April 25, 2024_ · [Naman Kumar](https://github.com/namankumar), Product Manage
 - RPC nodes can generate proofs for archived state during preflight
 - Captive-core can be directly queried for archived state, meaning that RPC/Horizon instances can potentially service queries for archival state
 
-2. [The draft proposal](https://docs.google.com/document/d/1FAs3Yfo-o-gVqccrP29NSG8ysRvdEoyvuL7ywV4ijXI/edit#heading=h.1xwsoyifxbfm)
-3. [Ongoing discussion](https://github.com/stellar/stellar-protocol/discussions/1480)
+2. [The draft proposal][the-draft-proposal]
+3. [Ongoing discussion][ongoing-discussion]
 4. Snapshot size is TBD; it's a function of bucket list size as well as memory and historic demands placed on the RPC.
 5. Bloom filters are the likely solution for proof of non-exitance though they come with trade-offs. They enable fast and cheap lookup but are probabilistic not deterministic.
 6. Further comments are welcome.
+
+[naman-kumar]: https://github.com/namankumar
+[the-draft-proposal]: https://docs.google.com/document/d/1FAs3Yfo-o-gVqccrP29NSG8ysRvdEoyvuL7ywV4ijXI/edit#heading=h.1xwsoyifxbfm
+[ongoing-discussion]: https://github.com/stellar/stellar-protocol/discussions/1480

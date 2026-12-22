@@ -12,11 +12,11 @@ Circle's **Cross-Chain Transfer Protocol (CCTP)** supports native USDC transfers
 
 CCTP on Stellar is documented and maintained by Circle. For contract addresses, supported chains, SDKs, code samples, and the attestation API:
 
-[CCTP on Stellar — Circle developer docs](https://developers.circle.com/cctp/references/stellar)
+[CCTP on Stellar — Circle developer docs][cctp-on-stellar-circle-developer-docs]
 
 </Info>
 
-This page covers the Stellar-specific parts of a transfer that starts on Stellar: the allowance the burn needs, how to get the destination mint done, and a worked example. For transfers into Stellar, follow Circle's [`CctpForwarder` guide](https://developers.circle.com/cctp/references/stellar#use-cctpforwarder-for-stellar-recipients).
+This page covers the Stellar-specific parts of a transfer that starts on Stellar: the allowance the burn needs, how to get the destination mint done, and a worked example. For transfers into Stellar, follow Circle's [`CctpForwarder` guide][cctpforwarder-guide].
 
 ## Transfer flow from Stellar
 
@@ -24,7 +24,7 @@ A transfer from Stellar to another chain has three steps:
 
 1. **Burn.** Call `deposit_for_burn` or `deposit_for_burn_with_hook` on the `TokenMessengerMinter` contract. The contract burns your USDC and emits a CCTP message.
 2. **Attest.** Circle's attestation service signs the message. Fetch the message and attestation with `GET /v2/messages/27?transactionHash=<hash>`. Stellar's CCTP domain is `27`. Use the Stellar transaction hash as it is, with no `0x` prefix.
-3. **Mint.** Someone calls `receiveMessage` on the destination chain's `MessageTransmitterV2` contract with the message and attestation. That can be you or a relayer. See [relayer options](#relayer-options).
+3. **Mint.** Someone calls `receiveMessage` on the destination chain's `MessageTransmitterV2` contract with the message and attestation. That can be you or a relayer. See [relayer options][relayer-options].
 
 Circle lists Fast Transfer as not applicable for Stellar, because a standard attestation is already fast. A burn from Stellar attests at the finalized threshold (`2000`), even when you request `1000`.
 
@@ -36,7 +36,7 @@ Circle lists Fast Transfer as not applicable for Stellar, because a standard att
 | --- | --- | --- |
 | `caller` | `Address` | The address that holds the USDC. It must authorize the call. |
 | `amount` | `i128` | The amount to burn, in Stellar's 7-decimal USDC units. |
-| `destination_domain` | `u32` | The [CCTP domain](https://developers.circle.com/cctp/concepts/supported-chains-and-domains#domain-identifiers) of the destination chain, for example `6` for Base. |
+| `destination_domain` | `u32` | The [CCTP domain][cctp-domain] of the destination chain, for example `6` for Base. |
 | `mint_recipient` | `BytesN<32>` | The recipient on the destination chain, as 32 bytes. Left-pad a 20-byte EVM address with zeros. For Solana, use the recipient's USDC token account. |
 | `burn_token` | `Address` | The USDC Stellar Asset Contract (SAC). |
 | `destination_caller` | `BytesN<32>` | The only address allowed to call `receiveMessage`. 32 zero bytes allow anyone. |
@@ -44,9 +44,9 @@ Circle lists Fast Transfer as not applicable for Stellar, because a standard att
 | `min_finality_threshold` | `u32` | `2000` for a standard transfer. |
 | `hook_data` | `Bytes` | `deposit_for_burn_with_hook` only. Data for the destination, such as the Forwarding Service hook. |
 
-Stellar USDC has 7 decimals, while CCTP messages use 6. The burn takes only the first 6 decimals of `amount`, and the 7th decimal stays in your account. See [USDC precision](https://developers.circle.com/cctp/references/stellar#usdc-precision-for-cctp-and-stellar) in Circle's docs.
+Stellar USDC has 7 decimals, while CCTP messages use 6. The burn takes only the first 6 decimals of `amount`, and the 7th decimal stays in your account. See [USDC precision][usdc-precision] in Circle's docs.
 
-The contract addresses are in Circle's [Stellar contracts list](https://developers.circle.com/cctp/references/stellar-contracts). The USDC SAC addresses are:
+The contract addresses are in Circle's [Stellar contracts list][stellar-contracts-list]. The USDC SAC addresses are:
 
 | Network | USDC SAC                                                   |
 | ------- | ---------------------------------------------------------- |
@@ -55,13 +55,13 @@ The contract addresses are in Circle's [Stellar contracts list](https://develope
 
 ## The allowance requirement
 
-`TokenMessengerMinter` does not take USDC with a `transfer` that you authorize. It pulls USDC from `caller` with `transfer_from` on the USDC SAC. So before the burn, `caller` must `approve` the `TokenMessengerMinter` contract as a spender for at least `amount`. See the [token interface](/docs/tokens/token-interface) for `approve` and `transfer_from`.
+`TokenMessengerMinter` does not take USDC with a `transfer` that you authorize. It pulls USDC from `caller` with `transfer_from` on the USDC SAC. So before the burn, `caller` must `approve` the `TokenMessengerMinter` contract as a spender for at least `amount`. See the [token interface][token-interface] for `approve` and `transfer_from`.
 
-A transaction can hold only one `InvokeHostFunctionOp` (see [Stellar transactions](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction)). So by default, a transfer from Stellar takes two transactions and two signatures: `approve`, then `deposit_for_burn`. To get to one signature, use one of these options.
+A transaction can hold only one `InvokeHostFunctionOp` (see [Stellar transactions][stellar-transactions]). So by default, a transfer from Stellar takes two transactions and two signatures: `approve`, then `deposit_for_burn`. To get to one signature, use one of these options.
 
 ### Option 1: a wrapper contract
 
-Deploy a contract that calls `approve` and then `deposit_for_burn` in one invocation. One user signature covers the wrapper call and every authorization that the inner `approve` and `deposit_for_burn` calls need. The [stellar-cctp-demo](https://github.com/ElliotFriend/stellar-cctp-demo) repository has an example wrapper in `contracts/stellar/cctp-wrapper`:
+Deploy a contract that calls `approve` and then `deposit_for_burn` in one invocation. One user signature covers the wrapper call and every authorization that the inner `approve` and `deposit_for_burn` calls need. The [stellar-cctp-demo][stellar-cctp-demo-2] repository has an example wrapper in `contracts/stellar/cctp-wrapper`:
 
 ```rust
 pub fn approve_and_deposit(
@@ -128,8 +128,8 @@ To restrict the mint to one relayer, set `destination_caller` to that relayer's 
 
 ### Use the Circle Forwarding Service
 
-1. Check that Circle's [supported blockchains table](https://developers.circle.com/cctp/concepts/supported-chains-and-domains#supported-blockchains) lists the destination chain under "Forwarding Service".
-2. Set `hook_data` to the 32-byte version 0 forwarding hook: `0x636374702d666f72776172640000000000000000000000000000000000000000`. This is `cctp-forward` followed by zero bytes. See Circle's [hook format](https://developers.circle.com/cctp/concepts/forwarding-service#hook-format).
+1. Check that Circle's [supported blockchains table][supported-blockchains-table] lists the destination chain under "Forwarding Service".
+2. Set `hook_data` to the 32-byte version 0 forwarding hook: `0x636374702d666f72776172640000000000000000000000000000000000000000`. This is `cctp-forward` followed by zero bytes. See Circle's [hook format][hook-format].
 3. Quote the fee with `GET /v2/burn/USDC/fees/27/<destination domain>?forward=true`. Use the entry with `finalityThreshold` `2000`. `minimumFee` is the protocol fee in basis points, and `forwardFee` is in 6-decimal USDC units.
 4. Set `max_fee` to cover the protocol fee plus the forwarding fee, in Stellar's 7-decimal units. Multiply `forwardFee` by 10 to convert it.
 
@@ -947,4 +947,16 @@ public final class CctpBridge {
 
 To mint it yourself instead, call `deposit_for_burn` without `hook_data`, set `max_fee` from the quote without `forward=true`, and call `receiveMessage(message, attestation)` on the destination chain's `MessageTransmitterV2`. Do not call `deposit_for_burn_with_hook` with empty `hook_data`, because the contract rejects it.
 
-The [stellar-cctp-demo](https://github.com/ElliotFriend/stellar-cctp-demo) app runs these flows in a browser with Varial (formerly Freighter), in both directions. It shows the two-transaction flow, the wrapper flow, and the Forwarding Service, and its `src/lib/stellar/cctp.ts` file has the Stellar calls.
+The [stellar-cctp-demo][stellar-cctp-demo-2] app runs these flows in a browser with Varial (formerly Freighter), in both directions. It shows the two-transaction flow, the wrapper flow, and the Forwarding Service, and its `src/lib/stellar/cctp.ts` file has the Stellar calls.
+
+[cctp-on-stellar-circle-developer-docs]: https://developers.circle.com/cctp/references/stellar
+[cctpforwarder-guide]: https://developers.circle.com/cctp/references/stellar#use-cctpforwarder-for-stellar-recipients
+[relayer-options]: #relayer-options
+[cctp-domain]: https://developers.circle.com/cctp/concepts/supported-chains-and-domains#domain-identifiers
+[usdc-precision]: https://developers.circle.com/cctp/references/stellar#usdc-precision-for-cctp-and-stellar
+[stellar-contracts-list]: https://developers.circle.com/cctp/references/stellar-contracts
+[token-interface]: /docs/tokens/token-interface
+[stellar-transactions]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction
+[stellar-cctp-demo-2]: https://github.com/ElliotFriend/stellar-cctp-demo
+[supported-blockchains-table]: https://developers.circle.com/cctp/concepts/supported-chains-and-domains#supported-blockchains
+[hook-format]: https://developers.circle.com/cctp/concepts/forwarding-service#hook-format

@@ -7,13 +7,13 @@ description: Learn how to automate Testnet and Futurenet reset data on Stellar
 
 ## Overview
 
-Stellar operates two primary testing environments: the [Testnet and the Futurenet](/docs/networks). These networks allow developers to experiment with Stellar features without risking real assets. Periodically, these networks are reset to ensure they remain clean and manageable.
+Stellar operates two primary testing environments: the [Testnet and the Futurenet][testnet-and-the-futurenet]. These networks allow developers to experiment with Stellar features without risking real assets. Periodically, these networks are reset to ensure they remain clean and manageable.
 
 ## What is the Testnet and Futurenet reset?
 
 Testnet and Futurenet are reset periodically to the genesis ledger to declutter the network, remove spam, reduce the time needed to catch up on the latest ledger, and help maintain the system. These resets take place approximately quarterly. Resets clear all ledger entries (accounts, trustlines, offers, smart contract data, etc.), transactions, and historical data from Stellar Core, Horizon, and the Stellar RPC, which is why developers should not rely on the persistence of accounts or the state of any balances when using Testnet or Futurenet.
 
-You can check current reset dates [here](/docs/networks#testnet-and-futurenet-data-reset).
+You can check current reset dates [here][here-2].
 
 ## Why resets are important
 
@@ -30,14 +30,14 @@ Automating blockchain state on Stellar's Testnet and Futurenet can streamline de
 
 ### Prerequisites:
 
-- [Node.js](https://nodejs.org/en) and `npm` installed.
-- Stellar SDK for [JavaScript](https://www.npmjs.com/package/@stellar/stellar-sdk) installed
-- The hello world contract, built to Wasm with `stellar contract init hello-world` and `stellar contract build`. [Upload and deploy a smart contract with code](/docs/build/guides/transactions/install-deploy-contract-with-code) uses the same contract.
+- [Node.js][node-js] and `npm` installed.
+- Stellar SDK for [JavaScript][javascript-2] installed
+- The hello world contract, built to Wasm with `stellar contract init hello-world` and `stellar contract build`. [Upload and deploy a smart contract with code][upload-and-deploy-a-smart-contract-with-code] uses the same contract.
 - The secret key of an account you keep for this script, in the `SECRET_KEY` environment variable. Use the same key after every reset, because the asset's issuer and the contract's address both depend on it. Don't write it in the code.
-- For the Python example: the [Python SDK](https://pypi.org/project/stellar-sdk/) and `requests` installed. It defines its own `submit_tx` helper.
-- For the Go example: [Go](https://go.dev/doc/install) 1.25 or later and the [Go SDK](https://github.com/stellar/go-stellar-sdk). It defines its own `submitTx` and `prepareTransaction` helpers.
-- For the Java example: Java 17 or later and the [Java SDK](https://github.com/lightsail-network/java-stellar-sdk) (`network.lightsail:stellar-sdk:6.0.0`). It defines its own `submitTx` helper.
-- An understanding of `submitTx`, the helper that [Submit a transaction to Stellar RPC](/docs/build/guides/transactions/submit-transaction-wait) builds. The JavaScript example includes a copy of it.
+- For the Python example: the [Python SDK][python-sdk] and `requests` installed. It defines its own `submit_tx` helper.
+- For the Go example: [Go][go-2] 1.25 or later and the [Go SDK][go-sdk]. It defines its own `submitTx` and `prepareTransaction` helpers.
+- For the Java example: Java 17 or later and the [Java SDK][java-sdk] (`network.lightsail:stellar-sdk:6.0.0`). It defines its own `submitTx` helper.
+- An understanding of `submitTx`, the helper that [Submit a transaction to Stellar RPC][submit-a-transaction-to-stellar-rpc] builds. The JavaScript example includes a copy of it.
 
 ### Code
 
@@ -1588,7 +1588,7 @@ Initializes the Stellar server connection, Creates two accounts, Issues a custom
 
 **Helper functions**
 
-`submitTx(tx)`: sends a signed transaction and waits for its result. [Submit a transaction to Stellar RPC](/docs/build/guides/transactions/submit-transaction-wait) explains each status it handles. Only the JavaScript version sends the transaction again after `TRY_AGAIN_LATER`. The others stop with an error, and you can run the script again.
+`submitTx(tx)`: sends a signed transaction and waits for its result. [Submit a transaction to Stellar RPC][submit-a-transaction-to-stellar-rpc] explains each status it handles. Only the JavaScript version sends the transaction again after `TRY_AGAIN_LATER`. The others stop with an error, and you can run the script again.
 
 `contractAddressFor(deployer, salt)`: computes the address that a deployer and a salt give on the network, before the contract is deployed.
 
@@ -1598,7 +1598,7 @@ Set `SECRET_KEY` in your environment and run the script from the folder that has
 
 ### Keep the same contract address
 
-A frontend or configuration file that holds your contract's address breaks if the address changes after each reset. A contract deployed from an account gets an address derived from the network ID, the deployer's address, and a 32-byte salt. The Wasm and constructor arguments don't affect it. See [Contract ID derivation](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#contract-id-derivation).
+A frontend or configuration file that holds your contract's address breaks if the address changes after each reset. A contract deployed from an account gets an address derived from the network ID, the deployer's address, and a 32-byte salt. The Wasm and constructor arguments don't affect it. See [Contract ID derivation][contract-id-derivation].
 
 If you don't pass a salt, the JavaScript, Python, and Java SDKs pick a random one, so each run deploys the contract to a new address. In Go, you always set the salt yourself: one left out is 32 zero bytes, which gives the same address on every run. This script always uses the SHA-256 hash of `hello-world` as the salt and deploys from the same account. The contract then gets the same address after every reset. The address is different on Testnet and Futurenet, because each network has its own network ID.
 
@@ -1607,3 +1607,15 @@ You can deploy to an address only once, so the script first checks for the contr
 ### Conclusion
 
 Automating the setup of data on the Stellar Testnet and Futurenet can significantly enhance your development workflow, ensuring that you can quickly return to testing after a network reset. By following the above steps and using the provided code samples, you can streamline your processes and maintain consistency across resets.
+
+[testnet-and-the-futurenet]: /docs/networks
+[here-2]: /docs/networks#testnet-and-futurenet-data-reset
+[node-js]: https://nodejs.org/en
+[javascript-2]: https://www.npmjs.com/package/@stellar/stellar-sdk
+[upload-and-deploy-a-smart-contract-with-code]: /docs/build/guides/transactions/install-deploy-contract-with-code
+[python-sdk]: https://pypi.org/project/stellar-sdk/
+[go-2]: https://go.dev/doc/install
+[go-sdk]: https://github.com/stellar/go-stellar-sdk
+[java-sdk]: https://github.com/lightsail-network/java-stellar-sdk
+[submit-a-transaction-to-stellar-rpc]: /docs/build/guides/transactions/submit-transaction-wait
+[contract-id-derivation]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#contract-id-derivation

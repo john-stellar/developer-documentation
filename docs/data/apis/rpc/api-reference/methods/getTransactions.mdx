@@ -25,7 +25,7 @@ Sequence number of the ledger.
 
 <ParamField body="pagination" type="object">
 
-Pagination in stellar-rpc is similar to pagination in Horizon. See [Pagination](https://developers.stellar.org/docs/data/rpc/api-reference/structure/pagination).
+Pagination in stellar-rpc is similar to pagination in Horizon. See [Pagination][pagination-2].
 
   <Expandable title="properties">
     <ParamField body="cursor" type="string">
@@ -78,17 +78,17 @@ _(getTransactionsResult)_
     </ResponseField>
     <ResponseField name="envelopeXdr" type="string">
 
-      The [TransactionEnvelope](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L1002) structure for this transaction (base64-encoded string).
+      The [TransactionEnvelope][transactionenvelope-2] structure for this transaction (base64-encoded string).
 
     </ResponseField>
     <ResponseField name="resultXdr" type="string">
 
-      The [TransactionResult](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L2091) structure for this transaction (base64-encoded string).
+      The [TransactionResult][transactionresult-2] structure for this transaction (base64-encoded string).
 
     </ResponseField>
     <ResponseField name="resultMetaXdr" type="string">
 
-      The [TransactionMeta](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L560-L572) union for this transaction (base64-encoded string).
+      The [TransactionMeta][transactionmeta-2] union for this transaction (base64-encoded string).
 
     </ResponseField>
     <ResponseField name="diagnosticEventsXdr" type="string[]">
@@ -103,14 +103,14 @@ _(getTransactionsResult)_
       <Expandable title="properties">
         <ResponseField name="transactionEventsXdr" type="string[]">
 
-          An array of base64-encoded [xdr.TransactionEvent](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L529-L532). These include events such as fees being charged or refunded.
+          An array of base64-encoded [xdr.TransactionEvent][xdr-transactionevent]. These include events such as fees being charged or refunded.
 
         </ResponseField>
         <ResponseField name="contractEventsXdr" type="string[][]">
 
-          A nested array of base64-encoded [xdr.ContractEvent](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416). Each inner array represents the contract events emitted by a single operation within the transaction.
+          A nested array of base64-encoded [xdr.ContractEvent][xdr-contractevent]. Each inner array represents the contract events emitted by a single operation within the transaction.
 
-          Base64-encoded [xdr.ContractEvent](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416) emitted by a single operation within the transaction.
+          Base64-encoded [xdr.ContractEvent][xdr-contractevent] emitted by a single operation within the transaction.
 
         </ResponseField>
       </Expandable>
@@ -718,8 +718,17 @@ print(json.dumps(res.json(), indent=4))
 
 The `getTransactions` method returns a **paginated list of transactions** starting from a user-defined point. You can continue paginating through results as long as the requested range falls within the **history retention window** of the corresponding RPC provider.
 
-Use this method in the [Stellar Laboratory](https://laboratory.stellar.org) to explore recent activity within a given time frame or ledger range.
+Use this method in the [Stellar Laboratory][stellar-laboratory] to explore recent activity within a given time frame or ledger range.
 
-👉 [View Transactions on the Lab](https://lab.stellar.org/endpoints/rpc/get-transactions?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&endpoints$params$startLedger=573331;;)
+👉 [View Transactions on the Lab][view-transactions-on-the-lab]
 
 ![Lab: gettransactions](/assets/api/rpc/gettransactions.png)
+
+[pagination-2]: https://developers.stellar.org/docs/data/rpc/api-reference/structure/pagination
+[transactionenvelope-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L1002
+[transactionresult-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L2091
+[transactionmeta-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L560-L572
+[xdr-transactionevent]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L529-L532
+[xdr-contractevent]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-ledger.x#L397-L416
+[stellar-laboratory]: https://laboratory.stellar.org
+[view-transactions-on-the-lab]: https://lab.stellar.org/endpoints/rpc/get-transactions?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;&amp;endpoints$params$startLedger=573331;;

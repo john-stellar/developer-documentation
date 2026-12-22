@@ -6,7 +6,7 @@ description: "Learn about the differences between issuing assets on the Stellar 
 
 <Info>
 
-The term "custom token" has been deprecated in favor of "contract token". View the conversation in the [Stellar Developer Discord](https://discord.com/channels/897514728459468821/966788672164855829/1359276952971640953).
+The term "custom token" has been deprecated in favor of "contract token". View the conversation in the [Stellar Developer Discord][stellar-developer-discord].
 
 </Info>
 
@@ -27,15 +27,15 @@ If possible, we recommend issuing a Stellar asset and using the SAC to interact 
 
 ## Issuing assets on Stellar
 
-Stellar has first-class support for asset tokenization — issuing an asset can be done using a [built-in transaction](/docs/tokens/quickstart) without the development of a smart contract.
+Stellar has first-class support for asset tokenization — issuing an asset can be done using a [built-in transaction][built-in-transaction] without the development of a smart contract.
 
 Stellar’s transactions are fast and cost-effective, making the network great for remittances and micropayments. It also has built-in features for compliance, asset management, and auditing. If you are looking to perform transfers of value, issuing assets on Stellar has all the needed capabilities.
 
 Stellar assets:
 
 - Are compatible with Stellar ecosystem products (such as Stellar wallets) and other ecosystem products (such as exchanges).
-- Benefit from [anchors](/docs/learn/fundamentals/anchors), the bridges between the Stellar network and traditional financial systems. Explore the global [Stellar anchor directory](https://anchors.stellar.org) for further details.
-- Give the issuer granular control over asset management with features that allow the issuer to [name the asset](/docs/tokens/control-asset-access#naming-an-asset), [determine access control](/docs/tokens/control-asset-access#controlling-access-to-an-asset-with-flags), [limit asset supply](/docs/tokens/control-asset-access#limiting-the-supply-of-an-asset), [publish asset information](/docs/tokens/publishing-asset-info), and [ensure compliance](/docs/tokens/anatomy-of-an-asset#compliance).
+- Benefit from [anchors][anchors-2], the bridges between the Stellar network and traditional financial systems. Explore the global [Stellar anchor directory][stellar-anchor-directory] for further details.
+- Give the issuer granular control over asset management with features that allow the issuer to [name the asset][name-the-asset], [determine access control][determine-access-control], [limit asset supply][limit-asset-supply], [publish asset information][publish-asset-information], and [ensure compliance][ensure-compliance].
 
 <Note>
 
@@ -51,7 +51,7 @@ The Stellar Asset Contract (SAC) is compiled into the protocol layer and allows 
 
 Read more about the SAC [here][sac].
 
-Learn how to deploy a Stellar Asset Contract for an asset in [this How-To Guide](/docs/tools/cli/cookbook/deploy-stellar-asset-contract).
+Learn how to deploy a Stellar Asset Contract for an asset in [this How-To Guide][this-how-to-guide].
 
 **Benefits of the SAC:**
 
@@ -63,7 +63,7 @@ Learn how to deploy a Stellar Asset Contract for an asset in [this How-To Guide]
 **Downside of the SAC:**
 
 - Other than the customization noted above, it is not possible to modify the behavior of Stellar assets or their SAC. If you’re looking to use assets in a way not supported by Stellar assets, you can create your own smart contract token using the token interface and all applications that interact with tokens using the token interface will be able to interact with the contract token.
-- The SAC has no pause. Its admin can freeze holders one at a time with `set_authorized` when the issuer has the revocable flag, but an account's open offers [stay in place](/docs/tokens/control-asset-access#flags-and-contracts). No call stops the transfers of every holder at once.
+- The SAC has no pause. Its admin can freeze holders one at a time with `set_authorized` when the issuer has the revocable flag, but an account's open offers [stay in place][stay-in-place]. No call stops the transfers of every holder at once.
 
 ## Contract tokens
 
@@ -100,7 +100,7 @@ Each need below points to one of the two forms. The table is a recommendation dr
 
 A contract calls a Stellar asset's SAC and a contract token the same way, through the [token interface][ti]. Amounts are `i128` in both: in stroops for a Stellar asset, which has seven decimals, and in a contract token's own decimals, which its `decimals()` returns.
 
-[Use a token from a contract](/docs/build/guides/tokens/stellar-asset-contract) shows how a contract calls a token, receives tokens and tests with accounts and trustlines. [Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract) covers the recipients a transfer can't reach and what to do instead.
+[Use a token from a contract][use-a-token-from-a-contract] shows how a contract calls a token, receives tokens and tests with accounts and trustlines. [Pay out from a contract][pay-out-from-a-contract] covers the recipients a transfer can't reach and what to do instead.
 
 ## Helpful links
 
@@ -111,3 +111,17 @@ A contract calls a Stellar asset's SAC and a contract token the same way, throug
 [how-to-issue]: /docs/tokens/how-to-issue-an-asset
 [sac]: /docs/tokens/stellar-asset-contract
 [ti]: /docs/tokens/token-interface
+
+[stellar-developer-discord]: https://discord.com/channels/897514728459468821/966788672164855829/1359276952971640953
+[built-in-transaction]: /docs/tokens/quickstart
+[anchors-2]: /docs/learn/fundamentals/anchors
+[stellar-anchor-directory]: https://anchors.stellar.org
+[name-the-asset]: /docs/tokens/control-asset-access#naming-an-asset
+[determine-access-control]: /docs/tokens/control-asset-access#controlling-access-to-an-asset-with-flags
+[limit-asset-supply]: /docs/tokens/control-asset-access#limiting-the-supply-of-an-asset
+[publish-asset-information]: /docs/tokens/publishing-asset-info
+[ensure-compliance]: /docs/tokens/anatomy-of-an-asset#compliance
+[this-how-to-guide]: /docs/tools/cli/cookbook/deploy-stellar-asset-contract
+[stay-in-place]: /docs/tokens/control-asset-access#flags-and-contracts
+[use-a-token-from-a-contract]: /docs/build/guides/tokens/stellar-asset-contract
+[pay-out-from-a-contract]: /docs/build/guides/tokens/pay-out-from-a-contract

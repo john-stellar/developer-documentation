@@ -21,7 +21,7 @@ Please note that parameter structure within the request must contain named param
 
 The transaction to simulate. It must contain exactly one operation, of type `InvokeHostFunctionOp`, `ExtendFootprintTTLOp`, or `RestoreFootprintOp`, and it must not have a memo. For `ExtendFootprintTTLOp` and `RestoreFootprintOp`, the transaction must also include `SorobanTransactionData` with the footprint to act on.
 
-A Stellar [TransactionEnvelope](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L1002) (as a base64-encoded string)
+A Stellar [TransactionEnvelope][transactionenvelope-2] (as a base64-encoded string)
 
 </ParamField>
 
@@ -59,7 +59,7 @@ Available options: `enforce`, `record`, `record_allow_nonroot`
 
 <ParamField body="useUpgradedAuth" type="boolean">
 
-When `true`, recording-mode simulation (`authMode` of 'record' or 'record_allow_nonroot') returns address authorization entries with `SOROBAN_CREDENTIALS_ADDRESS_V2` credentials ([CAP-71](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md)) instead of legacy `SOROBAN_CREDENTIALS_ADDRESS` credentials. It has no effect in 'enforce' mode, and the server ignores it on protocol versions that cannot produce V2 credentials. The JavaScript and Python SDKs send `true` by default, so a raw RPC request that omits it gets different credentials than the same simulation through those SDKs. The default is expected to change to `true` in a later release. If you need legacy credentials, set this to `false` instead of omitting it.
+When `true`, recording-mode simulation (`authMode` of 'record' or 'record_allow_nonroot') returns address authorization entries with `SOROBAN_CREDENTIALS_ADDRESS_V2` credentials ([CAP-71][cap-71-2]) instead of legacy `SOROBAN_CREDENTIALS_ADDRESS` credentials. It has no effect in 'enforce' mode, and the server ignores it on protocol versions that cannot produce V2 credentials. The JavaScript and Python SDKs send `true` by default, so a raw RPC request that omits it gets different credentials than the same simulation through those SDKs. The default is expected to change to `true` in a later release. If you need legacy credentials, set this to `false` instead of omitting it.
 
 Default: `false`
 
@@ -79,7 +79,7 @@ The sequence number of the latest ledger known to Stellar RPC at the time it han
 
 <ResponseField name="minResourceFee" type="string">
 
-(optional) Stringified number - Recommended minimum resource fee to add when submitting the transaction. This fee is to be added on top of the [Stellar network fee](https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering#inclusion-fee). Not present in case of error.
+(optional) Stringified number - Recommended minimum resource fee to add when submitting the transaction. This fee is to be added on top of the [Stellar network fee][stellar-network-fee]. Not present in case of error.
 
 </ResponseField>
 
@@ -116,12 +116,12 @@ The sequence number of the latest ledger known to Stellar RPC at the time it han
 
 <ResponseField name="restorePreamble" type="object">
 
-(optional) - It can only be present on successful simulation (i.e. no error) of `InvokeHostFunction` operations. Since Protocol 23, this field is normally absent: the simulation adds archived persistent entries, including contract code, to the restore list in the returned `transactionData` (`archivedSorobanEntries`), and the `InvokeHostFunction` transaction [restores them automatically](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration). If present, it indicates that archived ledger entries need to be restored with a separate transaction before the submission of the `InvokeHostFunction` operation. The `minResourceFee` and `transactionData` fields should be used to submit a transaction containing a `RestoreFootprint` operation.
+(optional) - It can only be present on successful simulation (i.e. no error) of `InvokeHostFunction` operations. Since Protocol 23, this field is normally absent: the simulation adds archived persistent entries, including contract code, to the restore list in the returned `transactionData` (`archivedSorobanEntries`), and the `InvokeHostFunction` transaction [restores them automatically][restores-them-automatically]. If present, it indicates that archived ledger entries need to be restored with a separate transaction before the submission of the `InvokeHostFunction` operation. The `minResourceFee` and `transactionData` fields should be used to submit a transaction containing a `RestoreFootprint` operation.
 
   <Expandable title="properties">
     <ResponseField name="minResourceFee" type="string" required>
 
-      Stringified number - Recommended minimum resource fee to add when submitting the `RestoreFootprint` operation. This fee is to be added on top of the [Stellar network fee](https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering#inclusion-fee).
+      Stringified number - Recommended minimum resource fee to add when submitting the `RestoreFootprint` operation. This fee is to be added on top of the [Stellar network fee][stellar-network-fee].
 
     </ResponseField>
     <ResponseField name="transactionData" type="string" required>
@@ -394,6 +394,12 @@ The `simulateTransaction` method allows you to **simulate a smart contract invoc
 
 This endpoint returns the **calculated transaction data**, **required authorizations**, and the **minimal resource fee**, helping you understand how the network would process the transaction before you send it.
 
-👉 [Simulate a Transaction on the Lab](https://lab.stellar.org/endpoints/rpc/simulate-transaction?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;)
+👉 [Simulate a Transaction on the Lab][simulate-a-transaction-on-the-lab]
 
 ![Lab: simulateTransaction](/assets/api/rpc/simulatetransaction.gif)
+
+[transactionenvelope-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L1002
+[cap-71-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md
+[stellar-network-fee]: https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering#inclusion-fee
+[restores-them-automatically]: https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[simulate-a-transaction-on-the-lab]: https://lab.stellar.org/endpoints/rpc/simulate-transaction?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;

@@ -69,7 +69,7 @@ Each embedded wallet is controlled by the one passkey the receiver registered wh
 
 **Learn More About Passkeys**
 
-For more details about passkey technology, visit [passkeys.dev](https://passkeys.dev/docs/intro/what-are-passkeys) or read about the [WebAuthn specification](https://www.w3.org/TR/webauthn).
+For more details about passkey technology, visit [passkeys.dev][passkeys-dev] or read about the [WebAuthn specification][webauthn-specification].
 
 </Info>
 
@@ -108,13 +108,13 @@ When a receiver logs in with their passkey, several things happen:
 
 Before using Embedded Wallets, ensure your SDP instance is properly configured:
 
-1. **Backend Configuration**: Embedded Wallets require specific environment variables to be set. See the [Embedded Wallets Configuration](./advanced-configuration#embedded-wallets-configuration) section in the Advanced Configuration guide.
+1. **Backend Configuration**: Embedded Wallets require specific environment variables to be set. See the [Embedded Wallets Configuration][embedded-wallets-configuration] section in the Advanced Configuration guide.
 
 2. **Frontend HTTPS Requirement**: The frontend dashboard **must** be served over HTTPS for passkeys to work. WebAuthn requires a secure context and will not function over plain HTTP.
 
 3. **Network Selection**: Deploy the SEP-45 contract and the embedded wallet Wasm.
 
-For detailed configuration instructions, see the [Embedded Wallets Configuration](./advanced-configuration#embedded-wallets-configuration) section.
+For detailed configuration instructions, see the [Embedded Wallets Configuration][embedded-wallets-configuration] section.
 
 ---
 
@@ -217,7 +217,7 @@ The verification step ensures that the receiver is who they claim to be. Dependi
 
 The verification process uses the SDP's native SEP-24 implementation. The receiver authenticates with a SEP-24 JWT token that's generated during the passkey authentication flow.
 
-For background on SEP-45 (contract-account web authentication), see [SEP-45](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md).
+For background on SEP-45 (contract-account web authentication), see [SEP-45][sep-45-2].
 
 </Info>
 
@@ -246,17 +246,28 @@ To learn more about the technologies behind Embedded Wallets, check out these re
 
 ### Passkeys & WebAuthn {#passkeys--webauthn}
 
-- [passkeys.dev](https://passkeys.dev) - Comprehensive guide to passkeys
-- [WebAuthn Specification](https://www.w3.org/TR/webauthn) - W3C standard for web authentication
-- [FIDO Alliance](https://fidoalliance.org) - The organization behind passkey standards
+- [passkeys.dev][passkeys-dev-2] - Comprehensive guide to passkeys
+- [WebAuthn Specification][webauthn-specification] - W3C standard for web authentication
+- [FIDO Alliance][fido-alliance] - The organization behind passkey standards
 
 ### Stellar Protocols
 
-- [SEP-24: Hosted Deposit and Withdrawal](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md) - Interactive deposit/withdrawal flow
-- [SEP-45: Smart Contract Domain Verification](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md) - Web authentication for smart contracts
-- [Stellar Asset Contract (SAC)](https://developers.stellar.org/docs/learn/smart-contract-internals/stellar-asset-contract) - Token standard for Stellar smart contracts
+- [SEP-24: Hosted Deposit and Withdrawal][sep-24-hosted-deposit-and-withdrawal] - Interactive deposit/withdrawal flow
+- [SEP-45: Smart Contract Domain Verification][sep-45-2] - Web authentication for smart contracts
+- [Stellar Asset Contract (SAC)][stellar-asset-contract-sac] - Token standard for Stellar smart contracts
 
 ### Smart Contracts
 
-- [Soroban Documentation](https://soroban.stellar.org) - Stellar's smart contract platform
-- [Contract Address Format](https://developers.stellar.org/docs/learn/encyclopedia/contract-development/types/custom-types#addresses) - Understanding C-addresses vs G-addresses
+- [Soroban Documentation][soroban-documentation] - Stellar's smart contract platform
+- [Contract Address Format][contract-address-format] - Understanding C-addresses vs G-addresses
+
+[passkeys-dev]: https://passkeys.dev/docs/intro/what-are-passkeys
+[webauthn-specification]: https://www.w3.org/TR/webauthn
+[embedded-wallets-configuration]: /docs/platforms/stellar-disbursement-platform/admin-guide/advanced-configuration#embedded-wallets-configuration
+[sep-45-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md
+[passkeys-dev-2]: https://passkeys.dev
+[fido-alliance]: https://fidoalliance.org
+[sep-24-hosted-deposit-and-withdrawal]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+[stellar-asset-contract-sac]: https://developers.stellar.org/docs/learn/smart-contract-internals/stellar-asset-contract
+[soroban-documentation]: https://soroban.stellar.org
+[contract-address-format]: https://developers.stellar.org/docs/learn/encyclopedia/contract-development/types/custom-types#addresses

@@ -3,7 +3,7 @@ title: "2026-08-27"
 description: "Moonlight, a compliant privacy layer on Stellar built on UTXOs, with Chad Ostrowski and Gorka of The Aha Company. Plus Protocol 28 and private payments news."
 ---
 
-_August 27, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_August 27, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,9 +15,9 @@ _August 27, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advoc
 
 ## Housekeeping: Protocol 28 and Another Privacy Preview
 
-Two links before the agenda. First: if you haven't upgraded yet, do it now. Testnet is on **Adapter (Protocol 28)** as of this week — the testnet vote landed the same day as this call — and mainnet follows in a few weeks. Check the [upgrade guide](https://stellar.org/blog/developers/adapter-protocol-28-upgrade-guide) for what changed: faster consensus (CAP-83), externally managed contract executables (CAP-85), and sparse-map host functions for data migrations (CAP-86).
+Two links before the agenda. First: if you haven't upgraded yet, do it now. Testnet is on **Adapter (Protocol 28)** as of this week — the testnet vote landed the same day as this call — and mainnet follows in a few weeks. Check the [upgrade guide][upgrade-guide] for what changed: faster consensus (CAP-83), externally managed contract executables (CAP-85), and sparse-map host functions for data migrations (CAP-86).
 
-Second: **Stellar Private Payments** is officially in [developer preview](https://stellar.org/blog/developers/developer-preview-stellar-private-payments). Deposit into a shared pool, transact inside it, withdraw — without publicly linking who paid whom. Fitting, because this week was a privacy call too.
+Second: **Stellar Private Payments** is officially in [developer preview][developer-preview]. Deposit into a shared pool, transact inside it, withdraw — without publicly linking who paid whom. Fitting, because this week was a privacy call too.
 
 ## This Week's Guest: Moonlight {#this-weeks-guest-moonlight}
 
@@ -29,7 +29,7 @@ Introductions came late, because I assumed everyone already knows Chad. For the 
 
 Chad's framing: Moonlight is the privacy layer that makes public blockchains usable for **regulated finance**. It came directly from needs their banking partners kept raising. Banks want public blockchains — faster settlement, lower costs, new revenue models — but public is a deal breaker. Without privacy they can't legally or competitively make the switch, so today they're forced to choose between privacy and compliance. He showed a chart of privacy solutions getting blocked as regulation tightened: in blockchain, more regulation has meant less privacy, and MiCA makes it harder still. The problem is structural — pay with your public key and the cashier sees your balance _and_ your full history — and regulatory needs differ per region. Privacy isn't dead. We need **compliant** privacy.
 
-One thing Chad made explicit when a viewer asked: there is **no zero-knowledge cryptography in Moonlight today**. Turns out you don't need it to build a privacy solution. ZK could add superpowers later (larger bundle sizes, for one), but there's no immediate plan or need. If you've been following the [confidential tokens](/meetings/2026/08/06) and ZK conversations on this stream, note the contrast: this is a different design axis entirely.
+One thing Chad made explicit when a viewer asked: there is **no zero-knowledge cryptography in Moonlight today**. Turns out you don't need it to build a privacy solution. ZK could add superpowers later (larger bundle sizes, for one), but there's no immediate plan or need. If you've been following the [confidential tokens][confidential-tokens] and ZK conversations on this stream, note the contrast: this is a different design axis entirely.
 
 The four building blocks:
 
@@ -69,10 +69,16 @@ Demo two is why this can actually ship to humans. Passing long strings around is
 
 ## Q&A and How to Try It {#qa-and-how-to-try-it}
 
-A viewer asked for a flow diagram from sender to pool. There is one — it lives in the documentation produced during the recent **Runtime Verification** audit of the core contracts, whose [public report](https://runtimeverification.com/public-report/moonlight-audit) is up. I offered Gorka a two-hour session walking through every diagram; the silence told me to schedule that another time. Spam us on Discord if you want it to happen.
+A viewer asked for a flow diagram from sender to pool. There is one — it lives in the documentation produced during the recent **Runtime Verification** audit of the core contracts, whose [public report][public-report] is up. I offered Gorka a two-hour session walking through every diagram; the silence told me to schedule that another time. Spam us on Discord if you want it to happen.
 
 Elliot from our DevRel team had already spun up a council and a provider of his own and asked how to deposit. The order: deploy the **council** (the administering group), deploy a **channel** for one asset (think private pool), then deposit the first liquidity into it. You'll need the **browser wallet** — build it from source and load it in dev mode in Chrome or Brave — or, being Elliot, call the contract directly. Everything is open source under github.com/Moonlight-Protocol: the browser wallet, the provider stack, and the UIs from the demo. The team's explicit request is to go break it: create providers and councils, send private transactions, file what you find. There's no bug bounty yet, just a very big thank-you — and please, no AI-generated low-severity reports; we've had that problem before.
 
 ## Closing
 
 Thanks to Chad, Gorka, and last-minute Fifo. Follow **@theahaco** on X — with 3,500 monthly active developers in this ecosystem, not knowing The Aha Company is on you — and go find bugs in Moonlight. See you next week.
+
+[kaan-kacar]: https://github.com/kaankacar
+[upgrade-guide]: https://stellar.org/blog/developers/adapter-protocol-28-upgrade-guide
+[developer-preview]: https://stellar.org/blog/developers/developer-preview-stellar-private-payments
+[confidential-tokens]: /meetings/2026/08/06
+[public-report]: https://runtimeverification.com/public-report/moonlight-audit

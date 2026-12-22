@@ -2,18 +2,18 @@
 
 ## Table of Contents <!-- omit in toc -->
 
-- [TL;DR](#tldr)
-  - [Beta methods](#beta-methods)
-- [JSON-RPC](#json-rpc)
-  - [Building](#building)
-  - [Testing](#testing)
-  - [JSON `$ref`s](#json-refs)
-- [Keeping Things Up-to-Date](#keeping-things-up-to-date)
-  - [Methods (`/openrpc/src/methods/*`)](#methods-openrpcsrcmethods)
-  - [Content Descriptors (`/openrpc/src/contentDescriptors/*`)](#content-descriptors-openrpcsrccontentdescriptors)
-  - [Schemas (`/openrpc/src/schemas/*`)](#schemas-openrpcsrcschemas)
-  - [Examples (`/openrpc/src/examples/*`)](#examples-openrpcsrcexamples)
-  - [Example Pairings (`/openrpc/src/examplePairingObjects/*`)](#example-pairings-openrpcsrcexamplepairingobjects)
+- [TL;DR][tl-dr]
+  - [Beta methods][beta-methods]
+- [JSON-RPC][json-rpc-2]
+  - [Building][building-2]
+  - [Testing][testing-2]
+  - [JSON `$ref`s][json-ref-s]
+- [Keeping Things Up-to-Date][keeping-things-up-to-date]
+  - [Methods (`/openrpc/src/methods/*`)][methods-openrpc-src-methods]
+  - [Content Descriptors (`/openrpc/src/contentDescriptors/*`)][content-descriptors-openrpc-src-contentdescripto]
+  - [Schemas (`/openrpc/src/schemas/*`)][schemas-openrpc-src-schemas]
+  - [Examples (`/openrpc/src/examples/*`)][examples-openrpc-src-examples]
+  - [Example Pairings (`/openrpc/src/examplePairingObjects/*`)][example-pairings-openrpc-src-examplepairingobjec]
 
 ## TL;DR
 
@@ -23,9 +23,9 @@ If you're here to add a new method to one of the specfiles, you'll want to:
    `/openrpc/src/{stellar-rpc,anchor-platform}/methods` directory. Follow the
    OpenRPC specification concerning [method objects] for defining this file.
 2. Feel free to use any existing (or create new) `$ref` objects along the way.
-   More about them [later on](#json-refs).
-3. Once your method is defined the way you want it, run the [build](#building)
-   and [validate](#testing) scripts to generate updated "bundled" specfiles.
+   More about them [later on][json-ref-s].
+3. Once your method is defined the way you want it, run the [build][building-2]
+   and [validate][testing-2] scripts to generate updated "bundled" specfiles.
 4. Run `pnpm rpcspec:docs` to generate the method's page. Method pages are MDX
    generated from the bundled specfile (between `{/* rpc-method ... */}` and
    `{/* /rpc-method */}` comments), with any hand-written prose before or after
@@ -200,3 +200,16 @@ required in the example pairing objects:
   https://json-schema.org/draft-07/json-schema-release-notes.html
 [example objects]: https://spec.open-rpc.org/#example-object
 [example pairing objects]: https://spec.open-rpc.org/#example-pairing-object
+
+[tl-dr]: #tldr
+[beta-methods]: #beta-methods
+[json-rpc-2]: #json-rpc
+[building-2]: #building
+[testing-2]: #testing
+[json-ref-s]: #json-refs
+[keeping-things-up-to-date]: #keeping-things-up-to-date
+[methods-openrpc-src-methods]: #methods-openrpcsrcmethods
+[content-descriptors-openrpc-src-contentdescripto]: #content-descriptors-openrpcsrccontentdescriptors
+[schemas-openrpc-src-schemas]: #schemas-openrpcsrcschemas
+[examples-openrpc-src-examples]: #examples-openrpcsrcexamples
+[example-pairings-openrpc-src-examplepairingobjec]: #example-pairings-openrpcsrcexamplepairingobjects

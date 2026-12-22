@@ -12,7 +12,7 @@ description: "Reference documentation for the History Assets table in Hubble's B
 | Natural Key(s) | asset_code, asset_issuer, asset_type |
 | Partition Field(s) | batch_run_date (MONTH partition) |
 | Clustered Field(s) | asset_code, asset_issuer, asset_type |
-| Documentation | [dbt_docs](https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.history_assets_staging) |
+| Documentation | [dbt_docs][dbt-docs] |
 
 ## Column Details
 
@@ -29,3 +29,5 @@ description: "Reference documentation for the History Assets table in Hubble's B
 | closed_at | Timestamp in UTC when the ledger in which this asset was first seen closed and committed to the network. Ledgers are expected to close ~every 5 seconds. | timestamp |  | Yes |  |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.history_assets_staging

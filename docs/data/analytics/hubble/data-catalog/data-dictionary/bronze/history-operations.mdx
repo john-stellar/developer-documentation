@@ -12,7 +12,7 @@ description: "Reference documentation for the History Operations table in Hubble
 | Natural Key(s) | id |
 | Partition Field(s) | batch_run_date (MONTH partition) |
 | Clustered Field(s) | transaction_id, source_account, type |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.history_operations) |
+| Documentation | [dbt docs][dbt-docs] |
 
 ## Column Details
 
@@ -126,7 +126,7 @@ description: "Reference documentation for the History Operations table in Hubble
 | details.reserve_b_min_amount | The minimum amount of reserve b that can be withdrawn from the pool | float |  | No |  |
 | details.reserve_b_withdraw_amount | The amount of reserve b that ended up actually withdrawn from the pool | float |  | No |  |
 | details.shares | The number of shares withdrawn from the pool. It is not possible to withdraw only asset a or asset b; equal value must be withdrawn from the pool | float |  | No |  |
-| details.asset_balance_changes | The balance changes applied to an account or contract from an invoke host function. An asset must be a classic asset transferred through the [SAC](https://soroban.stellar.org/docs/tokens/stellar-asset-contract) to be included. | record |  | No |  |
+| details.asset_balance_changes | The balance changes applied to an account or contract from an invoke host function. An asset must be a classic asset transferred through the [SAC][sac-2] to be included. | record |  | No |  |
 | details.asset_balance_changes.amount | The amount of token minted, transferred or burned using the SAC contract | float |  | No |  |
 | details.asset_balance_changes.asset_code | The 4 or 12 character code representation of the asset transferred using SAC contract | string |  | No |  |
 | details.asset_balance_changes.asset_issuer | The wallet address of the account that issued the asset. This asset is a classic asset even though it is sent through SAC contract | string |  | No |  |
@@ -147,7 +147,11 @@ description: "Reference documentation for the History Operations table in Hubble
 | batch_insert_ts | The timestamp in UTC when a batch of records was inserted into the database. This field can help identify if a batch executed in real time or as part of a backfill | timestamp |  | Yes |  |
 | closed_at | Timestamp in UTC when this ledger closed and committed to the network. Ledgers are expected to close ~every 5 seconds | timestamp |  | Yes | We are aiming to repartition this table on closed_at |
 | operation_result_code | The result code returned when an operation is applied. This code is helpful for understanding failed operations | string | <ul><li>OperationResultCodeOpInner</li><li>OperationResultCodeOpBadAuth</li><li>OperationResultCodeOpNoAccount</li><li>OperationResultCodeOpNotSupported</li><li>OperationResultCodeOpTooManySubentries</li><li>OperationResultCodeOpExceededWorkLimit</li><li>OperationResultCodeOpTooManySponsoring</li></ul> | Yes | Field will be backfilled at a future date |
-| operation_trace_code | The trace code returned when an operation is applied to the Stellar Network. This code is helpful for understanding nuanced failures by operation type. This code provides the lowest level detail regarding why a transaction fails | string | <ul><li>InvokeHostFunctionResultCodeInvokeHostFunctionSuccess</li><li>Malformed</li><li>Trapped</li><li>ResourceLimitExceeded</li><li>EntryArchived</li><li>InsufficientRefundableFee</li><li>ExtendFootprintTtlResultCodeExtendFootprintTtlSuccess</li><li>Malformed</li><li>ResourceLimitExceeded</li><li>InsufficientRefundableFee</li><li>RestoreFootprintResultCodeRestoreFootprintSuccess</li><li>Malformed</li><li>ResourceLimitExceeded</li><li>InsufficientRefundableFee</li></ul> | Yes | See the XDR [documentation](https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#OperationResultTr) for more details |
+| operation_trace_code | The trace code returned when an operation is applied to the Stellar Network. This code is helpful for understanding nuanced failures by operation type. This code provides the lowest level detail regarding why a transaction fails | string | <ul><li>InvokeHostFunctionResultCodeInvokeHostFunctionSuccess</li><li>Malformed</li><li>Trapped</li><li>ResourceLimitExceeded</li><li>EntryArchived</li><li>InsufficientRefundableFee</li><li>ExtendFootprintTtlResultCodeExtendFootprintTtlSuccess</li><li>Malformed</li><li>ResourceLimitExceeded</li><li>InsufficientRefundableFee</li><li>RestoreFootprintResultCodeRestoreFootprintSuccess</li><li>Malformed</li><li>ResourceLimitExceeded</li><li>InsufficientRefundableFee</li></ul> | Yes | See the XDR [documentation][documentation-2] for more details |
 | details_json | Native BigQuery `JSON` value holding the same operation-specific details as the `details` record. Each operation returns only its own relevant keys. | json |  |  |  |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.history_operations
+[sac-2]: https://soroban.stellar.org/docs/tokens/stellar-asset-contract
+[documentation-2]: https://pkg.go.dev/github.com/stellar/go-stellar-sdk/xdr#OperationResultTr

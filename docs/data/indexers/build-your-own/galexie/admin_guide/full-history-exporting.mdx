@@ -28,7 +28,7 @@ The estimates are based on GCP Compute Engine and Google Cloud Storage costs
 
 The best way to export full history with Galexie is by running multiple individual instances of Galexie in parallel. For reference, it is estimated to take approximately 150 days to export full history using a single Galexie instance. Running in parallel with 40-50 Galexie instances takes roughly 4-5 days.
 
-1. Make sure you have set up a storage system and have appropriate hardware available as defined in the Galexie [Prerequisites](./prerequisites)
+1. Make sure you have set up a storage system and have appropriate hardware available as defined in the Galexie [Prerequisites][prerequisites-2]
 2. Determine how many parallel instances of Galexie that you'd want to run
 3. Remember to pass non-overlapping ledger ranges to each of your Galexie instances
 
@@ -42,7 +42,7 @@ Let's say there are 50,000,000 ledgers that Galexie needs to export.
   - 15 instances to process genesis to 29,999,999
   - 35 instances to process 30,000,000 to 50,000,000
 
-Each instance will follow the same [Running Galexie](./running) instructions
+Each instance will follow the same [Running Galexie][running-galexie] instructions
 
 ```
 galexie append --start <start_ledger> --end <end_ledger>
@@ -68,7 +68,7 @@ There are different ways to start up multiple Galexie instances that can vary de
 
 #### GCP Batch
 
-Within GCP you can use [Batch](https://cloud.google.com/batch/docs/get-started) that accepts a `job` JSON or YAML file that can parameterize the start and end ledger ranges for each Galexie instance
+Within GCP you can use [Batch][batch-2] that accepts a `job` JSON or YAML file that can parameterize the start and end ledger ranges for each Galexie instance
 
 Example GCP Batch job YAML
 
@@ -164,3 +164,7 @@ You can run multiple Galexie instances locally with a locally built Galexie exec
 
 ...
 ```
+
+[prerequisites-2]: /docs/data/indexers/build-your-own/galexie/admin_guide/prerequisites
+[running-galexie]: /docs/data/indexers/build-your-own/galexie/admin_guide/running
+[batch-2]: https://cloud.google.com/batch/docs/get-started

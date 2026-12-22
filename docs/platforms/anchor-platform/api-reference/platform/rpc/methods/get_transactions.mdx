@@ -432,7 +432,7 @@ A platform transaction object
     </ResponseField>
     <ResponseField name="customers" type="object">
 
-      The Identification info of the sending and receiving customers. If they were created through [SEP-12](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md),
+      The Identification info of the sending and receiving customers. If they were created through [SEP-12][sep-12-2],
                   this object should contain the SEP-12 customer `id`. Otherwise, the `account` address of the customer.
 
       <Expandable title="properties">
@@ -704,3 +704,5 @@ print(json.dumps(res.json(), indent=4))
 ```
 
 {/* /rpc-method */}
+
+[sep-12-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md

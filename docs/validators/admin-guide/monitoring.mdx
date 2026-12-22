@@ -5,11 +5,11 @@ description: "Once your node is up and running, it's important to keep an eye on
 
 Once your node is up and running, it's important to keep an eye on it to make sure it stays afloat and continues to contribute to the health of the overall network. To help with that, Stellar Core exposes vital information that you can use to monitor your node and diagnose potential problems.
 
-You can access this information using commands and inspecting Stellar Core's output. The first half of this page will cover this approach. You can also connect [Prometheus](#using-prometheus) to make monitoring easier, combine it with [Alertmanager](#configure-notifications-using-alertmanager) to automate notification, and use pre-built [Grafana dashboards](#visualize-metrics-using-grafana) to create visual representations of your node's well-being.
+You can access this information using commands and inspecting Stellar Core's output. The first half of this page will cover this approach. You can also connect [Prometheus][prometheus-2] to make monitoring easier, combine it with [Alertmanager][alertmanager-2] to automate notification, and use pre-built [Grafana dashboards][grafana-dashboards] to create visual representations of your node's well-being.
 
 <Info>
 
-[**Obsrvr Radar**](https://radar.withobsrvr.com/), a community-run monitoring dashboard, can also be useful for viewing network health as a whole. You should keep a very close eye on your own node(s) using some of the tools suggested on this page, but monitoring performance of all the network's nodes can also be useful to understand how they all interact with each other.
+[**Obsrvr Radar**][link], a community-run monitoring dashboard, can also be useful for viewing network health as a whole. You should keep a very close eye on your own node(s) using some of the tools suggested on this page, but monitoring performance of all the network's nodes can also be useful to understand how they all interact with each other.
 
 </Info>
 
@@ -73,17 +73,17 @@ Some notable fields from this `info` endpoint are:
   - `age`: time elapsed since this ledger closed (during normal operation less than 10 seconds)
   - `num`: ledger number
   - `version`: protocol version of this ledger
-- `network` the [network passphrase]([Networks section](/docs/networks#network-passphrases)) for the network this core instance is using
+- `network` the [network passphrase]([Networks section][networks-section]) for the network this core instance is using
 - `peers`: information on the connectivity to the network
   - `authenticated_count`: the number of live connections
   - `pending_count`: the number of connections that are not fully established yet
 - `protocol_version`: the maximum version of the protocol that this instance recognizes
 - `state`: the node's synchronization status relative to the network
-- `quorum`: summary of the state of the SCP protocol participants, which is the same information returned by the `quorum` command ([see below](#quorum-health)).
+- `quorum`: summary of the state of the SCP protocol participants, which is the same information returned by the `quorum` command ([see below][see-below]).
 
 ### Quick-Reference Health Indicators
 
-The table below summarizes the most important fields to check at a glance. For full details on each, see the explanations above and the [quorum health](#quorum-health) section below.
+The table below summarizes the most important fields to check at a glance. For full details on each, see the explanations above and the [quorum health][see-below] section below.
 
 | Field | Where | Healthy | Investigate |
 | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ During the reporting phase, the surveyor sends `TimeSlicedSurveyRequestMessage`s
 
 ### Overlay Survey Script
 
-To simplify running an overlay survey, stellar-core ships with a script [`OverlaySurvey.py`](https://github.com/stellar/stellar-core/blob/master/scripts/OverlaySurvey.py) in the [`scripts` directory](https://github.com/stellar/stellar-core/tree/master/scripts). This script walks the network using the overlay survey HTTP endpoints to build a graph containing the topology of the overlay network. The script outputs this graph both in JSON format, as well as GraphML. You can analyze the GraphML file using a GraphML viewer such as [Gephi](https://gephi.org).
+To simplify running an overlay survey, stellar-core ships with a script [`OverlaySurvey.py`][overlaysurvey-py] in the [`scripts` directory][scripts-directory]. This script walks the network using the overlay survey HTTP endpoints to build a graph containing the topology of the overlay network. The script outputs this graph both in JSON format, as well as GraphML. You can analyze the GraphML file using a GraphML viewer such as [Gephi][gephi-2].
 
 An example usage of the survey script to run an overlay survey is as follows:
 
@@ -431,8 +431,8 @@ In the example above, 6 nodes are functioning properly, one is down (`stronghold
 If a node is stuck in state `Joining SCP`, this command allows to quickly find the reason:
 
 - too many validators missing (down or without a good connectivity), solutions are:
-  - [adjust your quorum set](./configuring#choosing-your-quorum-set) (thresholds, grouping, etc.) based on the nodes that are not missing
-  - try to get a [better connectivity path](./configuring#quorum-and-overlay-network) to the missing validators
+  - [adjust your quorum set][adjust-your-quorum-set] (thresholds, grouping, etc.) based on the nodes that are not missing
+  - try to get a [better connectivity path][better-connectivity-path] to the missing validators
 - network split would cause SCP to stick because of nodes that disagree. This would happen if either there is a bug in SCP, the network does not have quorum intersection, or the disagreeing nodes are misbehaving (compromised, etc.).
 
 Note that the node not being able to reach consensus does not mean that the network as a whole will be unable to reach consensus (and the opposite is true, the network may fail because of a different set of validators failing).
@@ -615,7 +615,7 @@ Pointing your Prometheus instance to the exporter can be achieved by manually co
 
 ### Create Alerting Rules
 
-Once Prometheus scrapes metrics we can add alerting rules. Recommended rules are [**here**](https://github.com/stellar/packages/blob/master/docs/stellar-core-alerting.rules) (require Prometheus 2.0 or later). Copy rules to _/etc/prometheus/stellar-core-alerting.rules_ on the Prometheus server and add the following to the prometheus configuration file to include the file:
+Once Prometheus scrapes metrics we can add alerting rules. Recommended rules are [**here**][link-2] (require Prometheus 2.0 or later). Copy rules to _/etc/prometheus/stellar-core-alerting.rules_ on the Prometheus server and add the following to the prometheus configuration file to include the file:
 
 ```yaml
 rule_files:
@@ -626,7 +626,7 @@ Rules are documented in-line,and we strongly recommend that you review and verif
 
 ### Configure Notifications Using Alertmanager
 
-Alertmanager is responsible for sending notifications. Installing and configuring an Alertmanager server is out of scope of this document, however it is a fairly simple process. Official documentation is [here](https://github.com/prometheus/alertmanager).
+Alertmanager is responsible for sending notifications. Installing and configuring an Alertmanager server is out of scope of this document, however it is a fairly simple process. Official documentation is [here][here-2].
 
 All recommended alerting rules have "severity" label:
 
@@ -670,18 +670,37 @@ In the above examples alerts with severity "critical" are sent to pagerduty and 
 
 You may find the below exporters useful for monitoring your infrastructure as they provide incredible insight into your operating system and database metrics. Installing and configuring these exporters is out of the scope of this document but should be relatively straightforward.
 
-- [node_exporter](https://prometheus.io/docs/guides/node-exporter) can be used to track all operating system metrics.
-- [postgresql_exporter](https://github.com/wrouesnel/postgres_exporter) can be used to monitor the local stellar-core database.
+- [node_exporter][node-exporter] can be used to track all operating system metrics.
+- [postgresql_exporter][postgresql-exporter] can be used to monitor the local stellar-core database.
 
 ### Visualize Metrics Using Grafana
 
-Once you've configured Prometheus to scrape and store your stellar-core metrics, you will want a nice way to render this data for human consumption. Grafana offers the simplest and most effective way to achieve this. Installing Grafana is out of scope of this document but is a very simple process, especially when using the [prebuilt apt packages](https://grafana.com/docs/installation/debian/#apt-repository)
+Once you've configured Prometheus to scrape and store your stellar-core metrics, you will want a nice way to render this data for human consumption. Grafana offers the simplest and most effective way to achieve this. Installing Grafana is out of scope of this document but is a very simple process, especially when using the [prebuilt apt packages][prebuilt-apt-packages]
 
 We recommend that administrators import the following two dashboards into their Grafana deployments:
 
 | Dashboard | Grafana ID | Purpose |
 | --- | --- | --- |
-| [Stellar Core Monitoring](https://grafana.com/grafana/dashboards/10603) | `10603` | Key metrics, node status, and common problems. Start here for troubleshooting. |
-| [Stellar Core Full](https://grafana.com/grafana/dashboards/10334) | `10334` | All metrics from the exporter. For in-depth analysis. |
+| [Stellar Core Monitoring][stellar-core-monitoring] | `10603` | Key metrics, node status, and common problems. Start here for troubleshooting. |
+| [Stellar Core Full][stellar-core-full] | `10334` | All metrics from the exporter. For in-depth analysis. |
 
 To import: in Grafana, go to **Dashboards → Import**, enter the dashboard ID, and select your Prometheus data source.
+
+[prometheus-2]: #using-prometheus
+[alertmanager-2]: #configure-notifications-using-alertmanager
+[grafana-dashboards]: #visualize-metrics-using-grafana
+[link]: https://radar.withobsrvr.com/
+[networks-section]: /docs/networks#network-passphrases
+[see-below]: #quorum-health
+[overlaysurvey-py]: https://github.com/stellar/stellar-core/blob/master/scripts/OverlaySurvey.py
+[scripts-directory]: https://github.com/stellar/stellar-core/tree/master/scripts
+[gephi-2]: https://gephi.org
+[adjust-your-quorum-set]: /docs/validators/admin-guide/configuring#choosing-your-quorum-set
+[better-connectivity-path]: /docs/validators/admin-guide/configuring#quorum-and-overlay-network
+[link-2]: https://github.com/stellar/packages/blob/master/docs/stellar-core-alerting.rules
+[here-2]: https://github.com/prometheus/alertmanager
+[node-exporter]: https://prometheus.io/docs/guides/node-exporter
+[postgresql-exporter]: https://github.com/wrouesnel/postgres_exporter
+[prebuilt-apt-packages]: https://grafana.com/docs/installation/debian/#apt-repository
+[stellar-core-monitoring]: https://grafana.com/grafana/dashboards/10603
+[stellar-core-full]: https://grafana.com/grafana/dashboards/10334

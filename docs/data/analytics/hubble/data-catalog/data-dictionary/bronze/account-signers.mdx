@@ -12,7 +12,7 @@ description: "Reference documentation for the Account Signers table in Hubble's 
 | Natural Key(s) | account_id, signer, closed_at |
 | Partition Field(s) | batch_run_date (MONTH partition) |
 | Clustered Field(s) | account_id, signer, last_modified_ledger |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.account_signers) |
+| Documentation | [dbt docs][dbt-docs] |
 
 ## Column Details
 
@@ -32,3 +32,5 @@ description: "Reference documentation for the Account Signers table in Hubble's 
 | ledger_sequence | The sequence number of this ledger. It represents the order of the ledger within the Stellar blockchain. Each ledger has a unique sequence number that increments with every new ledger, ensuring that ledgers are processed in the correct order. | integer |  | Yes |  |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/source/source.stellar_dbt_public.crypto_stellar.account_signers

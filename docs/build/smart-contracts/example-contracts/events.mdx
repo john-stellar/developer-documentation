@@ -148,7 +148,7 @@ Event data will, by default, conform to the data structure in the defined `struc
 
 ### Publishing
 
-Publishing an event is done by calling the `publish` function on the created event struct. The function returns nothing on success, and panics on failure. Possible failure reasons can include running over the resource budget. A transaction's events and return value together also have a size limit ([Resource Limits & Fees](/docs/networks/resource-limits-fees)); a transaction over it fails when the contract returns, not in `publish`. On a network, simulating such a call succeeds, and the transaction fails when it is applied, with `ResourceLimitExceeded`. Once successfully published, the new event will be available to applications consuming the events.
+Publishing an event is done by calling the `publish` function on the created event struct. The function returns nothing on success, and panics on failure. Possible failure reasons can include running over the resource budget. A transaction's events and return value together also have a size limit ([Resource Limits & Fees][resource-limits-fees]); a transaction over it fails when the contract returns, not in `publish`. On a network, simulating such a call succeeds, and the transaction fails when it is applied, with `ResourceLimitExceeded`. Once successfully published, the new event will be available to applications consuming the events.
 
 ```rust
 IncrementEvent { count }.publish(&env);
@@ -162,7 +162,7 @@ Published events are discarded if a contract invocation fails due to a panic, bu
 
 ## Tests
 
-Open the [`events/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/events/src/test.rs) file to follow along.
+Open the [`events/src/test.rs`][events-src-test-rs] file to follow along.
 
 ```rust title="events/src/test.rs"
 #[test]
@@ -352,6 +352,11 @@ The following output should occur using the code above.
 
 A single event is outputted, which is the contract event the contract published. The CLI decodes the event with the contract's interface, so the line shows the event's type name, `IncrementEvent`, its topic values, `COUNTER` and `increment` (each a `Symbol`), and its `u32` field `count` with its value.
 
-To read the event back later, run `stellar events --id events_example --start-ledger <LEDGER> --network testnet`, with a ledger sequence from shortly before the invocation (`stellar ledger latest --network testnet` prints the current one). Stellar RPC's [`getEvents`](/docs/data/apis/rpc/api-reference/methods/getEvents) method returns it too, and [How readers find your events](/docs/build/guides/events/publish#find-events) explains how to filter by contract and topics.
+To read the event back later, run `stellar events --id events_example --start-ledger <LEDGER> --network testnet`, with a ledger sequence from shortly before the invocation (`stellar ledger latest --network testnet` prints the current one). Stellar RPC's [`getEvents`][getevents] method returns it too, and [How readers find your events][how-readers-find-your-events] explains how to filter by contract and topics.
 
 [`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli
+
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[events-src-test-rs]: https://github.com/stellar/soroban-examples/tree/main/events/src/test.rs
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[how-readers-find-your-events]: /docs/build/guides/events/publish#find-events

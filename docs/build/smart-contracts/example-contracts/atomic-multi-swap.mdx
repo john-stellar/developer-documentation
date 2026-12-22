@@ -9,7 +9,7 @@ The [atomic swap batching example] swaps a pair of tokens between the two groups
 
 Each user authorizes a `swap` call and the token `transfer` under it. Nobody authorizes the `multi_swap` call that batches them, so the users' authorization trees start below the top-level call. The network accepts this because each signature is tied to the `swap` call and its arguments, not to the contract that makes the call. To test this kind of authorization, the example uses `env.mock_all_auths_allowing_non_root_auth()`.
 
-This example assumes you are familiar with the [Atomic Swap] example and with the [Authorization](/docs/learn/fundamentals/contract-development/authorization) concepts.
+This example assumes you are familiar with the [Atomic Swap] example and with the [Authorization][authorization-2] concepts.
 
 [open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
 [atomic swap]: /docs/build/smart-contracts/example-contracts/atomic-swap
@@ -148,7 +148,7 @@ For each offer in `swaps_a`, the contract looks for the first offer in `swaps_b`
 1. `swap` calls `require_auth_for_args` for each party, with the token they sell, the token they buy, the amount they sell, and the minimum they accept.
 2. Inside `swap`, the token's `transfer` from the user to the swap contract checks the user again, under that `swap` call.
 
-So for each swap, each of its two users authorizes a tree whose root is `swap` on the swap contract, with one sub-invocation, `transfer(user, swap contract, amount)` on the token they sell. The tree starts at `swap`, one level below the top-level call `multi_swap`. An authorized tree does not have to start at the top-level call: the rules are in [Matching Authorized Invocation Trees](/docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees).
+So for each swap, each of its two users authorizes a tree whose root is `swap` on the swap contract, with one sub-invocation, `transfer(user, swap contract, amount)` on the token they sell. The tree starts at `swap`, one level below the top-level call `multi_swap`. An authorized tree does not have to start at the top-level call: the rules are in [Matching Authorized Invocation Trees][matching-authorized-invocation-trees].
 
 The arguments a user authorizes leave out the other party and that party's amounts, so the batching contract can pair the user with any offer that meets their minimum. Whatever the match, the user receives exactly their minimum, pays at most the amount they offered, and gets the rest back. A user with two offers in one batch authorizes each `swap` separately. A user's signed entry is not tied to `multi_swap` or to the account that submits the transaction: on testnet, a third account submitted `multi_swap` with the two users' entries, and in a second run submitted the entries from a `multi_swap` simulation on a direct call of `swap`, and both swaps went through. So treat a signed entry as a standing offer: until it expires, anyone who holds it can trade with the user at the user's minimum. Each entry works once. Used again on a direct `swap`, it fails with `Error(Auth, ExistingValue)`; used again through `multi_swap`, the failure is caught, so the transaction succeeds and swaps nothing. Check the tokens' `transfer` events to learn which swaps happened.
 
@@ -156,7 +156,7 @@ The arguments a user authorizes leave out the other party and that party's amoun
 
 A client that builds the `multi_swap` transaction simulates it to learn the authorization entries each user signs. In its default recording mode, simulation refuses each check whose tree does not start at the top-level call, and the `record_allow_nonroot` mode accepts it. `multi_swap` calls `swap` through `try_swap`, which catches that refusal, so a default simulation does not fail: on testnet, a simulation of a `multi_swap` that pairs two users, with `authMode` left out, returns no error and no authorization entry, and its diagnostic events hold the refusal, "encountered authorization not tied to the root contract invocation for an address"; with `record_allow_nonroot`, it returns one entry for each user. Without `record_allow_nonroot`, a client sees a successful simulation with nothing to sign.
 
-Set the `authMode` parameter of [`simulateTransaction`](/docs/data/apis/rpc/api-reference/methods/simulateTransaction) to `record_allow_nonroot`. When the transaction carries no authorization entries and `authMode` is left out, RPC simulates in the default `record` mode.
+Set the `authMode` parameter of [`simulateTransaction`][simulatetransaction] to `record_allow_nonroot`. When the transaction carries no authorization entries and `authMode` is left out, RPC simulates in the default `record` mode.
 
 ### Tests
 
@@ -234,3 +234,7 @@ The `.wasm` file should be found in the `target` directory after building:
 ```text
 target/wasm32v1-none/release/soroban_atomic_multiswap_contract.wasm
 ```
+
+[authorization-2]: /docs/learn/fundamentals/contract-development/authorization
+[matching-authorized-invocation-trees]: /docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees
+[simulatetransaction]: /docs/data/apis/rpc/api-reference/methods/simulateTransaction

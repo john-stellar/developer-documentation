@@ -11,9 +11,9 @@ description: "Learn about the services that provide access to real-time Stellar 
 | Transaction Simulation  | ✅  | ❌      |
 | Curated and Parsed Data | ❌  | ✅      |
 
-\*_Horizon can provide full historical data if you run your own instance, but it is not the recommended tool for that. Use [Hubble](/docs/data/analytics/hubble) or [Galexie](/docs/data/indexers/build-your-own/galexie) instead. For a side-by-side comparison of all four SDF data products, see [Compare Data Products](/docs/data#compare-data-products)._
+\*_Horizon can provide full historical data if you run your own instance, but it is not the recommended tool for that. Use [Hubble][hubble-2] or [Galexie][galexie-2] instead. For a side-by-side comparison of all four SDF data products, see [Compare Data Products][compare-data-products]._
 
-## [RPC](/docs/data/apis/rpc)
+## [RPC][rpc-2]
 
 The RPC provides real-time access to the current state of the Stellar network, including account balances, smart contract states, and recent transaction queries (within a configurable retention window, about 7 days by default), while also allowing transaction submission. It is designed to be simple, minimal, and scalable, making it ideal for applications and wallets that require live data availability.
 
@@ -23,14 +23,22 @@ RPC is the recommended API for accessing and interacting with Stellar network da
 
 </Note>
 
-## [Horizon](/docs/data/apis/horizon)
+## [Horizon][horizon-2]
 
 <Warning>
 
-Horizon is nearing end-of-life and will eventually be deprecated in favor of Stellar RPC and [Portfolio APIs](/docs/data/indexers#portfolio-apis). While it will continue to receive updates to maintain compatibility with upcoming protocol releases, it won't receive new feature development.
+Horizon is nearing end-of-life and will eventually be deprecated in favor of Stellar RPC and [Portfolio APIs][portfolio-apis]. While it will continue to receive updates to maintain compatibility with upcoming protocol releases, it won't receive new feature development.
 
-If your application already uses Horizon, see [Migrate from Horizon to RPC](/docs/data/apis/migrate-from-horizon-to-rpc).
+If your application already uses Horizon, see [Migrate from Horizon to RPC][migrate-from-horizon-to-rpc].
 
 </Warning>
 
 Horizon is an API for accessing and interacting with Stellar network data.
+
+[hubble-2]: /docs/data/analytics/hubble
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[compare-data-products]: /docs/data#compare-data-products
+[rpc-2]: /docs/data/apis/rpc
+[horizon-2]: /docs/data/apis/horizon
+[portfolio-apis]: /docs/data/indexers#portfolio-apis
+[migrate-from-horizon-to-rpc]: /docs/data/apis/migrate-from-horizon-to-rpc

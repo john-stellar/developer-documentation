@@ -39,7 +39,7 @@ let sep24 = anchor.sep24
 </Tab>
 </Tabs>
 
-First, let's get the information about the anchor's support for [SEP-24]. This request doesn't require authentication, and will return generic info, such as supported currencies, and features supported by the anchor. You can get a full list of returned fields in the [SEP-24 specification](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md#info).
+First, let's get the information about the anchor's support for [SEP-24]. This request doesn't require authentication, and will return generic info, such as supported currencies, and features supported by the anchor. You can get a full list of returned fields in the [SEP-24 specification][sep-24-specification].
 
 <Tabs>
 <Tab title="TypeScript">
@@ -114,7 +114,7 @@ let asset = try info.currencies?.first(where: {$0.code == "USDC"})?.assetId
 
 <Info>
 
-Before starting with the deposit flow, make sure that the user account has [established a trustline](./stellar#modify-assets-trustlines) for the asset you are working with.
+Before starting with the deposit flow, make sure that the user account has [established a trustline][established-a-trustline] for the asset you are working with.
 
 </Info>
 
@@ -149,7 +149,7 @@ let deposit = try await sep24.deposit(assetId: asset, authToken: authToken)
 </Tab>
 </Tabs>
 
-As a result, you will get an [interactive response](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md#deposit-and-withdraw-shared-responses) from the anchor.
+As a result, you will get an [interactive response][interactive-response] from the anchor.
 
 Open the received URL in an iframe and save the transaction ID for future reference:
 
@@ -864,7 +864,7 @@ if let tx = statusChange.transaction as? WithdrawalTransaction {
 </Tab>
 </Tabs>
 
-Where `keypair` is the SEP-10 authenticated account. If you want to transfer funds from a different address, refer to [Changing Stellar Transfer Account](#changing-stellar-transfer-account) section.
+Where `keypair` is the SEP-10 authenticated account. If you want to transfer funds from a different address, refer to [Changing Stellar Transfer Account][changing-stellar-transfer-account] section.
 
 Code for submitting transactions to Stellar should be developed thoughtfully. The SDF has a documentation page dedicated to [submitting transactions and handling errors gracefully]. Here are a few things you need to keep in mind:
 
@@ -962,3 +962,8 @@ NotificationCenter.default.addObserver(self,
 [sep-24]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
 [stellar authentication]: ./sep10
 [submitting transactions and handling errors gracefully]: ../../../data/apis/horizon/api-reference/errors/error-handling
+
+[sep-24-specification]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md#info
+[established-a-trustline]: /docs/build/apps/wallet/stellar#modify-assets-trustlines
+[interactive-response]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md#deposit-and-withdraw-shared-responses
+[changing-stellar-transfer-account]: #changing-stellar-transfer-account

@@ -9,8 +9,8 @@ This document outlines methods to perform initial backfill when setting up hubbl
 
 ## 1. Export Data to Cloud Storage and Load Data into BigQuery
 
-- Use the [EXPORT](https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements) command provided by Google Cloud Platform (GCP) to export your dataset in the required format (e.g., Avro, Parquet).
-- Use the [LOAD](https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements) command to load the exported files into your BigQuery dataset.
+- Use the [EXPORT][export-2] command provided by Google Cloud Platform (GCP) to export your dataset in the required format (e.g., Avro, Parquet).
+- Use the [LOAD][load-2] command to load the exported files into your BigQuery dataset.
 
 #### Example:
 
@@ -31,9 +31,9 @@ LOAD DATA INTO mydataset.transactions
 
 ## 2. Use BigQuery API / Console to Mirror SDF's Dataset {#2-use-bigquery-api--console-to-mirror-sdfs-dataset}
 
-The Stellar Development Foundation provides public access to fully transformed Stellar network data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting](/docs/data/analytics/hubble/developer-guide/connecting-to-bigquery) section.
+The Stellar Development Foundation provides public access to fully transformed Stellar network data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting][connecting-2] section.
 
-Use the [Create Table Copy statement](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_copy) to copy data across datasets.
+Use the [Create Table Copy statement][create-table-copy-statement] to copy data across datasets.
 
 ```sql
 CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] table_name
@@ -44,10 +44,18 @@ COPY source_table_name
 
 ## Use Galexie as a Source
 
-[Galexie](/docs/data/indexers/build-your-own/galexie) is a tool for extracting, processing, and exporting Stellar ledger metadata to external storage, creating a data lake of pre-processed ledger metadata. This is an upstream data source to Hubble, useful when you have a custom Stellar-ETL pipeline.
+[Galexie][galexie-2] is a tool for extracting, processing, and exporting Stellar ledger metadata to external storage, creating a data lake of pre-processed ledger metadata. This is an upstream data source to Hubble, useful when you have a custom Stellar-ETL pipeline.
 
 **Steps**
 
-1. Ensure you provide the correct value for datastore-path in Stellar-ETL [command flags](https://github.com/stellar/stellar-etl/tree/master?tab=readme-ov-file#common-flags). This represents the name of the bucket where your Galexie instance outputs ledger close metadata.
-2. Set up an [orchestration system like Airflow](../../developer-guide/scheduling-and-orchestration/getting-started).
+1. Ensure you provide the correct value for datastore-path in Stellar-ETL [command flags][command-flags]. This represents the name of the bucket where your Galexie instance outputs ledger close metadata.
+2. Set up an [orchestration system like Airflow][orchestration-system-like-airflow].
 3. In your Airflow instance, trigger the history_table_export DAG for older dates.
+
+[export-2]: https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements
+[load-2]: https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements
+[connecting-2]: /docs/data/analytics/hubble/developer-guide/connecting-to-bigquery
+[create-table-copy-statement]: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_copy
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[command-flags]: https://github.com/stellar/stellar-etl/tree/master?tab=readme-ov-file#common-flags
+[orchestration-system-like-airflow]: /docs/data/analytics/hubble/developer-guide/scheduling-and-orchestration/getting-started

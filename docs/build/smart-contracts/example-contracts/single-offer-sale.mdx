@@ -9,7 +9,7 @@ The [single offer sale example] demonstrates how to write a contract that allows
 
 [![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
 
-The seller sets a price and funds the contract with the token they sell; any number of buyers then trade the other token for it, at that price, until the seller withdraws what is left. Each trade pays the seller in the same call, so a seller who can't receive the token they are paid in stops every trade ([When the seller can't receive](#seller-cannot-receive)).
+The seller sets a price and funds the contract with the token they sell; any number of buyers then trade the other token for it, at that price, until the seller withdraws what is left. Each trade pays the seller in the same call, so a seller who can't receive the token they are paid in stops every trade ([When the seller can't receive][when-the-seller-can-t-receive]).
 
 [open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
 [single offer sale example]: https://github.com/stellar/soroban-examples/tree/main/single_offer
@@ -219,7 +219,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/main/single_offer
 
 ## How it Works
 
-The contract keeps one `Offer` in [instance storage](/docs/build/guides/storage/use-instance): the seller, the token sold, the token paid, and the price. It exports five functions: `create`, `trade`, `withdraw`, `updt_price` and `get_offer`, which returns the offer.
+The contract keeps one `Offer` in [instance storage][instance-storage]: the seller, the token sold, the token paid, and the price. It exports five functions: `create`, `trade`, `withdraw`, `updt_price` and `get_offer`, which returns the offer.
 
 Open the `single_offer/src/lib.rs` file or see the code above to follow along.
 
@@ -238,7 +238,7 @@ trade of 3 buy tokens at 1:2: buyer receives 1 sell token, seller receives 3 buy
 trade of 1 buy token at 1:2 with a minimum of 0: buyer receives 0 more sell tokens, seller receives 1 more buy token
 ```
 
-The outputs on this page come from tests that run the contract as native Rust code, where the event log holds the `panic!` text. A deployed contract reports only `Error(WasmVm, InvalidAction)`, the same for every `panic!`. To tell a client which check failed, return errors from [an error enum](/docs/build/guides/conventions/error-enum) instead.
+The outputs on this page come from tests that run the contract as native Rust code, where the event log holds the `panic!` text. A deployed contract reports only `Error(WasmVm, InvalidAction)`, the same for every `panic!`. To tell a client which check failed, return errors from [an error enum][an-error-enum] instead.
 
 ### The buyer's minimum {#minimum}
 
@@ -248,7 +248,7 @@ Always pass a minimum computed from the price you read.
 
 ### What the buyer authorizes {#authorization}
 
-The buyer signs one [authorization entry](/docs/learn/fundamentals/contract-development/authorization) whose tree holds the `trade` call, with the buy token's `transfer(buyer, contract, buy_token_amount)` under it. One signature covers both, because the transfer runs inside `trade` and checks the same address. The buyer pays the contract, not the seller, so the transfer in the buyer's entry names the contract they called as its recipient, not an address they may not know; the example's comment gives this as the reason for the extra transfer.
+The buyer signs one [authorization entry][authorization-entry] whose tree holds the `trade` call, with the buy token's `transfer(buyer, contract, buy_token_amount)` under it. One signature covers both, because the transfer runs inside `trade` and checks the same address. The buyer pays the contract, not the seller, so the transfer in the buyer's entry names the contract they called as its recipient, not an address they may not know; the example's comment gives this as the reason for the extra transfer.
 
 ### Moving the tokens {#transfers}
 
@@ -310,7 +310,7 @@ Create the offer in `__constructor`, which runs when the contract is created, in
 
 The last transfer of `trade` pays the seller. When the seller can't receive the token they are paid in, that transfer fails, and with it every trade, whoever the buyer is; for a seller account with no trustline for an issued asset, the error is `Error(Contract, #13)`. The buyers keep their tokens, and trades pass again once the seller can receive.
 
-To keep the sale open whatever the seller's state, leave the proceeds in the contract and let the seller collect them: drop the last transfer, and the seller takes the buy token with `withdraw`, which already sends any token the contract holds. [Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract#record-and-claim) gives this design for a contract that pays many recipients, with a record per recipient.
+To keep the sale open whatever the seller's state, leave the proceeds in the contract and let the seller collect them: drop the last transfer, and the seller takes the buy token with `withdraw`, which already sends any token the contract holds. [Pay out from a contract][pay-out-from-a-contract] gives this design for a contract that pays many recipients, with a record per recipient.
 
 ## Build the Contract
 
@@ -325,3 +325,9 @@ The `.wasm` file should be found in the `target` directory after building:
 ```text
 target/wasm32v1-none/release/soroban_single_offer_contract.wasm
 ```
+
+[when-the-seller-can-t-receive]: #seller-cannot-receive
+[instance-storage]: /docs/build/guides/storage/use-instance
+[an-error-enum]: /docs/build/guides/conventions/error-enum
+[authorization-entry]: /docs/learn/fundamentals/contract-development/authorization
+[pay-out-from-a-contract]: /docs/build/guides/tokens/pay-out-from-a-contract#record-and-claim

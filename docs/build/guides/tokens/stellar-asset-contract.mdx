@@ -3,7 +3,7 @@ title: Use a token from a contract
 description: Call any token from a Stellar smart contract, receive and pull tokens, handle a transfer that fails, and test with accounts and trustlines.
 ---
 
-When interacting with assets in a smart contract, the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) is not different from any other token that implements the Stellar [SEP-41 Token Interface]. This guide shows how a contract calls a token, which amounts it passes, how it receives tokens and pulls them from a user, what happens when a transfer fails, and how to test it.
+When interacting with assets in a smart contract, the [Stellar Asset Contract][stellar-asset-contract] is not different from any other token that implements the Stellar [SEP-41 Token Interface]. This guide shows how a contract calls a token, which amounts it passes, how it receives tokens and pulls them from a user, what happens when a transfer fails, and how to test it.
 
 ## Contract Code
 
@@ -68,7 +68,7 @@ client.mint(...);
 
 ## Amounts {#amounts}
 
-A token's functions take and return amounts as `i128`, counted in the token's smallest unit; its `decimals()` returns how many decimal places separate that unit from one whole token. For a Stellar Asset Contract, [Metadata](/docs/tokens/stellar-asset-contract#metadata) gives the decimals and the unit its amounts count.
+A token's functions take and return amounts as `i128`, counted in the token's smallest unit; its `decimals()` returns how many decimal places separate that unit from one whole token. For a Stellar Asset Contract, [Metadata][metadata-2] gives the decimals and the unit its amounts count.
 
 When the contract converts an amount into whole units, or between two tokens, read each token's `decimals()` and do not assume one value, because each contract token sets its own.
 
@@ -76,7 +76,7 @@ When the contract converts an amount into whole units, or between two tokens, re
 
 A contract that receives tokens runs no code: the token interface and the Stellar Asset Contract define no function that the token calls in the recipient. A classic payment operation can't send to a contract address, since its destination is always an account; a contract receives XLM or an issued asset through a call to the Stellar Asset Contract, such as `transfer`.
 
-Anyone can transfer tokens to a contract's address. One case differs: when the asset's issuer requires authorization, the Stellar Asset Contract rejects a transfer to a contract address that never held the asset, with `#11`, until the asset's admin calls `set_authorized` for it; the vault's `deposit` fails the same way ([Balance Authorization Required](/docs/tokens/stellar-asset-contract#balance-authorization-required)). Otherwise the contract's balance rises and none of its functions runs. Keep the contract's own record of what it received, as the vault's `total_deposits` does, and use it in place of the contract's token balance, because a transfer the contract never saw changes that balance. The record can also stand above the balance: the asset's admin can claw tokens back from the contract's balance when the issuer enabled clawback before the balance existed. So compare the record with the balance before you pay out, to see a shortfall early. The record is also right only for a token that delivers the full `amount`, as the Stellar Asset Contract does. If a token can take a fee on transfer, record the difference between the vault's balance before and after.
+Anyone can transfer tokens to a contract's address. One case differs: when the asset's issuer requires authorization, the Stellar Asset Contract rejects a transfer to a contract address that never held the asset, with `#11`, until the asset's admin calls `set_authorized` for it; the vault's `deposit` fails the same way ([Balance Authorization Required][balance-authorization-required]). Otherwise the contract's balance rises and none of its functions runs. Keep the contract's own record of what it received, as the vault's `total_deposits` does, and use it in place of the contract's token balance, because a transfer the contract never saw changes that balance. The record can also stand above the balance: the asset's admin can claw tokens back from the contract's balance when the issuer enabled clawback before the balance existed. So compare the record with the balance before you pay out, to see a shortfall early. The record is also right only for a token that delivers the full `amount`, as the Stellar Asset Contract does. If a token can take a fee on transfer, record the difference between the vault's balance before and after.
 
 The vault's test deposits 100, then sends 250 from the same user straight to the vault's address with the token's `transfer` (test host, soroban-sdk 30.0.0):
 
@@ -90,21 +90,21 @@ after token.transfer(user, vault, 250): vault token balance 350, vault total_dep
 
 The vault's `deposit` pulls the user's tokens with `transfer(user, vault, amount)` inside the user's own call. The user's one authorization covers `deposit` and the `transfer` under it, so the pull needs no allowance.
 
-Keep an allowance for a pull made when the user is absent, such as a subscription, because nobody is there to sign the call that pulls. The user calls the token's `approve` for the contract, and the contract later pulls with `transfer_from`, up to the approved amount and through its `live_until_ledger` ([Allowances](/docs/tokens/token-interface#allowances)). On the Stellar Asset Contract an allowance always ends: `approve` fails for a `live_until_ledger` beyond the network's [maximum TTL](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl), so a subscription asks the user to approve again before it ends.
+Keep an allowance for a pull made when the user is absent, such as a subscription, because nobody is there to sign the call that pulls. The user calls the token's `approve` for the contract, and the contract later pulls with `transfer_from`, up to the approved amount and through its `live_until_ledger` ([Allowances][allowances-2]). On the Stellar Asset Contract an allowance always ends: `approve` fails for a `live_until_ledger` beyond the network's [maximum TTL][maximum-ttl], so a subscription asks the user to approve again before it ends.
 
 When the user is itself a contract, such as a treasury that deposits its own tokens into the vault, the treasury authorizes the token's `transfer` that the vault makes, with `env.authorize_as_current_contract` before it calls the vault.
 
 ## Failing transfers {#failing-transfers}
 
-A token's `transfer` returns no value. When it fails, its error fails the contract that called it, and the whole call with it, unless the contract called the client's `try_transfer`, which returns the error to the contract. A transfer that runs past the transaction's resource limits, touches a ledger entry outside its footprint, or meets an internal host error still fails the whole call ([Handling responses](/docs/build/guides/conventions/cross-contract#handling-responses)). For example, when a contract pays an issued asset through its Stellar Asset Contract to an account with no [trustline](/docs/learn/fundamentals/stellar-data-structures/accounts#trustlines), the contract's own call fails with the token's `Error(Contract, #13)`, `trustline entry is missing for account` (plain call, test host, soroban-sdk 30.0.0).
+A token's `transfer` returns no value. When it fails, its error fails the contract that called it, and the whole call with it, unless the contract called the client's `try_transfer`, which returns the error to the contract. A transfer that runs past the transaction's resource limits, touches a ledger entry outside its footprint, or meets an internal host error still fails the whole call ([Handling responses][handling-responses]). For example, when a contract pays an issued asset through its Stellar Asset Contract to an account with no [trustline][trustline-2], the contract's own call fails with the token's `Error(Contract, #13)`, `trustline entry is missing for account` (plain call, test host, soroban-sdk 30.0.0).
 
-Through `try_transfer`, the Stellar Asset Contract's error code reaches the calling contract unchanged, as `Err(Ok(error))`, so the contract can tell one cause from another, such as `#13` from `#11`. `#10` and `#11` also describe the paying contract's own balance, when it is too low or not authorized. The Stellar Asset Contract's codes and their causes are in its [error table](/docs/tokens/stellar-asset-contract#contract-errors); a contract token returns codes of its own.
+Through `try_transfer`, the Stellar Asset Contract's error code reaches the calling contract unchanged, as `Err(Ok(error))`, so the contract can tell one cause from another, such as `#13` from `#11`. `#10` and `#11` also describe the paying contract's own balance, when it is too low or not authorized. The Stellar Asset Contract's codes and their causes are in its [error table][error-table]; a contract token returns codes of its own.
 
-[Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract) covers the recipient states that make a transfer fail, and how a contract that pays many recipients handles them.
+[Pay out from a contract][pay-out-from-a-contract] covers the recipient states that make a transfer fail, and how a contract that pays many recipients handles them.
 
 ## Testing {#testing}
 
-Soroban Rust SDK provides an easy way to instantiate Stellar Asset Contract tokens using `register_stellar_asset_contract_v2`. This function can be seen as the deployment of a generic token. It also allows you to manipulate flags on the issuer account like `AUTH_REVOCABLE` and `AUTH_REQUIRED`. In the following example, we are following the best practices outlined in the [Issuing and Distribution Accounts section](/docs/tokens/control-asset-access#issuing-and-distribution-accounts):
+Soroban Rust SDK provides an easy way to instantiate Stellar Asset Contract tokens using `register_stellar_asset_contract_v2`. This function can be seen as the deployment of a generic token. It also allows you to manipulate flags on the issuer account like `AUTH_REVOCABLE` and `AUTH_REQUIRED`. In the following example, we are following the best practices outlined in the [Issuing and Distribution Accounts section][issuing-and-distribution-accounts-section]:
 
 ```rust
 #![cfg(test)]
@@ -144,14 +144,14 @@ fn test() {
 }
 ```
 
-`register_stellar_asset_contract_v2` registers a Stellar Asset Contract for the asset `aaa` of a generated issuer account, with the address you pass as its admin; `sac.issuer().set_flag` sets the issuer's flags, and `StellarAssetClient` calls the admin functions. The test calls `mock_all_auths()`, which puts it in recording mode, where an authorization check passes with no signature ([Test Authorization](/docs/build/guides/testing/test-contract-auth)).
+`register_stellar_asset_contract_v2` registers a Stellar Asset Contract for the asset `aaa` of a generated issuer account, with the address you pass as its admin; `sac.issuer().set_flag` sets the issuer's flags, and `StellarAssetClient` calls the admin functions. The test calls `mock_all_auths()`, which puts it in recording mode, where an authorization check passes with no signature ([Test Authorization][test-authorization]).
 
 ### Accounts and trustlines {#accounts-and-trustlines}
 
 Two defaults of the SDK's test host hide cases in which a transfer fails on the network:
 
 - **`Address::generate` returns a contract address.** A contract address holds an issued asset with no trustline, so a test whose recipients come from `Address::generate` never meets a missing trustline. Make each recipient a classic account.
-- **The base reserve is 0.** With it, any amount of XLM sent to an account that does not exist creates the account, even one stroop. Set the network's [base reserve](/docs/learn/fundamentals/lumens#base-reserves), in stroops, with `env.ledger().set_base_reserve`.
+- **The base reserve is 0.** With it, any amount of XLM sent to an account that does not exist creates the account, even one stroop. Set the network's [base reserve][base-reserve], in stroops, with `env.ledger().set_base_reserve`.
 
 The two tests that show these defaults print (soroban-sdk 30.0.0):
 
@@ -209,10 +209,26 @@ Assert a token's error code with the client's `try_` method: a transfer of an is
 
 See the full examples that utilize the token contract in various ways for more details:
 
-- [Timelock](/docs/build/smart-contracts/example-contracts/timelock) and [single offer](/docs/build/smart-contracts/example-contracts/single-offer-sale) move token via `transfer` to and from the contract
-- [Atomic swap](/docs/build/smart-contracts/example-contracts/atomic-swap) uses `transfer` to transfer token on behalf of the user
+- [Timelock][timelock-2] and [single offer][single-offer] move token via `transfer` to and from the contract
+- [Atomic swap][atomic-swap] uses `transfer` to transfer token on behalf of the user
 
 [sep-41 token interface]: /docs/tokens/token-interface
 [cap-46-6 smart contract standardized asset]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-06.md
 [`token::tokenclient`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.TokenClient.html
 [`token::stellarassetclient`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.StellarAssetClient.html
+
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[metadata-2]: /docs/tokens/stellar-asset-contract#metadata
+[balance-authorization-required]: /docs/tokens/stellar-asset-contract#balance-authorization-required
+[allowances-2]: /docs/tokens/token-interface#allowances
+[maximum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[handling-responses]: /docs/build/guides/conventions/cross-contract#handling-responses
+[trustline-2]: /docs/learn/fundamentals/stellar-data-structures/accounts#trustlines
+[error-table]: /docs/tokens/stellar-asset-contract#contract-errors
+[pay-out-from-a-contract]: /docs/build/guides/tokens/pay-out-from-a-contract
+[issuing-and-distribution-accounts-section]: /docs/tokens/control-asset-access#issuing-and-distribution-accounts
+[test-authorization]: /docs/build/guides/testing/test-contract-auth
+[base-reserve]: /docs/learn/fundamentals/lumens#base-reserves
+[timelock-2]: /docs/build/smart-contracts/example-contracts/timelock
+[single-offer]: /docs/build/smart-contracts/example-contracts/single-offer-sale
+[atomic-swap]: /docs/build/smart-contracts/example-contracts/atomic-swap

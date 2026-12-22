@@ -22,7 +22,7 @@ struct LiquidityPool;
 
 ## Add metadata at build time
 
-`stellar contract build` writes metadata with no change to the code: each `--meta key=value` adds one entry to the `contractmetav0` section of the Wasm it builds. The command below, run from the root of the `soroban-hello-world` project from [Hello World](/docs/build/smart-contracts/getting-started/hello-world), builds it and adds two entries:
+`stellar contract build` writes metadata with no change to the code: each `--meta key=value` adds one entry to the `contractmetav0` section of the Wasm it builds. The command below, run from the root of the `soroban-hello-world` project from [Hello World][hello-world], builds it and adds two entries:
 
 ```bash
 stellar contract build \
@@ -30,7 +30,7 @@ stellar contract build \
   --meta home_domain=example.com
 ```
 
-Keys and values are strings, and there is no list of keys: [SEP-46](https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0046.md) defines no registry, and leaves keys to the proposals, SDKs, and tools that use them. For example, SEP-55, a draft Stellar Ecosystem Proposal, defines `source_repo`. A `--meta` argument without `=` stops the build:
+Keys and values are strings, and there is no list of keys: [SEP-46][sep-46-2] defines no registry, and leaves keys to the proposals, SDKs, and tools that use them. For example, SEP-55, a draft Stellar Ecosystem Proposal, defines `source_repo`. A `--meta` argument without `=` stops the build:
 
 ```text
 error: invalid value 'source_repo' for '--meta <META>': invalid meta entry: must be in the form 'key=value'
@@ -55,7 +55,7 @@ Contract meta:
  • home_domain: example.com
 ```
 
-The last two entries come from `--meta`, and the first three are added to every build. An entry written with `contractmeta!` in the code shows in the same list. Stellar Lab's [Contract Explorer](/docs/tools/lab/smart-contracts/contract-explorer) shows the same entries for a deployed contract.
+The last two entries come from `--meta`, and the first three are added to every build. An entry written with `contractmeta!` in the code shows in the same list. Stellar Lab's [Contract Explorer][contract-explorer] shows the same entries for a deployed contract.
 
 ## Entries every build adds
 
@@ -71,7 +71,12 @@ Contracts built with soroban-sdk 28 or 29 also carry `rssdk_spec_shaking: 2`, wh
 
 Metadata belongs to the uploaded Wasm, so every contract deployed from one Wasm has the same entries. The network does not read it, and nothing checks what an entry claims. Treat a value such as `source_repo` as the author's statement until you have checked it. The entries are part of the Wasm, so changing a value changes the Wasm hash: building the contract above again with `home_domain=example.org` gave another hash, and building it with `home_domain=example.com` once more gave the first hash back.
 
-[Verify a deployed contract](/docs/build/guides/conventions/verify-deployed-contract) shows how to build with a `source_repo` entry and check a deployed contract against the build attestation it points to.
+[Verify a deployed contract][verify-a-deployed-contract] shows how to build with a `source_repo` entry and check a deployed contract against the build attestation it points to.
 
 [`contractmeta!`]: https://docs.rs/soroban-sdk/30.0.0/soroban_sdk/macro.contractmeta.html
 [liquidity pool example]: https://github.com/stellar/soroban-examples/blob/main/liquidity_pool/src/lib.rs#L140-L147
+
+[hello-world]: /docs/build/smart-contracts/getting-started/hello-world
+[sep-46-2]: https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/ecosystem/sep-0046.md
+[contract-explorer]: /docs/tools/lab/smart-contracts/contract-explorer
+[verify-a-deployed-contract]: /docs/build/guides/conventions/verify-deployed-contract

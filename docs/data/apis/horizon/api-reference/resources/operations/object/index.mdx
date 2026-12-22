@@ -3,7 +3,7 @@ title: The Operation Object
 description: "Each of Stellar’s operations have unique response shapes. Below are the attributes that are common across individual operation objects."
 ---
 
-See the [generic Operation errors](/docs/data/apis/horizon/api-reference/errors/result-codes/operations).
+See the [generic Operation errors][generic-operation-errors].
 
 <ResponseField name="id" type="number">
 
@@ -13,7 +13,7 @@ The operation's ID number.
 
 <ResponseField name="paging_token" type="string">
 
-A cursor value for use in [pagination](/docs/data/apis/horizon/api-reference/structure/pagination).
+A cursor value for use in [pagination][pagination-2].
 
 </ResponseField>
 
@@ -79,3 +79,6 @@ The date this operation was created.
   "type": "create_account"
 }
 ```
+
+[generic-operation-errors]: /docs/data/apis/horizon/api-reference/errors/result-codes/operations
+[pagination-2]: /docs/data/apis/horizon/api-reference/structure/pagination

@@ -3,13 +3,21 @@ title: Liquidity Pools
 description: "Liquidity Pools provide a simple, non-interactive way to trade large amounts of capital and enable high volumes of trading."
 ---
 
-The [latest ledger](/docs/data/apis/horizon/api-reference/structure/consistency) known to Horizon is included as an HTTP header in the response.
+The [latest ledger][latest-ledger] known to Horizon is included as an HTTP header in the response.
 
 | Endpoints |  |
 | --- | --- |
-| GET | [/liquidity_pools](/docs/data/apis/horizon/api-reference/list-liquidity-pools) |
-| GET | [/liquidity_pools/:liquidity_pool_id](/docs/data/apis/horizon/api-reference/retrieve-a-liquidity-pool) |
-| GET | [/liquidity_pools/:liquidity_pool_id/effects](/docs/data/apis/horizon/api-reference/retrieve-related-effects) |
-| GET | [/liquidity_pools/:liquidity_pool_id/trades](/docs/data/apis/horizon/api-reference/retrieve-related-trades) |
-| GET | [/liquidity_pools/:liquidity_pool_id/transactions](/docs/data/apis/horizon/api-reference/lp-retrieve-related-transactions) |
-| GET | [/liquidity_pools/:liquidity_pool_id/operations](/docs/data/apis/horizon/api-reference/lp-retrieve-related-operations) |
+| GET | [/liquidity_pools][liquidity-pools] |
+| GET | [/liquidity_pools/:liquidity_pool_id][liquidity-pools-liquidity-pool-id] |
+| GET | [/liquidity_pools/:liquidity_pool_id/effects][liquidity-pools-liquidity-pool-id-effects] |
+| GET | [/liquidity_pools/:liquidity_pool_id/trades][liquidity-pools-liquidity-pool-id-trades] |
+| GET | [/liquidity_pools/:liquidity_pool_id/transactions][liquidity-pools-liquidity-pool-id-transactions] |
+| GET | [/liquidity_pools/:liquidity_pool_id/operations][liquidity-pools-liquidity-pool-id-operations] |
+
+[latest-ledger]: /docs/data/apis/horizon/api-reference/structure/consistency
+[liquidity-pools]: /docs/data/apis/horizon/api-reference/list-liquidity-pools
+[liquidity-pools-liquidity-pool-id]: /docs/data/apis/horizon/api-reference/retrieve-a-liquidity-pool
+[liquidity-pools-liquidity-pool-id-effects]: /docs/data/apis/horizon/api-reference/retrieve-related-effects
+[liquidity-pools-liquidity-pool-id-trades]: /docs/data/apis/horizon/api-reference/retrieve-related-trades
+[liquidity-pools-liquidity-pool-id-transactions]: /docs/data/apis/horizon/api-reference/lp-retrieve-related-transactions
+[liquidity-pools-liquidity-pool-id-operations]: /docs/data/apis/horizon/api-reference/lp-retrieve-related-operations

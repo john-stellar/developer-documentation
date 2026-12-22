@@ -3,7 +3,7 @@ title: "2026-05-07"
 description: "This week's meeting is a hands-on walkthrough of the Machine Payments Protocol (MPP) on Stellar — what it is, when to reach for it, and the specific moment..."
 ---
 
-_May 7, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_May 7, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -79,10 +79,10 @@ If you've worked with x402, charge mode is going to feel like familiar territory
 
 Two pointers for going deeper:
 
-- The MPP documentation on [developers.stellar.org](https://developers.stellar.org), including the list of supported MPP intents.
+- The MPP documentation on [developers.stellar.org][developers-stellar-org], including the list of supported MPP intents.
 - The recommended SDK for creating MPP patterns on Stellar — the easiest path to a working integration.
 
-For a better-looking, more-complete reference implementation than the demo shown in this stream, look up [@ElliotFriend](https://x.com/ElliotFriend) on X — Elliot's MPP demo (including `MPP Stellar Buzz`, a per-channel chatbot) is a strong example of channel mode used correctly: open a channel when the conversation starts, settle once when it ends, no per-token transaction overhead in between.
+For a better-looking, more-complete reference implementation than the demo shown in this stream, look up [@ElliotFriend][elliotfriend] on X — Elliot's MPP demo (including `MPP Stellar Buzz`, a per-channel chatbot) is a strong example of channel mode used correctly: open a channel when the conversation starts, settle once when it ends, no per-token transaction overhead in between.
 
 ## Where MPP Fits
 
@@ -96,3 +96,7 @@ Concrete examples worth thinking about:
 - **AI auditing tools** — auditing a Soroban contract for vulnerabilities, with the caveat that no AI auditor should be the only thing standing between a project and mainnet.
 - **Agent service marketplaces** — agents paying agents per-call, with MPP as the settlement layer.
 - **Usage-based infrastructure** — anything where the cost shape is "metered, often, small."
+
+[kaan-kacar]: https://github.com/kaankacar
+[developers-stellar-org]: https://developers.stellar.org
+[elliotfriend]: https://x.com/ElliotFriend

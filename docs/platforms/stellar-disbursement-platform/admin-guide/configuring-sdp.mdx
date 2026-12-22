@@ -19,7 +19,7 @@ In this section we will discuss the different configuration options available fo
 
 ## SDP Core Service
 
-For the most up-to-date configuration, you can run the following command in the [stellar-disbursement-platform-backend git repository](https://github.com/stellar/stellar-disbursement-platform-backend):
+For the most up-to-date configuration, you can run the following command in the [stellar-disbursement-platform-backend git repository][stellar-disbursement-platform-backend-git-reposi]:
 
 <CodeGroup>
 
@@ -41,8 +41,8 @@ Operational Configuration allows controlling metrics, logging, and other operati
 - `CRASH_TRACKER_TYPE` - The crash tracker type to use. Options: "SENTRY", "DRY_RUN". Default: "DRY_RUN".
 - `SENTRY_DSN` - 🔑 The DSN (client key) of the Sentry project. If not provided, Sentry will not be used.
 - `ENVIRONMENT` - The environment where the application is running. Example: "development", "staging", "production". Default: "development".
-- `BASE_URL` - The SDP backend server's base URL. Default: "http://localhost:8000". Tenant-specific URLs will be configured during the [tenant provisioning process](./advanced-configuration#provisioning-tenants).
-- `SDP_UI_BASE_URL` - The SDP UI/dashboard Base URL used to send the invitation link when a new user is created. Tenant-specific URLs will be configured during the [tenant provisioning process](./advanced-configuration#provisioning-tenants).
+- `BASE_URL` - The SDP backend server's base URL. Default: "http://localhost:8000". Tenant-specific URLs will be configured during the [tenant provisioning process][tenant-provisioning-process].
+- `SDP_UI_BASE_URL` - The SDP UI/dashboard Base URL used to send the invitation link when a new user is created. Tenant-specific URLs will be configured during the [tenant provisioning process][tenant-provisioning-process].
 
 ### Database Configuration
 
@@ -111,7 +111,7 @@ Stellar Configuration allows configuring accounts, transactions, and other Stell
 
 #### Channel Accounts Configuration
 
-The following configuration is required for using the [channel-accounts CLI](./cli-manual#channel-accounts-command) to manage channel accounts.
+The following configuration is required for using the [channel-accounts CLI][channel-accounts-cli] to manage channel accounts.
 
 - `CHANNEL_ACCOUNT_ENCRYPTION_PASSPHRASE` - 🔑 A Stellar ed25519 secret key (starting with `S`) used to encrypt/decrypt the channel accounts' private keys. When not set, it will default to the value of `DISTRIBUTION_SEED`.
 
@@ -159,7 +159,7 @@ The following configurations are required when using Google reCAPTCHA v2 to prot
 - `ADMIN_API_KEY`: The api key of the admin accountused to authenticate HTTP requests to the Admin server. The Admin-targeted requests should add the "Authorization" header, formatted as Base64-encoded `"ADMIN_ACCOUNT:ADMIN_API_KEY"`.
 - `ADMIN_PORT`: the port of the Admin server used to create and manage tenants. Default is 8003.
 - `INSTANCE_NAME`: the name of the SDP instance to be displayed in the `stellar.toml` file. Example: "SDP Testnet".
-- `SINGLE_TENANT_MODE`: When set to `"true"`, it enables the single-tenant mode, which is useful for local development or single-tenant setups. In addition to set it to true, you'll need to configure the default tenant by calling the [`POST /tenants/default-tenant`](/docs/platforms/stellar-disbursement-platform/api-reference/default-tenant) request.
+- `SINGLE_TENANT_MODE`: When set to `"true"`, it enables the single-tenant mode, which is useful for local development or single-tenant setups. In addition to set it to true, you'll need to configure the default tenant by calling the [`POST /tenants/default-tenant`][post-tenants-default-tenant] request.
 - `TENANT_XLM_BOOTSTRAP_AMOUNT`: The amount of XLM that the HOST Stellar account will deposit deposited to the tenant distribution account for tenant bootstrap.
 
 ### Bridge Integration Configuration
@@ -172,7 +172,7 @@ The following configurations are required when using the Bridge Integration.
 
 ## Transaction Submission Service (TSS)
 
-For the most up-to-date configuration, you can run the following command in the [stellar-disbursement-platform-backend git repository](https://github.com/stellar/stellar-disbursement-platform-backend):
+For the most up-to-date configuration, you can run the following command in the [stellar-disbursement-platform-backend git repository][stellar-disbursement-platform-backend-git-reposi]:
 
 <CodeGroup>
 
@@ -241,4 +241,9 @@ The SDP Dashboard is a web application that allows users to manage their account
 - `STELLAR_EXPERT_URL` - The base URL of the Stellar Expert explorer. Default: "https://stellar.expert/explorer/testnet".
 - `HORIZON_URL` - The base URL of the Horizon server. Default: "https://horizon-testnet.stellar.org".
 - `RECAPTCHA_SITE_KEY` - The Google reCAPTCHA v2 - I'm not a robot site key. This key needs to match the key used in the SDP Core Service.
-- `SINGLE_TENANT_MODE` - When set to `"true"`, it enables the single-tenant mode, which is useful for local development or single-tenant setups. In addition to set it to true, you'll need to configure the default tenant by calling the [`POST /tenants/default-tenant`](/docs/platforms/stellar-disbursement-platform/api-reference/default-tenant) request. Default: "false".
+- `SINGLE_TENANT_MODE` - When set to `"true"`, it enables the single-tenant mode, which is useful for local development or single-tenant setups. In addition to set it to true, you'll need to configure the default tenant by calling the [`POST /tenants/default-tenant`][post-tenants-default-tenant] request. Default: "false".
+
+[stellar-disbursement-platform-backend-git-reposi]: https://github.com/stellar/stellar-disbursement-platform-backend
+[tenant-provisioning-process]: /docs/platforms/stellar-disbursement-platform/admin-guide/advanced-configuration#provisioning-tenants
+[channel-accounts-cli]: /docs/platforms/stellar-disbursement-platform/admin-guide/cli-manual#channel-accounts-command
+[post-tenants-default-tenant]: /docs/platforms/stellar-disbursement-platform/api-reference/default-tenant

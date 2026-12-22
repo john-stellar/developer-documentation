@@ -3,7 +3,7 @@ title: Monitoring
 description: "If you run Stellar RPC with the --admin-endpoint configured and expose the port, you'll have access to the Prometheus metrics via the /metrics endpoint. For example, if the admin endpoint is 0.0.0.0"
 ---
 
-If you run Stellar RPC with the `--admin-endpoint` configured and [expose the port](https://docs.docker.com/engine/reference/commandline/run/#publish), you'll have access to the [Prometheus](https://prometheus.io) metrics via the `/metrics` endpoint. For example, if the admin endpoint is `0.0.0.0:8001` and you're running the Stellar RPC Docker image:
+If you run Stellar RPC with the `--admin-endpoint` configured and [expose the port][expose-the-port], you'll have access to the [Prometheus][prometheus-2] metrics via the `/metrics` endpoint. For example, if the admin endpoint is `0.0.0.0:8001` and you're running the Stellar RPC Docker image:
 
 ```bash
 curl localhost:8001/metrics
@@ -33,14 +33,14 @@ time=<timestamp in YYYY-MM-DDTHH:MM:SS.000Z format> level=<debug|info|error> msg
 
 ## Grafana dashboard
 
-We provide a [Grafana dashboard](https://grafana.com/grafana/dashboards/19229-soroban-rpc) with different metrics to monitor your RPC instance.
+We provide a [Grafana dashboard][grafana-dashboard] with different metrics to monitor your RPC instance.
 
 ## Verify the RPC Instance
 
 After installation, it will be worthwhile to verify the installation of Stellar RPC is healthy. There are two methods:
 
 1. Access the health status endpoint of the JSON RPC service using an HTTP client
-2. Use our pre-built [System Test Docker image](https://hub.docker.com/r/stellar/system-test/tags) as a tool to run a set of live tests against Stellar RPC
+2. Use our pre-built [System Test Docker image][system-test-docker-image] as a tool to run a set of live tests against Stellar RPC
 
 ### Health Status Endpoint
 
@@ -98,9 +98,15 @@ Make sure you configure the system test correctly:
 - Set `--TargetNetworkPassphrase` to the same network your RPC instance is connected to:
 - `"Test SDF Network ; September 2015"` for Testnet
 - `"Test SDF Future Network ; October 2022"` for Futurenet
-- Set `--SorobanExamplesGitHash` to the corresponding release tag on the [Soroban Examples repo](https://github.com/stellar/soroban-examples/tags)
+- Set `--SorobanExamplesGitHash` to the corresponding release tag on the [Soroban Examples repo][soroban-examples-repo]
 - Create and fund an account to be used for test purposes on the same network your RPC instance is connected to
 - This account needs a small XLM balance to submit Soroban transactions
 - Tests can be run repeatedly with the same account
 - Set `--TargetNetworkTestAccountPublic` to the `StrKey` encoded public key of the account
 - Set `--TargetNetworkTestAccountSecret` to the `StrKey` encoded secret for the account
+
+[expose-the-port]: https://docs.docker.com/engine/reference/commandline/run/#publish
+[prometheus-2]: https://prometheus.io
+[grafana-dashboard]: https://grafana.com/grafana/dashboards/19229-soroban-rpc
+[system-test-docker-image]: https://hub.docker.com/r/stellar/system-test/tags
+[soroban-examples-repo]: https://github.com/stellar/soroban-examples/tags

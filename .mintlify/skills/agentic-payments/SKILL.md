@@ -15,16 +15,16 @@ Two complementary protocols for AI-agent and machine-to-machine payments on Stel
 | | x402 | MPP Charge | MPP Session |
 |--|------|------------|-------------|
 | Per-request on-chain tx? | Yes (via facilitator) | Yes (SAC) | No (off-chain commits) |
-| Needs facilitator? | Yes — hosted or your own ([options](#facilitator-options)) | No | No |
+| Needs facilitator? | Yes — hosted or your own ([options][options-2]) | No | No |
 | Client needs XLM? | No (fees sponsored) | Optional (`feePayer`) | Yes |
 | Setup complexity | Low | Low | Medium (deploy contract first) |
 | Best for | Quickest setup, fee-free clients | No third-party dep | High-frequency agents |
 
-- Selling an API, want zero-XLM clients → **x402 Seller** in [x402 — Paid APIs + Agent Buyer Clients](#x402--paid-apis--agent-buyer-clients)
-- Calling an x402 API from an agent → **x402 Buyer** in [x402 — Paid APIs + Agent Buyer Clients](#x402--paid-apis--agent-buyer-clients)
-- Selling an API, no facilitator dependency → **Charge mode** in [MPP — Machine Payments Protocol (Charge + Session)](#mpp--machine-payments-protocol-charge--session)
-- Agent making many requests per session → **Session mode** in [MPP — Machine Payments Protocol (Charge + Session)](#mpp--machine-payments-protocol-charge--session)
-- Sold an API, now want agents to find it → **Discovery** in [mpp.md](#discovery-let-agents-find-your-paid-api)
+- Selling an API, want zero-XLM clients → **x402 Seller** in [x402 — Paid APIs + Agent Buyer Clients][x402-paid-apis-agent-buyer-clients]
+- Calling an x402 API from an agent → **x402 Buyer** in [x402 — Paid APIs + Agent Buyer Clients][x402-paid-apis-agent-buyer-clients]
+- Selling an API, no facilitator dependency → **Charge mode** in [MPP — Machine Payments Protocol (Charge + Session)][mpp-machine-payments-protocol-charge-session]
+- Agent making many requests per session → **Session mode** in [MPP — Machine Payments Protocol (Charge + Session)][mpp-machine-payments-protocol-charge-session]
+- Sold an API, now want agents to find it → **Discovery** in [mpp.md][mpp-md]
 - Unsure → x402 (lowest friction to get started)
 
 All protocols use USDC (SEP-41 SAC) by default; `stellar:testnet` / `stellar:pubnet` CAIP-2 network IDs.
@@ -35,11 +35,11 @@ This file carries the decision table, the shared testnet account setup, and the 
 
 | Task | Section |
 |------|------|
-| Sell a paid API via a facilitator (zero-XLM clients), build an x402 buyer agent | [x402 — Paid APIs + Agent Buyer Clients](#x402--paid-apis--agent-buyer-clients) |
-| Facilitator-free per-request payments (Charge) or channel-backed sessions (Session) | [MPP — Machine Payments Protocol (Charge + Session)](#mpp--machine-payments-protocol-charge--session) |
-| Publish an OpenAPI discovery document so agents find your paid API | [Discovery](#discovery-let-agents-find-your-paid-api) |
-| Create/fund testnet accounts, add USDC trustlines, get testnet USDC | [Testnet setup](#testnet-setup-shared) (below) |
-| Which USDC address goes where (classic issuer vs SAC) | [Two USDC addresses](#two-usdc-addresses-dont-confuse-them) (below) |
+| Sell a paid API via a facilitator (zero-XLM clients), build an x402 buyer agent | [x402 — Paid APIs + Agent Buyer Clients][x402-paid-apis-agent-buyer-clients] |
+| Facilitator-free per-request payments (Charge) or channel-backed sessions (Session) | [MPP — Machine Payments Protocol (Charge + Session)][mpp-machine-payments-protocol-charge-session] |
+| Publish an OpenAPI discovery document so agents find your paid API | [Discovery][mpp-md] |
+| Create/fund testnet accounts, add USDC trustlines, get testnet USDC | [Testnet setup][testnet-setup] (below) |
+| Which USDC address goes where (classic issuer vs SAC) | [Two USDC addresses][two-usdc-addresses] (below) |
 
 ## Related skills
 - The SACs the protocols call → `/.well-known/agent-skills/smart-contracts/skill.md`
@@ -53,7 +53,7 @@ This file carries the decision table, the shared testnet account setup, and the 
 
 Both protocols need the same base setup: a **client/payer** account (signs and pays from a USDC balance) and a **server/recipient** account. Both need a USDC trustline.
 
-One step of this shared setup is web-only (Captcha) and cannot be scripted: the Circle USDC faucet. The rest of it can be automated — [x402 — Paid APIs + Agent Buyer Clients](#x402--paid-apis--agent-buyer-clients) ships a `setup.js` that does steps 1–3 and writes a starter `.env`. (Outside this setup, the OZ Channels facilitator that x402.md configures has its own web-only key generator. Each facilitator sets its own auth requirement — the x402.org one needs none — and MPP needs no third party at all.)
+One step of this shared setup is web-only (Captcha) and cannot be scripted: the Circle USDC faucet. The rest of it can be automated — [x402 — Paid APIs + Agent Buyer Clients][x402-paid-apis-agent-buyer-clients] ships a `setup.js` that does steps 1–3 and writes a starter `.env`. (Outside this setup, the OZ Channels facilitator that x402.md configures has its own web-only key generator. Each facilitator sets its own auth requirement — the x402.org one needs none — and MPP needs no third party at all.)
 
 1. **Generate two keypairs**
    ```bash
@@ -66,7 +66,7 @@ One step of this shared setup is web-only (Captcha) and cannot be scripted: the 
    curl "https://friendbot.stellar.org?addr=PAYER_G..."
    ```
 
-3. **Add a USDC trustline to BOTH accounts** — open [Stellar Lab](https://lab.stellar.org/account/fund?network=test) and add a USDC trustline to each `G...`, or run via SDK for each keypair:
+3. **Add a USDC trustline to BOTH accounts** — open [Stellar Lab][stellar-lab] and add a USDC trustline to each `G...`, or run via SDK for each keypair:
    ```js
    import * as StellarSdk from "@stellar/stellar-sdk";
 
@@ -97,7 +97,7 @@ One step of this shared setup is web-only (Captcha) and cannot be scripted: the 
 
    Without a trustline on the recipient, the SAC `transfer` settles into nothing and the request fails with `op_no_trust`.
 
-4. **Fund the PAYER with testnet USDC** — open the [Circle testnet faucet](https://faucet.circle.com/), select **Stellar testnet**, paste the payer's `G...`. Web Captcha; no API.
+4. **Fund the PAYER with testnet USDC** — open the [Circle testnet faucet][circle-testnet-faucet], select **Stellar testnet**, paste the payer's `G...`. Web Captcha; no API.
 
 ## Two USDC addresses (don't confuse them)
 
@@ -122,7 +122,7 @@ x402's `payTo` route config and MPP's `recipient` are always a classic account (
 
 # x402 — Paid APIs + Agent Buyer Clients
 
-Sell paid APIs to AI agents and build agent buyer clients over HTTP 402, settled in USDC through an x402 facilitator. This guide configures the OpenZeppelin Channels facilitator; [Facilitator options](#facilitator-options) below lists the alternatives. Companion to [SKILL.md](#agentic-payments-x402--mpp) (decision table, shared testnet setup, USDC addresses); the facilitator-free alternative lives in [MPP — Machine Payments Protocol (Charge + Session)](#mpp--machine-payments-protocol-charge--session).
+Sell paid APIs to AI agents and build agent buyer clients over HTTP 402, settled in USDC through an x402 facilitator. This guide configures the OpenZeppelin Channels facilitator; [Facilitator options][options-2] below lists the alternatives. Companion to [SKILL.md][skill-md] (decision table, shared testnet setup, USDC addresses); the facilitator-free alternative lives in [MPP — Machine Payments Protocol (Charge + Session)][mpp-machine-payments-protocol-charge-session].
 
 ## When to use x402
 x402 is the right choice when:
@@ -130,7 +130,7 @@ x402 is the right choice when:
 - You want clients (including AI agents) to pay with **zero XLM** — a hosted facilitator sponsors the network fees (OZ Channels on both networks, the x402.org facilitator on testnet)
 - You're building on top of an existing x402 ecosystem (Coinbase, other chains)
 
-Trade-off: you depend on a facilitator for verification and settlement, and each hosted one is its own third party. If you need zero third-party dependency, either self-facilitate in your own process ([Facilitator options](#facilitator-options)) or use MPP Charge ([MPP — Machine Payments Protocol (Charge + Session)](#mpp--machine-payments-protocol-charge--session)) instead.
+Trade-off: you depend on a facilitator for verification and settlement, and each hosted one is its own third party. If you need zero third-party dependency, either self-facilitate in your own process ([Facilitator options][options-2]) or use MPP Charge ([MPP — Machine Payments Protocol (Charge + Session)][mpp-machine-payments-protocol-charge-session]) instead.
 
 ## How x402 works on Stellar
 
@@ -152,10 +152,10 @@ x402 is permissionless — anyone can run a facilitator, and the protocol itself
 
 - **OZ Channels** (`https://channels.openzeppelin.com/x402/testnet`, `https://channels.openzeppelin.com/x402`) — testnet and mainnet, API key required on both. Stellar's docs list it as the *Build on Stellar Relayer* with the OpenZeppelin x402 plugin. **This guide configures it**, and it is the mainnet facilitator those docs name.
 - **The x402.org facilitator** (`https://x402.org/facilitator`, also `@x402/core`'s `DEFAULT_FACILITATOR_URL`) — testnet only, no API key. Stellar's docs call it the Coinbase x402 facilitator. Its `/supported` response advertises `stellar:testnet` with sponsored fees and carries no `stellar:pubnet` entry.
-- **AgentSmith Facilitator** (`https://testnet.agentsmith.xyz/facilitator`, `https://mainnet.agentsmith.xyz/facilitator`) — testnet and mainnet, no API key required on testnet; mainnet requires a Resource Server API key, which the mainnet `/supported` check also needs. Sponsors XLM fees on both networks. Supports `exact` and experimental `upto` schemes. Docs: [agentsmith.xyz/docs.html](https://agentsmith.xyz/docs.html).
-- **Your own** — run a facilitator, or facilitate in process. The [self-facilitation example](https://github.com/x402-foundation/x402/tree/main/examples/typescript/servers/self-facilitation) shows the shape, an `x402Facilitator` from `@x402/core/facilitator` wired into `x402ResourceServer`, but it registers the EVM scheme on Base Sepolia. On Stellar you register `ExactStellarScheme` from `@x402/stellar/exact/facilitator`, built with the `FacilitatorStellarSigner` it settles from (`createEd25519Signer` on that account's `S...` key). That account submits the transaction and pays the XLM fees, so there is no third party and no external fee sponsor.
+- **AgentSmith Facilitator** (`https://testnet.agentsmith.xyz/facilitator`, `https://mainnet.agentsmith.xyz/facilitator`) — testnet and mainnet, no API key required on testnet; mainnet requires a Resource Server API key, which the mainnet `/supported` check also needs. Sponsors XLM fees on both networks. Supports `exact` and experimental `upto` schemes. Docs: [agentsmith.xyz/docs.html][agentsmith-xyz-docs-html].
+- **Your own** — run a facilitator, or facilitate in process. The [self-facilitation example][self-facilitation-example] shows the shape, an `x402Facilitator` from `@x402/core/facilitator` wired into `x402ResourceServer`, but it registers the EVM scheme on Base Sepolia. On Stellar you register `ExactStellarScheme` from `@x402/stellar/exact/facilitator`, built with the `FacilitatorStellarSigner` it settles from (`createEd25519Signer` on that account's `S...` key). That account submits the transaction and pays the XLM fees, so there is no third party and no external fee sponsor.
 
-`GET <facilitator-url>/supported` is the authoritative check for whether an operator serves your network. The full lists live on [x402's facilitators page](https://docs.x402.org/dev-tools/facilitators) and in the [x402 Facilitators section](https://developers.stellar.org/docs/build/agentic-payments/x402#x402-facilitators) of Stellar's docs.
+`GET <facilitator-url>/supported` is the authoritative check for whether an operator serves your network. The full lists live on [x402's facilitators page][x402-s-facilitators-page] and in the [x402 Facilitators section][x402-facilitators-section] of Stellar's docs.
 
 ## Seller: monetize an Express API
 
@@ -234,7 +234,7 @@ app.listen(3001, () => console.log(`x402 server on http://localhost:3001 (${NETW
 - `"$0.001"` — human-readable, auto-converts to 7-decimal USDC units
 - `{ amount: "1000", asset: "ASSET_SAC_CONTRACT_ID" }` — explicit base units for non-USDC assets
 
-**`payTo` is the recipient's classic Stellar account (`G...`), not the USDC SAC contract address.** Sending USDC lands in the classic balance of the `payTo` account, which is why that account also needs a USDC trustline. The SAC contract address is what the protocol invokes `transfer` on; see [Two USDC addresses](#two-usdc-addresses-dont-confuse-them) in the router.
+**`payTo` is the recipient's classic Stellar account (`G...`), not the USDC SAC contract address.** Sending USDC lands in the classic balance of the `payTo` account, which is why that account also needs a USDC trustline. The SAC contract address is what the protocol invokes `transfer` on; see [Two USDC addresses][two-usdc-addresses] in the router.
 
 ## Pricing multiple routes with `paymentMiddlewareFromConfig`
 
@@ -393,7 +393,7 @@ to offer, which is what the `if (PAY_TO)` guard above does: mount the
 payment gate under its own path prefix, and respond `503` unconditionally
 for everything under it when unconfigured, rather than trying to decide
 per-request which paths would have been charged. See
-[Recipient resolution](#recipient-resolution-recover-at-boot-fail-closed-per-request)
+[Recipient resolution][recipient-resolution]
 in mpp.md for the fuller pattern this borrows from — recovering a secret
 key pasted in the wrong env var, and rejecting a malformed `G...` instead
 of letting it throw deep in the SDK.
@@ -438,9 +438,9 @@ console.log(await res.json());
 
 ## Testnet runbook
 
-First complete the [shared testnet setup in SKILL.md](#testnet-setup-shared) — keypairs, XLM funding, USDC trustlines on **both** accounts, and testnet USDC from the Circle faucet (or run `setup.js` below). Then:
+First complete the [shared testnet setup in SKILL.md][testnet-setup] — keypairs, XLM funding, USDC trustlines on **both** accounts, and testnet USDC from the Circle faucet (or run `setup.js` below). Then:
 
-1. **Generate an OZ Channels testnet API key** ([channels.openzeppelin.com/testnet/gen](https://channels.openzeppelin.com/testnet/gen)). **This facilitator requires it, on testnet as well as mainnet.** With the key unset, the seller example's own guard throws `OZ_API_KEY is required by the OZ Channels facilitator` before the resource server starts. With a wrong or revoked key, the guard passes and startup fails later with `Failed to initialize: no supported payment kinds loaded from any facilitator` — the 401 path in [Common pitfalls](#common-pitfalls). A facilitator that needs no key skips this step — see [Facilitator options](#facilitator-options).
+1. **Generate an OZ Channels testnet API key** ([channels.openzeppelin.com/testnet/gen][channels-openzeppelin-com-testnet-gen]). **This facilitator requires it, on testnet as well as mainnet.** With the key unset, the seller example's own guard throws `OZ_API_KEY is required by the OZ Channels facilitator` before the resource server starts. With a wrong or revoked key, the guard passes and startup fails later with `Failed to initialize: no supported payment kinds loaded from any facilitator` — the 401 path in [Common pitfalls][common-pitfalls]. A facilitator that needs no key skips this step — see [Facilitator options][options-2].
 
 2. **Fill in `.env`**
    ```
@@ -504,10 +504,10 @@ console.log(`Get OZ key:          https://channels.openzeppelin.com/testnet/gen 
 | Config | Value |
 |--------|-------|
 | Network ID | `stellar:pubnet` |
-| RPC URL | Provider-specific endpoint (see [Stellar RPC providers directory](https://developers.stellar.org/docs/data/apis/rpc/providers)) |
+| RPC URL | Provider-specific endpoint (see [Stellar RPC providers directory][stellar-rpc-providers-directory]) |
 | Facilitator URL | `https://channels.openzeppelin.com/x402` |
 | USDC SAC | `USDC_PUBNET_ADDRESS` from `@x402/stellar` (currently `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75`) |
-| OZ Channels API key | Required ([channels.openzeppelin.com/gen](https://channels.openzeppelin.com/gen)) |
+| OZ Channels API key | Required ([channels.openzeppelin.com/gen][channels-openzeppelin-com-gen]) |
 | Funding | Real USDC on mainnet (CEX, DEX, or bridge) |
 
 Always test on testnet first. To switch a working setup to mainnet, change only the `.env` (`STELLAR_NETWORK=stellar:pubnet`, `FACILITATOR_URL=https://channels.openzeppelin.com/x402`, mainnet `OZ_API_KEY`, and a mainnet `STELLAR_RECIPIENT`); the samples derive their network from `STELLAR_NETWORK`, so no code changes are needed. OZ Channels requires its API key in the `Authorization: Bearer` header on both networks.
@@ -548,7 +548,7 @@ The checklist above assumes OZ Channels: it is the mainnet facilitator Stellar's
 
 **OZ Channels 401 on testnet or mainnet**
 - Symptom: facilitator rejects with 401, server logs `Failed to initialize: no supported payment kinds loaded from any facilitator`
-- Fix: OZ Channels requires an API key on **both** networks. Generate one at [channels.openzeppelin.com/testnet/gen](https://channels.openzeppelin.com/testnet/gen) (testnet) or [channels.openzeppelin.com/gen](https://channels.openzeppelin.com/gen) (mainnet), then set `OZ_API_KEY` and pass it via `createAuthHeaders` (see the Seller example). The 401 is that provider's rule, not x402's — a keyless facilitator answers `/supported` without any auth header.
+- Fix: OZ Channels requires an API key on **both** networks. Generate one at [channels.openzeppelin.com/testnet/gen][channels-openzeppelin-com-testnet-gen] (testnet) or [channels.openzeppelin.com/gen][channels-openzeppelin-com-gen] (mainnet), then set `OZ_API_KEY` and pass it via `createAuthHeaders` (see the Seller example). The 401 is that provider's rule, not x402's — a keyless facilitator answers `/supported` without any auth header.
 
 **Trustline missing on the recipient**
 - Symptom: `op_no_trust` during settlement, even though the client has USDC
@@ -556,7 +556,7 @@ The checklist above assumes OZ Channels: it is the mainnet facilitator Stellar's
 
 **Self-hosted facilitator: mainnet settlement times out after verify passes**
 - Symptom: on `stellar:pubnet`, `/verify` returns valid but `/settle` never completes, and no transaction from the facilitator account reaches the ledger. The same setup works on testnet.
-- Cause: `ExactStellarScheme` from `@x402/stellar/exact/facilitator` bids `BASE_FEE` (100 stroops) as the inclusion fee on the settlement transaction and on the fee bump unless told otherwise. Mainnet Soroban transactions often need more to be included. Check the going rate with the RPC's `getFeeStats` (`sorobanInclusionFee`). See [x402-foundation/x402#3491](https://github.com/x402-foundation/x402/issues/3491).
+- Cause: `ExactStellarScheme` from `@x402/stellar/exact/facilitator` bids `BASE_FEE` (100 stroops) as the inclusion fee on the settlement transaction and on the fee bump unless told otherwise. Mainnet Soroban transactions often need more to be included. Check the going rate with the RPC's `getFeeStats` (`sorobanInclusionFee`). See [x402-foundation/x402#3491][x402-foundation-x402-3491].
 - Fix: set `inclusionFeeStroops` (available from 2.27.0). It sets the bid on both the settlement transaction and the fee bump:
   ```js
   new ExactStellarScheme([signer], {
@@ -586,9 +586,9 @@ The checklist above assumes OZ Channels: it is the mainnet facilitator Stellar's
 
 # MPP — Machine Payments Protocol (Charge + Session)
 
-MPP is a payment-method-agnostic HTTP 402 protocol, not a Stellar-only one: the core protocol standardizes the 402 Challenge/Credential exchange, and each **payment method** defines how one network settles it ([protocol spec](https://mpp.dev/protocol)). Tempo, Stripe and EVM are other payment methods; this guide documents the [Stellar payment method](https://mpp.dev/payment-methods/stellar). The packages split the same way: `mppx` is the general MPP framework, and `@stellar/mpp` is the Stellar payment method that extends it.
+MPP is a payment-method-agnostic HTTP 402 protocol, not a Stellar-only one: the core protocol standardizes the 402 Challenge/Credential exchange, and each **payment method** defines how one network settles it ([protocol spec][protocol-spec]). Tempo, Stripe and EVM are other payment methods; this guide documents the [Stellar payment method][stellar-payment-method]. The packages split the same way: `mppx` is the general MPP framework, and `@stellar/mpp` is the Stellar payment method that extends it.
 
-Facilitator-free machine payments settled directly on Stellar: per-request Charge mode and channel-backed Session mode. Companion to [SKILL.md](#agentic-payments-x402--mpp) (decision table, shared testnet setup, USDC addresses); the facilitator-based alternative lives in [x402 — Paid APIs + Agent Buyer Clients](#x402--paid-apis--agent-buyer-clients).
+Facilitator-free machine payments settled directly on Stellar: per-request Charge mode and channel-backed Session mode. Companion to [SKILL.md][skill-md] (decision table, shared testnet setup, USDC addresses); the facilitator-based alternative lives in [x402 — Paid APIs + Agent Buyer Clients][x402-paid-apis-agent-buyer-clients].
 
 ## When to use MPP
 MPP is the right choice when:
@@ -603,7 +603,7 @@ Two modes:
 | **Charge** | One per request | Per-request payments, no pre-funding required |
 | **Session** | One deposit + one close | High-frequency agents (100s of requests/session) |
 
-If you need zero-XLM clients or the simplest possible setup, use x402 ([x402 — Paid APIs + Agent Buyer Clients](#x402--paid-apis--agent-buyer-clients)) instead.
+If you need zero-XLM clients or the simplest possible setup, use x402 ([x402 — Paid APIs + Agent Buyer Clients][x402-paid-apis-agent-buyer-clients]) instead.
 
 ## Charge mode: per-request payments
 
@@ -717,7 +717,7 @@ The client deploys a one-way payment channel contract, deposits USDC once, then 
 ### Prerequisites
 
 - Deploy a one-way-channel smart contract to get a `C...` contract address
-- Generate an ed25519 keypair for commitment signing (see [stellar-mpp SDK](https://github.com/stellar/stellar-mpp-sdk))
+- Generate an ed25519 keypair for commitment signing (see [stellar-mpp SDK][stellar-mpp-sdk-2])
 - Fund the channel with USDC before making requests
 
 ### Server:
@@ -1114,7 +1114,7 @@ configured.
 
 Charge and Session modes answer one question: how do I charge? Discovery answers a second: how does a paying agent find me? Without discovery you ship a working paid API that no agent can locate.
 
-A paid MPP server publishes an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) document at `GET /openapi.json`. Each paid operation carries an `x-payment-info` extension holding an `offers[]` array. Registries aggregate those documents so agents can search for paid APIs.
+A paid MPP server publishes an [OpenAPI 3.1][openapi-3-1] document at `GET /openapi.json`. Each paid operation carries an `x-payment-info` extension holding an `offers[]` array. Registries aggregate those documents so agents can search for paid APIs.
 
 > **Discovery is advisory.** The document is an informational hint for display and planning. The runtime **402 Challenge is authoritative** for price, token, network, expiry, and terms. Read the payment terms from the Challenge, never from the discovery document.
 
@@ -1157,14 +1157,14 @@ npx mppx discover validate http://localhost:3002/openapi.json
 
 | Registry | What it is | How to list |
 |----------|------------|-------------|
-| [MPPScan](https://mppscan.com) | Public registry of MPP services, with search and analytics | [Register](https://www.mppscan.com/register) |
-| [MPP services directory](https://mpp.dev/services) | Curated list of live services on mpp.dev | [Submission guide](https://mpp.dev/services#list-your-service) |
+| [MPPScan][mppscan-2] | Public registry of MPP services, with search and analytics | [Register][register-2] |
+| [MPP services directory][mpp-services-directory] | Curated list of live services on mpp.dev | [Submission guide][submission-guide] |
 
 Agents can query the curated directory over MCP at `https://mpp.dev/mcp/services`. That server is read-only.
 
 A registry listing advertises your service. It does not verify any client payment. Your server still issues the 402 Challenge and verifies the Credential on every request.
 
-Full reference: [MPP discovery docs](https://mpp.dev/advanced/discovery).
+Full reference: [MPP discovery docs][mpp-discovery-docs].
 
 ## Packages and subpath imports
 
@@ -1190,12 +1190,12 @@ Pinned for the same reason as the Charge mode install above: `@stellar/mpp@0.7.1
 ## Testnet runbook
 
 **Steps shared with all protocols:**
-1. Generate keypair + fund with Friendbot — see the [shared testnet setup in SKILL.md](#testnet-setup-shared)
+1. Generate keypair + fund with Friendbot — see the [shared testnet setup in SKILL.md][testnet-setup]
 2. Add USDC trustline (same shared setup)
-3. Get testnet USDC from [Circle faucet](https://faucet.circle.com/)
+3. Get testnet USDC from [Circle faucet][circle-testnet-faucet]
 
 **Session mode only:**
-4. Deploy the one-way-channel contract (see [stellar-mpp-sdk](https://github.com/stellar/stellar-mpp-sdk) for deploy script)
+4. Deploy the one-way-channel contract (see [stellar-mpp-sdk][stellar-mpp-sdk-2] for deploy script)
 5. Generate a 64-char hex ed25519 seed for the commitment key — this value
    is `COMMITMENT_SECRET`, kept on the **client** only:
    ```bash
@@ -1249,3 +1249,32 @@ Pinned for the same reason as the Charge mode install above: `@stellar/mpp@0.7.1
 **`Store.memory()` in production**
 - Symptom: server loses track of channel state on restart, enables double-spend
 - Fix: replace `Store.memory()` with a persistent store (database-backed) before going to production.
+
+[options-2]: #facilitator-options
+[x402-paid-apis-agent-buyer-clients]: #x402--paid-apis--agent-buyer-clients
+[mpp-machine-payments-protocol-charge-session]: #mpp--machine-payments-protocol-charge--session
+[mpp-md]: #discovery-let-agents-find-your-paid-api
+[testnet-setup]: #testnet-setup-shared
+[two-usdc-addresses]: #two-usdc-addresses-dont-confuse-them
+[stellar-lab]: https://lab.stellar.org/account/fund?network=test
+[circle-testnet-faucet]: https://faucet.circle.com/
+[skill-md]: #agentic-payments-x402--mpp
+[agentsmith-xyz-docs-html]: https://agentsmith.xyz/docs.html
+[self-facilitation-example]: https://github.com/x402-foundation/x402/tree/main/examples/typescript/servers/self-facilitation
+[x402-s-facilitators-page]: https://docs.x402.org/dev-tools/facilitators
+[x402-facilitators-section]: https://developers.stellar.org/docs/build/agentic-payments/x402#x402-facilitators
+[recipient-resolution]: #recipient-resolution-recover-at-boot-fail-closed-per-request
+[channels-openzeppelin-com-testnet-gen]: https://channels.openzeppelin.com/testnet/gen
+[common-pitfalls]: #common-pitfalls
+[stellar-rpc-providers-directory]: https://developers.stellar.org/docs/data/apis/rpc/providers
+[channels-openzeppelin-com-gen]: https://channels.openzeppelin.com/gen
+[x402-foundation-x402-3491]: https://github.com/x402-foundation/x402/issues/3491
+[protocol-spec]: https://mpp.dev/protocol
+[stellar-payment-method]: https://mpp.dev/payment-methods/stellar
+[stellar-mpp-sdk-2]: https://github.com/stellar/stellar-mpp-sdk
+[openapi-3-1]: https://spec.openapis.org/oas/v3.1.0
+[mppscan-2]: https://mppscan.com
+[register-2]: https://www.mppscan.com/register
+[mpp-services-directory]: https://mpp.dev/services
+[submission-guide]: https://mpp.dev/services#list-your-service
+[mpp-discovery-docs]: https://mpp.dev/advanced/discovery

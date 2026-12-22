@@ -87,9 +87,9 @@ pub fn transfer(env: Env, from: Address, to: Address, amount: i128) {
 
 ## Failed calls, the size limit, and the interface {#failed-calls-and-limits}
 
-An event published by a call that then fails is discarded with the call. This holds inside a [contract account's](/docs/build/guides/contract-accounts) `__check_auth` too: an event published before it rejects a request is discarded, so the rejection cannot be recorded on chain from there. When a contract calls another with the `try_` form of its client and the callee fails, the callee's events are dropped and the calling contract keeps its own. [What a failed call rolls back](/docs/build/guides/conventions/cross-contract#rollback) covers the rest of the callee's changes.
+An event published by a call that then fails is discarded with the call. This holds inside a [contract account's][contract-account-s] `__check_auth` too: an event published before it rejects a request is discarded, so the rejection cannot be recorded on chain from there. When a contract calls another with the `try_` form of its client and the callee fails, the callee's events are dropped and the calling contract keeps its own. [What a failed call rolls back][what-a-failed-call-rolls-back] covers the rest of the callee's changes.
 
-The events and the return value of one transaction share a size limit that the network sets. [Resource Limits & Fees](/docs/networks/resource-limits-fees) shows where to read its current value.
+The events and the return value of one transaction share a size limit that the network sets. [Resource Limits & Fees][resource-limits-fees] shows where to read its current value.
 
 Each `#[contractevent]` struct is also recorded in the contract's interface in its Wasm, with its topics and data fields, so that tools can decode it: the Stellar CLI prints each event's fields by name, and Rust bindings generate a type for it. A struct the contract never publishes is left out. `env.events().publish(topics, data)`, the function that publishes an event without a struct, is deprecated in favor of `#[contractevent]`.
 
@@ -97,7 +97,7 @@ Each `#[contractevent]` struct is also recorded in the contract's interface in i
 
 By default, `#[contractevent]` sets an event's topics to the struct's name in snake case, as a `Symbol`, then each `#[topic]` field in order. A `topics = [...]` argument replaces the name with the symbols it lists. The other fields make up the data.
 
-Stellar RPC's [`getEvents`](/docs/data/apis/rpc/api-reference/methods/getEvents) method returns the events that match a request's filters. A request takes up to 5 filters, and each names up to 5 contract IDs and up to 5 topic filters. A topic filter is one to four segments long. A segment is a topic's value encoded as XDR in base64, which matches that topic exactly; `*` matches any one topic; and `**`, allowed only as the last segment, matches zero or more topics and does not count toward the four. A topic filter without `**` matches only events with exactly as many topics as it has segments. An event with more than four topics is therefore matched only by a topic filter that ends in `**`, or by a filter without topics, and no filter compares its topics after the fourth. The data is not part of any filter: a reader finds an event by its contract and its topics, then reads its data.
+Stellar RPC's [`getEvents`][getevents] method returns the events that match a request's filters. A request takes up to 5 filters, and each names up to 5 contract IDs and up to 5 topic filters. A topic filter is one to four segments long. A segment is a topic's value encoded as XDR in base64, which matches that topic exactly; `*` matches any one topic; and `**`, allowed only as the last segment, matches zero or more topics and does not count toward the four. A topic filter without `**` matches only events with exactly as many topics as it has segments. An event with more than four topics is therefore matched only by a topic filter that ends in `**`, or by a filter without topics, and no filter compares its topics after the fourth. The data is not part of any filter: a reader finds an event by its contract and its topics, then reads its data.
 
 The name topic is matched by the encoding of its `Symbol`, never by the plain string. For events named `deposit` and `withdraw`, the segments are:
 
@@ -106,7 +106,7 @@ filter segment for deposit: AAAADwAAAAdkZXBvc2l0AA==
 filter segment for withdraw: AAAADwAAAAh3aXRoZHJhdw==
 ```
 
-An RPC node keeps events for a limited window of recent ledgers. [Ingest events published from a contract](/docs/build/guides/events/ingest) covers that window and how to store events beyond it, and the [Indexers Overview](/docs/data/indexers) describes services that index contract data for you.
+An RPC node keeps events for a limited window of recent ledgers. [Ingest events published from a contract][ingest-events-published-from-a-contract] covers that window and how to store events beyond it, and the [Indexers Overview][indexers-overview] describes services that index contract data for you.
 
 ## Design events for readers {#design-events}
 
@@ -157,3 +157,10 @@ The recommendations below make your events easy for a reader, such as an app or 
 
 [token interface]: ../../../tokens/token-interface
 [Rust SDK documentation]: https://docs.rs/soroban-sdk/latest/soroban_sdk/_migrating/v23_contractevent/index.html
+
+[contract-account-s]: /docs/build/guides/contract-accounts
+[what-a-failed-call-rolls-back]: /docs/build/guides/conventions/cross-contract#rollback
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[ingest-events-published-from-a-contract]: /docs/build/guides/events/ingest
+[indexers-overview]: /docs/data/indexers

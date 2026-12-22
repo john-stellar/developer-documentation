@@ -13,24 +13,39 @@ Use a contract account when:
 Stay with a classic account when:
 
 - You want the simplest path: one private key, fund the account, no extra contract code or infrastructure.
-- You must interoperate with systems/tools that expect memos (for example, some exchanges identify deposits by the memo on a classic payment). A contract account pays by calling the Stellar Asset Contract, and that transaction can't carry a memo, so an exchange that only watches classic payments with memos doesn't credit it. Since Protocol 23, the asset contract's `transfer` function takes a [muxed address](/docs/tokens/stellar-asset-contract#sending-to-a-muxed-address), whose ID does the job of the memo, but the exchange has to [read it from there](/docs/build/guides/transactions/send-and-receive-c-accounts).
+- You must interoperate with systems/tools that expect memos (for example, some exchanges identify deposits by the memo on a classic payment). A contract account pays by calling the Stellar Asset Contract, and that transaction can't carry a memo, so an exchange that only watches classic payments with memos doesn't credit it. Since Protocol 23, the asset contract's `transfer` function takes a [muxed address][muxed-address], whose ID does the job of the memo, but the exchange has to [read it from there][read-it-from-there].
 
 Signer types, and where to start:
 
-- One ed25519 key: [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account)
-- Several ed25519 keys with a spend limit: [Complex Account example](/docs/build/smart-contracts/example-contracts/complex-account)
-- Signers that are other accounts or contracts (delegation): [Delegate Auth example](/docs/build/smart-contracts/example-contracts/delegate-auth)
-- BLS signatures: [BLS Signature example](/docs/build/smart-contracts/example-contracts/bls-signature)
-- One ML-DSA-65 key (post-quantum): [ML-DSA Account example](/docs/build/smart-contracts/example-contracts/ml-dsa-account); see also [Quantum Readiness](/docs/build/quantum-readiness)
-- Passkeys (WebAuthn): [Smart wallets](/docs/build/guides/contract-accounts/smart-wallets)
+- One ed25519 key: [Simple Account example][simple-account-example]
+- Several ed25519 keys with a spend limit: [Complex Account example][complex-account-example]
+- Signers that are other accounts or contracts (delegation): [Delegate Auth example][delegate-auth-example]
+- BLS signatures: [BLS Signature example][bls-signature-example]
+- One ML-DSA-65 key (post-quantum): [ML-DSA Account example][ml-dsa-account-example]; see also [Quantum Readiness][quantum-readiness]
+- Passkeys (WebAuthn): [Smart wallets][smart-wallets]
 
 In this group:
 
-- [Smart wallets](/docs/build/guides/contract-accounts/smart-wallets): contract accounts that act as user wallets, with passkeys or other signers
-- [Advanced contract account patterns](/docs/build/guides/contract-accounts/advanced-patterns): spend limits, allow lists, time rules and other guardrails
-- [Contract account examples](/docs/build/guides/contract-accounts/examples): projects built on contract accounts, to review and test before reuse
+- [Smart wallets][smart-wallets]: contract accounts that act as user wallets, with passkeys or other signers
+- [Advanced contract account patterns][advanced-contract-account-patterns]: spend limits, allow lists, time rules and other guardrails
+- [Contract account examples][contract-account-examples]: projects built on contract accounts, to review and test before reuse
 
 Quick links:
 
-- [Contract authorization starter guide](/docs/build/guides/auth/contract-authorization) and [Authorization fundamentals](/docs/learn/fundamentals/contract-development/authorization)
-- [Choose a fee sponsorship approach](/docs/build/guides/transactions/fee-sponsorship): contract accounts can't pay their own transaction fees
+- [Contract authorization starter guide][contract-authorization-starter-guide] and [Authorization fundamentals][authorization-fundamentals]
+- [Choose a fee sponsorship approach][choose-a-fee-sponsorship-approach]: contract accounts can't pay their own transaction fees
+
+[muxed-address]: /docs/tokens/stellar-asset-contract#sending-to-a-muxed-address
+[read-it-from-there]: /docs/build/guides/transactions/send-and-receive-c-accounts
+[simple-account-example]: /docs/build/smart-contracts/example-contracts/simple-account
+[complex-account-example]: /docs/build/smart-contracts/example-contracts/complex-account
+[delegate-auth-example]: /docs/build/smart-contracts/example-contracts/delegate-auth
+[bls-signature-example]: /docs/build/smart-contracts/example-contracts/bls-signature
+[ml-dsa-account-example]: /docs/build/smart-contracts/example-contracts/ml-dsa-account
+[quantum-readiness]: /docs/build/quantum-readiness
+[smart-wallets]: /docs/build/guides/contract-accounts/smart-wallets
+[advanced-contract-account-patterns]: /docs/build/guides/contract-accounts/advanced-patterns
+[contract-account-examples]: /docs/build/guides/contract-accounts/examples
+[contract-authorization-starter-guide]: /docs/build/guides/auth/contract-authorization
+[authorization-fundamentals]: /docs/learn/fundamentals/contract-development/authorization
+[choose-a-fee-sponsorship-approach]: /docs/build/guides/transactions/fee-sponsorship

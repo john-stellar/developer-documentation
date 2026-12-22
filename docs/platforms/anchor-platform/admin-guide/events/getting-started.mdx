@@ -11,7 +11,7 @@ Anchor Platform provides an event service that sends HTTP webhook notifications 
 - Quote updates
 - Customer KYC status changes
 
-Event schemas for business servers are defined in the [API reference](/docs/platforms/anchor-platform/api-reference/callbacks/post-event).
+Event schemas for business servers are defined in the [API reference][api-reference].
 
 **Client Applications**
 
@@ -20,9 +20,15 @@ Event schemas for business servers are defined in the [API reference](/docs/plat
 
 _Event schemas for client applications are defined in their respective SEPs:_
 
-- [SEP-6 Transaction Events](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md#single-historical-transaction)
-- [SEP-12 Customer Events](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md#response)
-- [SEP-24 Transaction Events](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md#single-historical-transaction)
-- [SEP-31 Transaction Events](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md#get-transaction)
+- [SEP-6 Transaction Events][sep-6-transaction-events]
+- [SEP-12 Customer Events][sep-12-customer-events]
+- [SEP-24 Transaction Events][sep-24-transaction-events]
+- [SEP-31 Transaction Events][sep-31-transaction-events]
 
 This eliminates the need for business servers and client applications to continuously poll the APIs for updates.
+
+[api-reference]: /docs/platforms/anchor-platform/api-reference/callbacks/post-event
+[sep-6-transaction-events]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md#single-historical-transaction
+[sep-12-customer-events]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md#response
+[sep-24-transaction-events]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md#single-historical-transaction
+[sep-31-transaction-events]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md#get-transaction

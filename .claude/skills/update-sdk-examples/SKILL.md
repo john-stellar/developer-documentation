@@ -9,7 +9,7 @@ allowed-tools: Read, Edit, Grep, Bash, WebFetch
 Check for new releases of the Stellar SDKs listed in our documentation, and update
 any code examples that use outdated or deprecated syntax. On the same runs, also
 check that the **Stellar RPC OpenRPC spec** we ship (`openrpc/`) still matches the
-current `stellar-rpc` release — see [Stellar RPC OpenRPC spec](#stellar-rpc-openrpc-spec).
+current `stellar-rpc` release — see [Stellar RPC OpenRPC spec][stellar-rpc-openrpc-spec].
 
 ## Context
 
@@ -33,7 +33,7 @@ current `stellar-rpc` release — see [Stellar RPC OpenRPC spec](#stellar-rpc-op
   The `stellar/stellar-rpc` state-file entry (already tracked, see the Go-client
   gotcha) gates this check too: a new `stellar-rpc` release triggers both the
   Go-client relocation check and the spec check. See
-  [Stellar RPC OpenRPC spec](#stellar-rpc-openrpc-spec).
+  [Stellar RPC OpenRPC spec][stellar-rpc-openrpc-spec].
 
 ## Two modes
 
@@ -130,7 +130,7 @@ the rule holds in every mode.
    6. Update the state file entry to the latest tag — **except** the
       `stellar/stellar-rpc` entry, which stays at its prior tag until the RPC
       OpenRPC spec check completes successfully (see [Stellar RPC OpenRPC
-      spec](#stellar-rpc-openrpc-spec)), so an interrupted spec audit stays in
+      spec][stellar-rpc-openrpc-spec]), so an interrupted spec audit stays in
       scope next run. Start the next SDK's branch
       from `upstream/main` again — do not check out a local `main` branch (it may
       be checked out in another worktree, e.g. the scheduled runner's, and git
@@ -143,7 +143,7 @@ the rule holds in every mode.
 
 5. **Report.** End with a summary: the mode you ran, SDKs checked, new releases
    or relocations found, branches created (with files touched), and SDKs that
-   needed no doc changes. Include the [RPC OpenRPC spec](#stellar-rpc-openrpc-spec)
+   needed no doc changes. Include the [RPC OpenRPC spec][stellar-rpc-openrpc-spec]
    outcome too (version bumped, type drift found/fixed, examples refreshed, or no
    change). Also list candidates you deliberately did **not** edit
    and why (false positives, still-correct examples, third-party tutorials), so
@@ -274,7 +274,7 @@ per-machine deployment concern, not part of this skill.)
   keep tracking it, but its Go _client_ packages are gone. Treat repo/path
   relocations like this as breaking changes even when the version number barely
   moved. A new `stellar-rpc` release also triggers the
-  [RPC OpenRPC spec](#stellar-rpc-openrpc-spec) check.
+  [RPC OpenRPC spec][stellar-rpc-openrpc-spec] check.
 - When run headlessly from launchd, the SSH agent is unavailable, so
   `git fetch`/`git pull` over SSH fail. Verify `main` is current by comparing
   local HEAD against `gh api repos/stellar/stellar-docs/commits/main` instead,
@@ -288,3 +288,5 @@ per-machine deployment concern, not part of this skill.)
   array (`files=(a b c)`). macOS BSD `sed -i` requires an explicit backup-suffix
   argument (`sed -i ''`), which differs from GNU `sed` — `perl -i` sidesteps the
   difference.
+
+[stellar-rpc-openrpc-spec]: #stellar-rpc-openrpc-spec

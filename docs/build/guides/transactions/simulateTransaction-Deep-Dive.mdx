@@ -13,7 +13,7 @@ Here we will look at the objects involved and their definitions.
 
 ## RPC Services
 
-Stellar Development Foundation provides a testnet RPC service at `https://soroban-testnet.stellar.org`. For public network providers please refer to the [Ecosystem RPC Providers](/docs/data/apis/rpc/providers) list.
+Stellar Development Foundation provides a testnet RPC service at `https://soroban-testnet.stellar.org`. For public network providers please refer to the [Ecosystem RPC Providers][ecosystem-rpc-providers] list.
 
 ### Testnet Endpoint:
 
@@ -33,7 +33,7 @@ interface SimulateTransactionParams {
 }
 ```
 
-**SimulateTransactionResult** is the return result from the call. It includes [many useful things](../../../data/apis/rpc/api-reference/methods/simulateTransaction)!
+**SimulateTransactionResult** is the return result from the call. It includes [many useful things][many-useful-things]!
 
 ## Things `simulateTransaction` is used for:
 
@@ -484,13 +484,13 @@ The footprint ensures that a transaction is aware of all the ledger entries it w
 
 ## Assembling a Transaction
 
-Once you have simulated the transaction and obtained the necessary data, you can assemble the transaction for actual submission. The `assembleTransaction` function in the SDK helps with this process, but you can also call `prepareTransaction` to have it both simulate and assemble the transaction for you in one step. Using the JavaScript SDK, we can call [`assembleTransaction`](https://stellar.github.io/js-stellar-sdk/reference/network-rpc/#rpcassembletransaction) to easily assemble a transaction. [Call a contract from a client](/docs/build/guides/transactions/invoke-contract-tx-sdk) shows the steps from simulation to result in each SDK.
+Once you have simulated the transaction and obtained the necessary data, you can assemble the transaction for actual submission. The `assembleTransaction` function in the SDK helps with this process, but you can also call `prepareTransaction` to have it both simulate and assemble the transaction for you in one step. Using the JavaScript SDK, we can call [`assembleTransaction`][assembletransaction] to easily assemble a transaction. [Call a contract from a client][call-a-contract-from-a-client] shows the steps from simulation to result in each SDK.
 
 ## Handling Archived Ledger Entries
 
-Since Protocol 23, you usually do not need a separate restore step. When simulation finds archived persistent entries, including contract code, it adds them to the restore list in the returned `transactionData` (`archivedSorobanEntries`). The same `InvokeHostFunction` transaction restores those entries first and then runs the host function. `assembleTransaction` and `prepareTransaction` copy this data into your transaction. Learn more in [Contract Data Automatic Restoration](/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration).
+Since Protocol 23, you usually do not need a separate restore step. When simulation finds archived persistent entries, including contract code, it adds them to the restore list in the returned `transactionData` (`archivedSorobanEntries`). The same `InvokeHostFunction` transaction restores those entries first and then runs the host function. `assembleTransaction` and `prepareTransaction` copy this data into your transaction. Learn more in [Contract Data Automatic Restoration][contract-data-automatic-restoration].
 
-For a contract invocation, Stellar RPC normally returns no `restorePreamble`. A manual `RestoreFootprint` operation is a rare fallback, for example when automatic restoration makes the transaction too large for the network limits, or when you want to pay the restoration fees yourself. The [`RestoreFootprintOp` section](/docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop) lists these cases. When a simulation result does include a `restorePreamble`, it holds the fee and the transaction data for that restore transaction:
+For a contract invocation, Stellar RPC normally returns no `restorePreamble`. A manual `RestoreFootprint` operation is a rare fallback, for example when automatic restoration makes the transaction too large for the network limits, or when you want to pay the restoration fees yourself. The [`RestoreFootprintOp` section][restorefootprintop-section] lists these cases. When a simulation result does include a `restorePreamble`, it holds the fee and the transaction data for that restore transaction:
 
 ```typescript
 interface RestorePreamble {
@@ -499,7 +499,7 @@ interface RestorePreamble {
 }
 ```
 
-For the manual path, see [Restore archived contract data](/docs/build/guides/archival/restore-data). Its example submits the `RestoreFootprint` transaction from the `restorePreamble` and then retries the invocation.
+For the manual path, see [Restore archived contract data][restore-archived-contract-data]. Its example submits the `RestoreFootprint` transaction from the `restorePreamble` and then retries the invocation.
 
 ## Fees and Resource Usage
 
@@ -512,11 +512,11 @@ Soroban smart contracts on Stellar use a multidimensional resource fee model, ch
 5. **Events & Return Value Size**: Size of the events produced by the contract and the return value of the top-level contract function.
 6. **Ledger Space Rent**: Payment for ledger entry TTL extensions and rent payments for increasing ledger entry size.
 
-Fees are calculated based on the resource consumption declared in the transaction. Refundable fees are charged before execution and refunded based on actual usage, while non-refundable fees are calculated from CPU instructions, ledger entries read from disk and written, bytes read from disk and written, and transaction size (for bandwidth and historical storage). [Check out this document for a more in depth understanding of fees and metering.](/docs/learn/fundamentals/fees-resource-limits-metering)
+Fees are calculated based on the resource consumption declared in the transaction. Refundable fees are charged before execution and refunded based on actual usage, while non-refundable fees are calculated from CPU instructions, ledger entries read from disk and written, bytes read from disk and written, and transaction size (for bandwidth and historical storage). [Check out this document for a more in depth understanding of fees and metering.][check-out-this-document-for-a-more-in-depth-unde]
 
 ## Error Handling
 
-The transaction simulation mechanism provides an estimation of CPU and memory consumption of a contract invocation during a transaction. It also highlights [potential errors](/docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors#1-transaction-simulation) of the invocation before actual submission. The simulation fails if the invocation exceeds the network limit for CPU instructions or memory. It does not check the other network limits, such as the number of ledger entries or bytes, so a transaction that exceeds one of those can simulate without an error and then be rejected when you submit it.
+The transaction simulation mechanism provides an estimation of CPU and memory consumption of a contract invocation during a transaction. It also highlights [potential errors][potential-errors] of the invocation before actual submission. The simulation fails if the invocation exceeds the network limit for CPU instructions or memory. It does not check the other network limits, such as the number of ledger entries or bytes, so a transaction that exceeds one of those can simulate without an error and then be rejected when you submit it.
 
 ## Backend Code and Workflow
 
@@ -538,14 +538,31 @@ The `simulateTransaction` endpoint leverages various backend components to simul
 5. **Adjustments and Fees**:
    - Adjustments to resource usage and fees are made based on predefined configurations (`SimulationAdjustmentConfig`), ensuring accurate fee estimation.
 
-These functions are defined in the [`rs-soroban-env`](https://github.com/stellar/rs-soroban-env) and also in a [`soroban-simulation`](https://github.com/stellar/rs-soroban-env/tree/main/soroban-simulation) [crate](https://crates.io/crates/soroban-simulation) and handle the core logic for simulating transactions.
+These functions are defined in the [`rs-soroban-env`][rs-soroban-env] and also in a [`soroban-simulation`][soroban-simulation] [crate][crate-2] and handle the core logic for simulating transactions.
 
 ## Further Reading
 
 For more information and examples, check out the code and other documentation:
 
-- [openRpc Documentation](../../../data/apis/rpc/api-reference/methods/simulateTransaction)
-- [openRpc json Specification](https://github.com/stellar/stellar-docs/tree/main/openrpc)
-- [preflight.go](https://github.com/stellar/stellar-rpc/blob/release/v22.1.2/cmd/stellar-rpc/internal/preflight/preflight.go)
-- [Soroban Example Code](https://github.com/stellar/soroban-examples)
-- [Stellar SDK Documentation](https://stellar.github.io/js-stellar-sdk)
+- [openRpc Documentation][many-useful-things]
+- [openRpc json Specification][openrpc-json-specification]
+- [preflight.go][preflight-go]
+- [Soroban Example Code][soroban-example-code]
+- [Stellar SDK Documentation][stellar-sdk-documentation]
+
+[ecosystem-rpc-providers]: /docs/data/apis/rpc/providers
+[many-useful-things]: /docs/data/apis/rpc/api-reference/methods/simulateTransaction
+[assembletransaction]: https://stellar.github.io/js-stellar-sdk/reference/network-rpc/#rpcassembletransaction
+[call-a-contract-from-a-client]: /docs/build/guides/transactions/invoke-contract-tx-sdk
+[contract-data-automatic-restoration]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[restorefootprintop-section]: /docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop
+[restore-archived-contract-data]: /docs/build/guides/archival/restore-data
+[check-out-this-document-for-a-more-in-depth-unde]: /docs/learn/fundamentals/fees-resource-limits-metering
+[potential-errors]: /docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors#1-transaction-simulation
+[rs-soroban-env]: https://github.com/stellar/rs-soroban-env
+[soroban-simulation]: https://github.com/stellar/rs-soroban-env/tree/main/soroban-simulation
+[crate-2]: https://crates.io/crates/soroban-simulation
+[openrpc-json-specification]: https://github.com/stellar/stellar-docs/tree/main/openrpc
+[preflight-go]: https://github.com/stellar/stellar-rpc/blob/release/v22.1.2/cmd/stellar-rpc/internal/preflight/preflight.go
+[soroban-example-code]: https://github.com/stellar/soroban-examples
+[stellar-sdk-documentation]: https://stellar.github.io/js-stellar-sdk

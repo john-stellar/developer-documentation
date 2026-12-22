@@ -3,7 +3,7 @@ title: "2026-12-17 Varial AMA"
 description: "Jake Urban, who leads the wallet engineering team at SDF, answered builder questions about Varial: Discover listings, smart accounts, swaps, cross-chain deposits, and SEP-60."
 ---
 
-_December 17, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_December 17, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -13,13 +13,13 @@ _December 17, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Adv
   allowFullScreen
 />
 
-Two hours after the [MPC wallets session with Fystack](/meetings/2026/12/17), we held the last Stellar Developers Meeting of 2026: an AMA about Varial, the SDF wallet that was called Freighter.
+Two hours after the [MPC wallets session with Fystack][mpc-wallets-session-with-fystack], we held the last Stellar Developers Meeting of 2026: an AMA about Varial, the SDF wallet that was called Freighter.
 
 ## Opening
 
-The intro music was made with [smol.xyz](https://smol.xyz/), a music generation site built by kalepail. We played it for the first time.
+The intro music was made with [smol.xyz][smol-xyz], a music generation site built by kalepail. We played it for the first time.
 
-I recently built a small app inside Varial, to show what builders can make. If you need an idea for our ongoing hackathon, [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) on DoraHacks, this is one.
+I recently built a small app inside Varial, to show what builders can make. If you need an idea for our ongoing hackathon, [Stellar Hacks: Full Orbit][stellar-hacks-full-orbit] on DoraHacks, this is one.
 
 I gathered questions from builders on Telegram before the call. Then we took live questions from X, Twitch, and YouTube. Stellar has had about 4,000 monthly active developers for nine months, so many of you are new. Welcome.
 
@@ -47,7 +47,7 @@ Jake's answer:
 
 The Discover page is one of my favorite new features. Many audited mainnet projects ask me how to get listed.
 
-The process is not formal. Contact anyone on the Varial team. Jake said the preferred way is a Google form. Until it is shared, reach the team on the [Stellar Developers Discord](https://discord.gg/stellardev), by email, on Telegram, or on any other open line to SDF. The [rebrand announcement](https://stellar.org/blog/foundation-news/freighter-is-now-varial) says that inclusion in Discover is subject to review and eligibility. I will share the form on Discord and X.
+The process is not formal. Contact anyone on the Varial team. Jake said the preferred way is a Google form. Until it is shared, reach the team on the [Stellar Developers Discord][stellar-developers-discord], by email, on Telegram, or on any other open line to SDF. The [rebrand announcement][rebrand-announcement] says that inclusion in Discover is subject to review and eligibility. I will share the form on Discord and X.
 
 There are three ways to work with Varial:
 
@@ -65,13 +65,13 @@ Elliot asked: when will Varial support smart accounts?
 - The effort is large. Today Varial expects users to pay their own fees. With a contract account, someone else must pay, and the team must stop abuse of that service. It is also a foundational change: many Varial systems assume a classic account.
 - It is on the roadmap, but not at the top. Other features give users more value now.
 
-For the kits that exist today, see the [2026-08-20](/meetings/2026/08/20) session on wallet kits and smart account kits.
+For the kits that exist today, see the [2026-08-20][2026-08-20-2] session on wallet kits and smart account kits.
 
 ## Passkeys and Android
 
 On my iPhone, passkeys worked only after I added the web app to the home screen. They did not work in Varial's in-app browser.
 
-Matias added in the chat that the Varial Android app has minimum SDK 24, and that passkeys need 28. The app's [build config](https://github.com/stellar/freighter-mobile/blob/main/android/build.gradle) does set `minSdkVersion = 24`.
+Matias added in the chat that the Varial Android app has minimum SDK 24, and that passkeys need 28. The app's [build config][build-config] does set `minSdkVersion = 24`.
 
 Jake: device requirements will be part of the contract account design. The team may raise the minimum Android version. Or contract accounts may be an optional account type that some devices don't support. This is not decided.
 
@@ -129,7 +129,7 @@ But the team invests in cross-chain experiences. The first one is **cross-chain 
 - No dapp, no second wallet, and no copy-paste of addresses. Varial shows the status of each transfer.
 - On the source chain, the user only makes a payment from MetaMask or another wallet.
 
-Outbound transfers are on the table, but inbound comes first, because SDF wants people to bring funds to Stellar. The team talks with partners such as [Rozo](https://rozo.ai). One idea: scan an Ethereum or Solana address QR code in Varial, and a provider solves the intent and moves the funds across chains. This is further down the list.
+Outbound transfers are on the table, but inbound comes first, because SDF wants people to bring funds to Stellar. The team talks with partners such as [Rozo][rozo-2]. One idea: scan an Ethereum or Solana address QR code in Varial, and a provider solves the intent and moves the funds across chains. This is further down the list.
 
 ## Revenue, and SDF Versus Varial
 
@@ -150,7 +150,7 @@ On SDF versus Varial:
 
 ## SEP-60
 
-Adam asked: will Varial expose the extension and the new mobile in-app web view provider through [SEP-60](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0060.md) (Wallet Provider Discovery, a draft)? Or will it keep the current integration through [`@stellar/varial-sdk`](https://docs.varialwallet.com/)?
+Adam asked: will Varial expose the extension and the new mobile in-app web view provider through [SEP-60][sep-60-2] (Wallet Provider Discovery, a draft)? Or will it keep the current integration through [`@stellar/varial-sdk`][stellar-varial-sdk]?
 
 - The team likes SEP-60. One of their engineers proposed it.
 - Varial will support it once it has ecosystem buy-in and is final.
@@ -160,6 +160,19 @@ January will probably be all protocol discussions, because a lot is coming. Watc
 
 ## Closing
 
-Projects that go live try to use every distribution channel, so get on Discover. I will share the Varial collaboration form on Discord and X. To build with Varial today, start with the [Varial guides](/docs/build/guides/freighter).
+Projects that go live try to use every distribution channel, so get on Discover. I will share the Varial collaboration form on Discord and X. To build with Varial today, start with the [Varial guides][varial-guides].
 
 Almost 300 of you watched live. The outro music was also made with smol.xyz. Thank you, Jake. More than 4,000 developers build on Stellar every month. Contact your ambassador chapter to learn what to build, how to build it, and who to build it with.
+
+[kaan-kacar]: https://github.com/kaankacar
+[mpc-wallets-session-with-fystack]: /meetings/2026/12/17
+[smol-xyz]: https://smol.xyz/
+[stellar-hacks-full-orbit]: https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail
+[stellar-developers-discord]: https://discord.gg/stellardev
+[rebrand-announcement]: https://stellar.org/blog/foundation-news/freighter-is-now-varial
+[2026-08-20-2]: /meetings/2026/08/20
+[build-config]: https://github.com/stellar/freighter-mobile/blob/main/android/build.gradle
+[rozo-2]: https://rozo.ai
+[sep-60-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0060.md
+[stellar-varial-sdk]: https://docs.varialwallet.com/
+[varial-guides]: /docs/build/guides/freighter

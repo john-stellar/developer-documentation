@@ -19,11 +19,11 @@ These details guide how you interact with the contract, regardless of the progra
 
 Before diving into contract interactions, ensure you have the following:
 
-- Stellar CLI ([`stellar`](../../smart-contracts/getting-started/setup#install-the-stellar-cli)) installed
-- A Soroban-compatible SDK for your programming language. View the [list of available SDKs](/docs/tools/sdks) to find one that suits your needs
-- Access to a Stellar [RPC server](/docs) (local or on a test network)
+- Stellar CLI ([`stellar`][stellar]) installed
+- A Soroban-compatible SDK for your programming language. View the [list of available SDKs][list-of-available-sdks] to find one that suits your needs
+- Access to a Stellar [RPC server][rpc-server] (local or on a test network)
 
-For this guide, we will focus on the [Java](../../../tools/sdks/client-sdks#java-sdk), [Python](../../../tools/sdks/client-sdks#python-sdk), and [PHP](../../../tools/sdks/client-sdks#php-sdk) SDKs for reference, but the concepts can also be applied to other languages.
+For this guide, we will focus on the [Java][java-2], [Python][python-2], and [PHP][php-2] SDKs for reference, but the concepts can also be applied to other languages.
 
 ## What are contract specs?
 
@@ -64,13 +64,13 @@ Both the contract spec and a Solidity contract's ABI describe typed functions, e
 
 ## Generating contract specs
 
-The Soroban Rust SDK writes a contract's spec into the Wasm binary when the contract is compiled, and [the Stellar CLI](https://github.com/stellar/stellar-cli) provides a command to read it. This process is easy but requires you to have the Wasm binary of the contract.
+The Soroban Rust SDK writes a contract's spec into the Wasm binary when the contract is compiled, and [the Stellar CLI][the-stellar-cli] provides a command to read it. This process is easy but requires you to have the Wasm binary of the contract.
 
-Sometimes, you may not have access to the contract's source code or the ability to compile it. In such cases, you can pass the contract ID to `stellar contract info interface` with `--contract-id`, or use the [`stellar contract fetch`](/docs/tools/cli/stellar-cli#stellar-contract-fetch) command to download the contract's Wasm binary and read the spec from it.
+Sometimes, you may not have access to the contract's source code or the ability to compile it. In such cases, you can pass the contract ID to `stellar contract info interface` with `--contract-id`, or use the [`stellar contract fetch`][stellar-contract-fetch] command to download the contract's Wasm binary and read the spec from it.
 
-Finally, we use the [`stellar contract info interface`](/docs/tools/cli/stellar-cli#stellar-contract-info-interface) command to read the contract spec from the Wasm binary.
+Finally, we use the [`stellar contract info interface`][stellar-contract-info-interface] command to read the contract spec from the Wasm binary.
 
-You can also view and download a contract's spec in the Stellar Lab's [Contract Explorer](https://lab.stellar.org/smart-contracts/contract-explorer).
+You can also view and download a contract's spec in the Stellar Lab's [Contract Explorer][contract-explorer].
 
 ### Fetching the contract binary
 
@@ -243,7 +243,7 @@ These specifications are crucial for encoding and decoding data when interacting
 
 ## Soroban types
 
-Before we dive into interacting with Stellar smart contracts, it is important to note that Soroban has its own set of types that are used to interact with the contracts as described in [this guide](../../../learn/fundamentals/contract-development/types/built-in-types). Here are some of the common types:
+Before we dive into interacting with Stellar smart contracts, it is important to note that Soroban has its own set of types that are used to interact with the contracts as described in [this guide][this-guide]. Here are some of the common types:
 
 - `u32`: Unsigned 32-bit integer
 - `u64`: Unsigned 64-bit integer
@@ -276,7 +276,7 @@ The JSON code block shows the contract spec, while RUST code blocks show the con
 
 ### 1. Invoking a contract function with no parameters
 
-We will be using the `increment` function of the sample [increment contract](https://github.com/stellar/soroban-examples/tree/main/increment) to exemplify this. The `increment` function takes no parameters and increments the counter by 1.
+We will be using the `increment` function of the sample [increment contract][increment-contract] to exemplify this. The `increment` function takes no parameters and increments the counter by 1.
 
 In this scenario, there is no need for conversions and passing the value `null` as contract arguments is sufficient in most SDKs.
 
@@ -504,7 +504,7 @@ Subsequent examples will show code blocks for using the contract spec only to re
 
 Generally, this involves passing in a native `array` (not a `ScVec`) of parameters to the contract function.
 
-We will be using the `hello` function of the sample [Hello World contract](https://github.com/stellar/soroban-examples/tree/main/hello_world) to exemplify this.
+We will be using the `hello` function of the sample [Hello World contract][hello-world-contract] to exemplify this.
 
 We know from the spec that the `hello` function takes a string parameter and returns a vector of strings. In this scenario, we need to convert the string parameter to a `ScString` type before passing it to the contract.
 
@@ -601,7 +601,7 @@ $transaction = (new TransactionBuilder($accountA))
 
 Data returned from contracts is also in `ScVal` format and need to be converted to native types in your programming language.
 
-We will still be using the `hello` function of the sample [Hello World contract](https://github.com/stellar/soroban-examples/tree/main/hello_world) to exemplify this.
+We will still be using the `hello` function of the sample [Hello World contract][hello-world-contract] to exemplify this.
 
 We know from the Spec that the `hello` function takes a string parameter and returns a vec of strings. In this scenario, we need to convert the value returned from an `ScVec` of `ScString` type to `array` of `string` before making use of it.
 
@@ -613,7 +613,7 @@ Steps:
 
 This process is convenient using the `ScVal` class or function in most SDKs.
 
-Ideally, to retrieve this value, we need to use the [`getTransaction`](../../../data/apis/rpc/api-reference/methods/getTransaction) RPC method using the response hash of the transaction that invoked the contract function.
+Ideally, to retrieve this value, we need to use the [`getTransaction`][gettransaction] RPC method using the response hash of the transaction that invoked the contract function.
 
 <CodeGroup>
 
@@ -752,7 +752,7 @@ class Test {
 
 ## Working with complex data types
 
-As described in [this guide](../../../learn/fundamentals/contract-development/types/custom-types), there are some other variants of data structure supported by Soroban. They are
+As described in [this guide][this-guide-2], there are some other variants of data structure supported by Soroban. They are
 
 - `Struct` with named fields
 - `Struct` with unnamed fields
@@ -1073,7 +1073,7 @@ XdrSCVal::forU32(1);
 
 ### A complex example
 
-Let's use the [timelock contract](https://github.com/stellar/soroban-examples/blob/main/timelock/src/lib.rs) example to show how to interact with a contract that has complex data types.
+Let's use the [timelock contract][timelock-contract] example to show how to interact with a contract that has complex data types.
 
 This example uses a `TimeBound` struct that has a `TimeBoundKind` enum as one of its fields, which are parameters to the `deposit` function. This example combines most of the concepts we have discussed so far.
 
@@ -1252,7 +1252,7 @@ tx = (
 
 ## Reading contract events
 
-Reading contract events is similar to reading transaction results. You can use the [`getEvents`](../../../data/apis/rpc/api-reference/methods/getEvents) RPC method to get the list of events associated with a contract.
+Reading contract events is similar to reading transaction results. You can use the [`getEvents`][getevents] RPC method to get the list of events associated with a contract.
 
 One common convention is that small strings like function names, enum keys, and event topics are represented as `ScSymbol` in the contract spec.
 
@@ -1388,3 +1388,21 @@ As we've seen, working with Soroban smart contracts across different programming
 - Get comfortable with converting between native types and Soroban's quirky data structures
 - Don't be intimidated by complex data types - they're just puzzles waiting to be solved
 - When in doubt, consult your SDK's documentation for language-specific nuances
+
+[stellar]: /docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli
+[list-of-available-sdks]: /docs/tools/sdks
+[rpc-server]: /docs
+[java-2]: /docs/tools/sdks/client-sdks#java-sdk
+[python-2]: /docs/tools/sdks/client-sdks#python-sdk
+[php-2]: /docs/tools/sdks/client-sdks#php-sdk
+[the-stellar-cli]: https://github.com/stellar/stellar-cli
+[stellar-contract-fetch]: /docs/tools/cli/stellar-cli#stellar-contract-fetch
+[stellar-contract-info-interface]: /docs/tools/cli/stellar-cli#stellar-contract-info-interface
+[contract-explorer]: https://lab.stellar.org/smart-contracts/contract-explorer
+[this-guide]: /docs/learn/fundamentals/contract-development/types/built-in-types
+[increment-contract]: https://github.com/stellar/soroban-examples/tree/main/increment
+[hello-world-contract]: https://github.com/stellar/soroban-examples/tree/main/hello_world
+[gettransaction]: /docs/data/apis/rpc/api-reference/methods/getTransaction
+[this-guide-2]: /docs/learn/fundamentals/contract-development/types/custom-types
+[timelock-contract]: https://github.com/stellar/soroban-examples/blob/main/timelock/src/lib.rs
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents

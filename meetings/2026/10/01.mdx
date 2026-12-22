@@ -3,7 +3,7 @@ title: "2026-10-01"
 description: "October is the month of Hack Meridian and the Meridian conference, which is exactly why I refused to spend the call talking about either of them (mostly —..."
 ---
 
-_October 1, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_October 1, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -36,7 +36,7 @@ Where we stood as of the call — not a sales pitch, just a sense of the potenti
 
 An OFT keeps one total supply across chains by pairing a debit on the source with a credit on the destination, but the mechanism differs per leg. On **Stellar** it's **mint/burn**: sending burns your USDT0 through the Stellar Asset Contract; receiving has a contract called the **SAC manager** mint to you, so supply on Stellar always equals what was bridged in. On **Ethereum** the OFT is an **adapter**: sending locks canonical USDT (approve first), receiving unlocks it, nothing is ever minted. That invariant is the whole security story — USDT0 minted everywhere else equals USDT locked in the Ethereum adapter — so never promise "burn and mint on both ends"; always check the leg.
 
-Remember CCTP? Same story with decimals, as we saw in [Elliot's CCTP call](/meetings/2026/07/30): Stellar has seven, USDT on Ethereum has six. OFT solves this with a **shared precision**, six for USDT0, and amounts travel on the wire as a 64-bit integer in those six decimals. Send `12345678` stroops and the wire amount is `1234567`; the trailing eight stroops are **dust**, removed before the message is built, and they stay in your account. The practical rule: always call `quote_oft` first — it returns the exact amount that will arrive, and skipping it fails your simulation.
+Remember CCTP? Same story with decimals, as we saw in [Elliot's CCTP call][elliot-s-cctp-call]: Stellar has seven, USDT on Ethereum has six. OFT solves this with a **shared precision**, six for USDT0, and amounts travel on the wire as a 64-bit integer in those six decimals. Send `12345678` stroops and the wire amount is `1234567`; the trailing eight stroops are **dust**, removed before the message is built, and they stay in your account. The practical rule: always call `quote_oft` first — it returns the exact amount that will arrive, and skipping it fails your simulation.
 
 A LayerZero message is not a transaction that travels. It's five steps: **send, verify, commit, execute, mint**. The source OFT calls the endpoint and a packet is emitted with a nonce, endpoint IDs, sender, receiver and payload. Each required **DVN** — decentralized verifier network — independently attests the packet on the destination chain. Once the required set has attested, the verification is committed on the receive library (anyone can call this). An executor calls `lz_receive` on the destination OFT — anyone can be the executor. And on Stellar, the OFT asks the SAC manager to mint to the recipient. The DVN set is dynamic and may grow or shrink; for now, know that DVNs exist and why.
 
@@ -49,7 +49,7 @@ On EVM chains one contract is both the token and the LayerZero app. On Stellar i
 3. **The SAC manager.** The admin contract. It holds the admin role and mints only for holders of the minter role. The OFT holds that role, and the SAC manager itself is owned by a multisig.
 4. **The OFT contract.** The actual LayerZero app: `quote_oft`, `quote_send`, `send`, `lz_receive`. It stores the peers and the enforced options, and it points at the SAC and the endpoint.
 
-The classic asset, SAC, and OFT addresses are on [the USDT0 page in our docs](https://developers.stellar.org/docs/tokens/usdt0-layerzero) — point your AI at it. The SAC manager is the SAC's admin, so you can read its address from the SAC itself. Everything about USDT0 is readable without a key or a signature: Horizon gives you the classic side, Stellar RPC gives you the contract side through simulation, and LayerZero's **deployment registry** is the source of truth for every LayerZero address. One lesson from the chain data: the Stellar testnet endpoint was redeployed in August, so **always fetch the registry at runtime** instead of hardcoding. The Stellar CLI works too — a `contract invoke` with any account as source is a simulation, no signing involved.
+The classic asset, SAC, and OFT addresses are on [the USDT0 page in our docs][the-usdt0-page-in-our-docs] — point your AI at it. The SAC manager is the SAC's admin, so you can read its address from the SAC itself. Everything about USDT0 is readable without a key or a signature: Horizon gives you the classic side, Stellar RPC gives you the contract side through simulation, and LayerZero's **deployment registry** is the source of truth for every LayerZero address. One lesson from the chain data: the Stellar testnet endpoint was redeployed in August, so **always fetch the registry at runtime** instead of hardcoding. The Stellar CLI works too — a `contract invoke` with any account as source is a simulation, no signing involved.
 
 ## Sending USDT0 From Stellar
 
@@ -67,7 +67,7 @@ Leading up to it, partners are running a plethora of events across Europe — Ba
 
 ## The Demos: Fork This Repo
 
-Everything lives at [kaankacar/stellar-layerzero-demos](https://github.com/kaankacar/stellar-layerzero-demos). Please fork it and do a bunch of weird stuff with it — every time I play with LayerZero, another use case opens up. Highlights of the tour:
+Everything lives at [kaankacar/stellar-layerzero-demos][kaankacar-stellar-layerzero-demos]. Please fork it and do a bunch of weird stuff with it — every time I play with LayerZero, another use case opens up. Highlights of the tour:
 
 - **Explainer** — an interactive version of the slides, with the DVNs live on testnet and the "Stellar twist" of multiple contracts. I'm an academic boy, so there are multiple-choice quizzes too.
 - **Inspector** — mainnet, read-only, refreshed every 30 seconds: USDT0 supply and holders, plus the **wired peers** — the 21 networks your app on Stellar can connect to: Arbitrum, Berachain, Tempo, Optimism, Monad and more. I don't know half of these chains, but each one is a user base you might want to reach. (HyperCore shows up in LayerZero's testnet API but has no registry ID, so it's unusable for now.) A simulate view shows how many DVNs a route requires: three.
@@ -93,3 +93,8 @@ Now imagine the rest. Five years ago people talked about omnichain tokens with n
 ## Closing
 
 Around **250 people** were still watching when I closed, and I hate ending a stream with a quarter of a thousand viewers on. I'll be at Hack Meridian helping every one of you — if you're around, ask me about LayerZero. Thanks for watching, enjoy the outro music, and I'll see you next week — hopefully with something as interesting as this week's topic.
+
+[kaan-kacar]: https://github.com/kaankacar
+[elliot-s-cctp-call]: /meetings/2026/07/30
+[the-usdt0-page-in-our-docs]: https://developers.stellar.org/docs/tokens/usdt0-layerzero
+[kaankacar-stellar-layerzero-demos]: https://github.com/kaankacar/stellar-layerzero-demos

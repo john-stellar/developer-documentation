@@ -7,7 +7,7 @@ Wallets are an essential part of any dapp. They allow users to interact with the
 
 ### WalletData Component
 
-In the [example crowdfund dapp](https://github.com/stellar/soroban-example-dapp), the `WalletData` component plays a key role in wallet integration. Let's break down the code and understand its functionality:
+In the [example crowdfund dapp][example-crowdfund-dapp], the `WalletData` component plays a key role in wallet integration. Let's break down the code and understand its functionality:
 
 ```tsx title="/components/moleculres/wallet-data/index.tsx"
 import React from "react";
@@ -35,8 +35,13 @@ export function WalletData() {
 
 Here's a breakdown of the code:
 
-- The `mounted` variable is obtained using the [`useIsMounted` hook](https://github.com/stellar/soroban-example-dapp/blob/main/hooks/useIsMounted.ts), indicating whether the component is currently mounted or not.
-- The [`useAccount` hook](https://github.com/stellar/soroban-example-dapp/blob/main/hooks/useAccount.ts) is used to fetch the user's account data, and the `data` property is destructured from the result.
+- The `mounted` variable is obtained using the [`useIsMounted` hook][useismounted-hook], indicating whether the component is currently mounted or not.
+- The [`useAccount` hook][useaccount-hook] is used to fetch the user's account data, and the `data` property is destructured from the result.
 - Conditional rendering is used to display different content based on the component's mount status and the availability of account data.
 - If the component is mounted and the account data is available, the user's wallet data is displayed. This includes the account's display name.
-- If the component is not mounted or the account data is not available, a [`ConnectButton` component](https://github.com/stellar/soroban-example-dapp/blob/main/components/atoms/connect-button/index.tsx) is rendered, allowing the user to connect with Varial.
+- If the component is not mounted or the account data is not available, a [`ConnectButton` component][connectbutton-component] is rendered, allowing the user to connect with Varial.
+
+[example-crowdfund-dapp]: https://github.com/stellar/soroban-example-dapp
+[useismounted-hook]: https://github.com/stellar/soroban-example-dapp/blob/main/hooks/useIsMounted.ts
+[useaccount-hook]: https://github.com/stellar/soroban-example-dapp/blob/main/hooks/useAccount.ts
+[connectbutton-component]: https://github.com/stellar/soroban-example-dapp/blob/main/components/atoms/connect-button/index.tsx

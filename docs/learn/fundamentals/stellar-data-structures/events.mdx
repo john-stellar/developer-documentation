@@ -18,7 +18,7 @@ Events are the mechanism that applications off-chain can use to monitor movement
 
 An event's topics don't have to be made of the same type: you can mix different types.
 
-An event also contains a data object of any value or type, including [custom types](../contract-development/types/custom-types) defined by contracts using `#[contracttype]`:
+An event also contains a data object of any value or type, including [custom types][custom-types] defined by contracts using `#[contracttype]`:
 
 ```cpp
 struct ContractEvent
@@ -43,7 +43,7 @@ struct ContractEvent
 };
 ```
 
-A contract written with the Rust SDK fills these fields with its `#[contractevent]` macro: `topics` holds the struct's name in snake case, as a `Symbol`, or the symbols listed in the attribute's `topics = [...]` when it has one, followed by each field marked `#[topic]` in order, and, by default, `data` holds a map of the remaining fields. [Publish events from a Rust contract](/docs/build/guides/events/publish) shows the struct, and its section [How readers find your events](/docs/build/guides/events/publish#find-events) shows how readers filter on its topics.
+A contract written with the Rust SDK fills these fields with its `#[contractevent]` macro: `topics` holds the struct's name in snake case, as a `Symbol`, or the symbols listed in the attribute's `topics = [...]` when it has one, followed by each field marked `#[topic]` in order, and, by default, `data` holds a map of the remaining fields. [Publish events from a Rust contract][publish-events-from-a-rust-contract] shows the struct, and its section [How readers find your events][how-readers-find-your-events] shows how readers filter on its topics.
 
 `ContractEvent` can be emitted in the following versions of `TransactionMeta` -
 
@@ -132,7 +132,7 @@ struct TransactionMetaV4
 };
 ```
 
-[Link](https://github.com/stellar/stellar-xdr/blob/4b7a2ef7931ab2ca2499be68d849f38190b443ca/Stellar-ledger.x#L440-L522) to the XDR above.
+[Link][link-2] to the XDR above.
 
 ### Event types
 
@@ -181,7 +181,7 @@ Starting in protocol 23, classic operations can emit `transfer`, `mint`, `burn`,
 
 ## Reading events
 
-You can use the [`getEvents`](../../../data/apis/rpc/api-reference/methods/getEvents) endpoint of any RPC service to fetch and filter events by type, contract, and topic.
+You can use the [`getEvents`][getevents] endpoint of any RPC service to fetch and filter events by type, contract, and topic.
 
 <Warning>
 
@@ -189,9 +189,9 @@ Events are ephemeral: an RPC provider keeps a window of history that its operato
 
 </Warning>
 
-To learn more about working with events, take a look at the [events guides](/docs/build/guides/events) and [this example contract](../../../build/smart-contracts/example-contracts/events).
+To learn more about working with events, take a look at the [events guides][events-guides] and [this example contract][this-example-contract].
 
-For a quick high-level demonstration, though, we'll use the [JavaScript, Python, Go, or Java SDK](/docs/tools/sdks) to infinitely fetch all `transfer` events (defined by the [Soroban Token Interface](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md#interface)) involving the [XLM contract](https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC) and display them in a human-friendly format.
+For a quick high-level demonstration, though, we'll use the [JavaScript, Python, Go, or Java SDK][javascript-python-go-or-java-sdk] to infinitely fetch all `transfer` events (defined by the [Soroban Token Interface][soroban-token-interface]) involving the [XLM contract][xlm-contract] and display them in a human-friendly format.
 
 <CodeGroup>
 
@@ -632,4 +632,17 @@ public final class TransferEvents {
 
 </CodeGroup>
 
-You can also leverage RPC's alternate [XDR encoding formats](../../../data/apis/rpc/api-reference/structure/data-format) like JSON to see human-readable events from the command-line directly, for example by passing `xdrFormat: "json"` as an additional parameter to the `getEvents` [example](../../../data/apis/rpc/api-reference/methods/getEvents#examples).
+You can also leverage RPC's alternate [XDR encoding formats][xdr-encoding-formats] like JSON to see human-readable events from the command-line directly, for example by passing `xdrFormat: "json"` as an additional parameter to the `getEvents` [example][example-2].
+
+[custom-types]: /docs/learn/fundamentals/contract-development/types/custom-types
+[publish-events-from-a-rust-contract]: /docs/build/guides/events/publish
+[how-readers-find-your-events]: /docs/build/guides/events/publish#find-events
+[link-2]: https://github.com/stellar/stellar-xdr/blob/4b7a2ef7931ab2ca2499be68d849f38190b443ca/Stellar-ledger.x#L440-L522
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[events-guides]: /docs/build/guides/events
+[this-example-contract]: /docs/build/smart-contracts/example-contracts/events
+[javascript-python-go-or-java-sdk]: /docs/tools/sdks
+[soroban-token-interface]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md#interface
+[xlm-contract]: https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+[xdr-encoding-formats]: /docs/data/apis/rpc/api-reference/structure/data-format
+[example-2]: /docs/data/apis/rpc/api-reference/methods/getEvents#examples

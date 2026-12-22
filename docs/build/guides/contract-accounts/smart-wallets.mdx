@@ -13,7 +13,7 @@ Smart wallets are contract accounts that act as user wallets. They hold assets a
 
 ## WebAuthn
 
-[WebAuthn](https://www.w3.org/TR/webauthn) is a browser standard for passwordless authentication using public key cryptography. A device creates a keypair and proves possession with a challenge/response flow. Keys stay on the device or synced across devices through cloud providers.
+[WebAuthn][webauthn-2] is a browser standard for passwordless authentication using public key cryptography. A device creates a keypair and proves possession with a challenge/response flow. Keys stay on the device or synced across devices through cloud providers.
 
 Benefits:
 
@@ -27,14 +27,14 @@ Benefits:
 
 ## ML-DSA on Stellar
 
-ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204. Stellar added native verification for it in Protocol 30, so a smart wallet can accept an ML-DSA signer in `__check_auth`. See [ML-DSA and post-quantum signatures](/docs/learn/fundamentals/contract-development/authorization#ml-dsa) for the functions and the key and signature sizes. The [Quantum Readiness](/docs/build/quantum-readiness) section covers who can use ML-DSA today and what it protects.
+ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204. Stellar added native verification for it in Protocol 30, so a smart wallet can accept an ML-DSA signer in `__check_auth`. See [ML-DSA and post-quantum signatures][ml-dsa-and-post-quantum-signatures] for the functions and the key and signature sizes. The [Quantum Readiness][quantum-readiness] section covers who can use ML-DSA today and what it protects.
 
 ## Passkeys
 
 - WebAuthn is the browser standard for passwordless auth.
 - secp256r1 is the curve most authenticators use; Stellar verifies it on-chain.
 - Passkeys are the platform or hardware-backed credentials that implement WebAuthn.
-- See [examples](./examples) for real projects.
+- See [examples][examples-2] for real projects.
 
 ## Passkeys in practice
 
@@ -48,27 +48,44 @@ ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204. 
 
 There are two TypeScript SDKs for building passkey smart wallets. They're siblings rather than old and new versions of the same thing: each one targets a different wallet contract with a different on-chain authorization model, so they aren't drop-in compatible. Pick the one whose model fits your app.
 
-- **Smart Account Kit**: deploys and drives [OpenZeppelin Smart Account](#accounts-and-relayers) contracts, where authorization runs through context rules, signers, and policies. Reach for it when you want thresholds, spending limits, or other policy-driven rules. Supports passkey (WebAuthn), Ed25519, and policy signers. The [guestbook tutorial](/docs/build/apps/guestbook) is built with it.
-  - Code: [github.com/stellar/smart-account-kit](https://github.com/stellar/smart-account-kit)
+- **Smart Account Kit**: deploys and drives [OpenZeppelin Smart Account][openzeppelin-smart-account] contracts, where authorization runs through context rules, signers, and policies. Reach for it when you want thresholds, spending limits, or other policy-driven rules. Supports passkey (WebAuthn), Ed25519, and policy signers. The [guestbook tutorial][guestbook-tutorial] is built with it.
+  - Code: [github.com/stellar/smart-account-kit][github-com-stellar-smart-account-kit]
 - **Passkey Kit**: ships its own smart wallet contract, which authorizes with a flat map of signatures from passkey (secp256r1), Ed25519, or policy signers. Its repository states that the wallet contract and SDKs have not been independently audited, so review them yourself before they guard real value.
-  - Code: [github.com/stellar/passkey-kit](https://github.com/stellar/passkey-kit)
+  - Code: [github.com/stellar/passkey-kit][github-com-stellar-passkey-kit]
 
 ### Accounts and relayers
 
-A smart wallet can't pay its own transaction fees. To choose how your app pays them, see [Choose a fee sponsorship approach](/docs/build/guides/transactions/fee-sponsorship).
+A smart wallet can't pay its own transaction fees. To choose how your app pays them, see [Choose a fee sponsorship approach][choose-a-fee-sponsorship-approach].
 
 - **OpenZeppelin Smart Account**: modular smart account framework for Stellar. Separates signers, context rules, and policies (multisig, spending limits) so you can mix and match authorization logic without rewriting the account.
-  - Docs: [docs.openzeppelin.com/stellar-contracts/accounts/smart-account](https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account)
-  - Code: [github.com/OpenZeppelin/stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts)
+  - Docs: [docs.openzeppelin.com/stellar-contracts/accounts/smart-account][docs-openzeppelin-com-stellar-contracts-accounts]
+  - Code: [github.com/OpenZeppelin/stellar-contracts][github-com-openzeppelin-stellar-contracts]
 - **OpenZeppelin Relayer**: relayer for submitting transactions and managing fees, channel accounts, and sequence numbers. Replaces Launchtube for most new projects.
-  - Stellar Channels guide: [docs.openzeppelin.com/relayer/guides/stellar-channels-guide](https://docs.openzeppelin.com/relayer/guides/stellar-channels-guide)
-  - Code: [github.com/OpenZeppelin/openzeppelin-relayer](https://github.com/OpenZeppelin/openzeppelin-relayer)
+  - Stellar Channels guide: [docs.openzeppelin.com/relayer/guides/stellar-channels-guide][docs-openzeppelin-com-relayer-guides-stellar-cha]
+  - Code: [github.com/OpenZeppelin/openzeppelin-relayer][github-com-openzeppelin-openzeppelin-relayer]
 
 ### Retired tooling
 
-- **Launchtube**: the earlier Stellar-hosted relay for passkey transactions. The [`stellar/launchtube`](https://github.com/stellar/launchtube) repository is archived and the hosted service has been retired; use OpenZeppelin Relayer instead.
+- **Launchtube**: the earlier Stellar-hosted relay for passkey transactions. The [`stellar/launchtube`][stellar-launchtube] repository is archived and the hosted service has been retired; use OpenZeppelin Relayer instead.
 
 ## Get involved
 
-- Join the conversation in the `#passkeys` channel on the [Stellar Developer Discord](https://discord.gg/stellardev).
-- Track the evolving contract account interface in [the SEP discussion](https://github.com/orgs/stellar/discussions/1499).
+- Join the conversation in the `#passkeys` channel on the [Stellar Developer Discord][stellar-developer-discord].
+- Track the evolving contract account interface in [the SEP discussion][the-sep-discussion].
+
+[webauthn-2]: https://www.w3.org/TR/webauthn
+[ml-dsa-and-post-quantum-signatures]: /docs/learn/fundamentals/contract-development/authorization#ml-dsa
+[quantum-readiness]: /docs/build/quantum-readiness
+[examples-2]: /docs/build/guides/contract-accounts/examples
+[openzeppelin-smart-account]: #accounts-and-relayers
+[guestbook-tutorial]: /docs/build/apps/guestbook
+[github-com-stellar-smart-account-kit]: https://github.com/stellar/smart-account-kit
+[github-com-stellar-passkey-kit]: https://github.com/stellar/passkey-kit
+[choose-a-fee-sponsorship-approach]: /docs/build/guides/transactions/fee-sponsorship
+[docs-openzeppelin-com-stellar-contracts-accounts]: https://docs.openzeppelin.com/stellar-contracts/accounts/smart-account
+[github-com-openzeppelin-stellar-contracts]: https://github.com/OpenZeppelin/stellar-contracts
+[docs-openzeppelin-com-relayer-guides-stellar-cha]: https://docs.openzeppelin.com/relayer/guides/stellar-channels-guide
+[github-com-openzeppelin-openzeppelin-relayer]: https://github.com/OpenZeppelin/openzeppelin-relayer
+[stellar-launchtube]: https://github.com/stellar/launchtube
+[stellar-developer-discord]: https://discord.gg/stellardev
+[the-sep-discussion]: https://github.com/orgs/stellar/discussions/1499

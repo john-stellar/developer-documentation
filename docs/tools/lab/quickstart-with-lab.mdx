@@ -5,12 +5,12 @@ description: "Quickstart provides an easy way to set up a local Stellar network 
 
 ## Overview
 
-[Quickstart](https://github.com/stellar/quickstart) provides an easy way to set up a local Stellar network environment. Specifically, Quickstart docker image bundles Stellar Core with Horizon, RPC, Friendbot, and the necessary PostgreSQL databases. Now it is possible to use Stellar Lab as an interface on Quickstart.
+[Quickstart][quickstart-2] provides an easy way to set up a local Stellar network environment. Specifically, Quickstart docker image bundles Stellar Core with Horizon, RPC, Friendbot, and the necessary PostgreSQL databases. Now it is possible to use Stellar Lab as an interface on Quickstart.
 
 ## Prerequisites
 
-- [Stellar CLI](../cli/install-cli)
-- [Docker](https://www.docker.com)
+- [Stellar CLI][stellar-cli]
+- [Docker][docker-2]
 
 ## Start Quickstart
 
@@ -30,7 +30,12 @@ Quickstart will usually start on `http://localhost:8000`. With this information,
 2. Select `Custom` network in the dropdown.
 3. For the RPC URL, input `http://localhost:8000/rpc`.
 4. For the Horizon URL, input `http://localhost:8000.`.
-5. For the [network passphrase](/docs/networks), input `Test SDF Network ; September 2015`
+5. For the [network passphrase][network-passphrase], input `Test SDF Network ; September 2015`
 6. Click the button `Switch to Custom Network` and switched to using your Quickstart.
 
 You should be able to use Horizon endpoints, RPC endpoints, Friendbot on Lab, with requests now send to your local environment (Quickstart). Lab gives you a user friendly interface to interact with you local environment.
+
+[quickstart-2]: https://github.com/stellar/quickstart
+[stellar-cli]: /docs/tools/cli/install-cli
+[docker-2]: https://www.docker.com
+[network-passphrase]: /docs/networks

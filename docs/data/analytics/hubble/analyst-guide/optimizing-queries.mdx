@@ -15,11 +15,11 @@ Large tables are partitioned and clustered according to common access patterns. 
 
 Joining tables on strings is expensive. Refrain from joining on string keys if you can utilize integer keys instead.
 
-Read the docs on [Viewing Metadata](./viewing-metadata) to learn more about table metadata.
+Read the docs on [Viewing Metadata][viewing-metadata] to learn more about table metadata.
 
 #### Example - Profiling Operation Types {#example---profiling-operation-types}
 
-Let’s say you wanted to profile the [types of operations](../../../../learn/fundamentals/transactions/list-of-operations) submitted to the Stellar Network monthly. ======== Let’s say you wanted to profile the [types of operations](../../../../learn/fundamentals/transactions/list-of-operations) submitted to the Stellar Network monthly.
+Let’s say you wanted to profile the [types of operations][types-of-operations] submitted to the Stellar Network monthly. ======== Let’s say you wanted to profile the [types of operations][types-of-operations] submitted to the Stellar Network monthly.
 
 <CodeGroup>
 
@@ -189,7 +189,7 @@ The validator estimates that 51.95MB of data will be read.
 
 ### dryRun Config Parameter
 
-If you are submitting a query through a [BigQuery client library](https://cloud.google.com/bigquery/docs/reference/libraries), you can perform a dry run to estimate the total bytes processed before submitting the query job.
+If you are submitting a query through a [BigQuery client library][bigquery-client-library], you can perform a dry run to estimate the total bytes processed before submitting the query job.
 
 <CodeGroup>
 
@@ -226,6 +226,12 @@ print(f'This query will cost approximately ${cost}')
 
 </CodeGroup>
 
-There are also [IDE plugins](https://plugins.jetbrains.com/plugin/15884-bigquery-query-size-estimator) that can approximate cost.
+There are also [IDE plugins][ide-plugins] that can approximate cost.
 
-For more information regarding query costs, read the [BigQuery documentation](https://cloud.google.com/bigquery/docs/estimate-costs).
+For more information regarding query costs, read the [BigQuery documentation][bigquery-documentation].
+
+[viewing-metadata]: /docs/data/analytics/hubble/analyst-guide/viewing-metadata
+[types-of-operations]: /docs/learn/fundamentals/transactions/list-of-operations
+[bigquery-client-library]: https://cloud.google.com/bigquery/docs/reference/libraries
+[ide-plugins]: https://plugins.jetbrains.com/plugin/15884-bigquery-query-size-estimator
+[bigquery-documentation]: https://cloud.google.com/bigquery/docs/estimate-costs

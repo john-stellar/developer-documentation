@@ -270,14 +270,14 @@ return (
   <div className="mt-8">
     <Steps>
       <Step title="Choose your local workflow">
-        Start with [Quickstart](/docs/tools/quickstart) if you want a local Stellar environment, or jump into the [Build overview](/docs/build) if you want tutorials and implementation guides first.
+        Start with [Quickstart][quickstart-2] if you want a local Stellar environment, or jump into the [Build overview][build-overview] if you want tutorials and implementation guides first.
 
         ```bash
         docker run --rm -it stellar/quickstart --standalone
         ```
       </Step>
       <Step title="Set up a test account">
-        Use [Stellar Lab](/docs/tools/lab/account) or Friendbot on [Testnet](/docs/networks) to create and fund an account before you test transactions, smart contracts, or wallet flows.
+        Use [Stellar Lab][stellar-lab] or Friendbot on [Testnet][testnet-2] to create and fund an account before you test transactions, smart contracts, or wallet flows.
 
         <Accordion title="Example Friendbot response">
           ```json
@@ -290,10 +290,10 @@ return (
         </Accordion>
       </Step>
       <Step title="Make your first call">
-        Choose an integration surface based on your use case: [RPC](/docs/data/apis/rpc) for real-time app and contract workflows, [Horizon](/docs/data/apis/horizon) for legacy integrations, or [SDKs](/docs/tools/sdks) if you want a language-specific developer experience.
+        Choose an integration surface based on your use case: [RPC][rpc-2] for real-time app and contract workflows, [Horizon][horizon-2] for legacy integrations, or [SDKs][sdks-2] if you want a language-specific developer experience.
       </Step>
       <Step title="Pick a build path">
-        Use [Smart Contract Getting Started](/docs/build/smart-contracts/getting-started), [Applications](/docs/build/apps), or [Tokens](/docs/tokens) depending on whether you are shipping onchain logic, a wallet or app, or asset issuance flows.
+        Use [Smart Contract Getting Started][smart-contract-getting-started], [Applications][applications-2], or [Tokens][tokens-2] depending on whether you are shipping onchain logic, a wallet or app, or asset issuance flows.
       </Step>
     </Steps>
 
@@ -418,3 +418,14 @@ return (
     </div>
   </div>
 </section>
+
+[quickstart-2]: /docs/tools/quickstart
+[build-overview]: /docs/build
+[stellar-lab]: /docs/tools/lab/account
+[testnet-2]: /docs/networks
+[rpc-2]: /docs/data/apis/rpc
+[horizon-2]: /docs/data/apis/horizon
+[sdks-2]: /docs/tools/sdks
+[smart-contract-getting-started]: /docs/build/smart-contracts/getting-started
+[applications-2]: /docs/build/apps
+[tokens-2]: /docs/tokens

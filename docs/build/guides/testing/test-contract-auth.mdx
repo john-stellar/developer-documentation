@@ -67,7 +67,7 @@ fn test() {
 
 <Tip>
 
-For the full example the above snippet is extracted from, see the [auth example contract](/docs/build/smart-contracts/example-contracts/auth).
+For the full example the above snippet is extracted from, see the [auth example contract][auth-example-contract].
 
 </Tip>
 
@@ -91,7 +91,7 @@ After a call of `increment` with the value 10, `env.auths()` holds this. The num
 
 ### `require_auth_for_args()` {#require-auth-for-args}
 
-A function that calls `require_auth_for_args()` names the arguments the address authorizes, and the expected invocation lists those arguments only. For the `increment` function of the [smart contract authorization starter guide](/docs/build/guides/auth/contract-authorization), which authorizes the `value` argument alone, the test is:
+A function that calls `require_auth_for_args()` names the arguments the address authorizes, and the expected invocation lists those arguments only. For the `increment` function of the [smart contract authorization starter guide][smart-contract-authorization-starter-guide], which authorizes the `value` argument alone, the test is:
 
 ```rust
 #[test]
@@ -223,7 +223,7 @@ address read twice from persistent storage: Ok(Ok(())); auths recorded: 2
 argument, then the same address read from persistent storage: Ok(Ok(())); auths recorded: 2
 ```
 
-Assert the content of `env.auths()` in a test of a function that may check one address more than once, because a test under `mock_all_auths()` passes with two objects holding the same address in a top-level call and only `env.auths()` shows the second authorization. [Duplicate Addresses](/docs/learn/fundamentals/contract-development/authorization#duplicate-addresses) states what a signed transaction needs when a function checks one address more than once.
+Assert the content of `env.auths()` in a test of a function that may check one address more than once, because a test under `mock_all_auths()` passes with two objects holding the same address in a top-level call and only `env.auths()` shows the second authorization. [Duplicate Addresses][duplicate-addresses] states what a signed transaction needs when a function checks one address more than once.
 
 ## Supply chosen entries with `mock_auths()` {#mock-auths}
 
@@ -273,11 +273,11 @@ test test::default_recording_refuses_a_user_entry_below_the_top_call ... deposit
 try_deposit under mock_all_auths_allowing_non_root_auth: Ok(Ok(())); balance of Vault = 10
 ```
 
-The event in the failure's log names the cause, "[recording authorization only] encountered authorization not tied to the root contract invocation for an address" (test host, soroban-sdk 30.0.0); the event's number in the log and the contract addresses depend on the test's setup. `mock_all_auths_allowing_non_root_auth()` accepts the check, and the same deposit succeeds. Under it, a check for a contract further up the call chain also passes without `authorize_as_current_contract`, which a call on the network needs. Assert `env.auths()` after the call: it then lists that contract's address. [Matching Authorized Invocation Trees](/docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees) describes a signed tree that does not start at the top-level call.
+The event in the failure's log names the cause, "[recording authorization only] encountered authorization not tied to the root contract invocation for an address" (test host, soroban-sdk 30.0.0); the event's number in the log and the contract addresses depend on the test's setup. `mock_all_auths_allowing_non_root_auth()` accepts the check, and the same deposit succeeds. Under it, a check for a contract further up the call chain also passes without `authorize_as_current_contract`, which a call on the network needs. Assert `env.auths()` after the call: it then lists that contract's address. [Matching Authorized Invocation Trees][matching-authorized-invocation-trees] describes a signed tree that does not start at the top-level call.
 
 ## Test a call that fails authorization {#failed-authorization}
 
-A generated client has two methods for each contract function: the plain method panics on an error, and the `try_` method returns it as a `Result`. The `try_` method does not report the cause of an authorization failure. For a function that declares no error type it returns `Err(Ok(Error(Context, InvalidAction)))`, and for a function that returns its own error type, `Err(Err(Abort))` (test host, soroban-sdk 30.0.0). [Recoverable and Non-Recoverable Errors](/docs/learn/fundamentals/contract-development/contract-interactions/overview#recoverable-and-non-recoverable-errors) states how a contract call reports a host error.
+A generated client has two methods for each contract function: the plain method panics on an error, and the `try_` method returns it as a `Result`. The `try_` method does not report the cause of an authorization failure. For a function that declares no error type it returns `Err(Ok(Error(Context, InvalidAction)))`, and for a function that returns its own error type, `Err(Err(Abort))` (test host, soroban-sdk 30.0.0). [Recoverable and Non-Recoverable Errors][recoverable-and-non-recoverable-errors] states how a contract call reports a host error.
 
 To assert the cause, call the plain method and read its panic message, which starts with the host error and prints the event log. This test runs a function that checks `user` twice, under `mock_all_auths()`:
 
@@ -320,7 +320,7 @@ Event log (newest first):
    4: [Failed Diagnostic Event (not emitted)] contract:CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM, topics:[error, Error(Auth, ExistingValue)], data:"frame is already authorized"
 ```
 
-[Debugging Contract Errors](/docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors) lists the authorization errors a transaction can fail with, and their causes.
+[Debugging Contract Errors][debugging-contract-errors] lists the authorization errors a transaction can fail with, and their causes.
 
 ## Authorization in constructors {#authorization-in-constructors}
 
@@ -378,7 +378,7 @@ fn test_account() {
 }
 ```
 
-That snippet highlights the key inputs: contract address, payload, signature, and authorization context. For the full tests, see the [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account); the [Complex Account](/docs/build/smart-contracts/example-contracts/complex-account) doc includes multisig and policy coverage.
+That snippet highlights the key inputs: contract address, payload, signature, and authorization context. For the full tests, see the [Simple Account example][simple-account-example]; the [Complex Account][complex-account] doc includes multisig and policy coverage.
 
 ### `set_auths()` {#set-auths}
 
@@ -390,7 +390,7 @@ That snippet highlights the key inputs: contract address, payload, signature, an
 
 Another method is to use `set_auths()`, which will call `__check_auth()` when the contract function calls `require_auth()` for the account's address, similar to how the host will call `__check_auth()` on Testnet or Mainnet. This method is more complex, and provides a lower-level control over the authorization process in tests.
 
-To show how to use `set_auths()` for testing authorization, let’s use a very simple contract function `fn1()` and a very simple `__check_auth()` function. This simply calls `require_auth()` and returns an integer. The `__check_auth()` will pass without doing any verification. The example is based on the [Soroban SDK’s auth test cases](https://github.com/stellar/rs-soroban-sdk/blob/35ff7aaecedd38056a131843a7a657b1ddc9e684/tests/auth/src/lib.rs).
+To show how to use `set_auths()` for testing authorization, let’s use a very simple contract function `fn1()` and a very simple `__check_auth()` function. This simply calls `require_auth()` and returns an integer. The `__check_auth()` will pass without doing any verification. The example is based on the [Soroban SDK’s auth test cases][soroban-sdk-s-auth-test-cases].
 
 ```rust
    #[contract]
@@ -461,6 +461,17 @@ Similar to how the host executes authorization on Testnet and Mainnet, `set_auth
 
 A `SorobanAuthorizationEntry` contains authorization credentials and contract invocation details. The credentials part specifies the authorizing address (for a contract account, the contract whose `__check_auth()` runs), a nonce, an expiration ledger and the signature. In the test above, the expiration ledger 100 has not passed because a default test `Env` starts at ledger 0. The root invocation part specifies the contract ID, the name of the function being tested, and the function’s arguments.
 
-For more information about authorization details provided in `set_auths()`, see the [Stellar Transactions](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction) documentation.
+For more information about authorization details provided in `set_auths()`, see the [Stellar Transactions][stellar-transactions] documentation.
 
 Testing using `set_auths()` is more complex than testing using `try_invoke_contract_check_auth`, but in return, it allows for more advanced testing scenarios. If more advanced testing, e.g., testing specific authorization edge cases, is required, `set_auths()` might be a good choice. Otherwise, `try_invoke_contract_check_auth` generally is the recommended method for testing.
+
+[auth-example-contract]: /docs/build/smart-contracts/example-contracts/auth
+[smart-contract-authorization-starter-guide]: /docs/build/guides/auth/contract-authorization
+[duplicate-addresses]: /docs/learn/fundamentals/contract-development/authorization#duplicate-addresses
+[matching-authorized-invocation-trees]: /docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees
+[recoverable-and-non-recoverable-errors]: /docs/learn/fundamentals/contract-development/contract-interactions/overview#recoverable-and-non-recoverable-errors
+[debugging-contract-errors]: /docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors
+[simple-account-example]: /docs/build/smart-contracts/example-contracts/simple-account
+[complex-account]: /docs/build/smart-contracts/example-contracts/complex-account
+[soroban-sdk-s-auth-test-cases]: https://github.com/stellar/rs-soroban-sdk/blob/35ff7aaecedd38056a131843a7a657b1ddc9e684/tests/auth/src/lib.rs
+[stellar-transactions]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction

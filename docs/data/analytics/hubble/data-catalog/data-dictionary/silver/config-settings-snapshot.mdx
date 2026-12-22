@@ -12,7 +12,7 @@ description: "Reference documentation for the Config Settings Snapshot table in 
 | Natural Key(s) | config_setting_name, valid_from |
 | Partition Field(s) | N/A |
 | Clustered Field(s) | N/A |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.config_settings_snapshot) |
+| Documentation | [dbt docs][dbt-docs] |
 
 </div>
 
@@ -28,10 +28,13 @@ Protocol 23 renamed 11 settings, and both names are kept with the same values on
 
 | Name | Description | Data Type | Domain Values | Required? | Notes |
 | --- | --- | --- | --- | --- | --- |
-| config_setting_name | The name of the configuration setting (metric) extracted from the source table. Each row represents a different setting tracked over time. | STRING |  | Yes | Natural Key. Corresponds to a column name on the bronze [Config Settings](/docs/data/analytics/hubble/data-catalog/data-dictionary/bronze/config-settings) table. Row metadata columns such as `last_modified_ledger` and `ledger_entry_change` are not included. |
+| config_setting_name | The name of the configuration setting (metric) extracted from the source table. Each row represents a different setting tracked over time. | STRING |  | Yes | Natural Key. Corresponds to a column name on the bronze [Config Settings][config-settings] table. Row metadata columns such as `last_modified_ledger` and `ledger_entry_change` are not included. |
 | setting_value | The numeric value associated with the configuration setting. This value represents the active limit, fee, or constraint set by the network. | INTEGER |  | Yes | A value of `0` is a real setting, not a missing value. |
 | valid_from | The timestamp when this snapshot row was first inserted and became effective. This helps in tracking changes over time. | TIMESTAMP |  | Yes | Natural Key. |
 | valid_to | The timestamp when this row is no longer valid. If `null`, the setting is currently active. | TIMESTAMP |  | No |  |
 | is_current_setting | Boolean flag indicating if the setting is currently in effect (`true` if `valid_to` is null). | BOOLEAN |  | Yes |  |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.config_settings_snapshot
+[config-settings]: /docs/data/analytics/hubble/data-catalog/data-dictionary/bronze/config-settings

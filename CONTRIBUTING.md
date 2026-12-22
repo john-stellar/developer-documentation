@@ -1,42 +1,42 @@
 # Contributing to the Stellar Docs
 
-Thank you for helping make the [Stellar developer docs](https://developers.stellar.org) better! 🎉
+Thank you for helping make the [Stellar developer docs][stellar-developer-docs] better! 🎉
 
-This document covers how we work: what makes a PR easy to merge, the conventions we hold the content to, and the policies we apply to changes to the site itself. For environment setup, repository structure, and Mintlify components, see the [README](README.md).
+This document covers how we work: what makes a PR easy to merge, the conventions we hold the content to, and the policies we apply to changes to the site itself. For environment setup, repository structure, and Mintlify components, see the [README][readme-2].
 
-Before diving in, please read the org-wide [Stellar Contribution Guide](https://github.com/stellar/.github/blob/master/CONTRIBUTING.md) and [Code of Conduct](https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md).
+Before diving in, please read the org-wide [Stellar Contribution Guide][stellar-contribution-guide] and [Code of Conduct][code-of-conduct].
 
 > [!IMPORTANT]
-> The site moved from Docusaurus to [Mintlify](https://www.mintlify.com/docs) in October 2026. If you contributed before then, skim [MIGRATING.md](MIGRATING.md) first. The change you'll notice most: we now write **internal links as root-relative paths with no extension**.
+> The site moved from Docusaurus to [Mintlify][mintlify-2] in October 2026. If you contributed before then, skim [MIGRATING.md][migrating-md] first. The change you'll notice most: we now write **internal links as root-relative paths with no extension**.
 
 ## Table of Contents <!-- omit in toc -->
 
-- [Contributing to the Stellar Docs](#contributing-to-the-stellar-docs)
-  - [Ways to Contribute](#ways-to-contribute)
-  - [Before You Open a PR](#before-you-open-a-pr)
-  - [Development Quickstart](#development-quickstart)
-  - [Content Conventions](#content-conventions)
-    - [Links](#links)
-    - [Pages and navigation](#pages-and-navigation)
-    - [Images and files](#images-and-files)
-    - [Components and code examples](#components-and-code-examples)
-    - [Meeting notes](#meeting-notes)
-    - [Terminology and style](#terminology-and-style)
-    - [Promotional and third-party content](#promotional-and-third-party-content)
-  - [Site Code and Infrastructure](#site-code-and-infrastructure)
-    - [API reference pages are generated](#api-reference-pages-are-generated)
-    - [CLI pages come from the `stellar-cli` repo](#cli-pages-come-from-the-stellar-cli-repo)
-    - [URLs are forever](#urls-are-forever)
-    - [Custom code is a last resort](#custom-code-is-a-last-resort)
-    - [Tooling, editor config, and build settings](#tooling-editor-config-and-build-settings)
-  - [Review Process](#review-process)
+- [Contributing to the Stellar Docs][contributing-to-the-stellar-docs]
+  - [Ways to Contribute][ways-to-contribute]
+  - [Before You Open a PR][before-you-open-a-pr]
+  - [Development Quickstart][development-quickstart]
+  - [Content Conventions][content-conventions]
+    - [Links][links-2]
+    - [Pages and navigation][pages-and-navigation]
+    - [Images and files][images-and-files]
+    - [Components and code examples][components-and-code-examples]
+    - [Meeting notes][meeting-notes]
+    - [Terminology and style][terminology-and-style]
+    - [Promotional and third-party content][promotional-and-third-party-content]
+  - [Site Code and Infrastructure][site-code-and-infrastructure]
+    - [API reference pages are generated][api-reference-pages-are-generated]
+    - [CLI pages come from the `stellar-cli` repo][cli-pages-come-from-the-stellar-cli-repo]
+    - [URLs are forever][urls-are-forever]
+    - [Custom code is a last resort][custom-code-is-a-last-resort]
+    - [Tooling, editor config, and build settings][tooling-editor-config-and-build-settings]
+  - [Review Process][review-process]
 
 ## Ways to Contribute
 
 - **Fix something small** (typos, broken links, code errors): open a PR directly.
-- **Suggest missing content or structural changes**: open an [issue](https://github.com/stellar/stellar-docs/issues) first, and search existing issues to avoid duplicates.
+- **Suggest missing content or structural changes**: open an [issue][issue-2] first, and search existing issues to avoid duplicates.
 - **Pick up existing work**: issues labeled `good first issue` or `help wanted` are great entry points. Comment on the issue before starting so we can assign it.
-- **Not sure?** Ask in the [Stellar Developer Discord](https://discord.gg/stellardev). There's even a [`#docs`](https://discord.com/channels/897514728459468821/1331985629290168351) channel!
+- **Not sure?** Ask in the [Stellar Developer Discord][stellar-developer-discord]. There's even a [`#docs`][docs] channel!
 
 ## Before You Open a PR
 
@@ -49,7 +49,7 @@ These guidelines exist because they're the difference between a PR that merges i
 
 ## Development Quickstart
 
-We use [pnpm](https://pnpm.io/). See the [README](README.md#quick-start) for full setup.
+We use [pnpm][pnpm-2]. See the [README][readme-3] for full setup.
 
 ```bash
 pnpm install        # install dependencies
@@ -63,7 +63,7 @@ A husky pre-commit hook runs the formatting, padding, and link-style checks; if 
 
 ## Content Conventions
 
-We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we can. The notes below cover the places people most often trip, and the few rules that are ours.
+We follow [Mintlify's conventions][mintlify-2] wherever we can. The notes below cover the places people most often trip, and the few rules that are ours.
 
 ### Links
 
@@ -81,7 +81,7 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 - Every page has frontmatter `title` and `description` (used for SEO, link previews, and the AI-facing `llms.txt`). The `title` is the page's H1, so start the body at `##`. Use `sidebarTitle` when the sidebar needs a shorter label.
 - Pin anchors that other pages or external sites link to: `## SDEX {#sdex}`. Otherwise an edited heading silently breaks every link to it.
 - Pages that shouldn't be published (drafts, contributor docs) go in `.mintignore`. A page that should be reachable by URL but kept out of the sidebar and search engines can use `hidden: true` instead.
-- See Mintlify's [pages](https://www.mintlify.com/docs/organize/pages) and [navigation](https://www.mintlify.com/docs/organize/navigation) docs for every frontmatter and navigation option.
+- See Mintlify's [pages][pages-2] and [navigation][navigation-2] docs for every frontmatter and navigation option.
 
 ### Images and files
 
@@ -91,10 +91,10 @@ We follow [Mintlify's conventions](https://www.mintlify.com/docs) wherever we ca
 
 ### Components and code examples
 
-- Use Mintlify's [built-in components](https://www.mintlify.com/docs/components/callouts) (callouts, `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, `<Card>`, and so on). They need no imports.
+- Use Mintlify's [built-in components][built-in-components] (callouts, `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, `<Card>`, and so on). They need no imports.
 - **Leave a blank line after every opening component tag and before every closing one.** `pnpm format:mdx` adds them, and the pre-commit hook checks.
 - Callouts (`<Note>`, `<Tip>`, `<Info>`, `<Warning>`, `<Danger>`) take no title. Make the first line bold instead.
-- Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks. See the [README](README.md#code-groups) for an example.
+- Multi-language examples use `<CodeGroup>`: one fenced block per language, each with a title after the language (` ```js JavaScript `). Single-language examples are plain fenced code blocks. See the [README][readme-4] for an example.
 - Reusable content goes in `snippets/` and is imported with a root path: `import Security from "/snippets/anchor-platform/security.mdx";`.
 - In multi-part guides, show imports and shared setup in the first snippet; later snippets on the same page may assume them.
 - Generic example assets are `astroDollar` (and use a second clearly named non-native asset when you need two).
@@ -122,13 +122,13 @@ The bar for changes to the site itself (components, styling, `docs.json`, script
 
 The Horizon, Anchor Platform, and Stellar Disbursement Platform API reference pages are rendered by Mintlify from the bundled OpenAPI specs in `openapi/`. **Edit the spec sources, then run `pnpm api:bundle`**, and commit the sources and the updated bundles together. Each endpoint page is a small `.mdx` file whose frontmatter names the spec and the endpoint (`openapi: "openapi/horizon/bundled.yml GET /accounts"`); adding an endpoint means adding one of those pages and a `docs.json` entry.
 
-Stellar RPC and the Anchor Platform's JSON-RPC API are specified in `openrpc/`. **Edit the spec sources, then run `pnpm rpcspec:build`** (or `pnpm rpcspec:validate`) and commit the sources and the rebuilt `*.openrpc.json` files together. Their method pages are generated MDX: don't hand-edit the generated part of a method page (between the `rpc-method` comments). **Run `pnpm rpcspec:docs`** after the build to regenerate the pages, and commit them too. CI fails if the built specs or the pages are out of date with the sources. See [`openrpc/README.md`](openrpc/README.md).
+Stellar RPC and the Anchor Platform's JSON-RPC API are specified in `openrpc/`. **Edit the spec sources, then run `pnpm rpcspec:build`** (or `pnpm rpcspec:validate`) and commit the sources and the rebuilt `*.openrpc.json` files together. Their method pages are generated MDX: don't hand-edit the generated part of a method page (between the `rpc-method` comments). **Run `pnpm rpcspec:docs`** after the build to regenerate the pages, and commit them too. CI fails if the built specs or the pages are out of date with the sources. See [`openrpc/README.md`][openrpc-readme-md].
 
 ### CLI pages come from the `stellar-cli` repo
 
-Three groups of pages under `docs/tools/cli/` are copies of content maintained in [`stellar/stellar-cli`](https://github.com/stellar/stellar-cli):
+Three groups of pages under `docs/tools/cli/` are copies of content maintained in [`stellar/stellar-cli`][stellar-stellar-cli]:
 
-- **The cookbook guides** (`docs/tools/cli/cookbook/*.mdx`) come from the [`cookbook/`](https://github.com/stellar/stellar-cli/tree/main/cookbook) directory.
+- **The cookbook guides** (`docs/tools/cli/cookbook/*.mdx`) come from the [`cookbook/`][cookbook] directory.
 - **The CLI manual** (`docs/tools/cli/stellar-cli.mdx`) comes from `FULL_HELP_DOCS.md`, which is itself generated from the CLI's `--help` text (`make docs` in that repo).
 - **The plugin list** (`docs/tools/cli/plugins-list.mdx`) is rebuilt by `scripts/stellar_cli_plugins.mjs` from the public GitHub repositories that carry the `stellar-cli-plugin` topic. To get a plugin listed, add that topic to its repository.
 
@@ -162,4 +162,43 @@ Don't commit editor configuration (`.vscode/`, etc.) or machine-specific build s
 
 ---
 
-_This guide was seeded in part by conventions proposed in [#1044](https://github.com/stellar/stellar-docs/pull/1044). Thanks to the community members who pushed for written standards._
+_This guide was seeded in part by conventions proposed in [#1044][1044]. Thanks to the community members who pushed for written standards._
+
+[stellar-developer-docs]: https://developers.stellar.org
+[readme-2]: README.md
+[stellar-contribution-guide]: https://github.com/stellar/.github/blob/master/CONTRIBUTING.md
+[code-of-conduct]: https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md
+[mintlify-2]: https://www.mintlify.com/docs
+[migrating-md]: MIGRATING.md
+[contributing-to-the-stellar-docs]: #contributing-to-the-stellar-docs
+[ways-to-contribute]: #ways-to-contribute
+[before-you-open-a-pr]: #before-you-open-a-pr
+[development-quickstart]: #development-quickstart
+[content-conventions]: #content-conventions
+[links-2]: #links
+[pages-and-navigation]: #pages-and-navigation
+[images-and-files]: #images-and-files
+[components-and-code-examples]: #components-and-code-examples
+[meeting-notes]: #meeting-notes
+[terminology-and-style]: #terminology-and-style
+[promotional-and-third-party-content]: #promotional-and-third-party-content
+[site-code-and-infrastructure]: #site-code-and-infrastructure
+[api-reference-pages-are-generated]: #api-reference-pages-are-generated
+[cli-pages-come-from-the-stellar-cli-repo]: #cli-pages-come-from-the-stellar-cli-repo
+[urls-are-forever]: #urls-are-forever
+[custom-code-is-a-last-resort]: #custom-code-is-a-last-resort
+[tooling-editor-config-and-build-settings]: #tooling-editor-config-and-build-settings
+[review-process]: #review-process
+[issue-2]: https://github.com/stellar/stellar-docs/issues
+[stellar-developer-discord]: https://discord.gg/stellardev
+[docs]: https://discord.com/channels/897514728459468821/1331985629290168351
+[pnpm-2]: https://pnpm.io/
+[readme-3]: README.md#quick-start
+[pages-2]: https://www.mintlify.com/docs/organize/pages
+[navigation-2]: https://www.mintlify.com/docs/organize/navigation
+[built-in-components]: https://www.mintlify.com/docs/components/callouts
+[readme-4]: README.md#code-groups
+[openrpc-readme-md]: openrpc/README.md
+[stellar-stellar-cli]: https://github.com/stellar/stellar-cli
+[cookbook]: https://github.com/stellar/stellar-cli/tree/main/cookbook
+[1044]: https://github.com/stellar/stellar-docs/pull/1044

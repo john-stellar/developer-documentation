@@ -5,7 +5,7 @@ sidebarTitle: 1. Hello World
 description: "Create your first smart contract on Stellar with this Hello World guide. Learn how to write, deploy, and test your contract using Rust and the Stellar CLI."
 ---
 
-Once you've [set up](./setup) your development environment, you're ready to create your first smart contract.
+Once you've [set up][set-up] your development environment, you're ready to create your first smart contract.
 
 ## Create a New Project
 
@@ -59,7 +59,7 @@ The `[dev-dependencies]` section of the contract's own `Cargo.toml` enables the 
 
 #### `release` Profile
 
-Configuring the `release` profile to optimize the contract build is critical. The network enforces a maximum contract size (currently 128KB on Mainnet, a value that can change with [network configuration](/docs/networks/resource-limits-fees)). Rust programs, even small ones, without these configurations almost always exceed this size.
+Configuring the `release` profile to optimize the contract build is critical. The network enforces a maximum contract size (currently 128KB on Mainnet, a value that can change with [network configuration][network-configuration]). Rust programs, even small ones, without these configurations almost always exceed this size.
 
 The `Cargo.toml` file has the following release profile configured.
 
@@ -75,7 +75,7 @@ codegen-units = 1
 lto = true
 ```
 
-`overflow-checks = true` makes an arithmetic operator (`+`, `-`, and `*`) whose result does not fit its type fail the call; `wrapping_add` and `as` casts still wrap. `stellar contract build` refuses a release profile that sets it to `false` or leaves it out, and [Integer overflow](/docs/learn/fundamentals/contract-development/rust-dialect#integer-overflow) covers the setting further.
+`overflow-checks = true` makes an arithmetic operator (`+`, `-`, and `*`) whose result does not fit its type fail the call; `wrapping_add` and `as` casts still wrap. `stellar contract build` refuses a release profile that sets it to `false` or leaves it out, and [Integer overflow][integer-overflow] covers the setting further.
 
 #### `release-with-logs` Profile
 
@@ -109,7 +109,7 @@ edition = "2021"
 publish = false
 ```
 
-The `crate-type` includes `cdylib`, which is required for building contracts. It also includes `lib`, so other crates, such as a [fuzz target](/docs/build/guides/testing/fuzzing), can import the contract as a Rust library.
+The `crate-type` includes `cdylib`, which is required for building contracts. It also includes `lib`, so other crates, such as a [fuzz target][fuzz-target], can import the contract as a Rust library.
 
 ```toml
 [lib]
@@ -143,7 +143,7 @@ The contract imports the types and macros that it needs from the `soroban-sdk` c
 use soroban_sdk::{contract, contractimpl, vec, Env, String, Vec};
 ```
 
-Many of the types available in typical Rust programs, such as `std::vec::Vec`, are not available, as there is no allocator and no heap memory in Soroban contracts by default (the SDK does provide an opt-in allocator through its `alloc` feature — see the [alloc example](../example-contracts/alloc)). The `soroban-sdk` provides a variety of types like `Vec`, `Map`, `Bytes`, `BytesN`, `Symbol`, that all utilize the Soroban environment's memory and native capabilities. Primitive values like `u128`, `i128`, `u64`, `i64`, `u32`, `i32`, and `bool` can also be used. Floats and floating point math are not supported.
+Many of the types available in typical Rust programs, such as `std::vec::Vec`, are not available, as there is no allocator and no heap memory in Soroban contracts by default (the SDK does provide an opt-in allocator through its `alloc` feature — see the [alloc example][alloc-example]). The `soroban-sdk` provides a variety of types like `Vec`, `Map`, `Bytes`, `BytesN`, `Symbol`, that all utilize the Soroban environment's memory and native capabilities. Primitive values like `u128`, `i128`, `u64`, `i64`, `u32`, `i32`, and `bool` can also be used. Floats and floating point math are not supported.
 
 Contract inputs must not be references.
 
@@ -305,15 +305,15 @@ stellar contract build
 
 <Tip>
 
-If you get an error like `can't find crate for 'core'`, it means you didn't install the wasm32 target during the [setup step](./setup#install-the-target). You can do so by running `rustup target add wasm32v1-none` (reminder, this requires Rust `v1.84.0` or higher).
+If you get an error like `can't find crate for 'core'`, it means you didn't install the wasm32 target during the [setup step][setup-step]. You can do so by running `rustup target add wasm32v1-none` (reminder, this requires Rust `v1.84.0` or higher).
 
 </Tip>
 
-This is a wrapper around `cargo build` that sets the target to `wasm32v1-none` and the profile to `release` (it also [optimizes](#optimizing-builds) the resulting `.wasm` file by default). It also processes the contract's specification after the build, a step that `soroban-sdk` 28 and later requires. For this reason, always build contracts with `stellar contract build`, using a `stellar-cli` whose major version is the same as or newer than the `soroban-sdk` major version. With `soroban-sdk` 30, running `cargo build --target wasm32v1-none --release` directly, or building with an older `stellar-cli`, fails with the error `soroban-sdk requires stellar-cli v30.0.0+ to build a contract`.
+This is a wrapper around `cargo build` that sets the target to `wasm32v1-none` and the profile to `release` (it also [optimizes][optimizes-2] the resulting `.wasm` file by default). It also processes the contract's specification after the build, a step that `soroban-sdk` 28 and later requires. For this reason, always build contracts with `stellar contract build`, using a `stellar-cli` whose major version is the same as or newer than the `soroban-sdk` major version. With `soroban-sdk` 30, running `cargo build --target wasm32v1-none --release` directly, or building with an older `stellar-cli`, fails with the error `soroban-sdk requires stellar-cli v30.0.0+ to build a contract`.
 
 A `.wasm` file will be outputted in the `target` directory, at `target/wasm32v1-none/release/hello_world.wasm`. The `.wasm` file is the built contract.
 
-The `.wasm` file contains the logic of the contract, as well as the contract's [specification / interface types](../../../learn/fundamentals/contract-development/types/fully-typed-contracts), which can be imported into other contracts who wish to call it. This is the only artifact needed to deploy the contract, share the interface with others, or integration test against the contract.
+The `.wasm` file contains the logic of the contract, as well as the contract's [specification / interface types][specification-interface-types], which can be imported into other contracts who wish to call it. This is the only artifact needed to deploy the contract, share the interface with others, or integration test against the contract.
 
 ## Optimizing Builds
 
@@ -342,3 +342,12 @@ Next we'll learn to deploy the HelloWorld contract to Stellar's Testnet network 
 
 [rust unit tests]: https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html
 [`stellar-cli`]: setup#install-the-stellar-cli
+
+[set-up]: /docs/build/smart-contracts/getting-started/setup
+[network-configuration]: /docs/networks/resource-limits-fees
+[integer-overflow]: /docs/learn/fundamentals/contract-development/rust-dialect#integer-overflow
+[fuzz-target]: /docs/build/guides/testing/fuzzing
+[alloc-example]: /docs/build/smart-contracts/example-contracts/alloc
+[setup-step]: /docs/build/smart-contracts/getting-started/setup#install-the-target
+[optimizes-2]: #optimizing-builds
+[specification-interface-types]: /docs/learn/fundamentals/contract-development/types/fully-typed-contracts

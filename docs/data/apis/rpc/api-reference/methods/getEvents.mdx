@@ -53,7 +53,7 @@ List of filters for the returned events. Events matching any of the filters are 
 
       List of contract IDs to query for events. If omitted, return events for all contracts. Maximum 5 contract IDs are allowed per filter.
 
-      A StrKey representation of a contract address (`C...`). ([SEP-23](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md#specification)).
+      A StrKey representation of a contract address (`C...`). ([SEP-23][sep-23-2]).
 
     </ParamField>
     <ParamField body="topics" type="string[][]">
@@ -79,7 +79,7 @@ List of filters for the returned events. Events matching any of the filters are 
 
 <ParamField body="pagination" type="object">
 
-Pagination in stellar-rpc is similar to pagination in Horizon. See [Pagination](https://developers.stellar.org/docs/data/rpc/api-reference/structure/pagination).
+Pagination in stellar-rpc is similar to pagination in Horizon. See [Pagination][pagination-2].
 
   <Expandable title="properties">
     <ParamField body="cursor" type="string">
@@ -148,7 +148,7 @@ The unix timestamp (as a string) of the close time of the oldest ledger kept in 
     </ResponseField>
     <ResponseField name="ledgerClosedAt" type="string">
 
-      [ISO-8601](https://www.iso.org/iso-8601-date-and-time-format.html) timestamp of the ledger closing time
+      [ISO-8601][iso-8601-2] timestamp of the ledger closing time
 
     </ResponseField>
     <ResponseField name="contractId" type="string">
@@ -158,7 +158,7 @@ The unix timestamp (as a string) of the close time of the oldest ledger kept in 
     </ResponseField>
     <ResponseField name="id" type="string">
 
-      Unique identifier for this event, based on the [TOID](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md#specification) format. It combines a 19-character TOID and a 10-character, zero-padded event index, separated by a hyphen.
+      Unique identifier for this event, based on the [TOID][toid-2] format. It combines a 19-character TOID and a 10-character, zero-padded event index, separated by a hyphen.
 
       - For example: `0000000000000123456-0000000001`
 
@@ -175,12 +175,12 @@ The unix timestamp (as a string) of the close time of the oldest ledger kept in 
     </ResponseField>
     <ResponseField name="topic" type="string[]">
 
-      The [ScVal](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract.x#L247)s containing the topics this event was emitted with (as a base64 string).
+      The [ScVal][scval-2]s containing the topics this event was emitted with (as a base64 string).
 
     </ResponseField>
     <ResponseField name="value" type="string">
 
-      The data emitted by the event (an [ScVal](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract.x#L247), serialized as a base64 string).
+      The data emitted by the event (an [ScVal][scval-2], serialized as a base64 string).
 
     </ResponseField>
     <ResponseField name="txHash" type="string">
@@ -519,9 +519,9 @@ print(json.dumps(res.json(), indent=4))
 
 ### Event ordering
 
-`getEvents` returns events in ascending order of their `id`. The `id` holds a [TOID](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md#specification) and an event index, so the sort key is the ledger sequence, then the transaction index, then the operation index, then the event index.
+`getEvents` returns events in ascending order of their `id`. The `id` holds a [TOID][toid-2] and an event index, so the sort key is the ledger sequence, then the transaction index, then the operation index, then the event index.
 
-Protocol 23 keeps events in two separate XDR fields. `TransactionMetaV4.events` holds the transaction-level events. Each `OperationMetaV2.events` holds the events of one operation. A transaction-level event also carries a [stage](https://github.com/stellar/stellar-xdr/blob/v23.0/Stellar-ledger.x#L488-L498), because these events happen at different points of the ledger apply flow. Operation events all happen when the transaction is applied.
+Protocol 23 keeps events in two separate XDR fields. `TransactionMetaV4.events` holds the transaction-level events. Each `OperationMetaV2.events` holds the events of one operation. A transaction-level event also carries a [stage][stage-2], because these events happen at different points of the ledger apply flow. Operation events all happen when the transaction is applied.
 
 Stellar RPC re-derives the execution order of Stellar Core and builds each cursor from it:
 
@@ -540,7 +540,7 @@ Events in one ledger come back in this order:
 2. For each transaction, in transaction order: its operation events, then its post-transaction events.
 3. Every fee refund event.
 
-To reproduce this order from meta XDR, sort your own events by the same four values. The [`getTransaction`](./getTransaction) and [`getTransactions`](./getTransactions) methods return the two XDR fields separately, in their `events` object, as `events.transactionEventsXdr` and `events.contractEventsXdr`.
+To reproduce this order from meta XDR, sort your own events by the same four values. The [`getTransaction`][gettransaction] and [`getTransactions`][gettransactions] methods return the two XDR fields separately, in their `events` object, as `events.transactionEventsXdr` and `events.contractEventsXdr`.
 
 <Note>
 
@@ -554,10 +554,21 @@ Those are the decoded values. This method returns `topic` and `value` as base64 
 
 ### Using the Lab
 
-Let's test the example request for **Native XLM Transfer Events** directly on [the Stellar Laboratory](https://laboratory.stellar.org).
+Let's test the example request for **Native XLM Transfer Events** directly on [the Stellar Laboratory][the-stellar-laboratory].
 
 The new Lab supports **sharable URLs** that prefill input fields based on query parameters. This makes it easy to share and revisit specific configurations.
 
-👉 [View Native XLM Transfer Events example on the Lab](https://lab.stellar.org/endpoints/rpc/get-events?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&endpoints$params$startLedger=572089&filters=%7B%22type%22:%22contract%22,%22contract_ids%22:%5B%22CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC%22%5D,%22topics%22:%5B%22%5B%5C%22AAAADwAAAAh0cmFuc2Zlcg==%5C%22,%5C%22*%5C%22,%5C%22*%5C%22,%5C%22*%5C%22%5D%22%5D%7D;;)
+👉 [View Native XLM Transfer Events example on the Lab][view-native-xlm-transfer-events-example-on-the-l]
 
 ![Lab: Get Events](/assets/api/rpc/getevents.jpg)
+
+[sep-23-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md#specification
+[pagination-2]: https://developers.stellar.org/docs/data/rpc/api-reference/structure/pagination
+[iso-8601-2]: https://www.iso.org/iso-8601-date-and-time-format.html
+[toid-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md#specification
+[scval-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract.x#L247
+[stage-2]: https://github.com/stellar/stellar-xdr/blob/v23.0/Stellar-ledger.x#L488-L498
+[gettransaction]: /docs/data/apis/rpc/api-reference/methods/getTransaction
+[gettransactions]: /docs/data/apis/rpc/api-reference/methods/getTransactions
+[the-stellar-laboratory]: https://laboratory.stellar.org
+[view-native-xlm-transfer-events-example-on-the-l]: https://lab.stellar.org/endpoints/rpc/get-events?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;&amp;endpoints$params$startLedger=572089&amp;filters=%7B%22type%22:%22contract%22,%22contract_ids%22:%5B%22CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC%22%5D,%22topics%22:%5B%22%5B%5C%22AAAADwAAAAh0cmFuc2Zlcg==%5C%22,%5C%22*%5C%22,%5C%22*%5C%22,%5C%22*%5C%22%5D%22%5D%7D;;

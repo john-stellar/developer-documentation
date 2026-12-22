@@ -3,7 +3,7 @@ title: "2026-05-21"
 description: "This week splits in half again."
 ---
 
-_May 21, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_May 21, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -62,30 +62,40 @@ The pivot to the second half: last week I made the case that the job is shifting
 
 ## Hands-On Frameworks: BMAD and Superpowers
 
-[The BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) is the one I most wanted to show. It installs locally and free with `npx bmad-method install` — it's just a set of skills, hooks, and workflows, scoped to your project rather than installed globally. The point is spec-driven development with an Agile shape: it slows you down on purpose and walks you through brainstorming, market and domain research, technical research, and then planning out a PRD and stories. Each phase has a named agent — Mary is the business analyst you brainstorm with — and `/bmad-help` is your "what do I do next" button at any point. I kicked off a "Hey Mary, I want to build something with agentic payments on Stellar but I don't know what" session live to show the brainstorming loop.
+[The BMAD Method][the-bmad-method] is the one I most wanted to show. It installs locally and free with `npx bmad-method install` — it's just a set of skills, hooks, and workflows, scoped to your project rather than installed globally. The point is spec-driven development with an Agile shape: it slows you down on purpose and walks you through brainstorming, market and domain research, technical research, and then planning out a PRD and stories. Each phase has a named agent — Mary is the business analyst you brainstorm with — and `/bmad-help` is your "what do I do next" button at any point. I kicked off a "Hey Mary, I want to build something with agentic payments on Stellar but I don't know what" session live to show the brainstorming loop.
 
-[Superpowers](https://github.com/obra/superpowers) is an alternative skills framework that does more or less the same job minus the explicit Agile emphasis. Try both and keep whichever fits how you think. The shared point of both: a more hands-on approach so you actually understand what's being built.
+[Superpowers][superpowers-2] is an alternative skills framework that does more or less the same job minus the explicit Agile emphasis. Try both and keep whichever fits how you think. The shared point of both: a more hands-on approach so you actually understand what's being built.
 
 ## Letting Agents Use a Browser: kernel.sh and browser-use {#letting-agents-use-a-browser-kernelsh-and-browser-use}
 
-Claude Code and Codex can fetch a page's data but can't really _drive_ a browser — and they can't touch Chrome extensions, which is painful if you're testing a Stellar wallet extension. [kernel.sh](https://www.kernel.sh) fixes that: it spins up cloud browsers and lets your agent build automated workflows (it calls them "apps") through a free MCP server. My demo had Claude Code's kernel MCP walk stellar.expert for mainnet stats, click into the Soroban tab, hop to CoinGecko for the XLM/USD price, and capture it all to JSON. It's open-source infra with a free tier; the paid plan exists, but the free MCP is enough to expand your sense of what's possible.
+Claude Code and Codex can fetch a page's data but can't really _drive_ a browser — and they can't touch Chrome extensions, which is painful if you're testing a Stellar wallet extension. [kernel.sh][kernel-sh] fixes that: it spins up cloud browsers and lets your agent build automated workflows (it calls them "apps") through a free MCP server. My demo had Claude Code's kernel MCP walk stellar.expert for mainnet stats, click into the Soroban tab, hop to CoinGecko for the XLM/USD price, and capture it all to JSON. It's open-source infra with a free tier; the paid plan exists, but the free MCP is enough to expand your sense of what's possible.
 
-[browser-use](https://github.com/browser-use/browser-use) is the tool your model reaches for _first_ when you ask for browser automation — which is exactly why I show it. First-recommended isn't the same as best. It wants its own API keys (Google's and Anthropic's), and I'd rather point an agent at tools that ride the CLI I'm already paying for. Useful to know it exists, but kernel was the smoother experience for me.
+[browser-use][browser-use-2] is the tool your model reaches for _first_ when you ask for browser automation — which is exactly why I show it. First-recommended isn't the same as best. It wants its own API keys (Google's and Anthropic's), and I'd rather point an agent at tools that ride the CLI I'm already paying for. Useful to know it exists, but kernel was the smoother experience for me.
 
 ## Free Compute: freebuff
 
-[freebuff](https://freebuff.com) is the free tier of CodeBuff — it gives you a few hours a day of DeepSeek V4 Flash for free, with ads. The agent ("Buffy") does the usual implementation, codebase navigation, testing, and multi-agent orchestration (it'll spawn a stack of sub-agents), and it drives a browser using browser-use under the hood, so you get the browser-automation demo and the free-compute demo in one. DeepSeek V4 Flash is light but genuinely good for exploratory work when you don't want to burn frontier-model budget. CodeBuff's paid tier is around $100/month; if you're going to consider that, spend your free hours first.
+[freebuff][freebuff-2] is the free tier of CodeBuff — it gives you a few hours a day of DeepSeek V4 Flash for free, with ads. The agent ("Buffy") does the usual implementation, codebase navigation, testing, and multi-agent orchestration (it'll spawn a stack of sub-agents), and it drives a browser using browser-use under the hood, so you get the browser-automation demo and the free-compute demo in one. DeepSeek V4 Flash is light but genuinely good for exploratory work when you don't want to burn frontier-model budget. CodeBuff's paid tier is around $100/month; if you're going to consider that, spend your free hours first.
 
 ## Memory: claude-mem, mnemon, and Raindrop Workshop
 
 The unsolved problem under all of this is memory — how does the agent remember where it left off? Three takes:
 
-- **[claude-mem](https://github.com/thedotmack/claude-mem)** is the most widely used, and it's my favorite plug-in for this. It runs locally, works with Claude Code and Codex, and at the end of each session it scans the whole thing — what you discussed, what the agent did, where it went wrong, how it reached its conclusions — and writes session summaries plus, my favorite part, _discoveries_. Open the folder again and the agent already knows where it left off. No more hand-written handoff markdown. The trade-off is that it stores a lot, including things you didn't need.
-- **[mnemon](https://github.com/mnemon-dev/mnemon)** is the same idea but LLM-supervised: it lets your model decide _what_ to remember and _when_ to recall it, which keeps the store much tighter. It's newer and smaller than claude-mem, has an MCP server, and persists across sessions. Import claude-mem's history into mnemon's graph and you can see what the former would look like with structure; run mnemon on its own and you get a clean "mind palace."
-- **[Raindrop Workshop](https://github.com/raindrop-ai/workshop)** is the outsider. It's a local debugger that doesn't store everything and isn't LLM-supervised — it stores _workflows_, the step-by-step way to do a recurring thing. Ask the agent to do that thing again and it fetches the tree and follows it. It's cost-efficient precisely because it only remembers _how_, not _what_.
+- **[claude-mem][claude-mem-2]** is the most widely used, and it's my favorite plug-in for this. It runs locally, works with Claude Code and Codex, and at the end of each session it scans the whole thing — what you discussed, what the agent did, where it went wrong, how it reached its conclusions — and writes session summaries plus, my favorite part, _discoveries_. Open the folder again and the agent already knows where it left off. No more hand-written handoff markdown. The trade-off is that it stores a lot, including things you didn't need.
+- **[mnemon][mnemon-2]** is the same idea but LLM-supervised: it lets your model decide _what_ to remember and _when_ to recall it, which keeps the store much tighter. It's newer and smaller than claude-mem, has an MCP server, and persists across sessions. Import claude-mem's history into mnemon's graph and you can see what the former would look like with structure; run mnemon on its own and you get a clean "mind palace."
+- **[Raindrop Workshop][raindrop-workshop]** is the outsider. It's a local debugger that doesn't store everything and isn't LLM-supervised — it stores _workflows_, the step-by-step way to do a recurring thing. Ask the agent to do that thing again and it fetches the tree and follows it. It's cost-efficient precisely because it only remembers _how_, not _what_.
 
 ## Where This Is Going
 
 We covered a lot at a shallow depth on purpose. I want your help picking which of these deserves a full, hour-long deep dive in an upcoming session — tell me on Discord. The throughline of the whole second half: software is getting fast and cheap, and cheap software is also dangerous software. A more hands-on approach is the cheapest insurance you can buy. Stop writing "make no mistakes," start writing `/bmad-help`, and understand the thing you're building.
 
 One housekeeping note worth repeating: CCTP is live on Stellar now, so cross-chain interop apps are something you can start building today.
+
+[kaan-kacar]: https://github.com/kaankacar
+[the-bmad-method]: https://github.com/bmad-code-org/BMAD-METHOD
+[superpowers-2]: https://github.com/obra/superpowers
+[kernel-sh]: https://www.kernel.sh
+[browser-use-2]: https://github.com/browser-use/browser-use
+[freebuff-2]: https://freebuff.com
+[claude-mem-2]: https://github.com/thedotmack/claude-mem
+[mnemon-2]: https://github.com/mnemon-dev/mnemon
+[raindrop-workshop]: https://github.com/raindrop-ai/workshop

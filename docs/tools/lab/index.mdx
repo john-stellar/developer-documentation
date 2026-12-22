@@ -3,36 +3,53 @@ title: Lab
 description: Explore Lab, a developer tool to learn about the Stellar network
 ---
 
-### [Stellar Lab](https://lab.stellar.org)
+### [Stellar Lab][stellar-lab]
 
-Stellar Lab is our go-to tool for development, experimenting, and testing, as well as [exploring APIs](https://lab.stellar.org/endpoints) developers use to interact with the Stellar network. Whether you're a developer seeking to [test transactions](https://lab.stellar.org/transaction/build), [deploy](https://lab.stellar.org/smart-contracts/deploy-contract) and [invoke smart contracts](https://lab.stellar.org/smart-contracts/contract-explorer), or explore RPC methods or Horizon endpoints, Stellar Lab provides a modern and user-friendly interface that makes the process smooth and intuitive.
+Stellar Lab is our go-to tool for development, experimenting, and testing, as well as [exploring APIs][exploring-apis] developers use to interact with the Stellar network. Whether you're a developer seeking to [test transactions][test-transactions], [deploy][deploy-2] and [invoke smart contracts][invoke-smart-contracts], or explore RPC methods or Horizon endpoints, Stellar Lab provides a modern and user-friendly interface that makes the process smooth and intuitive.
 
 ![Lab: Homepage](/assets/lab/lab-01232026.png)
 
 ### Features of Stellar Lab
 
-- **[Easily Create Accounts](https://lab.stellar.org/account/create)**: Create Accounts on Mainnet, Testnet, and Futurenet using a web UI. You can use [Friendbot](https://lab.stellar.org/account/fund?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;) to fund those accounts directly on Lab for Testnet and Futurenet. You can also add a trustline to USDC and EURC on Testnet.
+- **[Easily Create Accounts][easily-create-accounts]**: Create Accounts on Mainnet, Testnet, and Futurenet using a web UI. You can use [Friendbot][friendbot-2] to fund those accounts directly on Lab for Testnet and Futurenet. You can also add a trustline to USDC and EURC on Testnet.
 
-- **[Smart Contract Deployment](https://lab.stellar.org/smart-contracts/deploy-contract)**: Deploy smart contracts directly from the Lab interface without needing command-line tools. Upload your contract WASM files and deploy them to the network with a user-friendly workflow.
+- **[Smart Contract Deployment][deploy-2]**: Deploy smart contracts directly from the Lab interface without needing command-line tools. Upload your contract WASM files and deploy them to the network with a user-friendly workflow.
 
-- **[Invoke Smart Contracts](https://lab.stellar.org/smart-contracts/contract-explorer)**: Interact with deployed smart contracts through an intuitive interface. Select contract functions, fill in parameters with type hints, simulate transactions, and invoke contract methods — all from your browser.
+- **[Invoke Smart Contracts][invoke-smart-contracts]**: Interact with deployed smart contracts through an intuitive interface. Select contract functions, fill in parameters with type hints, simulate transactions, and invoke contract methods — all from your browser.
 
-- **[Transaction Dashboard](https://lab.stellar.org/transaction-dashboard)**: View comprehensive transaction details including XDR, operations, results, and metadata. Explore transaction history, examine individual operations, and debug transaction failures with detailed error information.
+- **[Transaction Dashboard][transaction-dashboard]**: View comprehensive transaction details including XDR, operations, results, and metadata. Explore transaction history, examine individual operations, and debug transaction failures with detailed error information.
 
-- **[Access RPC Methods and Horizon Endpoints](https://lab.stellar.org/endpoints)**: Leverage powerful Stellar RPC methods and Stellar Horizon endpoints in a web UI to interact with the Stellar network and obtain crucial data. Try RPC methods to get states from the ledger like accounts, trustlines, contract WASM, and more.
+- **[Access RPC Methods and Horizon Endpoints][exploring-apis]**: Leverage powerful Stellar RPC methods and Stellar Horizon endpoints in a web UI to interact with the Stellar network and obtain crucial data. Try RPC methods to get states from the ledger like accounts, trustlines, contract WASM, and more.
 
-- **[Simulate](https://lab.stellar.org/transaction/simulate) and [Submit](https://lab.stellar.org/transaction/submit)**: Lab supports the ability to use custom RPC providers so that you can simulate transactions, save transactions, and submit transactions directly using Lab. You can also submit transactions using Horizon.
+- **[Simulate][simulate-2] and [Submit][submit-2]**: Lab supports the ability to use custom RPC providers so that you can simulate transactions, save transactions, and submit transactions directly using Lab. You can also submit transactions using Horizon.
 
-- **[Save and Share API Requests](https://lab.stellar.org/endpoints/saved)**: Easily save your requests and transactions for the future or share them with teammates to build faster together.
+- **[Save and Share API Requests][save-and-share-api-requests]**: Easily save your requests and transactions for the future or share them with teammates to build faster together.
 
-- **[XDR ⇔ JSON Support](https://lab.stellar.org/xdr/view)**: We have introduced a canonical [XDR to JSON mapping](https://www.npmjs.com/package/@stellar/stellar-xdr-json-web) which is used on Stellar Lab (also used in the [Stellar CLI](https://github.com/stellar/stellar-cli)). You can see this at work in the Lab where [XDR can be converted to JSON](https://lab.stellar.org/xdr/view).
+- **[XDR ⇔ JSON Support][xdr-json-support]**: We have introduced a canonical [XDR to JSON mapping][xdr-to-json-mapping] which is used on Stellar Lab (also used in the [Stellar CLI][stellar-cli]). You can see this at work in the Lab where [XDR can be converted to JSON][xdr-json-support].
 
 - **Mobile Friendly**: We heard that you use Lab on mobile, so we optimized the Lab to have a mobile responsive layout.
 
 ### Video Tutorial for Stellar Lab
 
-- Video Tutorials for Lab are available on [Lumen Loop's YouTube Channel](https://www.youtube.com/watch?v=sv2gV13q7FI&list=PLj3KReXFn3x73pPlgSun-2FYTrP4tZVPL)
+- Video Tutorials for Lab are available on [Lumen Loop's YouTube Channel][lumen-loop-s-youtube-channel]
 
 ### Help Us Improve!
 
-We’re committed to making Stellar Lab even better. If you have any feature requests, please submit them on [Github](https://github.com/stellar/laboratory/issues). Your feedback is important to us with product iterations and in shaping the future of Stellar Lab.
+We’re committed to making Stellar Lab even better. If you have any feature requests, please submit them on [Github][github-2]. Your feedback is important to us with product iterations and in shaping the future of Stellar Lab.
+
+[stellar-lab]: https://lab.stellar.org
+[exploring-apis]: https://lab.stellar.org/endpoints
+[test-transactions]: https://lab.stellar.org/transaction/build
+[deploy-2]: https://lab.stellar.org/smart-contracts/deploy-contract
+[invoke-smart-contracts]: https://lab.stellar.org/smart-contracts/contract-explorer
+[easily-create-accounts]: https://lab.stellar.org/account/create
+[friendbot-2]: https://lab.stellar.org/account/fund?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;
+[transaction-dashboard]: https://lab.stellar.org/transaction-dashboard
+[simulate-2]: https://lab.stellar.org/transaction/simulate
+[submit-2]: https://lab.stellar.org/transaction/submit
+[save-and-share-api-requests]: https://lab.stellar.org/endpoints/saved
+[xdr-json-support]: https://lab.stellar.org/xdr/view
+[xdr-to-json-mapping]: https://www.npmjs.com/package/@stellar/stellar-xdr-json-web
+[stellar-cli]: https://github.com/stellar/stellar-cli
+[lumen-loop-s-youtube-channel]: https://www.youtube.com/watch?v=sv2gV13q7FI&amp;list=PLj3KReXFn3x73pPlgSun-2FYTrP4tZVPL
+[github-2]: https://github.com/stellar/laboratory/issues

@@ -5,7 +5,7 @@ description: How Galexie names and compresses the ledger files in a data lake, a
 
 Galexie stores ledger metadata in an object store as compressed XDR files.
 
-Unless you are building for a highly specialized case, use the [ingest SDK](/docs/data/indexers/build-your-own/ingest-sdk) or [Stellar RPC](/docs/data/apis/rpc/admin-guide/data-lake-integration) rather than reading these files directly. Both tools hide the layout described here, so your application does not have to manage it.
+Unless you are building for a highly specialized case, use the [ingest SDK][ingest-sdk] or [Stellar RPC][stellar-rpc] rather than reading these files directly. Both tools hide the layout described here, so your application does not have to manage it.
 
 Read this page if one of these applies to you:
 
@@ -13,7 +13,7 @@ Read this page if one of these applies to you:
 - Your application is not written in Go, so it cannot use the ingest SDK, and you do not want to run Stellar RPC for history.
 - You build a data store that other Stellar tools must be able to read.
 
-[SEP-54: Ledger Metadata Storage](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0054.md) is the specification for this format. This page summarizes the specification and shows the layout of the public Stellar data lake.
+[SEP-54: Ledger Metadata Storage][sep-54-ledger-metadata-storage] is the specification for this format. This page summarizes the specification and shows the layout of the public Stellar data lake.
 
 ## Object keys
 
@@ -23,7 +23,7 @@ Galexie writes all ledger files under one configurable path in the bucket. Insid
 <ledgers-path>/<partition>/<batch>.xdr.zst
 ```
 
-Galexie omits the partition directory when [`files_per_partition`](/docs/data/indexers/build-your-own/galexie/admin_guide/configuring#data-organization-optional) is `1`.
+Galexie omits the partition directory when [`files_per_partition`][files-per-partition] is `1`.
 
 Both the partition name and the batch name start with 8 hexadecimal digits. That value is `0xFFFFFFFF` minus the first ledger sequence of the range. The subtraction reverses the order, so a listing returns the newest ledgers first. A client finds the latest ledger with one listing request and no index.
 
@@ -54,7 +54,7 @@ A data store does not necessarily hold the whole ledger history. List the oldest
 
 ## File contents
 
-Each ledger file is a [Zstandard](https://facebook.github.io/zstd/) compressed [`LedgerCloseMetaBatch`](https://github.com/stellar/stellar-xdr/blob/curr/Stellar-exporter.x) XDR value:
+Each ledger file is a [Zstandard][zstandard-2] compressed [`LedgerCloseMetaBatch`][ledgerclosemetabatch] XDR value:
 
 ```cpp
 // Batch of ledgers along with their transaction metadata
@@ -71,7 +71,7 @@ struct LedgerCloseMetaBatch
 };
 ```
 
-The `ledgersPerBatch` value in the [configuration file](#configuration-file) sets the number of ledgers in each batch. Batch ranges start at sequence 0, but Galexie exports from ledger 2, so the first batch of a data store can hold fewer ledgers than the rest. Refer to the [XDR](/docs/learn/fundamentals/data-format/xdr) documentation for more information on the encoding.
+The `ledgersPerBatch` value in the [configuration file][configuration-file] sets the number of ledgers in each batch. Batch ranges start at sequence 0, but Galexie exports from ledger 2, so the first batch of a data store can hold fewer ledgers than the rest. Refer to the [XDR][xdr-2] documentation for more information on the encoding.
 
 ## Configuration file
 
@@ -85,11 +85,11 @@ SEP-54 requires a JSON configuration object at `<ledgers-path>/.config.json`. A 
 | `ledgersPerBatch` | integer | The number of ledgers in each batch file. |
 | `batchesPerPartition` | integer | The number of batch files in each partition directory. |
 
-The Galexie [configuration file](/docs/data/indexers/build-your-own/galexie/admin_guide/configuring#data-organization-optional) names the last two values `ledgers_per_file` and `files_per_partition`.
+The Galexie [configuration file][files-per-partition] names the last two values `ledgers_per_file` and `files_per_partition`.
 
 Data stores written by Galexie versions before v23.0.0 do not hold this file, and their object keys end in `.xdr.zstd` instead of `.xdr.zst`. A client that reads one must get the batch and partition sizes from its own configuration. The Go `datastore` package does that when the file is absent.
 
-For example, the Pubnet data store in the [public Stellar data lake](#the-public-stellar-data-lake) holds one ledger per batch and 64,000 batches per partition:
+For example, the Pubnet data store in the [public Stellar data lake][public-stellar-data-lake] holds one ledger per batch and 64,000 batches per partition:
 
 ```json title="v1.1/stellar/ledgers/pubnet/.config.json"
 {
@@ -109,13 +109,13 @@ v1.1/stellar/ledgers/pubnet/FD054DFF--49984000-50047999/FD050F7F--50000000.xdr.z
 
 ## The public Stellar data lake
 
-A Stellar ledger data lake is available through the [AWS Open Data program](https://registry.opendata.aws/aws-public-blockchain). The bucket is public and needs no credentials. The Pubnet ledgers sit in one data store:
+A Stellar ledger data lake is available through the [AWS Open Data program][aws-open-data-program]. The bucket is public and needs no credentials. The Pubnet ledgers sit in one data store:
 
 ```text
 s3://aws-public-blockchain/v1.1/stellar/ledgers/pubnet
 ```
 
-Download ledger 50000000 from the example above and print it as JSON with [`stellar xdr decode`](/docs/tools/cli/stellar-cli#stellar-xdr-decode):
+Download ledger 50000000 from the example above and print it as JSON with [`stellar xdr decode`][stellar-xdr-decode]:
 
 ```sh
 curl -s https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pubnet/FD054DFF--49984000-50047999/FD050F7F--50000000.xdr.zst \
@@ -129,7 +129,7 @@ Testnet is reset regularly, and each reset starts a new data store. The data sto
 s3://aws-public-blockchain/v1.1/stellar/ledgers/testnet/<reset-date>
 ```
 
-List `v1.1/stellar/ledgers/testnet/` to find the current reset directory, and use that directory as the `<ledgers-path>`. Some older reset directories have no `.config.json`. Read those as described in [Configuration file](#configuration-file).
+List `v1.1/stellar/ledgers/testnet/` to find the current reset directory, and use that directory as the `<ledgers-path>`. Some older reset directories have no `.config.json`. Read those as described in [Configuration file][configuration-file].
 
 ## Object metadata
 
@@ -156,3 +156,15 @@ curl -sI https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pub
 ## Data integrity
 
 The format carries no proof that the ledgers in a data store are the ledgers the network closed. Verifying that is outside the scope of SEP-54. Read from a data store you run, or from an operator you trust.
+
+[ingest-sdk]: /docs/data/indexers/build-your-own/ingest-sdk
+[stellar-rpc]: /docs/data/apis/rpc/admin-guide/data-lake-integration
+[sep-54-ledger-metadata-storage]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0054.md
+[files-per-partition]: /docs/data/indexers/build-your-own/galexie/admin_guide/configuring#data-organization-optional
+[zstandard-2]: https://facebook.github.io/zstd/
+[ledgerclosemetabatch]: https://github.com/stellar/stellar-xdr/blob/curr/Stellar-exporter.x
+[configuration-file]: #configuration-file
+[xdr-2]: /docs/learn/fundamentals/data-format/xdr
+[public-stellar-data-lake]: #the-public-stellar-data-lake
+[aws-open-data-program]: https://registry.opendata.aws/aws-public-blockchain
+[stellar-xdr-decode]: /docs/tools/cli/stellar-cli#stellar-xdr-decode

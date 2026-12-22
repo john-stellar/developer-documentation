@@ -3,11 +3,11 @@ title: Test TTL extension logic in smart contracts
 description: Test contracts that extend contract data time to live (TTL)
 ---
 
-In order to test contracts that extend the contract data [TTL](../../../learn/fundamentals/contract-development/storage/state-archival#ttl) via `extend_ttl` storage operations, you can use the TTL getter operation (`get_ttl`) in combination with manipulating the ledger sequence number. Note, that `get_ttl` function is only available for tests and only in Soroban SDK v21+.
+In order to test contracts that extend the contract data [TTL][ttl-2] via `extend_ttl` storage operations, you can use the TTL getter operation (`get_ttl`) in combination with manipulating the ledger sequence number. Note, that `get_ttl` function is only available for tests and only in Soroban SDK v21+.
 
 ## Example
 
-Follow along the [example](https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/lib.rs) that tests TTL extensions. The example has extensive comments, this document just highlights the most important parts.
+Follow along the [example][example-2] that tests TTL extensions. The example has extensive comments, this document just highlights the most important parts.
 
 We use a very simple contract that only extends an entry for every Soroban storage type:
 
@@ -74,9 +74,9 @@ fn create_env() -> Env {
 }
 ```
 
-You could also use the current [network settings](https://lab.stellar.org/network-limits) when setting up the tests, but keep in mind that these are subject to change, and the contract should be able to work with any values of these settings.
+You could also use the current [network settings][network-settings] when setting up the tests, but keep in mind that these are subject to change, and the contract should be able to work with any values of these settings.
 
-Now we run a test scenario that verifies the TTL extension logic (see [`test_extend_ttl_behavior`](https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/test.rs#L38) test for the full scenario). First, we setup the data and ensure that the initial TTL values correspond to the network settings we've defined above:
+Now we run a test scenario that verifies the TTL extension logic (see [`test_extend_ttl_behavior`][test-extend-ttl-behavior] test for the full scenario). First, we setup the data and ensure that the initial TTL values correspond to the network settings we've defined above:
 
 ```rust
 // Create initial entries and make sure their TTLs correspond to
@@ -141,7 +141,7 @@ env.as_contract(&contract_id, || {
 });
 ```
 
-Soroban SDK also emulates the behavior for the entries that have their TTL expired. Temporary entries behave 'as if' they were deleted (see [`test_temp_entry_removal`](https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/test.rs#L112) test for the full scenario):
+Soroban SDK also emulates the behavior for the entries that have their TTL expired. Temporary entries behave 'as if' they were deleted (see [`test_temp_entry_removal`][test-temp-entry-removal] test for the full scenario):
 
 ```rust
 // Extend the temporary entry TTL to 7000 ledgers.
@@ -156,7 +156,7 @@ env.as_contract(&contract_id, || {
 });
 ```
 
-Persistent entries are more subtle: when a transaction that is executed on-chain contains a persistent entry that has been archived (i.e., it has its TTL expired) in the footprint and marks it in its restore list, which simulation fills in, then the entry will be automatically restored. Automatic restoration is mostly transparent, the main side effect is the increased fees. (see [`test_persistent_entry_auto_restored`](https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/test.rs#L136) test for the full scenario):
+Persistent entries are more subtle: when a transaction that is executed on-chain contains a persistent entry that has been archived (i.e., it has its TTL expired) in the footprint and marks it in its restore list, which simulation fills in, then the entry will be automatically restored. Automatic restoration is mostly transparent, the main side effect is the increased fees. (see [`test_persistent_entry_auto_restored`][test-persistent-entry-auto-restored] test for the full scenario):
 
 ```rust
 // Extend the persistent entry TTL to 5000 ledgers.
@@ -179,13 +179,13 @@ assert_eq!(resources.write_entries, 1);
 
 ## Testing TTL extension for other contract instances
 
-Sometimes a contract may want to extend TTL of another contracts and/or their Wasm entries (usually that would happen in factory contracts). This logic may be covered in a similar fashion to the example above using `env.deployer().get_contract_instance_ttl(&contract)` to get TTL of any contract's instance, and `env.deployer().get_contract_code_ttl(&contract)` to get TTL of any contract's Wasm entry. You can find an example of using these functions in the SDK [test suite](https://github.com/stellar/rs-soroban-sdk/blob/v23.4.1/soroban-sdk/src/tests/storage_testutils.rs#L76).
+Sometimes a contract may want to extend TTL of another contracts and/or their Wasm entries (usually that would happen in factory contracts). This logic may be covered in a similar fashion to the example above using `env.deployer().get_contract_instance_ttl(&contract)` to get TTL of any contract's instance, and `env.deployer().get_contract_code_ttl(&contract)` to get TTL of any contract's Wasm entry. You can find an example of using these functions in the SDK [test suite][test-suite].
 
 ## Simulate an expired entry {#expired-entry}
 
 A test that moves the ledger past an entry's TTL catches a contract that relies on the entry outliving it, such as a replay guard whose temporary mark expires and lets the same nonce through again. Moving the ledger past an entry's TTL expires it, and the SDK's test host, where unit tests run, applies the expiry when the entry is next touched. An entry is live through its live-until ledger, the last ledger of its TTL, and expired at the next one.
 
-The examples under [Example](#example) show a temporary entry gone and a persistent entry restored by the next call that touches it. A test that only asserts that a persistent value came back passes whatever the contract's extension logic does. A test that can fail asserts what the contract must still refuse, or still hold, after the TTL ends.
+The examples under [Example][example-3] show a temporary entry gone and a persistent entry restored by the next call that touches it. A test that only asserts that a persistent value came back passes whatever the contract's extension logic does. A test that can fail asserts what the contract must still refuse, or still hold, after the TTL ends.
 
 | Storage type | After its TTL ends |
 | --- | --- |
@@ -211,7 +211,7 @@ Both runs keep the test host's default settings, under which a new persistent en
 
 ### The guard that a test catches {#temporary-guard}
 
-A replay guard that keeps its marks in temporary storage and reads a missing mark as "unused" accepts the same nonce again once the mark expires, as [what a missing entry means](/docs/build/guides/storage/storage-strategies#missing-entry) explains. The test for it sets the minimum temporary TTL to mainnet's 17,280 ledgers, redeems a nonce, reads the mark's TTL with `get_ttl`, moves the ledger one past it, and asserts that the replay is refused.
+A replay guard that keeps its marks in temporary storage and reads a missing mark as "unused" accepts the same nonce again once the mark expires, as [what a missing entry means][what-a-missing-entry-means] explains. The test for it sets the minimum temporary TTL to mainnet's 17,280 ledgers, redeems a nonce, reads the mark's TTL with `get_ttl`, moves the ledger one past it, and asserts that the replay is refused.
 
 ```rust
 use soroban_sdk::testutils::storage::Temporary as _;
@@ -314,7 +314,7 @@ ledger 2073600, past the record's lifetime: withdraw 500 shares Ok(Ok(500)); sha
 
 After the call, `env.cost_estimate().resources()` shows the restore. `disk_read_entries` counts the restored entries, and `persistent_rent_ledger_bytes` the rent bought, in bytes times ledgers: in this run, 298,598,256 is the record's 144 bytes (the record of a contract address) times its new TTL of 2,073,599 ledgers, measured with mainnet's TTL settings under Protocol 30.
 
-Computed with soroban-env-host 30.0.1's fee functions from mainnet's settings at ledger 65,799,107, where the rent rate was 1,000 stroops per KB, the rent of that restore is 0.0241271 XLM, of which 0.0001271 XLM is the fixed fee for the entry; the transaction's other fees are left out. The rent rate and the fixed fee come from network settings; [Rent](/docs/learn/fundamentals/fees-resource-limits-metering#rent) explains how rent is charged, and [Resource Limits & Fees](/docs/networks/resource-limits-fees) shows where to read their current values. The SDK's own estimate, `env.cost_estimate().fee()`, uses rates above mainnet's in soroban-sdk 30.0.0 and is no basis for a budget.
+Computed with soroban-env-host 30.0.1's fee functions from mainnet's settings at ledger 65,799,107, where the rent rate was 1,000 stroops per KB, the rent of that restore is 0.0241271 XLM, of which 0.0001271 XLM is the fixed fee for the entry; the transaction's other fees are left out. The rent rate and the fixed fee come from network settings; [Rent][rent-2] explains how rent is charged, and [Resource Limits & Fees][resource-limits-fees] shows where to read their current values. The SDK's own estimate, `env.cost_estimate().fee()`, uses rates above mainnet's in soroban-sdk 30.0.0 and is no basis for a budget.
 
 soroban-sdk 30.0.0 has no function that expires a single entry. To expire one entry and keep the others, extend the others past the move first, as the test does with the vault's instance and code. With two depositors and one record extended, only the other record is restored:
 
@@ -325,7 +325,7 @@ ledger 2073600: shares(alice) restores 0 entries, alice's lifetime 1036799; shar
 
 ### TTL settings in tests {#test-settings}
 
-The test host's default TTL settings in soroban-sdk 30.0.0 differ from mainnet's under Protocol 30. The [minimum](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl) and [maximum](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl) TTLs are defined on the state archival page.
+The test host's default TTL settings in soroban-sdk 30.0.0 differ from mainnet's under Protocol 30. The [minimum][minimum-2] and [maximum][maximum-2] TTLs are defined on the state archival page.
 
 | Setting | Test host and mainnet |
 | --- | --- |
@@ -356,6 +356,21 @@ const MAINNET_MAX_ENTRY_TTL: u32 = 3_110_400;
 
 Set them before you register the contract. An entry keeps the TTL it was created with, so a contract registered first keeps its instance and code at the test host's default.
 
-The setter `set_max_entry_ttl(n)` stores `n + 1`, so a test that passes it mainnet's value allows one ledger more than mainnet. The mainnet values are network settings, which validators change by a vote; [Resource Limits & Fees](/docs/networks/resource-limits-fees) shows where to read the current ones.
+The setter `set_max_entry_ttl(n)` stores `n + 1`, so a test that passes it mainnet's value allows one ledger more than mainnet. The mainnet values are network settings, which validators change by a vote; [Resource Limits & Fees][resource-limits-fees] shows where to read the current ones.
 
-To keep entries alive after launch, [Keep your contract's data alive](/docs/build/guides/archival/keep-data-alive) builds a scheduled job that extends a contract's instance, its code and its users' entries.
+To keep entries alive after launch, [Keep your contract's data alive][keep-your-contract-s-data-alive] builds a scheduled job that extends a contract's instance, its code and its users' entries.
+
+[ttl-2]: /docs/learn/fundamentals/contract-development/storage/state-archival#ttl
+[example-2]: https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/lib.rs
+[network-settings]: https://lab.stellar.org/network-limits
+[test-extend-ttl-behavior]: https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/test.rs#L38
+[test-temp-entry-removal]: https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/test.rs#L112
+[test-persistent-entry-auto-restored]: https://github.com/stellar/soroban-examples/blob/v23.0.0/ttl/src/test.rs#L136
+[test-suite]: https://github.com/stellar/rs-soroban-sdk/blob/v23.4.1/soroban-sdk/src/tests/storage_testutils.rs#L76
+[example-3]: #example
+[what-a-missing-entry-means]: /docs/build/guides/storage/storage-strategies#missing-entry
+[rent-2]: /docs/learn/fundamentals/fees-resource-limits-metering#rent
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[minimum-2]: /docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl
+[maximum-2]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[keep-your-contract-s-data-alive]: /docs/build/guides/archival/keep-data-alive

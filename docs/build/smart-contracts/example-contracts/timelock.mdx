@@ -11,7 +11,7 @@ The [timelock example] demonstrates how to write a timelock and implements a gre
 
 The contract accepts deposits of an amount of a token, and allows other users to claim it before or after a time point.
 
-A depositor moves an amount of a token into the contract and names up to ten claimants and a time bound; one of the claimants then takes the whole amount, before or after the time the depositor set. The contract keeps the deposit as a record in its own storage and pays it out when a claimant claims it, the pattern [Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract#record-and-claim) recommends when recipients may not be able to receive.
+A depositor moves an amount of a token into the contract and names up to ten claimants and a time bound; one of the claimants then takes the whole amount, before or after the time the depositor set. The contract keeps the deposit as a record in its own storage and pays it out when a claimant claims it, the pattern [Pay out from a contract][pay-out-from-a-contract] recommends when recipients may not be able to receive.
 
 [open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
 [timelock example]: https://github.com/stellar/soroban-examples/tree/main/timelock
@@ -184,7 +184,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/main/timelock
 
 ## How it Works
 
-The contract exports two functions, `deposit` and `claim`. It keeps the deposit as one `ClaimableBalance` record in [instance storage](/docs/build/guides/storage/choosing-the-right-storage#instance-storage), under the key `DataKey::Balance`, beside a `DataKey::Init` mark that records that a deposit was made.
+The contract exports two functions, `deposit` and `claim`. It keeps the deposit as one `ClaimableBalance` record in [instance storage][instance-storage], under the key `DataKey::Balance`, beside a `DataKey::Init` mark that records that a deposit was made.
 
 Open the `timelock/src/lib.rs` file or see the code above to follow along.
 
@@ -192,7 +192,7 @@ Open the `timelock/src/lib.rs` file or see the code above to follow along.
 
 `deposit` refuses more than ten claimants, and refuses any call after the first deposit with `contract has been already initialized`. It then checks the depositor's authorization with `from.require_auth()`, transfers `amount` of `token` from the depositor to the contract, and stores the record and the mark.
 
-The depositor signs one [authorization entry](/docs/learn/fundamentals/contract-development/authorization) whose tree holds the `deposit` call, with the token's `transfer(from, contract, amount)` under it. One signature covers both, because the transfer runs inside `deposit` and checks the same address.
+The depositor signs one [authorization entry][authorization-entry] whose tree holds the `deposit` call, with the token's `transfer(from, contract, amount)` under it. One signature covers both, because the transfer runs inside `deposit` and checks the same address.
 
 ### Claiming {#claim}
 
@@ -260,11 +260,11 @@ Also refuse a deposit that nobody can claim: check in `deposit` that the list of
 
 ### Claimants who can't receive {#cannot-receive}
 
-`claim` pays with a plain `transfer`, so a claimant who can't receive the token fails their own claim; for an account with no trustline for an issued asset, the error is `Error(Contract, #13)`. The failed call rolls back, the record stays, and the claimant can claim again once they can receive. [Add the trustline in the claim](/docs/build/guides/tokens/pay-out-from-a-contract#claim-with-trustline) shows a claim that creates the trustline in the same call.
+`claim` pays with a plain `transfer`, so a claimant who can't receive the token fails their own claim; for an account with no trustline for an issued asset, the error is `Error(Contract, #13)`. The failed call rolls back, the record stays, and the claimant can claim again once they can receive. [Add the trustline in the claim][add-the-trustline-in-the-claim] shows a claim that creates the trustline in the same call.
 
 ### Long locks {#long-locks}
 
-The contract never extends its instance, so the record lives as long as the instance entry that holds it. A lock longer than that lifetime outlasts the entry: the instance is archived until a transaction restores it. The claim's transaction can restore it before the contract runs, when the entry is in the transaction's restore list, which simulation fills in; the transaction's fee payer pays for the restore. To keep the claim cheap, extend the instance in `deposit` to cover the lock; the lifetimes and their limits are on [State Archival](/docs/learn/fundamentals/contract-development/storage/state-archival).
+The contract never extends its instance, so the record lives as long as the instance entry that holds it. A lock longer than that lifetime outlasts the entry: the instance is archived until a transaction restores it. The claim's transaction can restore it before the contract runs, when the entry is in the transaction's restore list, which simulation fills in; the transaction's fee payer pays for the restore. To keep the claim cheap, extend the instance in `deposit` to cover the lock; the lifetimes and their limits are on [State Archival][state-archival].
 
 ### Claimable balances without a contract {#claimable-balances}
 
@@ -283,3 +283,9 @@ The `.wasm` file should be found in the `target` directory after building:
 ```text
 target/wasm32v1-none/release/soroban_timelock_contract.wasm
 ```
+
+[pay-out-from-a-contract]: /docs/build/guides/tokens/pay-out-from-a-contract#record-and-claim
+[instance-storage]: /docs/build/guides/storage/choosing-the-right-storage#instance-storage
+[authorization-entry]: /docs/learn/fundamentals/contract-development/authorization
+[add-the-trustline-in-the-claim]: /docs/build/guides/tokens/pay-out-from-a-contract#claim-with-trustline
+[state-archival]: /docs/learn/fundamentals/contract-development/storage/state-archival

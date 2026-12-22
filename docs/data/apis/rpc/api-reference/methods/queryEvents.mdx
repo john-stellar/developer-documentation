@@ -7,7 +7,7 @@ description: Returns events for a ledger range, ascending or descending, with cu
 
 **Beta feature**
 
-The `queryEvents` method is available only on RPC nodes that enable its new storage engine, which is currently in beta. Standard Stellar RPC nodes do not support this method. To use it, run RPC from the [`archive-node-beta`](https://github.com/stellar/stellar-rpc/releases/tag/archive-node-beta) tag or connect to a provider that offers one.
+The `queryEvents` method is available only on RPC nodes that enable its new storage engine, which is currently in beta. Standard Stellar RPC nodes do not support this method. To use it, run RPC from the [`archive-node-beta`][archive-node-beta] tag or connect to a provider that offers one.
 
 This method is in beta and may change before general availability.
 
@@ -61,7 +61,7 @@ An array of 1 to 256 event filters. An event matches if it satisfies at least on
 
 For example, to match either `transfer` or `mint` events from one contract, send two filters with the same `contractId` and a different `topic0`. The first example below does this.
 
-Topic values are Base64-encoded XDR `ScVal`s, not plain strings. Use the [JSON to XDR](https://lab.stellar.org/xdr/to) page in the Lab to encode a value.
+Topic values are Base64-encoded XDR `ScVal`s, not plain strings. Use the [JSON to XDR][json-to-xdr] page in the Lab to encode a value.
 
 A query may use at most 15 distinct index terms by default; node operators can configure this limit. Each distinct `contractId` is one term, each distinct `type` is one term, and each distinct value at a given topic position is one term. The same value at the same position counts once no matter how many filters repeat it. The same value at two different positions counts twice. For example, `[{ topic0: transfer, topic1: me }, { topic0: transfer, topic2: me }]` uses 3 terms. A query over the budget returns `invalid_params` with `termsUsed` and `termBudget` in `error.data`.
 
@@ -529,3 +529,6 @@ Invalid requests return JSON-RPC error code `-32602`. Because the human-readable
 | `cursor_malformed` | `oldestLedger`, `latestLedger` | The cursor is invalid or cannot be parsed. Start a new query. |
 
 Other failures return a JSON-RPC internal error without additional error data.
+
+[archive-node-beta]: https://github.com/stellar/stellar-rpc/releases/tag/archive-node-beta
+[json-to-xdr]: https://lab.stellar.org/xdr/to

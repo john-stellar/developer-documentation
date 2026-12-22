@@ -3,15 +3,15 @@ title: "Queries for Horizon/RPC-like Data"
 description: "Horizon and RPC both provide API endpoints to retrieve data from the Stellar network. The following example queries retrieve the same data by using Hubble with the added benefit of being able to return historical data."
 ---
 
-[Horizon](/docs/data/apis/horizon) and [RPC](/docs/data/apis/rpc) both provide API endpoints to retrieve data from the Stellar network. The following example queries retrieve the same data by using Hubble with the added benefit of being able to return historical data.
+[Horizon][horizon-2] and [RPC][rpc-2] both provide API endpoints to retrieve data from the Stellar network. The following example queries retrieve the same data by using Hubble with the added benefit of being able to return historical data.
 
 ## Accounts
 
-[horizon/accounts](/docs/data/apis/horizon/api-reference/resources/accounts)
+[horizon/accounts][horizon-accounts]
 
 Users interact with the Stellar network through accounts. Everything else in the ledger—assets, offers, trustlines, etc.—are owned by accounts, and accounts must authorize all changes to the ledger through signed transactions.
 
-Learn more about [accounts](../../../../learn/glossary#account).
+Learn more about [accounts][accounts-2].
 
 ### General account information and XLM balance
 
@@ -244,11 +244,11 @@ select * from union_data
 
 ## Assets
 
-[horizon/assets](/docs/data/apis/horizon/api-reference/resources/assets)
+[horizon/assets][horizon-assets]
 
 Assets are representations of value issued on the Stellar network. An asset consists of a type, code, and issuer.
 
-Learn more about [assets](../../../../learn/glossary#asset).
+Learn more about [assets][assets-2].
 
 ### List all Assets
 
@@ -334,7 +334,7 @@ where true
 
 ## Claimable Balances
 
-[horizon/claimable_balances](/docs/data/apis/horizon/api-reference/resources/claimablebalances)
+[horizon/claimable_balances][horizon-claimable-balances]
 
 A Claimable Balance represents the transfer of ownership of some amount of an asset. Claimable balances provide a mechanism for setting up a payment which can be claimed in the future. This allows you to make payments to accounts which are currently not able to accept them.
 
@@ -427,7 +427,7 @@ where true
 
 ## Effects
 
-[horizon/effects](/docs/data/apis/horizon/api-reference/resources/effects)
+[horizon/effects][horizon-effects]
 
 Effects represent specific changes that occur in the ledger as a result of successful operations, but are not necessarily directly reflected in the ledger or history, as transactions and operations are.
 
@@ -450,11 +450,11 @@ where true
 
 ## Ledgers
 
-[horizon/ledgers](/docs/data/apis/horizon/api-reference/resources/ledgers)
+[horizon/ledgers][horizon-ledgers]
 
 Each ledger stores the state of the network at a point in time and contains all the changes - transactions, operations, effects, etc. - to that state.
 
-Learn more about [ledgers](../../../../learn/glossary#ledger).
+Learn more about [ledgers][ledgers-2].
 
 ### List All Ledgers
 
@@ -497,7 +497,7 @@ where true
 
 ## Liquidity Pools
 
-[horizon/liquidity_pools](/docs/data/apis/horizon/api-reference/resources/liquiditypools)
+[horizon/liquidity_pools][horizon-liquidity-pools]
 
 Liquidity Pools provide a simple, non-interactive way to trade large amounts of capital and enable high volumes of trading.
 
@@ -559,11 +559,11 @@ where true
 
 ## Offers
 
-[horizon/offers](/docs/data/apis/horizon/api-reference/resources/offers)
+[horizon/offers][horizon-offers]
 
 Offers are statements about how much of an asset an account wants to buy or sell.
 
-Learn more about [offers](../../../../learn/glossary#decentralized-exchange).
+Learn more about [offers][offers-2].
 
 ### List All Offers
 
@@ -614,7 +614,7 @@ where true
 
 ## Operations
 
-[horizon/operations](/docs/data/apis/horizon/api-reference/resources/operations)
+[horizon/operations][horizon-operations]
 
 Operations are objects that represent a desired change to the ledger: payments, offers to exchange currency, changes made to account options, etc. Operations are submitted to the Stellar network grouped in a Transaction.
 
@@ -685,13 +685,13 @@ where true
 
 ## Trades
 
-[horizon/trades](/docs/data/apis/horizon/api-reference/resources/trades)
+[horizon/trades][horizon-trades]
 
 When an offer is fully or partially fulfilled, a trade happens. Trades can also be caused by successful path payments, because path payments involve fulfilling offers.
 
 A trade occurs between two parties—`base` and `counter`. Which is which is either arbitrary or determined by the calling query.
 
-Learn more about [trades](../../../../learn/glossary#decentralized-exchange).
+Learn more about [trades][offers-2].
 
 ### List All Trades
 
@@ -721,11 +721,11 @@ where true
 
 ## Transactions
 
-[horizon/transactions](/docs/data/apis/horizon/api-reference/resources/transactions)
+[horizon/transactions][horizon-transactions]
 
 Transactions are commands that modify the ledger state and consist of one or more operations.
 
-Learn more about [transactions](../../../../learn/glossary#transaction).
+Learn more about [transactions][transactions-2].
 
 ### List All Transactions
 
@@ -781,7 +781,7 @@ where true
 
 ## Trade Aggregations
 
-[horizon/trade_aggregations](/docs/data/apis/horizon/api-reference/aggregations/trade-aggregations)
+[horizon/trade_aggregations][horizon-trade-aggregations]
 
 A trade aggregation represents aggregated statistics on an asset pair (base and counter) for a specific time period. Trade aggregations are useful to developers of trading clients and provide historical trade data.
 
@@ -809,7 +809,7 @@ group by 1,2,3,4,5
 
 ## Fee Stats
 
-[horizon/fee-stats](/docs/data/apis/horizon/api-reference/aggregations/fee-stats)
+[horizon/fee-stats][horizon-fee-stats]
 
 Fee stats are used to predict what fee to set for a transaction before submitting it to the network. Two models are available: `ledger_fee_stats_agg` (ledger-grain) and `daily_fee_stats_agg` (daily-grain). Both provide separate Classic and Soroban fee breakdowns, inclusion fee metrics, and surge pricing statistics.
 
@@ -865,7 +865,7 @@ where true
 
 ## getEvents
 
-[rpc/getEvents](../../../apis/rpc/api-reference/methods/getEvents)
+[rpc/getEvents][rpc-getevents]
 
 Contract events and diagnostic events are used for supplemental information related to a contract invocation
 
@@ -883,7 +883,7 @@ where true
 
 ## getLedgerEntries
 
-[rpc/getLedgerEntries](../../../apis/rpc/api-reference/methods/getLedgerEntries)
+[rpc/getLedgerEntries][rpc-getledgerentries]
 
 Enables the retrieval of various ledger states, such as accounts, trustlines, offers, data, claimable balances, and liquidity pools. It also provides direct access to inspect a contract's current state, its code, or any other ledger entry
 
@@ -913,11 +913,11 @@ where true
 
 ## getTransaction
 
-[rpc/getTransaction](../../../apis/rpc/api-reference/methods/getTransaction)
+[rpc/getTransaction][rpc-gettransaction]
 
 Transactions are commands that modify the ledger state and consist of one or more operations.
 
-Learn more about [transactions](../../../../learn/glossary#transaction).
+Learn more about [transactions][transactions-2].
 
 ```sql
 select
@@ -934,3 +934,26 @@ where true
   -- highly recommended to provide a date range to reduce amount of data queried
   and closed_at between <start> and <end>
 ```
+
+[horizon-2]: /docs/data/apis/horizon
+[rpc-2]: /docs/data/apis/rpc
+[horizon-accounts]: /docs/data/apis/horizon/api-reference/resources/accounts
+[accounts-2]: /docs/learn/glossary#account
+[horizon-assets]: /docs/data/apis/horizon/api-reference/resources/assets
+[assets-2]: /docs/learn/glossary#asset
+[horizon-claimable-balances]: /docs/data/apis/horizon/api-reference/resources/claimablebalances
+[horizon-effects]: /docs/data/apis/horizon/api-reference/resources/effects
+[horizon-ledgers]: /docs/data/apis/horizon/api-reference/resources/ledgers
+[ledgers-2]: /docs/learn/glossary#ledger
+[horizon-liquidity-pools]: /docs/data/apis/horizon/api-reference/resources/liquiditypools
+[horizon-offers]: /docs/data/apis/horizon/api-reference/resources/offers
+[offers-2]: /docs/learn/glossary#decentralized-exchange
+[horizon-operations]: /docs/data/apis/horizon/api-reference/resources/operations
+[horizon-trades]: /docs/data/apis/horizon/api-reference/resources/trades
+[horizon-transactions]: /docs/data/apis/horizon/api-reference/resources/transactions
+[transactions-2]: /docs/learn/glossary#transaction
+[horizon-trade-aggregations]: /docs/data/apis/horizon/api-reference/aggregations/trade-aggregations
+[horizon-fee-stats]: /docs/data/apis/horizon/api-reference/aggregations/fee-stats
+[rpc-getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[rpc-getledgerentries]: /docs/data/apis/rpc/api-reference/methods/getLedgerEntries
+[rpc-gettransaction]: /docs/data/apis/rpc/api-reference/methods/getTransaction

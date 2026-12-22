@@ -3,21 +3,21 @@ title: Soroban Settings
 description: "Soroban has a large collection of settings stored on-ledger that can be modified through a validator vote."
 ---
 
-Soroban has a large collection of settings stored on-ledger that can be modified through a validator vote. Here you can find out how to propose a new settings upgrade as well as how to examine a proposed upgrade. You can also look at the [Commands page](./commands) for more details on the stellar-core commands used below.
+Soroban has a large collection of settings stored on-ledger that can be modified through a validator vote. Here you can find out how to propose a new settings upgrade as well as how to examine a proposed upgrade. You can also look at the [Commands page][commands-page] for more details on the stellar-core commands used below.
 
 ## Propose a Settings Upgrade
 
-This section will describe how to propose a settings upgrade, but take a look at the [Upgrading the Network page](./network-upgrades#upgrading-soroban-settings) for more information on how the settings upgrade mechanism works internally.
+This section will describe how to propose a settings upgrade, but take a look at the [Upgrading the Network page][upgrading-the-network-page] for more information on how the settings upgrade mechanism works internally.
 
 <Info>
 
-If you are being asked to vote for an upgrade, please move on to the [Examine a Proposed Upgrade](#examine-a-proposed-upgrade) section for details on how to accomplish that.
+If you are being asked to vote for an upgrade, please move on to the [Examine a Proposed Upgrade][examine-a-proposed-upgrade] section for details on how to accomplish that.
 
 </Info>
 
 ### Frozen ledger keys
 
-[CAP-77](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0077.md) has been introduced in protocol 26 to allow validators to make certain ledger keys "frozen", meaning that they will not be accessible for reading or writing. This is a mechanism that can be used to quarantine corrupted data in case of data corruption bugs, or remove access to stolen funds in case of security incidents.
+[CAP-77][cap-77-2] has been introduced in protocol 26 to allow validators to make certain ledger keys "frozen", meaning that they will not be accessible for reading or writing. This is a mechanism that can be used to quarantine corrupted data in case of data corruption bugs, or remove access to stolen funds in case of security incidents.
 
 Freezing/unfreezing the keys follows the standard upgrade procedure described below. The only caveat is that the upgrade JSON must contain hex-encoded `LedgerKey` XDR in the sets of keys to freeze and/or unfreeze, for example:
 
@@ -38,11 +38,11 @@ Freezing/unfreezing the keys follows the standard upgrade procedure described be
 }
 ```
 
-Since most tools encode XDR as base64, you can use a helper script in the [stellar-core repository](https://github.com/stellar/stellar-core/blob/master/scripts/frozen_keys_base64_to_hex.py).
+Since most tools encode XDR as base64, you can use a helper script in the [stellar-core repository][stellar-core-repository].
 
 ## Helper Script
 
-A script to help you create the transactions below is available [in the stellar-core GitHub repo](https://github.com/stellar/stellar-core/blob/master/scripts/settings-helper.sh), with usage details [also available](https://github.com/stellar/stellar-core/blob/master/scripts/README.md). We've saved the information below for now, because it's important to be aware of how the underlying process to generate the transactions works in case the script has some issues.
+A script to help you create the transactions below is available [in the stellar-core GitHub repo][in-the-stellar-core-github-repo], with usage details [also available][also-available]. We've saved the information below for now, because it's important to be aware of how the underlying process to generate the transactions works in case the script has some issues.
 
 ### 1. Create an Upgrade Set
 
@@ -86,7 +86,7 @@ You're required to provide four arguments for this command:
 - `PUBLIC_KEY`: (positional) the public key that will be the source for these transactions. Note that you will be submitting transactions, so the account for the public key specified must exist and have the funds to pay the transaction fees.
 - `SEQUENCE_NUMBER`: (positional) the _current_ sequence number for the specified public key.
 - `NETWORK_PASSPHRASE`: (positional) the network passphrase for the network these transactions will be submitted to.
-- `--xdr AAAA...`: the base64-encoded upgrade set generated in [step 1](#1-create-an-upgrade-set).
+- `--xdr AAAA...`: the base64-encoded upgrade set generated in [step 1][step-1].
 - `--signtxs`: (optional) if provided, this command will prompt you for a secret key and will return _signed_ transactions that can be submitted to the network right away.
 
 For example, the command for the phase 2 upgrade might have looked like this:
@@ -164,7 +164,7 @@ In order to make sure that page gets updated with the proposed upgrades, please 
 
 ### Debugging
 
-Once the four transactions are run, you should see the proposed upgrade when running the `dumpproposedsettings` command ([see step 4 above](#4-verify-proposed-upgrades)). If you don't, then either one or more of the transactions above failed during application, or the upgrade is invalid.
+Once the four transactions are run, you should see the proposed upgrade when running the `dumpproposedsettings` command ([see step 4 above][see-step-4-above]). If you don't, then either one or more of the transactions above failed during application, or the upgrade is invalid.
 
 If any of the transactions above fail during submission, you should get a `TransactionResult` as a response along with the reason for the failure. The failure will most likely be due to one of the following reasons:
 
@@ -172,9 +172,9 @@ If any of the transactions above fail during submission, you should get a `Trans
 - Fee or refundable fee is too low. You'll need to increase them in [`SettingsUpgradeUtils.cpp`].
 - Wasm has expired. You'll need to restore the Wasm.
 
-You should confirm what caused the failure by looking at the `TransactionResult` of the failed transaction using the [Stellar Lab](https://lab.stellar.org) or a block explorer.
+You should confirm what caused the failure by looking at the `TransactionResult` of the failed transaction using the [Stellar Lab][stellar-lab] or a block explorer.
 
-If the transactions succeeded but the `dumpproposedsettings` command still returns an error, then the upgrade is invalid. The error reporting here needs to be improved, but the validity checks happen [here](https://github.com/stellar/stellar-core/blob/3007c595c2fe9b53502aa0daf8089d119a9c37cb/src/herder/Upgrades.cpp#L1451).
+If the transactions succeeded but the `dumpproposedsettings` command still returns an error, then the upgrade is invalid. The error reporting here needs to be improved, but the validity checks happen [here][here-2].
 
 ## Examine a Proposed Upgrade
 
@@ -199,3 +199,15 @@ http-command 'sorobaninfo?format=detailed'
 [stellar.expert]: https://stellar.expert
 [this repository]: https://github.com/stellar-expert/staged-soroban-upgrades
 [`settingsupgradeutils.cpp`]: https://github.com/stellar/stellar-core/blob/master/src/main/SettingsUpgradeUtils.cpp
+
+[commands-page]: /docs/validators/admin-guide/commands
+[upgrading-the-network-page]: /docs/validators/admin-guide/network-upgrades#upgrading-soroban-settings
+[examine-a-proposed-upgrade]: #examine-a-proposed-upgrade
+[cap-77-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0077.md
+[stellar-core-repository]: https://github.com/stellar/stellar-core/blob/master/scripts/frozen_keys_base64_to_hex.py
+[in-the-stellar-core-github-repo]: https://github.com/stellar/stellar-core/blob/master/scripts/settings-helper.sh
+[also-available]: https://github.com/stellar/stellar-core/blob/master/scripts/README.md
+[step-1]: #1-create-an-upgrade-set
+[see-step-4-above]: #4-verify-proposed-upgrades
+[stellar-lab]: https://lab.stellar.org
+[here-2]: https://github.com/stellar/stellar-core/blob/3007c595c2fe9b53502aa0daf8089d119a9c37cb/src/herder/Upgrades.cpp#L1451

@@ -12,10 +12,13 @@ description: "Column details are equivalent to the bronze Contract Code table."
 | Natural Key(s) | contract_code_hash, closed_at |
 | Partition Field(s) | N/A |
 | Clustered Field(s) | contract_code_hash |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.contract_code_current) |
+| Documentation | [dbt docs][dbt-docs] |
 
 ## Column Details
 
-Column details are equivalent to the bronze [Contract Code](../bronze/contract-code) table. Filters down to only latest state information.
+Column details are equivalent to the bronze [Contract Code][contract-code] table. Filters down to only latest state information.
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.contract_code_current
+[contract-code]: /docs/data/analytics/hubble/data-catalog/data-dictionary/bronze/contract-code

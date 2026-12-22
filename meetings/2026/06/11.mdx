@@ -3,7 +3,7 @@ title: "2026-06-11"
 description: "We skipped a week — the DevRel team was in Istanbul for the hackathon we threw during Istanbul Blockchain Week, and the side event at the end gathered more..."
 ---
 
-_June 11, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_June 11, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -51,7 +51,7 @@ Beyond swaps, the SDK exposes a cross-network money market — your end users ca
 
 ## Built for Agents
 
-This is the part that fit the room. Sodax shipped a best-in-class **builder MCP server** ([builders.sodax.com](https://builders.sodax.com)) — plug it into Claude or your cursor agent and it levels your agent up into a "prime Sodax developer." You don't need a docs-indexer like Context7; the MCP _is_ the docs. Even before you commit to building with Sodax, you can point the builder MCP at your existing Stellar repo and have it assess, in about ten minutes, where Sodax could open up cross-network opportunity for you. On top of that, they've embedded agent skills directly inside the SDK, so even if you never wire up the MCP, an agent crawling the package runs into the skills and uses the swap/lend/borrow modules correctly — in their words, "so that even Sonnet 4.6 doesn't make mistakes."
+This is the part that fit the room. Sodax shipped a best-in-class **builder MCP server** ([builders.sodax.com][builders-sodax-com]) — plug it into Claude or your cursor agent and it levels your agent up into a "prime Sodax developer." You don't need a docs-indexer like Context7; the MCP _is_ the docs. Even before you commit to building with Sodax, you can point the builder MCP at your existing Stellar repo and have it assess, in about ten minutes, where Sodax could open up cross-network opportunity for you. On top of that, they've embedded agent skills directly inside the SDK, so even if you never wire up the MCP, an agent crawling the package runs into the skills and uses the swap/lend/borrow modules correctly — in their words, "so that even Sonnet 4.6 doesn't make mistakes."
 
 I can vouch for that last claim. The morning of the meeting I didn't even use the MCP — I pointed Sonnet 4.6 (not the strongest model) at `docs.sodax.com` with roughly "surprise me," and about thirty minutes and 20% of a Pro plan later I had a one-shot mainnet demo: assets, addresses, cross-chain swaps, bridge limits, every supported chain. The question stopped being _can_ you vibe-code something on Sodax and became _why not_.
 
@@ -63,8 +63,13 @@ Sodax takes a flat **0.1%** on swaps — the same shape as a Uniswap-style backe
 
 A recurring audience question: does it support testnet? Short answer, no — and the reason is structural. The solver sources real liquidity from real markets, and there's no monetary value backing assets on testnet, so the solver simply has nothing to solve. Replicating it would mean standing up and maintaining dozens of testnet liquidity pools, bridges, and staking platforms in parallel. They're open to bringing _parts_ of the stack to testnet and want to hear from developers about which parts would actually help — but for now Sodax is a mainnet product, which is also fine, because you're not deploying your own contracts. It's a plug you put into your app and it works.
 
-Where to go next: [docs.sodax.com](https://docs.sodax.com) for the SDK, [builders.sodax.com](https://builders.sodax.com) for the MCP, and [sodax.com/partners](https://www.sodax.com/partners) to see how the integration and fee split work. Their whole team hangs out in Discord and answers builder questions directly.
+Where to go next: [docs.sodax.com][docs-sodax-com] for the SDK, [builders.sodax.com][builders-sodax-com] for the MCP, and [sodax.com/partners][sodax-com-partners] to see how the integration and fee split work. Their whole team hangs out in Discord and answers builder questions directly.
 
 ## Next Week
 
 I ran out of time to show the AI package we built, so set a reminder. Next week's is the one I've been most excited about: the tool the SDF DevRel team shipped that drops 42 skills and hooks into your setup, packs in information about every project ever built on Stellar for market research, and wraps the whole thing in an Agile workflow. It needs a full half-hour to do it justice. See you then.
+
+[kaan-kacar]: https://github.com/kaankacar
+[builders-sodax-com]: https://builders.sodax.com
+[docs-sodax-com]: https://docs.sodax.com
+[sodax-com-partners]: https://www.sodax.com/partners

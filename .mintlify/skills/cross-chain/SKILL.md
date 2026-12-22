@@ -12,13 +12,13 @@ Stellar connects to other blockchains over several production rails, each built 
 
 | You want to | Use | Where |
 |---|---|---|
-| Move **native USDC** between Stellar and an EVM chain or Solana (no wrapped assets, no liquidity pools) | Circle CCTP V2 | [CCTP V2 on Stellar — native USDC between chains](#cctp-v2-on-stellar--native-usdc-between-chains) |
-| Move **native USDT** between Stellar and an EVM chain | USDT0, a LayerZero OFT | [layerzero.md](#usdt0-native-usdt-on-stellar) |
-| Have a Stellar contract **call a contract on another chain**, or receive calls from one (arbitrary payloads) | Axelar GMP or LayerZero OApp | [Axelar on Stellar — GMP and Interchain Tokens](#axelar-on-stellar--gmp-and-interchain-tokens), [LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0](#layerzero-v2-on-stellar--omnichain-messaging-oft-and-usdt0) |
-| Make a token — new or an existing Stellar asset — **exist on multiple chains** | Axelar ITS or LayerZero OFT | [Axelar on Stellar — GMP and Interchain Tokens](#axelar-on-stellar--gmp-and-interchain-tokens), [LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0](#layerzero-v2-on-stellar--omnichain-messaging-oft-and-usdt0) |
-| **Swap any asset cross-chain** (BTC, ETH, SOL, … → XLM or Stellar USDC) without integrating a bridge yourself | NEAR Intents | [below](#near-intents-intent-based-swaps) |
+| Move **native USDC** between Stellar and an EVM chain or Solana (no wrapped assets, no liquidity pools) | Circle CCTP V2 | [CCTP V2 on Stellar — native USDC between chains][cctp-v2-on-stellar-native-usdc-between-chains] |
+| Move **native USDT** between Stellar and an EVM chain | USDT0, a LayerZero OFT | [layerzero.md][layerzero-md] |
+| Have a Stellar contract **call a contract on another chain**, or receive calls from one (arbitrary payloads) | Axelar GMP or LayerZero OApp | [Axelar on Stellar — GMP and Interchain Tokens][axelar-on-stellar-gmp-and-interchain-tokens], [LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0][layerzero-v2-on-stellar-omnichain-messaging-oft-] |
+| Make a token — new or an existing Stellar asset — **exist on multiple chains** | Axelar ITS or LayerZero OFT | [Axelar on Stellar — GMP and Interchain Tokens][axelar-on-stellar-gmp-and-interchain-tokens], [LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0][layerzero-v2-on-stellar-omnichain-messaging-oft-] |
+| **Swap any asset cross-chain** (BTC, ETH, SOL, … → XLM or Stellar USDC) without integrating a bridge yourself | NEAR Intents | [below][below-2] |
 
-Rules of thumb: if the asset is USDC and both ends are CCTP chains, CCTP is the cheapest and most direct (it burns and mints Circle-native USDC — nothing wrapped, nothing pooled). If the asset is USDT, the answer is USDT0 over LayerZero OFT — a different rail, and one whose shape changes per leg: Stellar burns and mints, while the Ethereum leg locks and unlocks canonical USDT through an OFT Adapter, so check the route's OFT mode before you describe the flow. If you need logic, not just value, on the far chain, that is message passing — two rails do it, and the [comparison at the end of layerzero.md](#choosing-between-axelar-gmp-and-layerzero-oapp) helps you pick between Axelar's shared validator security and LayerZero's app-configured DVN sets. If you control a token and want it multichain, that is ITS or OFT on the same split. If the user just wants "turn my X on chain A into Y on Stellar" and you don't want bridge plumbing at all, quote it through NEAR Intents.
+Rules of thumb: if the asset is USDC and both ends are CCTP chains, CCTP is the cheapest and most direct (it burns and mints Circle-native USDC — nothing wrapped, nothing pooled). If the asset is USDT, the answer is USDT0 over LayerZero OFT — a different rail, and one whose shape changes per leg: Stellar burns and mints, while the Ethereum leg locks and unlocks canonical USDT through an OFT Adapter, so check the route's OFT mode before you describe the flow. If you need logic, not just value, on the far chain, that is message passing — two rails do it, and the [comparison at the end of layerzero.md][comparison-at-the-end-of-layerzero-md] helps you pick between Axelar's shared validator security and LayerZero's app-configured DVN sets. If you control a token and want it multichain, that is ITS or OFT on the same split. If the user just wants "turn my X on chain A into Y on Stellar" and you don't want bridge plumbing at all, quote it through NEAR Intents.
 
 ## When to use this skill
 
@@ -42,18 +42,18 @@ Rules of thumb: if the asset is USDC and both ends are CCTP chains, CCTP is the 
 These bite regardless of which rail you pick. Each companion file adds rail-specific ones.
 
 1. **Address formats do not translate.** Stellar addresses are `strkey` strings (`G…` accounts, `C…` contracts, `M…` muxed); EVM uses 20-byte hex; Solana uses base58. Every rail defines its own encoding for foreign addresses (CCTP: raw 32-byte payloads; Axelar: strings + bytes payloads). Never paste an address from one chain into a field meant for another — encode it the way the rail specifies, and validate with the SDK (`StrKey.isValidEd25519PublicKey` / `isValidContract`) before encoding.
-2. **Decimals differ.** Classic Stellar assets and their SACs use 7 decimals, but other Stellar token contracts (ITS-deployed tokens included) declare their own — call `decimals()` instead of assuming. USDC is 6 on every supported chain except Stellar (which uses 7); EVM tokens are commonly 18; CCTP messages are always 6-decimal. Convert at every boundary and test with amounts that exercise the last digit (see the worked decimal examples in [cctp.md](#usdc-precision-7-decimals-vs-6)). LayerZero OFTs add a second layer: an OFT declares `shared_decimals` (6 for USDT0) alongside the token's local decimals, and **silently drops the remainder below that precision on send** — quote with `quote_oft` and trust its `OFTReceipt`, not your input amount (see [layerzero.md](#decimals-7-local-6-shared)).
+2. **Decimals differ.** Classic Stellar assets and their SACs use 7 decimals, but other Stellar token contracts (ITS-deployed tokens included) declare their own — call `decimals()` instead of assuming. USDC is 6 on every supported chain except Stellar (which uses 7); EVM tokens are commonly 18; CCTP messages are always 6-decimal. Convert at every boundary and test with amounts that exercise the last digit (see the worked decimal examples in [cctp.md][cctp-md]). LayerZero OFTs add a second layer: an OFT declares `shared_decimals` (6 for USDT0) alongside the token's local decimals, and **silently drops the remainder below that precision on send** — quote with `quote_oft` and trust its `OFTReceipt`, not your input amount (see [layerzero.md][layerzero-md-2]).
 3. **Classic Stellar recipients need a trustline first.** A `G…` account cannot receive an issued asset (USDC included) without a trustline to that asset. Bridged funds destined for an account without one will not land. Check and provision before starting the transfer — see `/.well-known/agent-skills/assets/skill.md`.
 4. **Cross-chain is asynchronous.** Every rail has a wait: CCTP waits for finality plus Circle's attestation (seconds to ~15 minutes depending on chain and finality threshold), Axelar waits for validator confirmation, intents wait for a market maker. Build UIs and agents around polling a status, never around "submit and assume".
-5. **Testnet first, always.** Do the full round-trip on testnet before touching mainnet — cross-chain mistakes are frequently unrecoverable by design (burns are final, and some misencodings permanently strand funds). Two rails cannot be rehearsed that way: NEAR Intents is filled by real market makers, and **USDT0 publishes no testnet deployment** even though LayerZero's testnet endpoint exists. For both, the rehearsal path is read-only quotes (`quote_oft` and `quote_send` for USDT0, dry quotes for intents) followed by a dust-sized real transfer. LayerZero also has a testnet endpoint (EID `40600`) you can point your own OApp or OFT at, but confirm one testnet send actually delivers before you rely on it — see the [status notes](#limitations-and-status-notes).
+5. **Testnet first, always.** Do the full round-trip on testnet before touching mainnet — cross-chain mistakes are frequently unrecoverable by design (burns are final, and some misencodings permanently strand funds). Two rails cannot be rehearsed that way: NEAR Intents is filled by real market makers, and **USDT0 publishes no testnet deployment** even though LayerZero's testnet endpoint exists. For both, the rehearsal path is read-only quotes (`quote_oft` and `quote_send` for USDT0, dry quotes for intents) followed by a dust-sized real transfer. LayerZero also has a testnet endpoint (EID `40600`) you can point your own OApp or OFT at, but confirm one testnet send actually delivers before you rely on it — see the [status notes][status-notes].
 
 ## NEAR Intents (intent-based swaps)
 
-> **Status-sensitive.** Chain and asset support changes frequently — verify Stellar's current status in the [NEAR Intents docs](https://docs.near-intents.org/) before building.
+> **Status-sensitive.** Chain and asset support changes frequently — verify Stellar's current status in the [NEAR Intents docs][near-intents-docs] before building.
 
-[NEAR Intents](https://docs.near-intents.org/) is an intent protocol: the user states an outcome ("swap 0.1 BTC to USDC on Stellar"), market makers compete to execute it. Stellar (XLM and USDC) is a supported destination and source, which makes this the shortest path to "deposit from any chain" UX — there is no bridge contract to integrate on the Stellar side at all.
+[NEAR Intents][near-intents-docs] is an intent protocol: the user states an outcome ("swap 0.1 BTC to USDC on Stellar"), market makers compete to execute it. Stellar (XLM and USDC) is a supported destination and source, which makes this the shortest path to "deposit from any chain" UX — there is no bridge contract to integrate on the Stellar side at all.
 
-Integration is the [1Click API](https://docs.near-intents.org/near-intents/integration/distribution-channels/1click-api): `POST /v0/quote` with the asset pair returns a price and a **deposit address**; send funds there and market makers carry out the swap. `GET /v0/tokens` lists supported assets (the Stellar entries: XLM and USDC, 7-decimal), and a quote with `"dry": true` returns pricing and an ETA without creating a deposit commitment — probe pairs freely, commit later. Official SDKs exist for TypeScript, Go, and Rust.
+Integration is the [1Click API][1click-api]: `POST /v0/quote` with the asset pair returns a price and a **deposit address**; send funds there and market makers carry out the swap. `GET /v0/tokens` lists supported assets (the Stellar entries: XLM and USDC, 7-decimal), and a quote with `"dry": true` returns pricing and an ETA without creating a deposit commitment — probe pairs freely, commit later. Official SDKs exist for TypeScript, Go, and Rust.
 
 Three Stellar-specific facts (verified against the live API):
 
@@ -67,7 +67,7 @@ For anything deeper (quote parameters, slippage, refund handling), work from the
 
 # CCTP V2 on Stellar — native USDC between chains
 
-Circle's [Cross-Chain Transfer Protocol](https://developers.circle.com/cctp) moves USDC by **burning it on the source chain and minting native USDC on the destination**. No wrapped tokens, no liquidity pools, no slippage — the amount out is the amount in minus an optional fee. Stellar is CCTP **domain 27**.
+Circle's [Cross-Chain Transfer Protocol][cross-chain-transfer-protocol] moves USDC by **burning it on the source chain and minting native USDC on the destination**. No wrapped tokens, no liquidity pools, no slippage — the amount out is the amount in minus an optional fee. Stellar is CCTP **domain 27**.
 
 The lifecycle is always the same three steps, in both directions:
 
@@ -79,7 +79,7 @@ Read this file top to bottom before writing any code: CCTP on Stellar has one mi
 
 ## Contracts and addresses
 
-Stellar CCTP runs on three Stellar smart contracts ([Circle's contract reference](https://developers.circle.com/cctp/references/stellar-contracts) is canonical):
+Stellar CCTP runs on three Stellar smart contracts ([Circle's contract reference][circle-s-contract-reference] is canonical):
 
 | Contract | Role |
 |---|---|
@@ -105,7 +105,7 @@ Stellar CCTP runs on three Stellar smart contracts ([Circle's contract reference
 | `CctpForwarder` | `CA66Q2WFBND6V4UEB7RD4SAXSVIWMD6RA4X3U32ELVFGXV5PJK4T4VSZ` |
 | USDC (SAC) | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` (`USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`) |
 
-Derive the USDC SAC address for any network yourself rather than trusting a doc: `stellar contract id asset --asset USDC:<ISSUER> --network <net>`. Testnet USDC comes from [faucet.circle.com](https://faucet.circle.com) (pick "Stellar Testnet") — your account needs the trustline first. There is also decent USDC liquidity on the testnet DEX, so a `pathPaymentStrictReceive` from XLM often gets you a test amount without touching the faucet.
+Derive the USDC SAC address for any network yourself rather than trusting a doc: `stellar contract id asset --asset USDC:<ISSUER> --network <net>`. Testnet USDC comes from [faucet.circle.com][faucet-circle-com] (pick "Stellar Testnet") — your account needs the trustline first. There is also decent USDC liquidity on the testnet DEX, so a `pathPaymentStrictReceive` from XLM often gets you a test amount without touching the faucet.
 
 ## The one rule that saves funds: use `CctpForwarder` for Stellar recipients
 
@@ -133,7 +133,7 @@ The forwarder flow is non-custodial: `mint_and_forward(message, attestation)` ve
 | `32..(32+L-1)` | `bytes` | the recipient `strkey` (`forwardRecipient`), UTF-8 bytes |
 | `(32+L)..` | `bytes` | Optional integrator payload; omit if unused |
 
-Builder, from [Circle's reference](https://developers.circle.com/cctp/references/stellar). The integer fields are **big-endian** — Circle's own reference builder writes them with `writeUInt32BE`. Validate the strkey before encoding; a typo here is a fund-loss bug, not a UX bug:
+Builder, from [Circle's reference][circle-s-reference]. The integer fields are **big-endian** — Circle's own reference builder writes them with `writeUInt32BE`. Validate the strkey before encoding; a typo here is a fund-loss bug, not a UX bug:
 
 ```typescript
 import { StrKey } from "@stellar/stellar-sdk";
@@ -206,16 +206,16 @@ On `finalityThreshold`: outbound-from-Stellar transfers always execute at **Stan
 
 Recipient encoding: for EVM, left-pad the 20-byte address to 32 bytes. For Solana, `mintRecipient` is the recipient's **USDC associated token account** (not their wallet address) as raw 32 bytes. (On Solana, as on Stellar, messenger and minter are consolidated into a single `TokenMessengerMinter` program — don't go looking for two separate contracts.)
 
-Destination-side reference: CCTP V2 uses the **same contract addresses on every EVM chain** (one exception, EDGE — the authoritative list is [Circle's EVM contract addresses](https://developers.circle.com/cctp/evm-smart-contracts)):
+Destination-side reference: CCTP V2 uses the **same contract addresses on every EVM chain** (one exception, EDGE — the authoritative list is [Circle's EVM contract addresses][circle-s-evm-contract-addresses]):
 
 | Contract | All EVM testnets | All EVM mainnets |
 |---|---|---|
 | `MessageTransmitterV2` — `receiveMessage(bytes message, bytes attestation)` | `0xE737e5cEBEEBa77EFE34D4aa090756590b1CE275` | `0x81D40F21F12A8F0E3252Bccb954D722d4c464B64` |
 | `TokenMessengerV2` — `depositForBurn` / `depositForBurnWithHook` | `0x8FE6B999Dc680CcFDD5Bf7EB0974218be2542DAA` | `0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d` |
 
-Pass Iris's `message` and `attestation` hex to `receiveMessage` verbatim. Domain IDs are Circle-assigned — Ethereum 0, Solana 5, Base 6, Arc 26, Stellar 27; the full table is in [supported chains and domains](https://developers.circle.com/cctp/concepts/supported-chains-and-domains) (a mainnet listing covers its official testnet too).
+Pass Iris's `message` and `attestation` hex to `receiveMessage` verbatim. Domain IDs are Circle-assigned — Ethereum 0, Solana 5, Base 6, Arc 26, Stellar 27; the full table is in [supported chains and domains][supported-chains-and-domains] (a mainnet listing covers its official testnet too).
 
-**One-signature variant.** The two-transaction dance (approve, then burn) collapses into one Stellar transaction with a ~40-line wrapper contract, because the contract auth tree lets a single signature authorize both nested calls. From the [reference demo](https://github.com/ElliotFriend/stellar-cctp-demo) (`contracts/stellar/cctp-wrapper/`), verbatim:
+**One-signature variant.** The two-transaction dance (approve, then burn) collapses into one Stellar transaction with a ~40-line wrapper contract, because the contract auth tree lets a single signature authorize both nested calls. From the [reference demo][reference-demo] (`contracts/stellar/cctp-wrapper/`), verbatim:
 
 ```rust
 pub fn approve_and_deposit(
@@ -237,13 +237,13 @@ One wallet prompt, one network fee, and the allowance expires after 50–99 ledg
 
 ## EVM/Solana → Stellar (inbound)
 
-This is the direction where the [forwarder rule](#the-one-rule-that-saves-funds-use-cctpforwarder-for-stellar-recipients) applies. Prerequisite: a `G…` recipient needs a **USDC trustline** before anything can land.
+This is the direction where the [forwarder rule][forwarder-rule] applies. Prerequisite: a `G…` recipient needs a **USDC trustline** before anything can land.
 
 1. On the source chain, call `depositForBurnWithHook` with:
-   - `mintRecipient` = `CctpForwarder` (as bytes32, via the [`contractStrkeyToBytes32` helper above](#hook-data-layout))
+   - `mintRecipient` = `CctpForwarder` (as bytes32, via the [`contractStrkeyToBytes32` helper above][contractstrkeytobytes32-helper-above])
    - `destinationCaller` = `CctpForwarder` (same value)
    - `destinationDomain` = `27`
-   - `hookData` = the recipient strkey, encoded per the [hook data layout](#hook-data-layout)
+   - `hookData` = the recipient strkey, encoded per the [hook data layout][contractstrkeytobytes32-helper-above]
    - `burnToken` = the source chain's USDC token address
    - `amount`/`maxFee` in the source chain's 6-decimal USDC units
    - `minFinalityThreshold` = `1000` (Fast) or `2000` (Standard)
@@ -266,7 +266,7 @@ Poll until `status` is `"complete"`, then read `message` and `attestation` (both
 
 ## Worked reference implementation
 
-The best way to see all of this run is [**ElliotFriend/stellar-cctp-demo**](https://github.com/ElliotFriend/stellar-cctp-demo) — a SvelteKit demo that bridges testnet USDC Stellar ↔ EVM (Arc, Base Sepolia) and Stellar ↔ Solana, making every step visible on one screen: burn, attestation, mint. It is the source several snippets above were adapted from, and it's tested end-to-end on testnet in both directions.
+The best way to see all of this run is [**ElliotFriend/stellar-cctp-demo**][reference-demo] — a SvelteKit demo that bridges testnet USDC Stellar ↔ EVM (Arc, Base Sepolia) and Stellar ↔ Solana, making every step visible on one screen: burn, attestation, mint. It is the source several snippets above were adapted from, and it's tested end-to-end on testnet in both directions.
 
 Worth studying in the source:
 
@@ -279,23 +279,23 @@ Worth studying in the source:
 | Chain/domain/address registry | `src/lib/config.ts` |
 | EVM-side UX ladder: 2-tx approve, 1-tx EIP-2612 permit wrapper, 1-click EIP-5792 `wallet_sendCalls` | `src/lib/evm/cctp.ts`, `contracts/evm/cctp-wrapper/` |
 
-To run it: `pnpm install && pnpm run dev`, Varial on Stellar Testnet + any injected EVM wallet, testnet USDC from [faucet.circle.com](https://faucet.circle.com), testnet XLM from [Stellar Lab](https://lab.stellar.org/account/fund). It defaults to Arc (Circle's L1) because attestation takes seconds there and gas is paid in USDC — the fastest feedback loop for learning the protocol.
+To run it: `pnpm install && pnpm run dev`, Varial on Stellar Testnet + any injected EVM wallet, testnet USDC from [faucet.circle.com][faucet-circle-com], testnet XLM from [Stellar Lab][stellar-lab]. It defaults to Arc (Circle's L1) because attestation takes seconds there and gas is paid in USDC — the fastest feedback loop for learning the protocol.
 
 ## Limitations and status notes
 
-- **USDC only** on Stellar CCTP today. Across CCTP as a whole, USDC is supported on every domain except BNB Smart Chain, and the only other supported token is USYC (Ethereum and BNB only) — EURC is not a CCTP token anywhere. Check [Circle's supported-tokens table](https://developers.circle.com/cctp/concepts/supported-chains-and-domains#supported-tokens) before promising an asset.
+- **USDC only** on Stellar CCTP today. Across CCTP as a whole, USDC is supported on every domain except BNB Smart Chain, and the only other supported token is USYC (Ethereum and BNB only) — EURC is not a CCTP token anywhere. Check [Circle's supported-tokens table][circle-s-supported-tokens-table] before promising an asset.
 - `TokenMessengerMinter` exposes `handle_receive_unfinalized_message` (Fast Burn) at the interface level; check Circle's current Fast-transfer support matrix for Stellar before relying on sub-finality mints.
-- Domains are assigned by Circle ([supported chains and domains](https://developers.circle.com/cctp/concepts/supported-chains-and-domains)); Stellar is 27, and new chains appear regularly.
+- Domains are assigned by Circle ([supported chains and domains][supported-chains-and-domains]); Stellar is 27, and new chains appear regularly.
 
 ---
 
 # LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0
 
-[LayerZero](https://docs.layerzero.network/v2/developers/stellar/overview) is an omnichain messaging protocol whose Stellar endpoint went live on mainnet in July 2026, connecting Stellar to 100+ chains. Its defining trait versus other rails: **security is per-application configurable** — each OApp chooses which DVNs (Decentralized Verifier Networks) must attest to its messages and which executor delivers them.
+[LayerZero][layerzero-2] is an omnichain messaging protocol whose Stellar endpoint went live on mainnet in July 2026, connecting Stellar to 100+ chains. Its defining trait versus other rails: **security is per-application configurable** — each OApp chooses which DVNs (Decentralized Verifier Networks) must attest to its messages and which executor delivers them.
 
-The rail carries production traffic today: **USDT0**, Tether's USDT delivered as a LayerZero OFT, is the first production OFT on Stellar's endpoint. If the task is "bridge USDT to or from Stellar", jump to [USDT0](#usdt0-native-usdt-on-stellar) — it is the whole answer.
+The rail carries production traffic today: **USDT0**, Tether's USDT delivered as a LayerZero OFT, is the first production OFT on Stellar's endpoint. If the task is "bridge USDT to or from Stellar", jump to [USDT0][layerzero-md] — it is the whole answer.
 
-> **Status-sensitive.** This is the newest rail on Stellar, and its addresses have already moved once (the testnet endpoint was redeployed during August 2026). Resolve current addresses, DVN availability, and pathway support from LayerZero's [deployed contracts page](https://docs.layerzero.network/v2/deployments/deployed-contracts) — backed by `https://metadata.layerzero-api.com/v1/metadata/deployments`, the canonical machine-readable source — before building.
+> **Status-sensitive.** This is the newest rail on Stellar, and its addresses have already moved once (the testnet endpoint was redeployed during August 2026). Resolve current addresses, DVN availability, and pathway support from LayerZero's [deployed contracts page][deployed-contracts-page] — backed by `https://metadata.layerzero-api.com/v1/metadata/deployments`, the canonical machine-readable source — before building.
 
 ## Endpoint and addresses
 
@@ -317,7 +317,7 @@ Two Stellar-specific details in that data: the send and receive ULN 302 librarie
 
 USDT0 is USDT moved over LayerZero's OFT standard. There is no wrapped token and no pool. On Stellar it is a **classic asset** with a locked issuer whose SAC admin is a contract.
 
-**The debit and credit shape is per leg, not global.** Stellar's deployment is a `MintBurn` OFT: it burns on send and mints on receive. Ethereum's is an **OFT Adapter** (`0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee`) over canonical Tether USDT (`0xdAC17F958D2ee523a2206206994597C13D831ec7`, confirmed by the adapter's `token()`). That leg locks and unlocks the reserve instead: a send to Ethereum unlocks USDT, and a send from Ethereum locks it, so the sender there approves the adapter first. Read the far chain's entry on the [deployments page](https://docs.usdt0.to/technical-documentation/deployments) — it says `OFT` or `OFT Adapter` — and read `oft_type()` on Stellar. Never promise burn-and-mint on both ends of a route.
+**The debit and credit shape is per leg, not global.** Stellar's deployment is a `MintBurn` OFT: it burns on send and mints on receive. Ethereum's is an **OFT Adapter** (`0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee`) over canonical Tether USDT (`0xdAC17F958D2ee523a2206206994597C13D831ec7`, confirmed by the adapter's `token()`). That leg locks and unlocks the reserve instead: a send to Ethereum unlocks USDT, and a send from Ethereum locks it, so the sender there approves the adapter first. Read the far chain's entry on the [deployments page][deployments-page] — it says `OFT` or `OFT Adapter` — and read `oft_type()` on Stellar. Never promise burn-and-mint on both ends of a route.
 
 | Surface | Address |
 |---|---|
@@ -327,7 +327,7 @@ USDT0 is USDT moved over LayerZero's OFT standard. There is no wrapped token and
 | SAC manager (mint/burn adapter, and the SAC's admin) | `CA3GUWLOS3QKN6WNRAELSUDSKLDTVTWEDJ3KLGAJG3SIWGA5L3KZYWGJ` |
 | OneSig (owns the SAC manager) | `CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6` |
 
-Addresses per [USDT0's deployments page](https://docs.usdt0.to/technical-documentation/deployments), which lists the token, OFT, and OneSig. The SAC matches Horizon's own derivation for the asset, and the SAC manager is the contract the OFT mints through — confirmed from a live inbound transfer on mainnet. USDT0 is part of Everdawn Labs Limited.
+Addresses per [USDT0's deployments page][deployments-page], which lists the token, OFT, and OneSig. The SAC matches Horizon's own derivation for the asset, and the SAC manager is the contract the OFT mints through — confirmed from a live inbound transfer on mainnet. USDT0 is part of Everdawn Labs Limited.
 
 ### The rules that save funds
 
@@ -352,7 +352,7 @@ The SAC uses Stellar's 7 decimals. The OFT's `shared_decimals()` is **6**, the p
 2. Send on the source chain against USDT0's OFT there, with Stellar's EID `30600` and the recipient as its **decoded 32-byte strkey payload** — see below.
 3. LayerZero's DVNs verify, then the executor delivers. On Stellar the delivery lands as `ExecutorHelper.execute`, which sub-invokes `lz_receive` on the OFT; the OFT credits through the SAC manager (it holds `MINTER_ROLE`), which mints on the SAC.
 
-**Encoding the recipient is the fund-critical step.** The message carries a raw 32-byte payload, and the Stellar OFT feeds it straight to `resolve_address` (`oft-core/src/utils.rs`). Decode the strkey and send **only its payload**: the Ed25519 public key for a `G…` account, the contract ID hash for a `C…` contract. Never send the strkey string itself, and never keep its version byte or its 2-byte checksum. Any of those gives the OFT 32 different bytes, which it resolves anyway: the credit either lands on an address you do not control, or fails on a missing trustline and leaves the message undelivered. **Do not copy the CCTP pattern here** — CCTP carries the recipient strkey as UTF-8 hook data ([cctp.md](#hook-data-layout)). LayerZero does not. It wants the raw payload:
+**Encoding the recipient is the fund-critical step.** The message carries a raw 32-byte payload, and the Stellar OFT feeds it straight to `resolve_address` (`oft-core/src/utils.rs`). Decode the strkey and send **only its payload**: the Ed25519 public key for a `G…` account, the contract ID hash for a `C…` contract. Never send the strkey string itself, and never keep its version byte or its 2-byte checksum. Any of those gives the OFT 32 different bytes, which it resolves anyway: the credit either lands on an address you do not control, or fails on a missing trustline and leaves the message undelivered. **Do not copy the CCTP pattern here** — CCTP carries the recipient strkey as UTF-8 hook data ([cctp.md][contractstrkeytobytes32-helper-above]). LayerZero does not. It wants the raw payload:
 
 ```ts
 import { StrKey } from "@stellar/stellar-sdk";
@@ -487,18 +487,18 @@ Pathway coverage grows: mainnet traffic in late August 2026 already spanned Ethe
 
 ### Tracking a transfer
 
-[LayerZero Scan](https://layerzeroscan.com) follows a message end to end — source transaction, DVN verification, destination delivery — on both networks. It is the equivalent of polling Iris in the CCTP flow. Timing is driven by source-chain finality plus DVN and executor latency: minutes, in practice. Don't promise a number.
+[LayerZero Scan][layerzero-scan] follows a message end to end — source transaction, DVN verification, destination delivery — on both networks. It is the equivalent of polling Iris in the CCTP flow. Timing is driven by source-chain finality plus DVN and executor latency: minutes, in practice. Don't promise a number.
 
 ### Limitations and status notes
 
-- **No USDT0 testnet deployment.** USDT0's deployments page lists no Stellar testnet entry (checked 2026-08-27), so a testnet round trip of USDT0 itself is not available. The rehearsal path is therefore read-only `quote_oft` and `quote_send` simulation, then a **dust-sized real mainnet transfer** — that transfer is how you prove the flow. Do it before you move a user's balance, and match the ["testnet first" rule](#pitfalls-shared-by-every-rail).
-- **A testnet rehearsal needs one explicit step.** Verified 2026-09-04 on the redeployed testnet endpoint, with a fresh OApp built from the skeleton below: the **default** send configs for EIDs `40161` and `40102` still name a deprecated DVN that rejects the registered ULN, so an out-of-the-box `send` fails with `#1213 UnsupportedMessageLib` — after the executor fee event, and `quote` succeeds misleadingly first. The fix is the per-OApp security config this rail is built around: read the active DVN address from the metadata API, then call `endpoint.set_config` (`config_type` `2`, the send ULN config) naming it in `required_dvns`. With that one config transaction, the same `send` succeeds and the endpoint emits `PacketSent` ([sample transaction](https://stellar.expert/explorer/testnet/tx/9d0d471b90a5c94143bb8dd09dc803fa731145a9891fd2338bec706d6fd7cea4)). Re-check the defaults before shipping — LayerZero may fix them, and this file records 2026-09-04.
+- **No USDT0 testnet deployment.** USDT0's deployments page lists no Stellar testnet entry (checked 2026-08-27), so a testnet round trip of USDT0 itself is not available. The rehearsal path is therefore read-only `quote_oft` and `quote_send` simulation, then a **dust-sized real mainnet transfer** — that transfer is how you prove the flow. Do it before you move a user's balance, and match the ["testnet first" rule][testnet-first-rule].
+- **A testnet rehearsal needs one explicit step.** Verified 2026-09-04 on the redeployed testnet endpoint, with a fresh OApp built from the skeleton below: the **default** send configs for EIDs `40161` and `40102` still name a deprecated DVN that rejects the registered ULN, so an out-of-the-box `send` fails with `#1213 UnsupportedMessageLib` — after the executor fee event, and `quote` succeeds misleadingly first. The fix is the per-OApp security config this rail is built around: read the active DVN address from the metadata API, then call `endpoint.set_config` (`config_type` `2`, the send ULN config) naming it in `required_dvns`. With that one config transaction, the same `send` succeeds and the endpoint emits `PacketSent` ([sample transaction][sample-transaction]). Re-check the defaults before shipping — LayerZero may fix them, and this file records 2026-09-04.
 - Fee basis points, rate limits, and the pause flag are live configuration — see the table above.
-- Anything deeper on deployment and wiring belongs to the [Stellar OFT docs](https://docs.layerzero.network/v2/developers/stellar/oft/overview) and the [OFT standard](https://docs.layerzero.network/v2/concepts/applications/oft-standard).
+- Anything deeper on deployment and wiring belongs to the [Stellar OFT docs][stellar-oft-docs] and the [OFT standard][oft-standard].
 
 ## OApp: the Soroban contract pattern
 
-Source of truth: [LayerZero-Labs/monorepo-external](https://github.com/LayerZero-Labs/monorepo-external) — the protocol contracts (`contracts/protocol/stellar/`), the OApp packages (`apps/oapp-app/contracts/stellar/`), the OFT and SAC-manager contracts (`apps/oft-app/contracts/stellar/`), and the worked reference at `apps/project-types/omni-counter-app/contracts/stellar/`. There is no Stellar package in the public `LayerZero-v2` repo and no LayerZero Stellar crate on crates.io — work from this monorepo.
+Source of truth: [LayerZero-Labs/monorepo-external][layerzero-labs-monorepo-external] — the protocol contracts (`contracts/protocol/stellar/`), the OApp packages (`apps/oapp-app/contracts/stellar/`), the OFT and SAC-manager contracts (`apps/oft-app/contracts/stellar/`), and the worked reference at `apps/project-types/omni-counter-app/contracts/stellar/`. There is no Stellar package in the public `LayerZero-v2` repo and no LayerZero Stellar crate on crates.io — work from this monorepo.
 
 Every import path, argument order, and trait signature below was read out of that monorepo at commit `3f1cf3adadca88aa7a4ee5a7ee251c8b7fefcf2f` (2026-08-26), whose `rust-toolchain.toml` pins Rust `1.90.0` and the `wasm32v1-none` target. Pin the same revision when you copy it, because these crates are not versioned on crates.io.
 
@@ -591,14 +591,14 @@ Both move arbitrary payloads between Stellar contracts and other chains; neither
 
 # Axelar on Stellar — GMP and Interchain Tokens
 
-[Axelar](https://docs.axelar.dev/) connects Stellar to EVM chains and the wider Axelar ecosystem through its amplifier stack. Two products matter here:
+[Axelar][axelar-2] connects Stellar to EVM chains and the wider Axelar ecosystem through its amplifier stack. Two products matter here:
 
 - **GMP (General Message Passing)** — a Stellar smart contract sends arbitrary payloads to a contract on another chain, or receives and executes payloads from one.
 - **ITS (Interchain Token Service)** — tokens that exist on multiple chains: mint new ones, or connect an existing Stellar token.
 
-Both are live on Stellar testnet and mainnet. The Stellar contracts are Rust smart contracts and live in [axelar-amplifier-stellar](https://github.com/axelarnetwork/axelar-amplifier-stellar) — `stellar-axelar-gateway`, `stellar-axelar-gas-service`, and the ITS contracts. Every signature in this file is checked against those sources, which occasionally run ahead of the docs site; when they disagree, the source wins.
+Both are live on Stellar testnet and mainnet. The Stellar contracts are Rust smart contracts and live in [axelar-amplifier-stellar][axelar-amplifier-stellar-2] — `stellar-axelar-gateway`, `stellar-axelar-gas-service`, and the ITS contracts. Every signature in this file is checked against those sources, which occasionally run ahead of the docs site; when they disagree, the source wins.
 
-> **Addresses and chain names:** resolve the current Gateway, Gas Service, and ITS addresses from [`axelar-chains-config/info/mainnet.json`](https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/mainnet.json) / [`testnet.json`](https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/testnet.json) in the axelar-contract-deployments repo — the [docs directory](https://docs.axelar.dev/resources/contract-addresses/mainnet/) is built from it but doesn't always render every chain. Chain **names** are deployment-versioned too: the same file's `axelarId` is the exact string `destination_chain` wants (Stellar is `stellar` on mainnet but currently `stellar-2026-q1-2` on testnet). Don't hardcode either from any tutorial, including this one.
+> **Addresses and chain names:** resolve the current Gateway, Gas Service, and ITS addresses from [`axelar-chains-config/info/mainnet.json`][axelar-chains-config-info-mainnet-json] / [`testnet.json`][testnet-json] in the axelar-contract-deployments repo — the [docs directory][docs-directory] is built from it but doesn't always render every chain. Chain **names** are deployment-versioned too: the same file's `axelarId` is the exact string `destination_chain` wants (Stellar is `stellar` on mainnet but currently `stellar-2026-q1-2` on testnet). Don't hardcode either from any tutorial, including this one.
 
 ## GMP: sending a message from Stellar
 
@@ -643,7 +643,7 @@ Notes that save debugging time:
 
 ## GMP: receiving a message on Stellar
 
-Do **not** hand-implement the executable interface — the source marks it "DO NOT IMPLEMENT THIS MANUALLY!". The supported pattern is the `AxelarExecutable` derive macro plus a `CustomAxelarExecutable` impl with two functions: `__gateway` (which gateway to trust) and `__execute` (your logic). The macro generates the public `execute` entrypoint and **guarantees the gateway's `validate_message` has already succeeded** before `__execute` runs. Verbatim from Axelar's own [example contract](https://github.com/axelarnetwork/axelar-amplifier-stellar/tree/main/contracts/stellar-axelar-example):
+Do **not** hand-implement the executable interface — the source marks it "DO NOT IMPLEMENT THIS MANUALLY!". The supported pattern is the `AxelarExecutable` derive macro plus a `CustomAxelarExecutable` impl with two functions: `__gateway` (which gateway to trust) and `__execute` (your logic). The macro generates the public `execute` entrypoint and **guarantees the gateway's `validate_message` has already succeeded** before `__execute` runs. Verbatim from Axelar's own [example contract][example-contract]:
 
 ```rust
 use stellar_axelar_gateway::executable::{AxelarExecutableInterface, CustomAxelarExecutable};
@@ -690,7 +690,7 @@ fn validate_message(
 
 One thing the macro does **not** do for you: check `source_chain`/`source_address` against an allowlist of counterpart contracts you trust. Axelar authenticates *that* the message came from that sender, not *whether* you should listen to them — do that check first thing in `__execute`.
 
-Axelar's [Stellar GMP guide](https://docs.axelar.dev/dev/general-message-passing/stellar-gmp/intro/), the worked [GMP example docs](https://docs.axelar.dev/dev/general-message-passing/stellar-gmp/gmp-example/), and the `stellar-axelar-example` contract are the scaffolding starting points. The same example also shows `#[derive(InterchainTokenExecutable)]` + `CustomInterchainTokenExecutable` — the receiving-side hook for ITS transfers that carry a data payload.
+Axelar's [Stellar GMP guide][stellar-gmp-guide], the worked [GMP example docs][gmp-example-docs], and the `stellar-axelar-example` contract are the scaffolding starting points. The same example also shows `#[derive(InterchainTokenExecutable)]` + `CustomInterchainTokenExecutable` — the receiving-side hook for ITS transfers that carry a data payload.
 
 ## ITS: tokens on multiple chains
 
@@ -753,4 +753,45 @@ fn flow_in_amount(env: &Env, token_id: BytesN<32>) -> i128;
 - **Remote deployments and transfers both prepay gas** via `gas_token` — budget one gas payment per destination chain, not one total.
 - **Flow limits fail closed.** A transfer that would exceed the window's limit is rejected, not queued — surface that error distinctly from "bridge is broken".
 
-Full walkthroughs: Axelar's [Stellar ITS guide](https://docs.axelar.dev/dev/send-tokens/stellar/intro/).
+Full walkthroughs: Axelar's [Stellar ITS guide][stellar-its-guide].
+
+[cctp-v2-on-stellar-native-usdc-between-chains]: #cctp-v2-on-stellar--native-usdc-between-chains
+[layerzero-md]: #usdt0-native-usdt-on-stellar
+[axelar-on-stellar-gmp-and-interchain-tokens]: #axelar-on-stellar--gmp-and-interchain-tokens
+[layerzero-v2-on-stellar-omnichain-messaging-oft-]: #layerzero-v2-on-stellar--omnichain-messaging-oft-and-usdt0
+[below-2]: #near-intents-intent-based-swaps
+[comparison-at-the-end-of-layerzero-md]: #choosing-between-axelar-gmp-and-layerzero-oapp
+[cctp-md]: #usdc-precision-7-decimals-vs-6
+[layerzero-md-2]: #decimals-7-local-6-shared
+[status-notes]: #limitations-and-status-notes
+[near-intents-docs]: https://docs.near-intents.org/
+[1click-api]: https://docs.near-intents.org/near-intents/integration/distribution-channels/1click-api
+[cross-chain-transfer-protocol]: https://developers.circle.com/cctp
+[circle-s-contract-reference]: https://developers.circle.com/cctp/references/stellar-contracts
+[faucet-circle-com]: https://faucet.circle.com
+[circle-s-reference]: https://developers.circle.com/cctp/references/stellar
+[circle-s-evm-contract-addresses]: https://developers.circle.com/cctp/evm-smart-contracts
+[supported-chains-and-domains]: https://developers.circle.com/cctp/concepts/supported-chains-and-domains
+[reference-demo]: https://github.com/ElliotFriend/stellar-cctp-demo
+[forwarder-rule]: #the-one-rule-that-saves-funds-use-cctpforwarder-for-stellar-recipients
+[contractstrkeytobytes32-helper-above]: #hook-data-layout
+[stellar-lab]: https://lab.stellar.org/account/fund
+[circle-s-supported-tokens-table]: https://developers.circle.com/cctp/concepts/supported-chains-and-domains#supported-tokens
+[layerzero-2]: https://docs.layerzero.network/v2/developers/stellar/overview
+[deployed-contracts-page]: https://docs.layerzero.network/v2/deployments/deployed-contracts
+[deployments-page]: https://docs.usdt0.to/technical-documentation/deployments
+[layerzero-scan]: https://layerzeroscan.com
+[testnet-first-rule]: #pitfalls-shared-by-every-rail
+[sample-transaction]: https://stellar.expert/explorer/testnet/tx/9d0d471b90a5c94143bb8dd09dc803fa731145a9891fd2338bec706d6fd7cea4
+[stellar-oft-docs]: https://docs.layerzero.network/v2/developers/stellar/oft/overview
+[oft-standard]: https://docs.layerzero.network/v2/concepts/applications/oft-standard
+[layerzero-labs-monorepo-external]: https://github.com/LayerZero-Labs/monorepo-external
+[axelar-2]: https://docs.axelar.dev/
+[axelar-amplifier-stellar-2]: https://github.com/axelarnetwork/axelar-amplifier-stellar
+[axelar-chains-config-info-mainnet-json]: https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/mainnet.json
+[testnet-json]: https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/testnet.json
+[docs-directory]: https://docs.axelar.dev/resources/contract-addresses/mainnet/
+[example-contract]: https://github.com/axelarnetwork/axelar-amplifier-stellar/tree/main/contracts/stellar-axelar-example
+[stellar-gmp-guide]: https://docs.axelar.dev/dev/general-message-passing/stellar-gmp/intro/
+[gmp-example-docs]: https://docs.axelar.dev/dev/general-message-passing/stellar-gmp/gmp-example/
+[stellar-its-guide]: https://docs.axelar.dev/dev/send-tokens/stellar/intro/

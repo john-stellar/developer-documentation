@@ -5,7 +5,7 @@ description: Restore archived persistent contract data using the Stellar SDKs
 
 <Info>
 
-The manual operation (`RestoreFootprintOp`) is, for the most part, no longer needed starting in Protocol 23, as archived entries are automatically restored during `InvokeHostFunctionOp` when simulation includes them in the transaction's [restore list](/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration). `RestoreFootprintOp` can be used in rare use cases [described in this section](/docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop).
+The manual operation (`RestoreFootprintOp`) is, for the most part, no longer needed starting in Protocol 23, as archived entries are automatically restored during `InvokeHostFunctionOp` when simulation includes them in the transaction's [restore list][restore-list]. `RestoreFootprintOp` can be used in rare use cases [described in this section][described-in-this-section].
 
 </Info>
 
@@ -26,7 +26,7 @@ Here's a function called `submitOrRestoreAndRetry()` (`submit_or_restore_and_ret
 
 <Info>
 
-This guide makes use of the (aptly named) `submitTx` function (`submit_tx` in Python) we created in [another guide](/docs/build/guides/transactions/submit-transaction-wait).
+This guide makes use of the (aptly named) `submitTx` function (`submit_tx` in Python) we created in [another guide][another-guide].
 
 </Info>
 
@@ -400,7 +400,7 @@ public static GetTransactionResponse submitOrRestoreAndRetry(KeyPair signer, Tra
 
 The function above takes the entries to restore from the simulation. If you already know which entry needs restoring, you can write its ledger key yourself and build the restore transaction from it. Only persistent entries can be restored: simulating a key with temporary storage returns `Can't restore a ledger entry with key: <the key>. Only persistent ledger entries with TTL can be restored.`
 
-A ledger key for a contract data entry has three parts: the contract's address, the key as the contract stores it (an `ScVal`), and the storage type. The contract instance has a key of its own, which the SDK returns from `Contract.getFootprint()`. A key defined by a `#[contracttype]` enum variant, such as `DataKey::Counter` of `enum DataKey { Counter, Balance(Address) }`, is a vector that holds the variant's name as a symbol, followed by the variant's values. A symbol alone that holds the same name is the key of a different entry: if the contract has none, simulating the restore returns `Missing entry to restore for key` followed by the key. [Custom Types](/docs/learn/fundamentals/contract-development/types/custom-types#enum-unit-and-tuple-variants) shows how each kind of type becomes an `ScVal`.
+A ledger key for a contract data entry has three parts: the contract's address, the key as the contract stores it (an `ScVal`), and the storage type. The contract instance has a key of its own, which the SDK returns from `Contract.getFootprint()`. A key defined by a `#[contracttype]` enum variant, such as `DataKey::Counter` of `enum DataKey { Counter, Balance(Address) }`, is a vector that holds the variant's name as a symbol, followed by the variant's values. A symbol alone that holds the same name is the key of a different entry: if the contract has none, simulating the restore returns `Missing entry to restore for key` followed by the key. [Custom Types][custom-types] shows how each kind of type becomes an `ScVal`.
 
 ```typescript
 import {
@@ -465,7 +465,7 @@ const restoreTx = await buildRestoreTransaction(server, account, fee, [
 ]);
 ```
 
-The footprint of a restore operation holds its keys in `readWrite` only: a key in `readOnly` is not restored when the transaction is simulated, and the network rejects the transaction. Simulation fills in the disk read bytes, the write bytes and the resource fee, and `prepareTransaction` adds that resource fee to the `fee` you pass. A restore whose `diskReadBytes` or `writeBytes` is lower than the total size of the archived entries it restores fails with `RESTORE_FOOTPRINT_RESOURCE_LIMIT_EXCEEDED`, which the JavaScript SDK names `xdr.RestoreFootprintResultCode.restoreFootprintResourceLimitExceeded`. Sign the prepared transaction and submit it as `submitOrRestoreAndRetry` does. To restore a contract's instance and its code together, see [Restore a contract](/docs/build/guides/archival/restore-contract).
+The footprint of a restore operation holds its keys in `readWrite` only: a key in `readOnly` is not restored when the transaction is simulated, and the network rejects the transaction. Simulation fills in the disk read bytes, the write bytes and the resource fee, and `prepareTransaction` adds that resource fee to the `fee` you pass. A restore whose `diskReadBytes` or `writeBytes` is lower than the total size of the archived entries it restores fails with `RESTORE_FOOTPRINT_RESOURCE_LIMIT_EXCEEDED`, which the JavaScript SDK names `xdr.RestoreFootprintResultCode.restoreFootprintResourceLimitExceeded`. Sign the prepared transaction and submit it as `submitOrRestoreAndRetry` does. To restore a contract's instance and its code together, see [Restore a contract][restore-a-contract].
 
 ### Write the transaction data field by field {#transaction-data-field-by-field}
 
@@ -696,7 +696,7 @@ static Transaction createRestorationFootprint(
 
 #### Code walkthrough {#code-walkthrough}
 
-First we import the Stellar SDK: [`js-stellar-sdk`](https://stellar.github.io/js-stellar-sdk) for JavaScript, [`stellar-sdk`](https://stellar-sdk.readthedocs.io/en/latest) for Python, [`go-stellar-sdk`](https://github.com/stellar/go-stellar-sdk) for Go, or [`java-stellar-sdk`](https://github.com/lightsail-network/java-stellar-sdk) for Java. The Java snippet is a method body: put it in a class of your own.
+First we import the Stellar SDK: [`js-stellar-sdk`][js-stellar-sdk] for JavaScript, [`stellar-sdk`][stellar-sdk] for Python, [`go-stellar-sdk`][go-stellar-sdk] for Go, or [`java-stellar-sdk`][java-stellar-sdk] for Java. The Java snippet is a method body: put it in a class of your own.
 
 Our function will require the following parameters:
 
@@ -723,8 +723,19 @@ Note that for restoration footprints we only need to fill in `readWrite`.
 
 <Warning>
 
-The `diskReadBytes`, `writeBytes`, and `resourceFee` values above are zeroed **placeholders** to keep the example focused on footprint construction. A real restoration will not succeed with these left at `0` — Core compares the restored entry's serialized size against the declared resources and rejects the operation (`RESTORE_FOOTPRINT_RESOURCE_LIMIT_EXCEEDED`) when they are too low. Before signing, populate valid resource values by running the transaction through [simulation](/docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation), which returns the required resources and fee. The JavaScript, Python, and Java SDKs can simulate and fill in those values in one call (for example, `server.prepareTransaction` in JavaScript). The Go SDK has no such helper, so call `SimulateTransaction` and set the values yourself.
+The `diskReadBytes`, `writeBytes`, and `resourceFee` values above are zeroed **placeholders** to keep the example focused on footprint construction. A real restoration will not succeed with these left at `0` — Core compares the restored entry's serialized size against the declared resources and rejects the operation (`RESTORE_FOOTPRINT_RESOURCE_LIMIT_EXCEEDED`) when they are too low. Before signing, populate valid resource values by running the transaction through [simulation][simulation-2], which returns the required resources and fee. The JavaScript, Python, and Java SDKs can simulate and fill in those values in one call (for example, `server.prepareTransaction` in JavaScript). The Go SDK has no such helper, so call `SimulateTransaction` and set the values yourself.
 
 </Warning>
 
-The function returns the transaction unsigned. Simulate it to fill in the resources and fee, as the warning above describes, then sign the result and [submit it](/docs/build/guides/transactions/submit-transaction-wait) to the Stellar (test) network to restore the specified contract’s data.
+The function returns the transaction unsigned. Simulate it to fill in the resources and fee, as the warning above describes, then sign the result and [submit it][another-guide] to the Stellar (test) network to restore the specified contract’s data.
+
+[restore-list]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[described-in-this-section]: /docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop
+[another-guide]: /docs/build/guides/transactions/submit-transaction-wait
+[custom-types]: /docs/learn/fundamentals/contract-development/types/custom-types#enum-unit-and-tuple-variants
+[restore-a-contract]: /docs/build/guides/archival/restore-contract
+[js-stellar-sdk]: https://stellar.github.io/js-stellar-sdk
+[stellar-sdk]: https://stellar-sdk.readthedocs.io/en/latest
+[go-stellar-sdk]: https://github.com/stellar/go-stellar-sdk
+[java-stellar-sdk]: https://github.com/lightsail-network/java-stellar-sdk
+[simulation-2]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation

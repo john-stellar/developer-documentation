@@ -5,7 +5,7 @@ description: "What the stellar skill subcommand gives your agent, what it leaves
 keywords: [Stellar, agent, skills, SKILL.md, stellar skill, agent experience]
 ---
 
-The Stellar CLI ships with a built-in `skill` subcommand. Running `stellar skill` prints a short Markdown guide that tells an AI agent how to drive the CLI, so there is nothing separate to install. [Quickstart](/docs/tools/cli/agent-cli/quickstart) has your agent run it at the start of a session.
+The Stellar CLI ships with a built-in `skill` subcommand. Running `stellar skill` prints a short Markdown guide that tells an AI agent how to drive the CLI, so there is nothing separate to install. [Quickstart][quickstart-2] has your agent run it at the start of a session.
 
 ## Ask your agent
 
@@ -17,15 +17,15 @@ Run `stellar skill` and follow its conventions for every stellar command in this
 
 The guide covers `network`, `keys`, `contract`, `container`, and `env`. It tells the agent to set defaults with `network use` and `keys use`, keep contract IDs in aliases, use `--send=no` for reads, and account for storage TTLs. It does not cover `stellar token`, `tx new`, message signing, `--build-only`, allowances, or mainnet. Point your agent at the guides in these docs for those.
 
-The guide is static text compiled into the binary ([source for 30.1.0](https://github.com/stellar/stellar-cli/blob/v30.1.0/cmd/soroban-cli/src/commands/skill/SKILL.md)), so it does not track flag changes or your local config. Where it differs from these docs on the CLI's own conventions, follow the guide. For example, it prefers `--id`, the short form of `--contract-id`, everywhere.
+The guide is static text compiled into the binary ([source for 30.1.0][source-for-30-1-0]), so it does not track flag changes or your local config. Where it differs from these docs on the CLI's own conventions, follow the guide. For example, it prefers `--id`, the short form of `--contract-id`, everywhere.
 
 ## Project context: `AGENTS.md`
 
-`stellar skill` describes the CLI. A project made with `stellar contract init` also gets an `AGENTS.md` file that describes that project. [Build and deploy a contract](/docs/tools/cli/agent-cli/guides/build-and-deploy-contracts#the-generated-agentsmd) covers what it contains, how agents read it, and how to customize it.
+`stellar skill` describes the CLI. A project made with `stellar contract init` also gets an `AGENTS.md` file that describes that project. [Build and deploy a contract][build-and-deploy-a-contract] covers what it contains, how agents read it, and how to customize it.
 
 ## Optional: Stellar development skill
 
-[stellar/stellar-dev-skill](https://github.com/stellar/stellar-dev-skill) covers Stellar development beyond the CLI: Soroban contracts, client SDKs, Stellar RPC, assets, wallets, testing, and security. Nothing in these docs needs it. Add it if your agent also writes contracts or application code.
+[stellar/stellar-dev-skill][stellar-stellar-dev-skill] covers Stellar development beyond the CLI: Soroban contracts, client SDKs, Stellar RPC, assets, wallets, testing, and security. Nothing in these docs needs it. Add it if your agent also writes contracts or application code.
 
 ```bash
 # Claude Code
@@ -36,4 +36,10 @@ The guide is static text compiled into the binary ([source for 30.1.0](https://g
 npx skills add https://github.com/stellar/stellar-dev-skill
 ```
 
-To install by hand, see the repository README. [Building with AI](/docs/build/building-with-ai) lists other ways to give your agent Stellar context, such as MCP servers and `llms.txt`.
+To install by hand, see the repository README. [Building with AI][building-with-ai] lists other ways to give your agent Stellar context, such as MCP servers and `llms.txt`.
+
+[quickstart-2]: /docs/tools/cli/agent-cli/quickstart
+[source-for-30-1-0]: https://github.com/stellar/stellar-cli/blob/v30.1.0/cmd/soroban-cli/src/commands/skill/SKILL.md
+[build-and-deploy-a-contract]: /docs/tools/cli/agent-cli/guides/build-and-deploy-contracts#the-generated-agentsmd
+[stellar-stellar-dev-skill]: https://github.com/stellar/stellar-dev-skill
+[building-with-ai]: /docs/build/building-with-ai

@@ -12,10 +12,10 @@ When you deploy a contract, first the code is "installed" (i.e., it is uploaded 
 
 These steps apply to a contract whose instance holds a Wasm hash. Two other kinds of contract exist:
 
-- A [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) is built into the protocol, so it has no Wasm byte-code to retrieve.
+- A [Stellar Asset Contract][stellar-asset-contract] is built into the protocol, so it has no Wasm byte-code to retrieve.
 - A contract deployed with an executable reference holds the address of another contract and a tag instead of a hash. It needs one more lookup: the Wasm hash is the value of a persistent contract data entry of that other contract, whose key is the tag (an `SCV_EXECUTABLE_TAG` value).
 
-The `stellar contract fetch --id <contract-id>` command retrieves the Wasm of both a contract with a Wasm hash and a contract with an executable reference. [Other kinds of executable](#other-kinds-of-executable) shows the extra lookup and the command.
+The `stellar contract fetch --id <contract-id>` command retrieves the Wasm of both a contract with a Wasm hash and a contract with an executable reference. [Other kinds of executable][other-kinds-of-executable] shows the extra lookup and the command.
 
 </Note>
 
@@ -134,9 +134,9 @@ public class ContractInstanceKey {
 
 </CodeGroup>
 
-The contract in these examples is [Hello World](/docs/build/smart-contracts/getting-started/hello-world), deployed to testnet, so you can send the requests below as they are. The ledger numbers in your responses can differ. Testnet [resets periodically](/docs/networks#testnet-and-futurenet-data-reset), which removes the contract. If a request returns no entries, [deploy your own](/docs/build/smart-contracts/getting-started/deploy-to-testnet) and use its contract ID.
+The contract in these examples is [Hello World][hello-world], deployed to testnet, so you can send the requests below as they are. The ledger numbers in your responses can differ. Testnet [resets periodically][resets-periodically], which removes the contract. If a request returns no entries, [deploy your own][deploy-your-own] and use its contract ID.
 
-We then take our output from this function, which is the key of the contract's instance entry, and use it as the element in the `keys` array parameter in our call to the [`getLedgerEntries`](/docs/data/apis/rpc/api-reference/methods/getLedgerEntries) method.
+We then take our output from this function, which is the key of the contract's instance entry, and use it as the element in the `keys` array parameter in our call to the [`getLedgerEntries`][getledgerentries] method.
 
 ```json
 {
@@ -319,7 +319,7 @@ Now, finally we have a `LedgerKey` that correspond to the Wasm byte-code that ha
 }
 ```
 
-And the response we get contains (even more) `LedgerEntryData` that we can decode and parse to get the actual, deployed, real-life contract byte-code. We'll leave that exercise up to you. You can check out what is contained using the ["View XDR" page of the Stellar Lab](https://lab.stellar.org/xdr/view?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;).
+And the response we get contains (even more) `LedgerEntryData` that we can decode and parse to get the actual, deployed, real-life contract byte-code. We'll leave that exercise up to you. You can check out what is contained using the ["View XDR" page of the Stellar Lab][view-xdr-page-of-the-stellar-lab].
 
 ```json
 {
@@ -342,9 +342,9 @@ And the response we get contains (even more) `LedgerEntryData` that we can decod
 
 ## Other kinds of executable {#other-kinds-of-executable}
 
-A contract's instance entry names its executable, which is one of three kinds: Wasm, the built-in Stellar Asset Contract, or an executable reference. The functions above read the Wasm hash, which only a Wasm executable has, so they fail on the other two kinds: in JavaScript with `TypeError: fromXdr: expected a string or Uint8Array, got undefined`, in Python with an `AttributeError`, and in Go and Java with the error "the contract does not run Wasm code". A [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) runs code built into the network and has no contract code entry to retrieve.
+A contract's instance entry names its executable, which is one of three kinds: Wasm, the built-in Stellar Asset Contract, or an executable reference. The functions above read the Wasm hash, which only a Wasm executable has, so they fail on the other two kinds: in JavaScript with `TypeError: fromXdr: expected a string or Uint8Array, got undefined`, in Python with an `AttributeError`, and in Go and Java with the error "the contract does not run Wasm code". A [Stellar Asset Contract][stellar-asset-contract] runs code built into the network and has no contract code entry to retrieve.
 
-An instance that uses an executable reference names an owner contract and a tag instead of a hash. The hash is in a third entry: a persistent contract data entry of the owner contract whose key is the tag, as a value of the type `SCV_EXECUTABLE_TAG`, and whose value is the Wasm hash. [CAP-85](https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/core/cap-0085.md) defines executable references. For such a contract the lookups are three: the instance, the reference entry, then the contract code. Take the `xdr` field of the instance entry from the first request to build the key of the reference entry, request it with `getLedgerEntries`, and build the contract code key from the Wasm hash in its `xdr` field.
+An instance that uses an executable reference names an owner contract and a tag instead of a hash. The hash is in a third entry: a persistent contract data entry of the owner contract whose key is the tag, as a value of the type `SCV_EXECUTABLE_TAG`, and whose value is the Wasm hash. [CAP-85][cap-85-2] defines executable references. For such a contract the lookups are three: the instance, the reference entry, then the contract code. Take the `xdr` field of the instance entry from the first request to build the key of the reference entry, request it with `getLedgerEntries`, and build the contract code key from the Wasm hash in its `xdr` field.
 
 <CodeGroup>
 
@@ -543,4 +543,14 @@ public class ExecutableReferenceKeys {
 
 The owner contract can point the entry at other Wasm. Every contract that uses the entry then runs the new Wasm, so the hash that the reference lookup returns can change between two retrievals.
 
-The Stellar CLI does these lookups for you. `stellar contract fetch --id <CONTRACT_ID> --out-file contract.wasm` writes the Wasm of a contract that runs Wasm directly or through an executable reference, and writes to standard output when `--out-file` is left out and the output is redirected to a file or a pipe. From `stellar-cli` 30.1.0, it refuses to write the Wasm to a terminal. Without a network option and without a default network set in the CLI's configuration, it reads testnet. `--network`, or `--rpc-url` with `--network-passphrase`, selects another network. The CLI has no built-in RPC address for mainnet, so mainnet takes `--rpc-url` and `--network-passphrase`, or a network saved with `stellar network add`. `--wasm-hash <HASH>` fetches the code entry of a hash instead. For a Stellar Asset Contract, the command stops with the error "cannot fetch wasm for contract because the contract is a network built-in asset contract that does not have a downloadable code binary". The [CLI reference](/docs/tools/cli/stellar-cli#stellar-contract-fetch) lists the command's options.
+The Stellar CLI does these lookups for you. `stellar contract fetch --id <CONTRACT_ID> --out-file contract.wasm` writes the Wasm of a contract that runs Wasm directly or through an executable reference, and writes to standard output when `--out-file` is left out and the output is redirected to a file or a pipe. From `stellar-cli` 30.1.0, it refuses to write the Wasm to a terminal. Without a network option and without a default network set in the CLI's configuration, it reads testnet. `--network`, or `--rpc-url` with `--network-passphrase`, selects another network. The CLI has no built-in RPC address for mainnet, so mainnet takes `--rpc-url` and `--network-passphrase`, or a network saved with `stellar network add`. `--wasm-hash <HASH>` fetches the code entry of a hash instead. For a Stellar Asset Contract, the command stops with the error "cannot fetch wasm for contract because the contract is a network built-in asset contract that does not have a downloadable code binary". The [CLI reference][cli-reference] lists the command's options.
+
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[other-kinds-of-executable]: #other-kinds-of-executable
+[hello-world]: /docs/build/smart-contracts/getting-started/hello-world
+[resets-periodically]: /docs/networks#testnet-and-futurenet-data-reset
+[deploy-your-own]: /docs/build/smart-contracts/getting-started/deploy-to-testnet
+[getledgerentries]: /docs/data/apis/rpc/api-reference/methods/getLedgerEntries
+[view-xdr-page-of-the-stellar-lab]: https://lab.stellar.org/xdr/view?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;
+[cap-85-2]: https://github.com/stellar/stellar-protocol/blob/8b1533dd56e35ba1d2504c4a778bbae62eddf621/core/cap-0085.md
+[cli-reference]: /docs/tools/cli/stellar-cli#stellar-contract-fetch

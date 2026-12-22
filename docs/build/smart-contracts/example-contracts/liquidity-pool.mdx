@@ -13,7 +13,7 @@ Soroban liquidity pools are exclusive to Soroban and cannot interact with built-
 
 Implementing a liquidity pool contract should be done cautiously. User funds are involved, so great care should be taken to ensure safety and transparency. The example here should _not_ be considered a ready-to-go contract. Please use it as a reference only.
 
-The Stellar network already has liquidity pool functionality built right in to the core protocol. [Learn more here](../../../learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools).
+The Stellar network already has liquidity pool functionality built right in to the core protocol. [Learn more here][learn-more-here].
 
 </Warning>
 
@@ -394,11 +394,11 @@ Ref: https://github.com/stellar/soroban-examples/tree/v23.0.0/liquidity_pool
 
 ## How it Works
 
-Every asset created on Stellar starts with zero liquidity. The same is true of tokens created on Soroban (unless a Stellar asset with existing liquidity token has its [Stellar Asset Contract (SAC)](../../../tokens/stellar-asset-contract) deployed for use in Soroban). In simple terms, "liquidity" means how much of an asset in a market is available to be bough or sold. In the "old days," you could generate liquidity in a market by creating buy/sell orders on an order book.
+Every asset created on Stellar starts with zero liquidity. The same is true of tokens created on Soroban (unless a Stellar asset with existing liquidity token has its [Stellar Asset Contract (SAC)][stellar-asset-contract-sac] deployed for use in Soroban). In simple terms, "liquidity" means how much of an asset in a market is available to be bough or sold. In the "old days," you could generate liquidity in a market by creating buy/sell orders on an order book.
 
 Liquidity pools automate this process by substituting the orders with math. Depositors into the liquidity pool earn fees from `swap` transactions. No orders required!
 
-Open the [`liquidity_pool/src/lib.rs`](https://github.com/stellar/soroban-examples/blob/v23.0.0/liquidity_pool/src/lib.rs) file or see the code above to follow along.
+Open the [`liquidity_pool/src/lib.rs`][liquidity-pool-src-lib-rs] file or see the code above to follow along.
 
 ### Initialize the Contract
 
@@ -900,3 +900,7 @@ stellar contract invoke `
 </Tabs>
 
 [`stellar-cli`]: ../../../tools/cli/stellar-cli
+
+[learn-more-here]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools
+[stellar-asset-contract-sac]: /docs/tokens/stellar-asset-contract
+[liquidity-pool-src-lib-rs]: https://github.com/stellar/soroban-examples/blob/v23.0.0/liquidity_pool/src/lib.rs

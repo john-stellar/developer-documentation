@@ -9,8 +9,8 @@ Please note that this is not meant to be run in production.
 
 ## Prerequisites
 
-- [Docker](https://www.docker.com/get-started) and Docker Compose installed
-- [Stellar CLI](https://github.com/stellar/stellar-cli) installed
+- [Docker][docker-2] and Docker Compose installed
+- [Stellar CLI][stellar-cli] installed
 
 ## Quick Start
 
@@ -64,15 +64,15 @@ The `quick-run` setup includes:
 
 <Tip>
 
-For more information about configuring assets and client wallets, see the [Assets and Client Wallets](./assets-and-client-wallets) guide.
+For more information about configuring assets and client wallets, see the [Assets and Client Wallets][assets-and-client-wallets] guide.
 
 </Tip>
 
 ## Testing with Stellar Demo Wallet
 
-You can test the Anchor Platform using the [Stellar Demo Wallet](https://demo-wallet.stellar.org):
+You can test the Anchor Platform using the [Stellar Demo Wallet][stellar-demo-wallet]:
 
-1. Open the [Stellar Demo Wallet](https://demo-wallet.stellar.org) in your browser.
+1. Open the [Stellar Demo Wallet][stellar-demo-wallet] in your browser.
 2. Click on **"Generate keypair for new account (testnet only)"** button.
 3. Click on the **"Create Account"** button next to the PUBLIC key.
 4. You should now see `XLM` available under the **Balances** section, indicating your account is loaded.
@@ -117,7 +117,7 @@ This stops the reference server while keeping the Anchor Platform and other serv
 
 Implement your own callback server that implements the Anchor Platform callback API.
 
-You can use the [kotlin-reference-server](https://github.com/stellar/anchor-platform/tree/develop/kotlin-reference-server) as a reference implementation to understand the required endpoints and data structures.
+You can use the [kotlin-reference-server][kotlin-reference-server-2] as a reference implementation to understand the required endpoints and data structures.
 
 Ensure your callback server is accessible at `http://localhost:8091` (or the configured endpoint) and that the Anchor Platform can reach it.
 
@@ -134,4 +134,11 @@ Your server should:
 
 ### 3. Test your integration using the demo wallet
 
-Follow the steps described in the [Testing with Stellar Demo Wallet](#testing-with-stellar-demo-wallet) section above, and verify that your server correctly handles deposit, withdrawal, and other SEP operations initiated from the wallet.
+Follow the steps described in the [Testing with Stellar Demo Wallet][testing-with-stellar-demo-wallet] section above, and verify that your server correctly handles deposit, withdrawal, and other SEP operations initiated from the wallet.
+
+[docker-2]: https://www.docker.com/get-started
+[stellar-cli]: https://github.com/stellar/stellar-cli
+[assets-and-client-wallets]: /docs/platforms/anchor-platform/admin-guide/assets-and-client-wallets
+[stellar-demo-wallet]: https://demo-wallet.stellar.org
+[kotlin-reference-server-2]: https://github.com/stellar/anchor-platform/tree/develop/kotlin-reference-server
+[testing-with-stellar-demo-wallet]: #testing-with-stellar-demo-wallet

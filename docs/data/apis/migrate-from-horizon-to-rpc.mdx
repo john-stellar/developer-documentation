@@ -13,7 +13,7 @@ RPC's JSON-RPC API uses JSON-RPC 2.0 to communicate with clients. Requests to th
 
 Both formats utilise JSON for the overall structure which are relatively simple and do not require any special client code, although there are client [SDKs] available. Some values contained within are XDR encoded and can be decoded using Stellar [SDKs].
 
-The two APIs also return different response shapes. See [Response Differences](#response-differences) after the endpoint mapping.
+The two APIs also return different response shapes. See [Response Differences][response-differences] after the endpoint mapping.
 
 ## Endpoint Mapping
 
@@ -23,42 +23,42 @@ Endpoints without mappings do not have a direct replacement in the RPC API. To b
 
 | Horizon Endpoint | Corresponding RPC Method(s) | Indexer Equivalent | Analytics Resources |
 | --- | --- | --- | --- |
-| [`GET /`] | [`getLatestLedger`] [`getVersionInfo`] [`getHealth`] [`getNetwork`] | Not applicable | [Analyst Guide](/docs/data/analytics/hubble/analyst-guide) |
-| [`GET /ledgers`] | [`getLedgers`] | Create a [`getLedgers`] with full history, using [Galexie](/docs/data/indexers/build-your-own/galexie), to build a historical ledger view. | [Ledgers](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#ledgers) |
-| [`GET /ledgers/{seq}`] | [`getLedgers`] (with filter for sequence) | Use a [`getLedgers`] view with full history, filtered by ledger sequence | [Ledgers](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#ledgers) |
-| [`GET /ledgers/{seq}/transactions`] | [`getTransactions`] (with filter for ledger sequence) | Use [`getTransactions`] with ledger sequence filtering to retrieve transactions for a specific ledger | [Transactions](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#transactions) |
-| [`GET /ledgers/{seq}/operations`] | [`getTransactions`] | Use [`getTransactions`] for the given ledger, then parse the transaction's XDR for individual operations. | [Operations](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#operations) |
-| [`GET /ledgers/{seq}/payments`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] (CAP-67 asset events, available since Protocol 23 on nodes that emit classic events) and parse [`getTransactions`] meta XDR to tie those events back to individual operations. | [Payments](/docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#list-all-payments) |
-| [`GET /ledgers/{seq}/effects`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] for the effects CAP-67 models (asset movement and trustline authorization), and parse [`getTransactions`] meta XDR for every other effect type. | [Effects](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#effects) |
+| [`GET /`] | [`getLatestLedger`] [`getVersionInfo`] [`getHealth`] [`getNetwork`] | Not applicable | [Analyst Guide][analyst-guide] |
+| [`GET /ledgers`] | [`getLedgers`] | Create a [`getLedgers`] with full history, using [Galexie][galexie-2], to build a historical ledger view. | [Ledgers][ledgers-2] |
+| [`GET /ledgers/{seq}`] | [`getLedgers`] (with filter for sequence) | Use a [`getLedgers`] view with full history, filtered by ledger sequence | [Ledgers][ledgers-2] |
+| [`GET /ledgers/{seq}/transactions`] | [`getTransactions`] (with filter for ledger sequence) | Use [`getTransactions`] with ledger sequence filtering to retrieve transactions for a specific ledger | [Transactions][transactions-2] |
+| [`GET /ledgers/{seq}/operations`] | [`getTransactions`] | Use [`getTransactions`] for the given ledger, then parse the transaction's XDR for individual operations. | [Operations][operations-2] |
+| [`GET /ledgers/{seq}/payments`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] (CAP-67 asset events, available since Protocol 23 on nodes that emit classic events) and parse [`getTransactions`] meta XDR to tie those events back to individual operations. | [Payments][payments-2] |
+| [`GET /ledgers/{seq}/effects`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] for the effects CAP-67 models (asset movement and trustline authorization), and parse [`getTransactions`] meta XDR for every other effect type. | [Effects][effects-2] |
 | [`POST /transactions`] | [`sendTransaction`] | Not applicable | Not applicable |
 | [`POST /transactions_async`] | [`sendTransaction`] | Not applicable | Not applicable |
-| [`GET /transactions`] | [`getTransactions`] | Use [`getTransactions`] to build a historical transaction list | [Transactions](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#transactions) |
-| [`GET /transactions/{hash}`] | [`getTransaction`] | Use getTransaction to retrieve a specific transaction by its hash | [Transactions](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#transactions) |
-| [`GET /transactions/{hash}/operations`] | [`getTransaction`] | Filter [`getTransaction`] by hash and then parse its XDR for operations | [Operations](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#operations) |
-| [`GET /transactions/{hash}/payments`] | No direct RPC equivalent; use [`getEvents`] or parse [`getTransactions`] | Filter [`getTransaction`] by hash and analyze its events and operation types to identify payments. | [Payments](/docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#list-all-payments) |
-| [`GET /transactions/{hash}/effects`] | No direct RPC equivalent; use [`getEvents`] or parse [`getTransactions`] | Filter [`getTransaction`] by hash and analyze its events and metadata for relevant data. | [Effects](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#effects) |
-| [`GET /operations`] | [`getTransactions`] | Ingest all historical ledgers/transactions and build and build a view of operations for filtering. | [Operations](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#operations) |
-| [`GET /operations/{id}`] | No direct RPC equivalent | Store Horizon's operation ID and map it back to the ledger sequence and transaction index to retrieve the relevant transaction via [`getTransactions`]. | [Operations](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#operations) |
-| [`GET /operations/{id}/effects`] | No direct RPC equivalent | Retrieve the operation by ID (as above) and then parse its associated transaction and events for effects. | [Effects](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#effects) |
-| [`GET /fee_stats`] | [`getFeeStats`] [`simulateTransaction`] | Indexed data not recommended. | [Fee Stats](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#fee-stats) |
-| [`GET /accounts`] | No direct RPC equivalent | Ingest all ledger history via [`getLedgers`] to build and maintain a complete list of accounts. | [Accounts](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#accounts) |
-| [`GET /accounts/{address}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] for a specific account address. Note: RPC will not provide trustline information associated with the account directly, as Horizon does. You will need to derive this from ledger entries. See [Example: Account Balances](#example-account-balances). | [Accounts](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#accounts) |
-| [`GET /claimable_balances`] | No direct RPC equivalent | Ingest all ledger history via [`getLedgers`] to build and maintain a complete list of claimable balances. | [Claimable Balances](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#claimable-balances) |
-| [`GET /claimable_balances/{id}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] to retrieve a specific claimable balance by ID. | [Claimable Balances](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#claimable-balances) |
-| [`GET /claimable_balances/{id}/transactions`] | No direct RPC equivalent | Trace transactions that interact with the specific claimable balance ID from their historical ledger data. | [Claimable Balances](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#claimable-balances) |
-| [`GET /claimable_balances/{id}/operations`] | No direct RPC equivalent | trace operations related to the specific claimable balance ID from your historical ledger data. | [Claimable Balances](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#claimable-balances) |
-| [`GET /liquidity_pools`] | No direct RPC equivalent | ingest all ledger history via [`getLedgers`] to build and maintain a complete list of liquidity pools. | [Liquiditity Pools](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools) |
-| [`GET /liquidity_pools/{id}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] to retrieve a specific liquidity pool by ID. | [Liquiditity Pools](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools) |
-| [`GET /liquidity_pools/{id}/transactions`] | No direct RPC equivalent | Trace transactions that interact with the specific liquidity pool ID from their historical ledger data. | [Liquiditity Pools](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools) |
-| [`GET /liquidity_pools/{id}/operations`] | No direct RPC equivalent | Trace operations related to the specific liquidity pool ID from their historical ledger data. | [Liquiditity Pools](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools) |
-| [`GET /liquidity_pools/{id}/effects`] | No direct RPC equivalent | Trace effects related to the specific liquidity pool ID from their historical ledger data. | [Liquiditity Pools](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools) |
-| [`GET /liquidity_pools/{id}/trades`] | No direct RPC equivalent | Infer trades related to the specific liquidity pool ID from historical ledger data (e.g., from [`getEvents`] and [`getTransactions`] metadata). | [Liquiditity Pools](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools) |
-| [`GET /offers`] | No direct RPC equivalent | Ingest all ledger history via [`getLedgers`] to build and maintain a complete list of offers. | [Offers](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#offers) |
-| [`GET /offers/{id}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] to retrieve a specific offer by ID. | [Offers](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#offers) |
-| [`GET /offers/{id}/trades`] | No direct RPC equivalent | Infer trades related to the specific offer ID from historical ledger data (e.g., from [`getEvents`] and [`getTransactions`] metadata). | [Offers](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#offers) |
-| [`GET /payments`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] (CAP-67 asset events) and process [`getTransactions`] metadata for payment-like operations across all history. | [Payments](/docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#list-all-payments) |
-| [`GET /effects`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] for the effects CAP-67 models, and process [`getTransactions`] metadata to derive the remaining effect types across all history. | [Effects](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#effects) |
-| [`GET /trades`] | [`getEvents`] [`getTransactions`] ⚠️ | Infer trades from [`getEvents`] and [`getTransactions`] metadata across all history, as there is no direct "trade event" in RPC. | [Trades](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#trades) |
+| [`GET /transactions`] | [`getTransactions`] | Use [`getTransactions`] to build a historical transaction list | [Transactions][transactions-2] |
+| [`GET /transactions/{hash}`] | [`getTransaction`] | Use getTransaction to retrieve a specific transaction by its hash | [Transactions][transactions-2] |
+| [`GET /transactions/{hash}/operations`] | [`getTransaction`] | Filter [`getTransaction`] by hash and then parse its XDR for operations | [Operations][operations-2] |
+| [`GET /transactions/{hash}/payments`] | No direct RPC equivalent; use [`getEvents`] or parse [`getTransactions`] | Filter [`getTransaction`] by hash and analyze its events and operation types to identify payments. | [Payments][payments-2] |
+| [`GET /transactions/{hash}/effects`] | No direct RPC equivalent; use [`getEvents`] or parse [`getTransactions`] | Filter [`getTransaction`] by hash and analyze its events and metadata for relevant data. | [Effects][effects-2] |
+| [`GET /operations`] | [`getTransactions`] | Ingest all historical ledgers/transactions and build and build a view of operations for filtering. | [Operations][operations-2] |
+| [`GET /operations/{id}`] | No direct RPC equivalent | Store Horizon's operation ID and map it back to the ledger sequence and transaction index to retrieve the relevant transaction via [`getTransactions`]. | [Operations][operations-2] |
+| [`GET /operations/{id}/effects`] | No direct RPC equivalent | Retrieve the operation by ID (as above) and then parse its associated transaction and events for effects. | [Effects][effects-2] |
+| [`GET /fee_stats`] | [`getFeeStats`] [`simulateTransaction`] | Indexed data not recommended. | [Fee Stats][fee-stats] |
+| [`GET /accounts`] | No direct RPC equivalent | Ingest all ledger history via [`getLedgers`] to build and maintain a complete list of accounts. | [Accounts][accounts-2] |
+| [`GET /accounts/{address}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] for a specific account address. Note: RPC will not provide trustline information associated with the account directly, as Horizon does. You will need to derive this from ledger entries. See [Example: Account Balances][example-account-balances]. | [Accounts][accounts-2] |
+| [`GET /claimable_balances`] | No direct RPC equivalent | Ingest all ledger history via [`getLedgers`] to build and maintain a complete list of claimable balances. | [Claimable Balances][claimable-balances] |
+| [`GET /claimable_balances/{id}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] to retrieve a specific claimable balance by ID. | [Claimable Balances][claimable-balances] |
+| [`GET /claimable_balances/{id}/transactions`] | No direct RPC equivalent | Trace transactions that interact with the specific claimable balance ID from their historical ledger data. | [Claimable Balances][claimable-balances] |
+| [`GET /claimable_balances/{id}/operations`] | No direct RPC equivalent | trace operations related to the specific claimable balance ID from your historical ledger data. | [Claimable Balances][claimable-balances] |
+| [`GET /liquidity_pools`] | No direct RPC equivalent | ingest all ledger history via [`getLedgers`] to build and maintain a complete list of liquidity pools. | [Liquiditity Pools][liquiditity-pools] |
+| [`GET /liquidity_pools/{id}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] to retrieve a specific liquidity pool by ID. | [Liquiditity Pools][liquiditity-pools] |
+| [`GET /liquidity_pools/{id}/transactions`] | No direct RPC equivalent | Trace transactions that interact with the specific liquidity pool ID from their historical ledger data. | [Liquiditity Pools][liquiditity-pools] |
+| [`GET /liquidity_pools/{id}/operations`] | No direct RPC equivalent | Trace operations related to the specific liquidity pool ID from their historical ledger data. | [Liquiditity Pools][liquiditity-pools] |
+| [`GET /liquidity_pools/{id}/effects`] | No direct RPC equivalent | Trace effects related to the specific liquidity pool ID from their historical ledger data. | [Liquiditity Pools][liquiditity-pools] |
+| [`GET /liquidity_pools/{id}/trades`] | No direct RPC equivalent | Infer trades related to the specific liquidity pool ID from historical ledger data (e.g., from [`getEvents`] and [`getTransactions`] metadata). | [Liquiditity Pools][liquiditity-pools] |
+| [`GET /offers`] | No direct RPC equivalent | Ingest all ledger history via [`getLedgers`] to build and maintain a complete list of offers. | [Offers][offers-2] |
+| [`GET /offers/{id}`] | [`getLedgerEntries`] | Use [`getLedgerEntries`] to retrieve a specific offer by ID. | [Offers][offers-2] |
+| [`GET /offers/{id}/trades`] | No direct RPC equivalent | Infer trades related to the specific offer ID from historical ledger data (e.g., from [`getEvents`] and [`getTransactions`] metadata). | [Offers][offers-2] |
+| [`GET /payments`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] (CAP-67 asset events) and process [`getTransactions`] metadata for payment-like operations across all history. | [Payments][payments-2] |
+| [`GET /effects`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] for the effects CAP-67 models, and process [`getTransactions`] metadata to derive the remaining effect types across all history. | [Effects][effects-2] |
+| [`GET /trades`] | [`getEvents`] [`getTransactions`] ⚠️ | Infer trades from [`getEvents`] and [`getTransactions`] metadata across all history, as there is no direct "trade event" in RPC. | [Trades][trades-2] |
 
 <Tip>
 
@@ -71,7 +71,7 @@ The [`getEvents`] method is not a direct replacement for Horizon's endpoints.
 
 Since [CAP-67] shipped in Protocol 23, the method can return events from classic operations as well as from contracts. Those unified asset events are emitted as `transfer`, `mint`, `burn`, `clawback`, `fee`, and `set_authorized`, so a single stream can cover the movement of assets and changes to trustline authorization.
 
-Classic events are not on by default. They are only present if the Stellar Core instance backing the RPC runs with `EMIT_CLASSIC_EVENTS=true`. If you also need to cover ledgers from Protocol 22 and earlier, that additionally requires `BACKFILL_STELLAR_ASSET_EVENTS=true`. If you run your own RPC, set what your history range needs before relying on this mapping. If you use a provider, confirm with them. See [Events](../../learn/fundamentals/stellar-data-structures/events) for more detail.
+Classic events are not on by default. They are only present if the Stellar Core instance backing the RPC runs with `EMIT_CLASSIC_EVENTS=true`. If you also need to cover ledgers from Protocol 22 and earlier, that additionally requires `BACKFILL_STELLAR_ASSET_EVENTS=true`. If you run your own RPC, set what your history range needs before relying on this mapping. If you use a provider, confirm with them. See [Events][events-2] for more detail.
 
 That is still narrower than Horizon's effects. Anything CAP-67 does not model, such as signer updates, data entry changes, sequence number bumps, and offer management, has to come from the meta XDR of the transaction. The [`getTransactions`] method returns that meta XDR (field `resultMetaXdr`), which also contains events from contracts.
 
@@ -79,7 +79,7 @@ That is still narrower than Horizon's effects. Anything CAP-67 does not model, s
 
 ## Response Differences
 
-The [endpoint mapping](#endpoint-mapping) above pairs each Horizon endpoint with an RPC method, but the two responses do not have the same shape. Horizon curates the ledger for you. RPC hands you the ledger entry as the protocol stores it. This section compares one pair, [`GET /accounts/{address}`] and [`getLedgerEntries`], because most migrations hit it first. The rows about missing keys, the 200-key limit, and paging describe `getLedgerEntries` only. [`getTransactions`], [`getLedgers`], and [`getEvents`] page with a cursor and a limit. Plan for these differences before you swap one call for the other.
+The [endpoint mapping][endpoint-mapping] above pairs each Horizon endpoint with an RPC method, but the two responses do not have the same shape. Horizon curates the ledger for you. RPC hands you the ledger entry as the protocol stores it. This section compares one pair, [`GET /accounts/{address}`] and [`getLedgerEntries`], because most migrations hit it first. The rows about missing keys, the 200-key limit, and paging describe `getLedgerEntries` only. [`getTransactions`], [`getLedgers`], and [`getEvents`] page with a cursor and a limit. Plan for these differences before you swap one call for the other.
 
 | Concern | Horizon `GET /accounts/{address}` | RPC `getLedgerEntries` |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ The RPC column describes the decoded ledger entry. A default response holds thos
 
 Horizon's [`GET /accounts/{address}`] response is an aggregation. It joins the account entry with the account's trustline entries. The [`AccountEntry`] structure holds no trustlines of its own. It holds only a count of the account's sub-entries. So, for balances, one Horizon call becomes a [`getLedgerEntries`] call with an account key plus one trustline key per non-native balance, including liquidity pool shares, and you must already know each asset. The XLM balance is in the account entry itself, so it needs no trustline key. Horizon's `data` map comes from separate data entries, so each account data key you need is one more key in the request. A call takes at most 200 keys, so an account with many trustlines or data entries needs more than one call.
 
-The example below uses a Testnet account. A [Testnet data reset](/docs/networks#testnet-and-futurenet-data-reset) clears it, so use your own account and asset to follow along. This Horizon request returns both balances at once:
+The example below uses a Testnet account. A [Testnet data reset][testnet-data-reset] clears it, so use your own account and asset to follow along. This Horizon request returns both balances at once:
 
 ```bash
 curl "https://horizon-testnet.stellar.org/accounts/GA2242THTLFWPCW2SF3TTLDWJ3C543UUNFTFIMDJUZYXNW2EMEAXZBRH"
@@ -142,7 +142,7 @@ Horizon answers with one resource. The response below is trimmed to the fields t
 }
 ```
 
-The same data over RPC takes two keys. The first key is the account, the second is the USDC trustline. See [Building ledger keys](/docs/data/apis/rpc/api-reference/methods/getLedgerEntries#types-of-ledgerkeys) for how to build each one.
+The same data over RPC takes two keys. The first key is the account, the second is the USDC trustline. See [Building ledger keys][building-ledger-keys] for how to build each one.
 
 ```json
 {
@@ -224,7 +224,7 @@ Pass `"xdrFormat": "json"` to read an entry without an SDK, as the responses abo
 
 ### Amounts Are Raw Integers
 
-Every classic amount on the ledger is a signed 64-bit integer of stroops. Horizon divides it by ten million and returns a string with seven decimal places. RPC returns the stroop count itself. It is a JSON string, not a JSON number, because a 64-bit integer does not fit a JSON number safely. Divide it in your own code, and use a big-number type so you do not lose precision. See [Amount precision](/docs/learn/fundamentals/stellar-data-structures/assets#amount-precision).
+Every classic amount on the ledger is a signed 64-bit integer of stroops. Horizon divides it by ten million and returns a string with seven decimal places. RPC returns the stroop count itself. It is a JSON string, not a JSON number, because a 64-bit integer does not fit a JSON number safely. Divide it in your own code, and use a big-number type so you do not lose precision. See [Amount precision][amount-precision].
 
 ### A Missing Entry Is Not an Error
 
@@ -290,3 +290,24 @@ Match each returned entry back to its own key with the entry's `keyJson` field, 
 [`getFeeStats`]: ./rpc/api-reference/methods/getFeeStats
 [`simulateTransaction`]: ./rpc/api-reference/methods/simulateTransaction
 [`getLedgerEntries`]: ./rpc/api-reference/methods/getLedgerEntries
+
+[response-differences]: #response-differences
+[analyst-guide]: /docs/data/analytics/hubble/analyst-guide
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[ledgers-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#ledgers
+[transactions-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#transactions
+[operations-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#operations
+[payments-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#list-all-payments
+[effects-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#effects
+[fee-stats]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#fee-stats
+[accounts-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#accounts
+[example-account-balances]: #example-account-balances
+[claimable-balances]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#claimable-balances
+[liquiditity-pools]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#liquidity-pools
+[offers-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#offers
+[trades-2]: /docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#trades
+[events-2]: /docs/learn/fundamentals/stellar-data-structures/events
+[endpoint-mapping]: #endpoint-mapping
+[testnet-data-reset]: /docs/networks#testnet-and-futurenet-data-reset
+[building-ledger-keys]: /docs/data/apis/rpc/api-reference/methods/getLedgerEntries#types-of-ledgerkeys
+[amount-precision]: /docs/learn/fundamentals/stellar-data-structures/assets#amount-precision

@@ -3,18 +3,30 @@ title: Accounts
 description: "Horizon endpoints for accounts, which own everything else in the ledger: retrieve accounts and their transactions, operations, payments, effects, and offers."
 ---
 
-The [latest ledger](/docs/data/apis/horizon/api-reference/structure/consistency) known to Horizon is included as an HTTP header in the response.
+The [latest ledger][latest-ledger] known to Horizon is included as an HTTP header in the response.
 
-Learn more about [accounts](/docs/learn/glossary#account).
+Learn more about [accounts][accounts-2].
 
 | Endpoints |  |
 | --- | --- |
-| GET | [/accounts](/docs/data/apis/horizon/api-reference/list-all-accounts) |
-| GET | [/accounts/:account_id](/docs/data/apis/horizon/api-reference/retrieve-an-account) |
-| GET | [/accounts/:account_id/transactions](/docs/data/apis/horizon/api-reference/get-transactions-by-account-id) |
-| GET | [/accounts/:account_id/operations](/docs/data/apis/horizon/api-reference/get-operations-by-account-id) |
-| GET | [/accounts/:account_id/payments](/docs/data/apis/horizon/api-reference/get-payments-by-account-id) |
-| GET | [/accounts/:account_id/effects](/docs/data/apis/horizon/api-reference/get-effects-by-account-id) |
-| GET | [/accounts/:account_id/offers](/docs/data/apis/horizon/api-reference/get-offers-by-account-id) |
-| GET | [/accounts/:account_id/trades](/docs/data/apis/horizon/api-reference/get-trades-by-account-id) |
-| GET | [/accounts/:account_id/data](/docs/data/apis/horizon/api-reference/get-data-by-account-id) |
+| GET | [/accounts][accounts-3] |
+| GET | [/accounts/:account_id][accounts-account-id] |
+| GET | [/accounts/:account_id/transactions][accounts-account-id-transactions] |
+| GET | [/accounts/:account_id/operations][accounts-account-id-operations] |
+| GET | [/accounts/:account_id/payments][accounts-account-id-payments] |
+| GET | [/accounts/:account_id/effects][accounts-account-id-effects] |
+| GET | [/accounts/:account_id/offers][accounts-account-id-offers] |
+| GET | [/accounts/:account_id/trades][accounts-account-id-trades] |
+| GET | [/accounts/:account_id/data][accounts-account-id-data] |
+
+[latest-ledger]: /docs/data/apis/horizon/api-reference/structure/consistency
+[accounts-2]: /docs/learn/glossary#account
+[accounts-3]: /docs/data/apis/horizon/api-reference/list-all-accounts
+[accounts-account-id]: /docs/data/apis/horizon/api-reference/retrieve-an-account
+[accounts-account-id-transactions]: /docs/data/apis/horizon/api-reference/get-transactions-by-account-id
+[accounts-account-id-operations]: /docs/data/apis/horizon/api-reference/get-operations-by-account-id
+[accounts-account-id-payments]: /docs/data/apis/horizon/api-reference/get-payments-by-account-id
+[accounts-account-id-effects]: /docs/data/apis/horizon/api-reference/get-effects-by-account-id
+[accounts-account-id-offers]: /docs/data/apis/horizon/api-reference/get-offers-by-account-id
+[accounts-account-id-trades]: /docs/data/apis/horizon/api-reference/get-trades-by-account-id
+[accounts-account-id-data]: /docs/data/apis/horizon/api-reference/get-data-by-account-id

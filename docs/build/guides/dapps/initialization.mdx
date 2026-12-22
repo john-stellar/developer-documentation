@@ -7,7 +7,7 @@ When setting up an example Soroban Dapp, correct initialization is crucial. This
 
 ## Building the Soroban Token Smart Contract
 
-In a dapp, the [Soroban Token smart contract](https://github.com/stellar/soroban-examples/tree/main/token) can represent the tokenized asset that users send and receive. Here is an example of how to build and deploy the Soroban Token smart contract:
+In a dapp, the [Soroban Token smart contract][soroban-token-smart-contract] can represent the tokenized asset that users send and receive. Here is an example of how to build and deploy the Soroban Token smart contract:
 
 Start by cloning the Soroban examples repository:
 
@@ -33,7 +33,7 @@ This action will compile the smart contracts and place them in the `token/target
 
 The smart contract can be initialized at deploy-time by utilizing the `__constructor` function. This function will be called at deploy-time and can be declared with parameters you can pass to the function with the deploy command.
 
-The `__constructor` function is added to the contract entry point, in this `token` smart contract it is found in the [contract.rs](https://github.com/stellar/soroban-examples/blob/main/token/src/contract.rs) file.
+The `__constructor` function is added to the contract entry point, in this `token` smart contract it is found in the [contract.rs][contract-rs] file.
 
 ```rust title="contract.rs"
 #[contractimpl]
@@ -109,7 +109,7 @@ This command mints 100 tokens to the designated user's account, in this case `bo
 
 By following these steps, you ensure that the Soroban token smart contracts are correctly deployed and initialized, setting the stage for the Dapp to effectively interact with the token.
 
-For a deeper dive into Stellar CLI commands, check out the [Stellar CLI repo](https://github.com/stellar/stellar-cli/blob/main/FULL_HELP_DOCS.md).
+For a deeper dive into Stellar CLI commands, check out the [Stellar CLI repo][stellar-cli-repo].
 
 ## Automating Initialization with Scripts
 
@@ -184,3 +184,7 @@ Here's a summary of what the `initialize.sh` script does:
 The `deployer` identity only pays for the deployment. The `<admin>` argument sets the token's admin, so pass the identity or address that should manage the token. The deployer's secret key stays in the Stellar CLI's config, and the script never prints it or writes it to a file. You can run the script again: it reuses the `deployer` identity, deploys a new contract, and points the `token` alias at it.
 
 By leveraging automated initialization, you can streamline the setup process for your Soroban Dapp, ensuring it is correctly deployed and initialized.
+
+[soroban-token-smart-contract]: https://github.com/stellar/soroban-examples/tree/main/token
+[contract-rs]: https://github.com/stellar/soroban-examples/blob/main/token/src/contract.rs
+[stellar-cli-repo]: https://github.com/stellar/stellar-cli/blob/main/FULL_HELP_DOCS.md

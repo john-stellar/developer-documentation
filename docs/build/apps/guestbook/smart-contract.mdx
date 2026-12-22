@@ -17,7 +17,7 @@ All the following "business logic" will be handled by our smart contract:
 
 <Note>
 
-We'll be diving into each of the main functions below, but if you want to see the whole smart contract uninterrupted, it can be found [on GitHub](https://github.com/ElliotFriend/ye-olde-guestbook/blob/main/contracts/ye_olde_guestbook/src/lib.rs).
+We'll be diving into each of the main functions below, but if you want to see the whole smart contract uninterrupted, it can be found [on GitHub][on-github].
 
 </Note>
 
@@ -76,7 +76,7 @@ First things first, we need a function that will allow a message to be written i
 
 - We're using a helper function called `check_string_not_empty` to ensure that a non-empty value has been passed for both the `title` and `text` arguments. More on this function later on.
 - We're requiring authentication from the author's address, to ensure they've authorized the message entry to be associated with them.
-- We're utilizing a `save_message` utility function to do the actual storage entry reading/writing. More on the specifics of this function [later on](#save_message), but for now just know it's storing the `new_message` struct, and returning the ID of the stored message.
+- We're utilizing a `save_message` utility function to do the actual storage entry reading/writing. More on the specifics of this function [later on][later-on], but for now just know it's storing the `new_message` struct, and returning the ID of the stored message.
 
 ```rust
 /// Write a message to the guestbook.
@@ -177,7 +177,7 @@ pub fn edit_message(
 
 #### `read_message`
 
-Reading a desired message is as simple as querying the contract's persistent storage, and returning the `Message` struct from the contract. Again, we're using the `get_message` utility function, so we'll cover the [specifics of that later on](#get_message). Briefly for now, we're passing in the message ID, and returning the corresponding message, erroring along the way if the message ID doesn't exist in the contract's storage.
+Reading a desired message is as simple as querying the contract's persistent storage, and returning the `Message` struct from the contract. Again, we're using the `get_message` utility function, so we'll cover the [specifics of that later on][specifics-of-that-later-on]. Briefly for now, we're passing in the message ID, and returning the corresponding message, erroring along the way if the message ID doesn't exist in the contract's storage.
 
 ```rust
 /// Read a specified message from the guestbook.
@@ -331,7 +331,7 @@ fn save_message(env: &Env, message: Message) -> u32 {
 
 ### Contract types
 
-In addition to the functions above, we have some custom types written for our smart contract. These can be seen in the [`types.rs file`](https://github.com/ElliotFriend/ye-olde-guestbook/blob/main/contracts/ye_olde_guestbook/src/types.rs) in the source code repository.
+In addition to the functions above, we have some custom types written for our smart contract. These can be seen in the [`types.rs file`][types-rs-file] in the source code repository.
 
 #### `Message`
 
@@ -364,7 +364,7 @@ pub enum DataKey {
 
 #### `Error`
 
-We're holding to the typical [contract conventions](/docs/build/guides/conventions/error-enum), and creating an `enum` to keep track of our errors.
+We're holding to the typical [contract conventions][contract-conventions], and creating an `enum` to keep track of our errors.
 
 ```rust
 #[contracterror]
@@ -380,6 +380,13 @@ pub enum Error {
 
 #### Tests
 
-We've written some tests that work through many (foreseen) usage patterns for this smart contract. It's too lengthy to dive into here, but it's worth checking out the [source code](https://github.com/ElliotFriend/ye-olde-guestbook/blob/main/contracts/ye_olde_guestbook/src/test.rs) to understand the logic of how the various contract functions are meant to work together.
+We've written some tests that work through many (foreseen) usage patterns for this smart contract. It's too lengthy to dive into here, but it's worth checking out the [source code][source-code] to understand the logic of how the various contract functions are meant to work together.
 
 Up next, we'll look at how we go from this deployed contract to an NPM package that can be imported and used in a frontend project easily, and with full type-safety.
+
+[on-github]: https://github.com/ElliotFriend/ye-olde-guestbook/blob/main/contracts/ye_olde_guestbook/src/lib.rs
+[later-on]: #save_message
+[specifics-of-that-later-on]: #get_message
+[types-rs-file]: https://github.com/ElliotFriend/ye-olde-guestbook/blob/main/contracts/ye_olde_guestbook/src/types.rs
+[contract-conventions]: /docs/build/guides/conventions/error-enum
+[source-code]: https://github.com/ElliotFriend/ye-olde-guestbook/blob/main/contracts/ye_olde_guestbook/src/test.rs

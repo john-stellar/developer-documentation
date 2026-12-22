@@ -23,7 +23,7 @@ Please note that parameter structure within the request must contain named param
 
 The signed transaction to broadcast for inclusion in a ledger.
 
-A Stellar [TransactionEnvelope](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L1002) (as a base64-encoded string)
+A Stellar [TransactionEnvelope][transactionenvelope-2] (as a base64-encoded string)
 
 </ParamField>
 
@@ -615,10 +615,14 @@ public class SendTransactionExample {
 
 The `sendTransaction` method is used to **submit a real transaction to the Stellar network**, making it the only way to execute **on-chain changes** through RPC.
 
-Unlike Horizon, this method **does not wait for confirmation**. Instead, it **validates and enqueues** the transaction. To track its final outcome, clients should follow up with a call to [`getTransaction`](../methods/getTransaction).
+Unlike Horizon, this method **does not wait for confirmation**. Instead, it **validates and enqueues** the transaction. To track its final outcome, clients should follow up with a call to [`getTransaction`][gettransaction].
 
 This method supports **all Stellar transactions**, including but not limited to smart contract invocations.
 
-👉 [Send (Submit) a Transaction on the Lab](https://lab.stellar.org/endpoints/rpc/send-transaction?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;)
+👉 [Send (Submit) a Transaction on the Lab][send-submit-a-transaction-on-the-lab]
 
 ![Lab: sendTransaction](/assets/api/rpc/sendtransaction.gif)
+
+[transactionenvelope-2]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L1002
+[gettransaction]: /docs/data/apis/rpc/api-reference/methods/getTransaction
+[send-submit-a-transaction-on-the-lab]: https://lab.stellar.org/endpoints/rpc/send-transaction?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;

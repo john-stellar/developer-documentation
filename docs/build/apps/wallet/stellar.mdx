@@ -490,7 +490,7 @@ let txn = try txBuilder.pathPay(destinationAddress: receivingKp.address,
 
 #### Set Memo
 
-Set a memo on the transaction. The memo object can be imported from ["@stellar/stellar-sdk"](https://www.npmjs.com/package/@stellar/stellar-sdk).
+Set a memo on the transaction. The memo object can be imported from ["@stellar/stellar-sdk"][stellar-stellar-sdk].
 
 <Tabs>
 <Tab title="TypeScript">
@@ -702,7 +702,7 @@ let signedTransaction = stellar.decodeTransaction(xdr: xdrStringFromBackend)
 
 <Note>
 
-You can read more about passing XDR transaction to the server in the [chapter below](#using-xdr-to-send-transaction-data).
+You can read more about passing XDR transaction to the server in the [chapter below][chapter-below].
 
 </Note>
 
@@ -791,7 +791,7 @@ try await stellar.submitTransaction(signedTransaction: modifyAccountTransaction)
 
 #### Adding an Operation
 
-Add a custom Operation to a transaction. This can be any [Operation](../../../learn/fundamentals/transactions/list-of-operations) supported by the Stellar network. The Operation object can be imported from ["@stellar/stellar-sdk"](https://www.npmjs.com/package/@stellar/stellar-sdk).
+Add a custom Operation to a transaction. This can be any [Operation][operation-2] supported by the Stellar network. The Operation object can be imported from ["@stellar/stellar-sdk"][stellar-stellar-sdk].
 
 <Tabs>
 <Tab title="TypeScript">
@@ -856,7 +856,7 @@ let tx = try txBuilder.addOperation(operation: manageDataOperation).build()
 
 #### Sponsor Operations
 
-Some operations, that modify account reserves can be [sponsored](../../guides/transactions/sponsored-reserves). For sponsored operations, the sponsoring account will be paying for the reserves instead of the account that being sponsored. This allows you to do some operations, even if account doesn't have enough funds to perform such operations. To sponsor a transaction, create a building function (describing which operations are to be sponsored) and pass it to the `sponsoring` method:
+Some operations, that modify account reserves can be [sponsored][sponsored-2]. For sponsored operations, the sponsoring account will be paying for the reserves instead of the account that being sponsored. This allows you to do some operations, even if account doesn't have enough funds to perform such operations. To sponsor a transaction, create a building function (describing which operations are to be sponsored) and pass it to the `sponsoring` method:
 
 <Tabs>
 <Tab title="TypeScript">
@@ -1516,3 +1516,8 @@ case .failure(let error):
 
 </Tab>
 </Tabs>
+
+[stellar-stellar-sdk]: https://www.npmjs.com/package/@stellar/stellar-sdk
+[chapter-below]: #using-xdr-to-send-transaction-data
+[operation-2]: /docs/learn/fundamentals/transactions/list-of-operations
+[sponsored-2]: /docs/build/guides/transactions/sponsored-reserves

@@ -3,7 +3,7 @@ title: "2026-07-30"
 description: "The twist this week: I wasn't the only developer advocate on the stream."
 ---
 
-_July 30, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_July 30, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -17,7 +17,7 @@ _July 30, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocat
 
 The twist this week: I wasn't the only developer advocate on the stream. Most of SDF was heads-down preparing for **Stellar House in Brazil** the following week — and if you were in Brazil, you were probably at the **Stellar Builder Summit** at that very moment. If not, I shouted you out for no reason.
 
-The topic was **cross-chain interoperability with CCTP** — Circle's Cross-Chain Transfer Protocol — and USDC on Stellar. My guest was **Elliot** ([@elliotfriend](https://x.com/elliotfriend) just about everywhere — if you can't find him on a platform, type "elliotfriend" into the search bar and be done with it), a senior developer advocate at SDF and genuinely one of the people I've learned the most from since joining. He's been in and around the Stellar ecosystem for six-plus years, having wandered into the Stellar Quest Discord out of curiosity about how the machine actually worked — not to trade altcoins — and never looked back. He built the CCTP demo himself, so I got out of the way and let him drive.
+The topic was **cross-chain interoperability with CCTP** — Circle's Cross-Chain Transfer Protocol — and USDC on Stellar. My guest was **Elliot** ([@elliotfriend][elliotfriend] just about everywhere — if you can't find him on a platform, type "elliotfriend" into the search bar and be done with it), a senior developer advocate at SDF and genuinely one of the people I've learned the most from since joining. He's been in and around the Stellar ecosystem for six-plus years, having wandered into the Stellar Quest Discord out of curiosity about how the machine actually worked — not to trade altcoins — and never looked back. He built the CCTP demo himself, so I got out of the way and let him drive.
 
 ## CCTP in One Paragraph
 
@@ -27,7 +27,7 @@ Elliot's history lesson made the "why" concrete. Cross-chain bridging has tradit
 
 ## The Demo: Stellar to Arc
 
-Elliot's demo app is live at [cctp27.vercel.app](https://cctp27.vercel.app) — named after Stellar's CCTP **destination domain, 27** — and the whole thing is open source. He ran it against **Arc testnet** (Circle's chain, domain 26) because Arc is usually quick, but it works the same with any CCTP-enabled chain; he's wired up the EVM chains and Solana.
+Elliot's demo app is live at [cctp27.vercel.app][cctp27-vercel-app] — named after Stellar's CCTP **destination domain, 27** — and the whole thing is open source. He ran it against **Arc testnet** (Circle's chain, domain 26) because Arc is usually quick, but it works the same with any CCTP-enabled chain; he's wired up the EVM chains and Solana.
 
 First transfer: 5 USDC, Stellar to Arc. The deposit-for-burn invocation on the Stellar side takes a handful of arguments worth knowing:
 
@@ -62,4 +62,9 @@ Elliot's roadmap: try M-addresses and smart accounts (everything so far has been
 
 ## Closing
 
-Everything — the app, the contracts, even the slide deck (an HTML page Claude put together) — lives in the [stellar-cctp-demo repository](https://github.com/ElliotFriend/stellar-cctp-demo). Take it, build it, break it, steal it; whatever floats your boat, per the author. A viewer on Twitch asked for the presentation materials, and Elliot's sharing them once refined. Close to 200 of you watched live across YouTube, X, and Twitch. Elliot's parting words: "let your heart guide you." Next week we talk confidential tokens with more SDF folks — see you there.
+Everything — the app, the contracts, even the slide deck (an HTML page Claude put together) — lives in the [stellar-cctp-demo repository][stellar-cctp-demo-repository]. Take it, build it, break it, steal it; whatever floats your boat, per the author. A viewer on Twitch asked for the presentation materials, and Elliot's sharing them once refined. Close to 200 of you watched live across YouTube, X, and Twitch. Elliot's parting words: "let your heart guide you." Next week we talk confidential tokens with more SDF folks — see you there.
+
+[kaan-kacar]: https://github.com/kaankacar
+[elliotfriend]: https://x.com/elliotfriend
+[cctp27-vercel-app]: https://cctp27.vercel.app
+[stellar-cctp-demo-repository]: https://github.com/ElliotFriend/stellar-cctp-demo

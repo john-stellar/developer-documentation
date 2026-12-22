@@ -461,7 +461,7 @@ While we are at it, we can make the results more readable or usable by using the
 <Tabs>
 <Tab title="JavaScript">
 
-Prisma has no database event listeners. A [client extension](https://www.prisma.io/docs/orm/prisma-client/client-extensions/query) can run code after every `create` sent through that client. Writes from other clients do not trigger it.
+Prisma has no database event listeners. A [client extension][client-extension] can run code after every `create` sent through that client. Writes from other clients do not trigger it.
 
 ```javascript
 import { scValToNative, xdr } from "@stellar/stellar-sdk";
@@ -559,7 +559,7 @@ INFO sqlalchemy.engine.Engine COMMIT
 </Tab>
 <Tab title="Go">
 
-GORM has no database event listeners. A model [hook](https://gorm.io/docs/hooks.html) such as `AfterCreate` runs after every create that this program sends through GORM, including the earlier ones. Writes from other programs do not trigger it.
+GORM has no database event listeners. A model [hook][hook-2] such as `AfterCreate` runs after every create that this program sends through GORM, including the earlier ones. Writes from other programs do not trigger it.
 
 ```go
 import (
@@ -718,3 +718,6 @@ There is a large body of technical literature around this topic and there is no 
 While researching this topic, you could search for _message brokers_ like RabbitMQ of Kafka---to cite widely used solutions.
 
 [ingest guide]: /docs/build/guides/events/ingest
+
+[client-extension]: https://www.prisma.io/docs/orm/prisma-client/client-extensions/query
+[hook-2]: https://gorm.io/docs/hooks.html

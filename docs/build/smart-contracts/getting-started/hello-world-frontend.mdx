@@ -8,19 +8,19 @@ In the previous examples, we invoked the contracts using the Stellar CLI, and in
 
 <Info>
 
-This example shows one way of creating a binding between a contract and a frontend. For a more comprehensive guide to Dapp frontends, see the [Build a Dapp Frontend](/docs/build/apps/dapp-frontend) documentation. For tooling that helps you start with smart contracts integrated with a working frontend environment quickly, jump to learn more about [Stellar Scaffold](#using-stellar-scaffold-to-rapidly-develop-dapps).
+This example shows one way of creating a binding between a contract and a frontend. For a more comprehensive guide to Dapp frontends, see the [Build a Dapp Frontend][build-a-dapp-frontend] documentation. For tooling that helps you start with smart contracts integrated with a working frontend environment quickly, jump to learn more about [Stellar Scaffold][stellar-scaffold].
 
 </Info>
 
 ## Initialize a frontend toolchain from scratch
 
-You can build a Stellar dapp with any frontend toolchain or integrate it into any existing full-stack app. For this tutorial, we're going to use [Astro](https://astro.build). Astro works with React, Vue, Svelte, any other UI library, or no UI library at all. In this tutorial, we're not using a UI library. The smart contract-specific parts of this tutorial will be similar no matter what frontend toolchain you use.
+You can build a Stellar dapp with any frontend toolchain or integrate it into any existing full-stack app. For this tutorial, we're going to use [Astro][astro-2]. Astro works with React, Vue, Svelte, any other UI library, or no UI library at all. In this tutorial, we're not using a UI library. The smart contract-specific parts of this tutorial will be similar no matter what frontend toolchain you use.
 
 If you're new to frontend, don't worry. We won't go too deep. But it will be useful for you to see and experience the frontend development process used by smart contract apps. We'll cover the relevant bits of JavaScript and Astro, but teaching all of frontend development and Astro is beyond the scope of this tutorial.
 
 Let's get started.
 
-You're going to need [Node.js](https://nodejs.org/en/download/package-manager) v22.23.4 or greater. If you haven't yet, install it now.
+You're going to need [Node.js][node-js] v22.23.4 or greater. If you haven't yet, install it now.
 
 We want to create an Astro project with the Hello World contract from the previous lessons integrated. To do this, we install the default Astro project:
 
@@ -57,7 +57,7 @@ extra-escape
 
 ## Generate an NPM package for the Hello World contract
 
-Before we open the new frontend files, let's generate an NPM package for the Hello World contract. This is our suggested way to interact with contracts from frontends. These generated libraries work with any JavaScript project (not a specific UI like React), and make it easy to work with some of the trickiest bits of smart contracts on Stellar, like encoding [XDR](../../../learn/fundamentals/contract-development/types/fully-typed-contracts).
+Before we open the new frontend files, let's generate an NPM package for the Hello World contract. This is our suggested way to interact with contracts from frontends. These generated libraries work with any JavaScript project (not a specific UI like React), and make it easy to work with some of the trickiest bits of smart contracts on Stellar, like encoding [XDR][xdr-2].
 
 This is going to use the bindings generator that ships with the JavaScript SDK, `@stellar/stellar-sdk`:
 
@@ -121,7 +121,7 @@ First we import the binding library, and then we need to define a contract clien
 
 The `hello()` contract function is called with the argument `{to: "Devs!"}`. This call is a read: `hello` writes no ledger entry and requires no authorization, so the client takes the value from a simulation, and no signature and no fee are involved. The code awaits the simulation, and the expected response is an array consisting of "Hello" and "Devs!". We join the result array and the constant `greeting` should now hold the text `Hello Devs!`
 
-A call that writes to the ledger or requires authorization is not a read: create the client with the source account's `publicKey` and a `signTransaction` function, then call `signAndSend()` on the call, and the client signs it and sends it as a transaction. [Invoke a contract function in a transaction using SDKs](/docs/build/guides/transactions/invoke-contract-tx-sdk) shows a contract client's `signAndSend` doing so.
+A call that writes to the ledger or requires authorization is not a read: create the client with the source account's `publicKey` and a `signTransaction` function, then call `signAndSend()` on the call, and the client signs it and sends it as a transaction. [Invoke a contract function in a transaction using SDKs][invoke-a-contract-function-in-a-transaction-usin] shows a contract client's `signAndSend` doing so.
 
 Jumping down to the HTML section we now want to display the `greeting` text in the browser. Let's see it in action! Start the dev server:
 
@@ -129,13 +129,13 @@ Jumping down to the HTML section we now want to display the `greeting` text in t
 npm run dev
 ```
 
-And open [localhost:4321](http://localhost:4321) in your browser. You should see the greeting from the contract!
+And open [localhost:4321][localhost-4321] in your browser. You should see the greeting from the contract!
 
 You can try updating the argument to `{ to: 'Stellar' }`. When you save the file, the page will automatically update.
 
 ## Using Stellar Scaffold to rapidly develop dapps
 
-This tutorial wired a frontend to a contract by hand so you could see each piece: generate the bindings, install the package, keep the deployed contract and the generated client in sync. That loop is the same on every project, and [Stellar Scaffold](/docs/tools/stellar-scaffold) exists to automate it — it scaffolds the frontend, regenerates type-safe TypeScript clients whenever your contracts change, and manages deployments across networks, so you spend your time on the app instead of the plumbing between contract and UI.
+This tutorial wired a frontend to a contract by hand so you could see each piece: generate the bindings, install the package, keep the deployed contract and the generated client in sync. That loop is the same on every project, and [Stellar Scaffold][stellar-scaffold-2] exists to automate it — it scaffolds the frontend, regenerates type-safe TypeScript clients whenever your contracts change, and manages deployments across networks, so you spend your time on the app instead of the plumbing between contract and UI.
 
 Scaffold is a plugin on the Stellar CLI you already have installed, so you run it as `stellar scaffold`. Install it with Cargo:
 
@@ -143,7 +143,7 @@ Scaffold is a plugin on the Stellar CLI you already have installed, so you run i
 cargo install --locked stellar-scaffold-cli
 ```
 
-[cargo-binstall](https://crates.io/crates/cargo-binstall) gets a prebuilt binary instead, which is faster: `cargo binstall stellar-scaffold-cli`. `cargo binstall` is not part of Cargo: until you install cargo-binstall, it prints ``error: no such command: `binstall` ``.
+[cargo-binstall][cargo-binstall-2] gets a prebuilt binary instead, which is faster: `cargo binstall stellar-scaffold-cli`. `cargo binstall` is not part of Cargo: until you install cargo-binstall, it prints ``error: no such command: `binstall` ``.
 
 Create a project:
 
@@ -160,6 +160,18 @@ cd <my-project>
 npm start
 ```
 
-`npm start` runs `stellar scaffold watch`, which rebuilds the contracts and regenerates their clients as you change them, alongside the Vite dev server. Open [localhost:5173](http://localhost:5173) to see the app.
+`npm start` runs `stellar scaffold watch`, which rebuilds the contracts and regenerates their clients as you change them, alongside the Vite dev server. Open [localhost:5173][localhost-5173] to see the app.
 
-For the full walkthrough, including network and contract settings in `scaffold.yml` and deploying to testnet and mainnet, see the [Stellar Scaffold quick start](https://stellarscaffold.org/docs/quick-start).
+For the full walkthrough, including network and contract settings in `scaffold.yml` and deploying to testnet and mainnet, see the [Stellar Scaffold quick start][stellar-scaffold-quick-start].
+
+[build-a-dapp-frontend]: /docs/build/apps/dapp-frontend
+[stellar-scaffold]: #using-stellar-scaffold-to-rapidly-develop-dapps
+[astro-2]: https://astro.build
+[node-js]: https://nodejs.org/en/download/package-manager
+[xdr-2]: /docs/learn/fundamentals/contract-development/types/fully-typed-contracts
+[invoke-a-contract-function-in-a-transaction-usin]: /docs/build/guides/transactions/invoke-contract-tx-sdk
+[localhost-4321]: http://localhost:4321
+[stellar-scaffold-2]: /docs/tools/stellar-scaffold
+[cargo-binstall-2]: https://crates.io/crates/cargo-binstall
+[localhost-5173]: http://localhost:5173
+[stellar-scaffold-quick-start]: https://stellarscaffold.org/docs/quick-start

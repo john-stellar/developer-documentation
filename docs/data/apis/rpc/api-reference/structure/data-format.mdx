@@ -5,11 +5,11 @@ description: "XDR Format"
 
 ### XDR Format
 
-In the Stellar network, transactions are encoded using a standardized protocol called [External Data Representation](../../../../../learn/fundamentals/data-format/xdr) (XDR).
+In the Stellar network, transactions are encoded using a standardized protocol called [External Data Representation][external-data-representation] (XDR).
 
-In RPC, you will encounter XDR when [simulating](../methods/simulateTransaction) and [sending](../methods/sendTransaction) transactions, as well as when retrieving [transactions](../methods/getTransactions), [ledgers](../methods/getLedgers), and [ledger entries](../methods/getLedgerEntries).
+In RPC, you will encounter XDR when [simulating][simulating-2] and [sending][sending-2] transactions, as well as when retrieving [transactions][transactions-2], [ledgers][ledgers-2], and [ledger entries][ledger-entries].
 
-By default, RPC will return all XDR attributes as the machine-readable base64-encoded string. XDR-encoded response fields are usually suffixed with `Xdr`. You can decode this XDR on the Stellar Lab's [XDR page](https://lab.stellar.org/xdr/view?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;;).
+By default, RPC will return all XDR attributes as the machine-readable base64-encoded string. XDR-encoded response fields are usually suffixed with `Xdr`. You can decode this XDR on the Stellar Lab's [XDR page][xdr-page].
 
 ### JSON Format
 
@@ -61,3 +61,11 @@ In the event that a `json` output format is requested, response fields suffixed 
   }
 }
 ```
+
+[external-data-representation]: /docs/learn/fundamentals/data-format/xdr
+[simulating-2]: /docs/data/apis/rpc/api-reference/methods/simulateTransaction
+[sending-2]: /docs/data/apis/rpc/api-reference/methods/sendTransaction
+[transactions-2]: /docs/data/apis/rpc/api-reference/methods/getTransactions
+[ledgers-2]: /docs/data/apis/rpc/api-reference/methods/getLedgers
+[ledger-entries]: /docs/data/apis/rpc/api-reference/methods/getLedgerEntries
+[xdr-page]: https://lab.stellar.org/xdr/view?$=network$id=testnet&amp;label=Testnet&amp;horizonUrl=https:////horizon-testnet.stellar.org&amp;rpcUrl=https:////soroban-testnet.stellar.org&amp;passphrase=Test%20SDF%20Network%20/;%20September%202015;;

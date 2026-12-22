@@ -12,7 +12,7 @@ description: "Reference documentation for the Asset Balances Daily Agg table in 
 | Natural Key(s) | day, contract_id |
 | Partition Field(s) | day (DAY partition) |
 | Clustered Field(s) | N/A |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.asset_balances__daily_agg) |
+| Documentation | [dbt docs][dbt-docs] |
 
 ## Column Details
 
@@ -34,3 +34,5 @@ description: "Reference documentation for the Asset Balances Daily Agg table in 
 | total_accounts_with_trustline | The count of accounts holding a trustline for a given asset, including accounts with a zero balance. | INTEGER |  | Yes | Produced with `coalesce(..., 0)` upstream, so never null. |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.asset_balances__daily_agg

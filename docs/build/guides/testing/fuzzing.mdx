@@ -106,7 +106,7 @@ See the [Rust Fuzz Book] for a general tutorial on using both `cargo-fuzz` and `
 
    <Info>
 
-   If you're developing on MacOS you need to add the `--sanitizer=thread` flag in order to work around a [known issue](https://github.com/stellar/rs-soroban-sdk/issues/1056). With that flag, recent nightly toolchains also need `--build-std`, which rebuilds the standard library with the same sanitizer. It needs the Rust source code: `rustup component add rust-src --toolchain nightly`.
+   If you're developing on MacOS you need to add the `--sanitizer=thread` flag in order to work around a [known issue][known-issue]. With that flag, recent nightly toolchains also need `--build-std`, which rebuilds the standard library with the same sanitizer. It needs the Rust source code: `rustup component add rust-src --toolchain nightly`.
 
    </Info>
 
@@ -119,7 +119,7 @@ This test uses the same patterns used in [unit tests] and [integration tests]:
 
 <Tip>
 
-For a full detailed example, see the [fuzzing example]. To run the same checks under `cargo test` with no extra tooling, write them as a property test: the example's section [Converting a Fuzz Test to a Property Test](/docs/build/smart-contracts/example-contracts/fuzzing#converting-a-fuzz-test-to-a-property-test) converts its first fuzz target.
+For a full detailed example, see the [fuzzing example]. To run the same checks under `cargo test` with no extra tooling, write them as a property test: the example's section [Converting a Fuzz Test to a Property Test][converting-a-fuzz-test-to-a-property-test] converts its first fuzz target.
 
 </Tip>
 
@@ -227,7 +227,7 @@ RUST_BACKTRACE=1 ./target/debug/fuzz_target_1 < out/default/crashes/id:000000*
 
 ## Fuzz Targets and Mainnet's Limits
 
-A fuzz target that creates its environment with `Env::default()` checks each contract call against a copy of mainnet's per-transaction resource limits that is built into the SDK, as every test does (see [Resource Limits in Tests](/docs/build/guides/testing/test-environment#resource-limits)). An input that makes a call cross one of those limits panics with `Error(Budget, ExceededLimit)`, and the fuzzer reports it like any other panic. [Resource Limits & Fees](/docs/networks/resource-limits-fees#transaction-limits) lists mainnet's current values. The SDK's copy changes only when you update the SDK.
+A fuzz target that creates its environment with `Env::default()` checks each contract call against a copy of mainnet's per-transaction resource limits that is built into the SDK, as every test does (see [Resource Limits in Tests][resource-limits-in-tests]). An input that makes a call cross one of those limits panics with `Error(Budget, ExceededLimit)`, and the fuzzer reports it like any other panic. [Resource Limits & Fees][resource-limits-fees] lists mainnet's current values. The SDK's copy changes only when you update the SDK.
 
 - `env.cost_estimate().budget().reset_unlimited()` lifts only the test's CPU and memory budget: a call over mainnet's instruction limit still panics.
 - `env.cost_estimate().disable_resource_limits()` turns the check off, for a target that explores code paths too costly for mainnet on purpose.
@@ -241,9 +241,9 @@ Neither the SDK nor the Stellar CLI generates sequences of calls for you; a fuzz
 1. Make the input a list of actions, each an enum variant that names a contract function and carries its arguments, all deriving `Arbitrary`.
 2. In the target, register the contract once, then run the actions in order, each as its own call.
 3. After each call, assert the invariants that must hold whatever came before, such as a total balance that never changes.
-4. Call `env.mock_all_auths()` before the first action, so that each call's `require_auth` passes for whichever address the input names ([Test Authorization](/docs/build/guides/testing/test-contract-auth#modes)).
+4. Call `env.mock_all_auths()` before the first action, so that each call's `require_auth` passes for whichever address the input names ([Test Authorization][test-authorization]).
 
-The second target of the [fuzzing example], in its section [A More Complex Fuzz Test](/docs/build/smart-contracts/example-contracts/fuzzing#a-more-complex-fuzz-test), applies this pattern to `deposit` and `claim` actions and moves time forward between steps: it saves the state with `env.to_snapshot()`, advances the snapshot's sequence number and timestamp, and runs the next step in a new `Env` created with `Env::from_snapshot`. A new `Env` starts without the previous one's authorization mode, and a contract registered from its Rust type is not registered in it, so call `env.mock_all_auths()` in each new `Env` and register the contract again at the same address with `env.register_at`. A contract registered from its Wasm is part of the snapshot, and the new `Env` calls it at the same address with no new registration.
+The second target of the [fuzzing example], in its section [A More Complex Fuzz Test][a-more-complex-fuzz-test], applies this pattern to `deposit` and `claim` actions and moves time forward between steps: it saves the state with `env.to_snapshot()`, advances the snapshot's sequence number and timestamp, and runs the next step in a new `Env` created with `Env::from_snapshot`. A new `Env` starts without the previous one's authorization mode, and a contract registered from its Rust type is not registered in it, so call `env.mock_all_auths()` in each new `Env` and register the contract again at the same address with `env.register_at`. A contract registered from its Wasm is part of the snapshot, and the new `Env` calls it at the same address with no new registration.
 
 Each new `Env` generates authorization nonces in the same order as the one before it, while the snapshot keeps the nonces that earlier steps stored. An address that authorizes in one step can therefore fail in a later step with `Error(Auth, ExistingValue)`, "nonce already exists for address". Calling `env.mock_all_auths_allowing_non_root_auth()` instead, or saving the state with `env.to_ledger_snapshot()` and loading it with `Env::from_ledger_snapshot`, fails the same way. Remove the nonce entries from the snapshot before you create each new `Env`:
 
@@ -318,3 +318,10 @@ To measure code coverage of regular Rust tests, see [Code Coverage].
 [`cargo-afl`]: https://github.com/rust-fuzz/afl.rs
 [AFL++]: https://aflplus.plus
 [`afl::fuzz!`]: https://docs.rs/afl/latest/afl/macro.fuzz.html
+
+[known-issue]: https://github.com/stellar/rs-soroban-sdk/issues/1056
+[converting-a-fuzz-test-to-a-property-test]: /docs/build/smart-contracts/example-contracts/fuzzing#converting-a-fuzz-test-to-a-property-test
+[resource-limits-in-tests]: /docs/build/guides/testing/test-environment#resource-limits
+[resource-limits-fees]: /docs/networks/resource-limits-fees#transaction-limits
+[test-authorization]: /docs/build/guides/testing/test-contract-auth#modes
+[a-more-complex-fuzz-test]: /docs/build/smart-contracts/example-contracts/fuzzing#a-more-complex-fuzz-test

@@ -5,15 +5,15 @@ description: OpenZeppelin Contract Library and Toolings
 
 <Note>
 
-OpenZeppelin is bringing its trusted [smart contracts libraries](https://github.com/OpenZeppelin/stellar-contracts) and developer workflows to Stellar, a Rust-based blockchain. Developers can build payments, stablecoins, and DeFi apps on Stellar using familiar, audited building blocks. To see more, go to: https://www.openzeppelin.com/networks/stellar.
+OpenZeppelin is bringing its trusted [smart contracts libraries][smart-contracts-libraries] and developer workflows to Stellar, a Rust-based blockchain. Developers can build payments, stablecoins, and DeFi apps on Stellar using familiar, audited building blocks. To see more, go to: https://www.openzeppelin.com/networks/stellar.
 
-For latest OpenZeppelin developer docs, please visit: [https://docs.openzeppelin.com/stellar-contracts](https://docs.openzeppelin.com/stellar-contracts).
+For latest OpenZeppelin developer docs, please visit: [https://docs.openzeppelin.com/stellar-contracts][https-docs-openzeppelin-com-stellar-contracts].
 
 </Note>
 
 ## Getting started with Contract Wizard
 
-[OpenZeppelin's Contract Wizard](https://wizard.openzeppelin.com/stellar) includes support for Stellar’s Rust-based smart contracts, making it easier for developers to generate and deploy secure, audited contracts. After you have selected your desired template and options you can download it as a single file, a Rust development package, or a [Stellar Scaffold Package](/docs/tools/stellar-scaffold). Try it out below or visit the wizard [here](https://wizard.openzeppelin.com/stellar).
+[OpenZeppelin's Contract Wizard][openzeppelin-s-contract-wizard] includes support for Stellar’s Rust-based smart contracts, making it easier for developers to generate and deploy secure, audited contracts. After you have selected your desired template and options you can download it as a single file, a Rust development package, or a [Stellar Scaffold Package][stellar-scaffold-package]. Try it out below or visit the wizard [here][openzeppelin-s-contract-wizard].
 
 <iframe
   src="https://wizard.openzeppelin.com/embed?lang=stellar"
@@ -77,9 +77,9 @@ OpenZeppelin Stellar Contracts is a collection of audited contracts and utilitie
   - **Pausable Operations**: Emergency pause functionality for the entire token
   - **Role-Based Access Control (RBAC)**: Flexible privilege management for administrative functions
 
-**Token Vault** The Fungible Token Vault extends the Fungible Token and implements [SEP-56 Tokenized Vault Standard](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0056.md), enabling fungible tokens to represent shares in an underlying asset pool. The tokenized vault standard is the formalized interface for yield-bearing vaults that hold underlying assets. Vault shares enable hyperfungible collaterals in DeFi and remain fully compatible with standard fungible token operations.
+**Token Vault** The Fungible Token Vault extends the Fungible Token and implements [SEP-56 Tokenized Vault Standard][sep-56-tokenized-vault-standard], enabling fungible tokens to represent shares in an underlying asset pool. The tokenized vault standard is the formalized interface for yield-bearing vaults that hold underlying assets. Vault shares enable hyperfungible collaterals in DeFi and remain fully compatible with standard fungible token operations.
 
-**Confidential Token** The Confidential Token (`stellar-confidential`, released in `v0.8.0`) wraps an existing SEP-41 token and adds private balances and transfer amounts. Users deposit the underlying token, transfer it confidentially, and withdraw it. Standard SEP-41 clients cannot call the contract directly, because it exposes `confidential_balance` and `confidential_transfer` instead of `balance` and `transfer`. Balances are Pedersen commitments, and the contract verifies an UltraHonk proof onchain for every operation that spends private state. Sender and recipient addresses stay public. Auditors decrypt amounts with registered auditor keys, and an optional compliance extension adds freezing, an external authorization policy (such as an allowlist), and clawback. Proofs are not yet zero-knowledge. See [Confidential Tokens](/docs/build/apps/privacy#confidential-tokens) for resources and current limitations.
+**Confidential Token** The Confidential Token (`stellar-confidential`, released in `v0.8.0`) wraps an existing SEP-41 token and adds private balances and transfer amounts. Users deposit the underlying token, transfer it confidentially, and withdraw it. Standard SEP-41 clients cannot call the contract directly, because it exposes `confidential_balance` and `confidential_transfer` instead of `balance` and `transfer`. Balances are Pedersen commitments, and the contract verifies an UltraHonk proof onchain for every operation that spends private state. Sender and recipient addresses stay public. Auditors decrypt amounts with registered auditor keys, and an optional compliance extension adds freezing, an external authorization policy (such as an allowlist), and clawback. Proofs are not yet zero-knowledge. See [Confidential Tokens][confidential-tokens] for resources and current limitations.
 
 **Smart Accounts**
 
@@ -119,13 +119,27 @@ Repository Structure
 │   ├── tokens/                # Various token types (fungible, non-fungible, RWA, vault, etc.)
 ```
 
-To provide feedback on these contracts and utilities, please open issues at: [https://github.com/OpenZeppelin/stellar-contracts/issues](https://github.com/OpenZeppelin/stellar-contracts/issues)
+To provide feedback on these contracts and utilities, please open issues at: [https://github.com/OpenZeppelin/stellar-contracts/issues][https-github-com-openzeppelin-stellar-contracts-]
 
 ## OpenZeppelin Open Source Tools
 
-- [Relayer](https://github.com/OpenZeppelin/openzeppelin-relayer): Infrastructure for relaying transactions on Stellar.
-- [Monitor](https://github.com/OpenZeppelin/openzeppelin-monitor): Infrastructure tool for monitoring blockchain events and transactions.
-- [UI Builder](https://builder.openzeppelin.com): Open source tool for creating UI forms for contracts.
-- [MCP Server](https://mcp.openzeppelin.com): Generate secure Stellar smart contracts based on OpenZeppelin templates.
-- [Role Manager](https://github.com/OpenZeppelin/role-manager): Access control management interface for smart contracts. Visualize roles, permissions, and execute administrative actions.
-- [Soroban Security Detector SDK](https://github.com/OpenZeppelin/soroban-security-detectors-sdk): Spot issues in contracts before they reach mainnet. This SDK enables developers to build custom static-analysis scanners and comes with prebuilt checks to catch common pitfalls early.
+- [Relayer][relayer-2]: Infrastructure for relaying transactions on Stellar.
+- [Monitor][monitor-2]: Infrastructure tool for monitoring blockchain events and transactions.
+- [UI Builder][ui-builder]: Open source tool for creating UI forms for contracts.
+- [MCP Server][mcp-server]: Generate secure Stellar smart contracts based on OpenZeppelin templates.
+- [Role Manager][role-manager]: Access control management interface for smart contracts. Visualize roles, permissions, and execute administrative actions.
+- [Soroban Security Detector SDK][soroban-security-detector-sdk]: Spot issues in contracts before they reach mainnet. This SDK enables developers to build custom static-analysis scanners and comes with prebuilt checks to catch common pitfalls early.
+
+[smart-contracts-libraries]: https://github.com/OpenZeppelin/stellar-contracts
+[https-docs-openzeppelin-com-stellar-contracts]: https://docs.openzeppelin.com/stellar-contracts
+[openzeppelin-s-contract-wizard]: https://wizard.openzeppelin.com/stellar
+[stellar-scaffold-package]: /docs/tools/stellar-scaffold
+[sep-56-tokenized-vault-standard]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0056.md
+[confidential-tokens]: /docs/build/apps/privacy#confidential-tokens
+[https-github-com-openzeppelin-stellar-contracts-]: https://github.com/OpenZeppelin/stellar-contracts/issues
+[relayer-2]: https://github.com/OpenZeppelin/openzeppelin-relayer
+[monitor-2]: https://github.com/OpenZeppelin/openzeppelin-monitor
+[ui-builder]: https://builder.openzeppelin.com
+[mcp-server]: https://mcp.openzeppelin.com
+[role-manager]: https://github.com/OpenZeppelin/role-manager
+[soroban-security-detector-sdk]: https://github.com/OpenZeppelin/soroban-security-detectors-sdk

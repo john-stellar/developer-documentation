@@ -3,9 +3,9 @@ title: Tests
 description: Interacting with contracts in tests
 ---
 
-[Debugging contracts](../errors-and-debugging/debugging) explains that it is much more convenient to debug using native code than Wasm. Given that you are testing native code, it is tempting to interact with your contract directly using function calls. If you attempt this approach, you will find that it doesn't always work. Function call interactions do not set the environment into the correct state for contract execution, so functions involving contract data and determining the current or invoking contract will not work.
+[Debugging contracts][debugging-contracts] explains that it is much more convenient to debug using native code than Wasm. Given that you are testing native code, it is tempting to interact with your contract directly using function calls. If you attempt this approach, you will find that it doesn't always work. Function call interactions do not set the environment into the correct state for contract execution, so functions involving contract data and determining the current or invoking contract will not work.
 
-For example, the test compiles the [increment contract](https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs) as Rust, so a test can call `IncrementContract::increment(env.clone())` directly, even after it registers the contract. The function reads the contract's instance storage, so the call panics (soroban-sdk 30.0.0):
+For example, the test compiles the [increment contract][increment-contract] as Rust, so a test can call `IncrementContract::increment(env.clone())` directly, even after it registers the contract. The function reads the contract's instance storage, so the call panics (soroban-sdk 30.0.0):
 
 ```text
 this function is not accessible outside of a contract, wrap the call with `env.as_contract()` to access it from a particular contract
@@ -23,13 +23,13 @@ let client = MyContractClient::new(&env, &contract_id);
 
 The second argument of `register` holds the arguments of the contract's constructor, or `()` if it takes none. To choose the contract's address yourself, use `register_at`, which takes an `Address` as its first argument.
 
-To test functions that require authorization without signing anything, call `env.mock_all_auths()`, or use `env.mock_auths()` to mock only specific authorizations. See [Test Authorization](/docs/build/guides/testing/test-contract-auth).
+To test functions that require authorization without signing anything, call `env.mock_all_auths()`, or use `env.mock_auths()` to mock only specific authorizations. See [Test Authorization][test-authorization].
 
-Note that everything described in this section is only available if the `testutils` feature is enabled. [Test Utilities](/docs/build/guides/testing/unit-tests#testutils) shows the line that turns it on.
+Note that everything described in this section is only available if the `testutils` feature is enabled. [Test Utilities][test-utilities] shows the line that turns it on.
 
 ## Example
 
-This machinery can also be used to test multiple contracts together. For example, the single offer contract test case [creates a token](https://github.com/stellar/soroban-examples/blob/main/single_offer/src/test.rs).
+This machinery can also be used to test multiple contracts together. For example, the single offer contract test case [creates a token][creates-a-token].
 
 ## Run code as the contract
 
@@ -50,4 +50,12 @@ let next = client.increment();
 assert_eq!((stored, next), (1, 42));
 ```
 
-[Unit Tests](/docs/build/guides/testing/unit-tests) covers the rest of a test, such as registering a contract from its Wasm file, test addresses, moving the ledger, and asserting a failure. [Integration Tests](/docs/build/guides/testing/integration-tests) registers a contract's real dependencies beside it.
+[Unit Tests][unit-tests] covers the rest of a test, such as registering a contract from its Wasm file, test addresses, moving the ledger, and asserting a failure. [Integration Tests][integration-tests] registers a contract's real dependencies beside it.
+
+[debugging-contracts]: /docs/learn/fundamentals/contract-development/errors-and-debugging/debugging
+[increment-contract]: https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs
+[test-authorization]: /docs/build/guides/testing/test-contract-auth
+[test-utilities]: /docs/build/guides/testing/unit-tests#testutils
+[creates-a-token]: https://github.com/stellar/soroban-examples/blob/main/single_offer/src/test.rs
+[unit-tests]: /docs/build/guides/testing/unit-tests
+[integration-tests]: /docs/build/guides/testing/integration-tests

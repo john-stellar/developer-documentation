@@ -12,9 +12,9 @@ description: "Goals"
 
 ## Solution - Publisher Pipeline {#solution---publisher-pipeline}
 
-Run the Galexie Dockerhub image, [stellar/stellar-galexie](https://hub.docker.com/r/stellar/stellar-galexie) as an instance in [GCP Compute Engines](https://cloud.google.com/run/docs/create-jobs) and export the ledger metadata to [GCS bucket](https://cloud.google.com/storage/docs/json_api/v1/buckets) storage.
+Run the Galexie Dockerhub image, [stellar/stellar-galexie][stellar-stellar-galexie] as an instance in [GCP Compute Engines][gcp-compute-engines] and export the ledger metadata to [GCS bucket][gcs-bucket] storage.
 
-[Galexie](/docs/data/indexers/build-your-own/galexie) in this example, performs the main roles of data pipeline. It acts as the `origin` and `publisher` of ledger metadata to the Google Cloud Storage bucket which is the `sink`.
+[Galexie][galexie-2] in this example, performs the main roles of data pipeline. It acts as the `origin` and `publisher` of ledger metadata to the Google Cloud Storage bucket which is the `sink`.
 
 ### Prepare the Galexie configuration file locally
 
@@ -107,9 +107,9 @@ $ gcloud storage buckets create gs://galexie-data
 
 ### Use gcloud to deploy and run Galexie as compute instance.
 
-Configure the volume mount on the instance for Galexie to load configuration file from existing compute disk created in prior step. Specify the starting ledger sequence for Galexie to begin exporting ledger metadata, the requirements for this deployment are to start with latest from network, which can be initially obtained from any block explorer, such as reported from [stellar.expert/explorer/testnet](https://stellar.expert/explorer/testnet).
+Configure the volume mount on the instance for Galexie to load configuration file from existing compute disk created in prior step. Specify the starting ledger sequence for Galexie to begin exporting ledger metadata, the requirements for this deployment are to start with latest from network, which can be initially obtained from any block explorer, such as reported from [stellar.expert/explorer/testnet][stellar-expert-explorer-testnet].
 
-In this example the `e2-medium` machine type, should suffice for [Galexie Prerequisites](../admin_guide/prerequisites).
+In this example the `e2-medium` machine type, should suffice for [Galexie Prerequisites][galexie-prerequisites].
 
 <CodeGroup>
 
@@ -138,4 +138,13 @@ Proceed to the GCP console:
 
 ## Next step - Consumer Pipelines {#next-step---consumer-pipelines}
 
-Ledger metadata is now accumulating as files in your GCS bucket, you can start to explore the options for applications to consume this pre-computed network data using the [Ingest SDK](/docs/data/indexers/build-your-own/ingest-sdk) to assemble consumer driven data pipelines capable of importing and parsing the data to derive custom, enriched data models. Refer to [GCS bucket consumer pipeline](../../../../../build/apps/ingest-sdk/overview#ledger-metadata-consumer-pipeline) for relevant example code.
+Ledger metadata is now accumulating as files in your GCS bucket, you can start to explore the options for applications to consume this pre-computed network data using the [Ingest SDK][ingest-sdk] to assemble consumer driven data pipelines capable of importing and parsing the data to derive custom, enriched data models. Refer to [GCS bucket consumer pipeline][gcs-bucket-consumer-pipeline] for relevant example code.
+
+[stellar-stellar-galexie]: https://hub.docker.com/r/stellar/stellar-galexie
+[gcp-compute-engines]: https://cloud.google.com/run/docs/create-jobs
+[gcs-bucket]: https://cloud.google.com/storage/docs/json_api/v1/buckets
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[stellar-expert-explorer-testnet]: https://stellar.expert/explorer/testnet
+[galexie-prerequisites]: /docs/data/indexers/build-your-own/galexie/admin_guide/prerequisites
+[ingest-sdk]: /docs/data/indexers/build-your-own/ingest-sdk
+[gcs-bucket-consumer-pipeline]: /docs/build/apps/ingest-sdk/overview#ledger-metadata-consumer-pipeline

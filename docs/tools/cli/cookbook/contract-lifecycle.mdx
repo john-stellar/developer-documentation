@@ -5,7 +5,7 @@ description: Manage the lifecycle of a Stellar smart contract using the CLI
 
 To manage the lifecycle of a Stellar smart contract using the CLI, follow these steps:
 
-1. Set your preferred network. For this guide, we will use `testnet`. A list of available networks can be found [here](/docs/networks).
+1. Set your preferred network. For this guide, we will use `testnet`. A list of available networks can be found [here][here-2].
 
 ```bash
 stellar network use testnet
@@ -39,7 +39,7 @@ This will display the resulting contract ID, e.g.:
 CBB65ZLBQBZL5IYHDHEEPCVUUMFOQUZSQKAJFV36R7TZETCLWGFTRLOQ
 ```
 
-To learn more about how to build contract `.wasm` files, take a look at our [getting started tutorial](/docs/build/smart-contracts/getting-started/setup).
+To learn more about how to build contract `.wasm` files, take a look at our [getting started tutorial][getting-started-tutorial].
 
 5. Invoke a contract function:
 
@@ -62,3 +62,6 @@ stellar contract extend --id mycontract --ledgers-to-extend 1000 --durability <D
 ```
 
 This extends the state of the instance provided by the given key to at least 1000 ledgers from the current ledger.
+
+[here-2]: /docs/networks
+[getting-started-tutorial]: /docs/build/smart-contracts/getting-started/setup

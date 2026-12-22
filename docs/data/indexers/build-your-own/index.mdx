@@ -3,17 +3,17 @@ title: Build Your Own
 description: "If none of the indexing providers mentioned in the overview meet your needs, you can also build your own. Start with this tutorial on how to build your own custom network ingestion pipeline. Along the way, you'll use the following tools & services:"
 ---
 
-If none of the indexing providers mentioned [in the overview](/docs/data/indexers) meet your needs, you can also build your own. Start with this [tutorial on how to build your own custom network ingestion pipeline](/docs/build/apps/ingest-sdk/overview). Along the way, you'll use the following tools & services:
+If none of the indexing providers mentioned [in the overview][in-the-overview] meet your needs, you can also build your own. Start with this [tutorial on how to build your own custom network ingestion pipeline][tutorial-on-how-to-build-your-own-custom-network]. Along the way, you'll use the following tools & services:
 
-## [Galexie](/docs/data/indexers/build-your-own/galexie)
+## [Galexie][galexie-2]
 
-Galexie is a tool for acquiring Stellar ledger metadata from the network and exporting to external storage,a data lake. Galexie is the foundation of the Composable Data Pipeline (CDP) and serves as the first step in extracting raw Stellar ledger metadata and making it accessible. Learn more about CDP’s benefits and applications in [this blog post](https://stellar.org/blog/developers/composable-data-platform).
+Galexie is a tool for acquiring Stellar ledger metadata from the network and exporting to external storage,a data lake. Galexie is the foundation of the Composable Data Pipeline (CDP) and serves as the first step in extracting raw Stellar ledger metadata and making it accessible. Learn more about CDP’s benefits and applications in [this blog post][this-blog-post].
 
 **Why Use It:**
 
 - You want to maintain a data lake of pre-computed ledger metadata for historical and currently closed network ledgers.
 
-## [Ingest SDK](/docs/data/indexers/build-your-own/ingest-sdk)
+## [Ingest SDK][ingest-sdk]
 
 A set of Golang packages which can be used within application as a programmatic domain model to interact with Stellar network.
 
@@ -23,6 +23,13 @@ A set of Golang packages which can be used within application as a programmatic 
 - You want an intuitive, compile-time, type-safe application developer experience.
 - You want to programmatically access History Archives to retrieve ledger entries.
 
-## [Processors](/docs/data/indexers/build-your-own/processors)
+## [Processors][processors-2]
 
 A suite of Go packages that help you parse Stellar blockchain data.
+
+[in-the-overview]: /docs/data/indexers
+[tutorial-on-how-to-build-your-own-custom-network]: /docs/build/apps/ingest-sdk/overview
+[galexie-2]: /docs/data/indexers/build-your-own/galexie
+[this-blog-post]: https://stellar.org/blog/developers/composable-data-platform
+[ingest-sdk]: /docs/data/indexers/build-your-own/ingest-sdk
+[processors-2]: /docs/data/indexers/build-your-own/processors

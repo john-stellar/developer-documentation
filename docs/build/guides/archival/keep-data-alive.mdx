@@ -4,7 +4,7 @@ sidebarTitle: "Keep data alive"
 description: "Run a scheduled job that extends a contract's instance, its code and its users' entries with stellar contract extend, so they stay live."
 ---
 
-Every contract entry on Stellar has a [lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival) counted in ledgers, the network's blocks. When it ends, a persistent or instance entry is archived and a temporary entry is deleted. Reading or writing an entry does not extend its lifetime; only an extension does.
+Every contract entry on Stellar has a [lifetime][lifetime-2] counted in ledgers, the network's blocks. When it ends, a persistent or instance entry is archived and a temporary entry is deleted. Reading or writing an entry does not extend its lifetime; only an extension does.
 
 This guide builds a job that keeps a vault's data alive: a shell script that extends its instance, its code and each user's deposit record with `stellar contract extend`.
 
@@ -12,7 +12,7 @@ This guide builds a job that keeps a vault's data alive: a shell script that ext
 
 **Written for Protocol 30.** The test host examples ran on soroban-sdk 30.0.0. The testnet runs used Protocol 30, stellar-cli 30.0.1 and Stellar RPC 30.0.1, a vault built with soroban-sdk 29.0.1, and an earlier version of the script. The script as printed ran only with `--dry-run` and against an offline stand-in for the CLI.
 
-Lifetimes, limits and fee rates are network settings, which validators change by voting on a ledger upgrade; [Resource Limits & Fees](/docs/networks/resource-limits-fees) lists mainnet's limits and lifetimes. To read the current values, including the fee rates, run this with a mainnet RPC URL from one of the [RPC providers](/docs/data/apis/rpc/providers):
+Lifetimes, limits and fee rates are network settings, which validators change by voting on a ledger upgrade; [Resource Limits & Fees][resource-limits-fees] lists mainnet's limits and lifetimes. To read the current values, including the fee rates, run this with a mainnet RPC URL from one of the [RPC providers][rpc-providers]:
 
 ```bash
 stellar network settings --internal \
@@ -27,9 +27,9 @@ stellar network settings --internal \
 
 Three kinds of entry keep the vault working. Its instance is one entry, with one lifetime, holding the admin, the fee and every other instance value. Its code is an entry of its own, keyed by the hash of its WebAssembly (Wasm), and every contract deployed from that Wasm uses the one entry. Each user's `Deposit` record is a persistent entry of its own.
 
-An archived entry is [restored by the next contract call](/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration) whose transaction includes it in its restore list, and that transaction's fee payer pays rent for at least the [minimum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl) of a restored entry. An extension does not restore it.
+An archived entry is [restored by the next contract call][restored-by-the-next-contract-call] whose transaction includes it in its restore list, and that transaction's fee payer pays rent for at least the [minimum lifetime][minimum-lifetime] of a restored entry. An extension does not restore it.
 
-The [three ways to extend](#ways-to-extend) reach these entries differently:
+The [three ways to extend][three-ways-to-extend] reach these entries differently:
 
 | Entry | How each way of extending reaches it |
 | --- | --- |
@@ -40,9 +40,9 @@ The [three ways to extend](#ways-to-extend) reach these entries differently:
 
 ## Three ways to extend {#ways-to-extend}
 
-Any account can extend any entry's lifetime, with no authorization from the contract. Each extension pays [rent](/docs/learn/fundamentals/fees-resource-limits-metering#rent) for the ledgers it adds, and a fixed fee of 1,271 stroops (0.0001271 XLM) per entry, at mainnet ledger 65,799,107.
+Any account can extend any entry's lifetime, with no authorization from the contract. Each extension pays [rent][rent-2] for the ledgers it adds, and a fixed fee of 1,271 stroops (0.0001271 XLM) per entry, at mainnet ledger 65,799,107.
 
-**On access.** The contract calls `extend_ttl(threshold, extend_to)` in the functions that touch an entry, which extends it when its remaining lifetime is at or below the threshold. The [default lifetime policies](/docs/build/guides/storage/storage-strategies#default-policies) give the numbers, and the caller's transaction pays.
+**On access.** The contract calls `extend_ttl(threshold, extend_to)` in the functions that touch an entry, which extends it when its remaining lifetime is at or below the threshold. The [default lifetime policies][default-lifetime-policies] give the numbers, and the caller's transaction pays.
 
 **A function anyone can call.** `extend_deposit(user)` extends one record and has no `require_auth`, so any account can call it and pays the extension.
 
@@ -64,7 +64,7 @@ pub const GAP: u32 = 30 * 17_280; // 30 days of about five-second ledgers
     }
 ```
 
-Called with no authorization at all, it extends the record to the longest lifetime, and a second call at once extends nothing (test host, soroban-sdk 30.0.0, mainnet's [lifetime settings](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl)):
+Called with no authorization at all, it extends the record to the longest lifetime, and a second call at once extends nothing (test host, soroban-sdk 30.0.0, mainnet's [lifetime settings][lifetime-settings]):
 
 ```text wrap
 extend_deposit with no authorization: Ok(Ok(())); authorizations required: 0; record lifetime 3110399
@@ -91,7 +91,7 @@ pub struct Deposit {
         Deposit { user, amount }.publish(&e);
 ```
 
-Read the events with [`getEvents`](/docs/data/apis/rpc/api-reference/methods/getEvents) every day, well inside your RPC server's retention window (`getHealth` reports it; the public servers keep 120,960 ledgers, about 7 days), or take them from an [indexer](/docs/data/indexers). To check the file, `stellar snapshot create --address <contract>` copies a contract's data entries and its Wasm from a history archive, at a checkpoint ledger (one every 64 ledgers), including entries whose lifetime has ended but which have not been evicted yet; on mainnet it downloads the whole live state, several gigabytes compressed. It does not record an entry's lifetime (it writes every entry as live until ledger 4,294,967,295) and leaves out entries that were archived and evicted (stellar-cli 30.0.1, read in source). The [fork testing guide](/docs/build/guides/testing/fork-testing) shows it.
+Read the events with [`getEvents`][getevents] every day, well inside your RPC server's retention window (`getHealth` reports it; the public servers keep 120,960 ledgers, about 7 days), or take them from an [indexer][indexer-2]. To check the file, `stellar snapshot create --address <contract>` copies a contract's data entries and its Wasm from a history archive, at a checkpoint ledger (one every 64 ledgers), including entries whose lifetime has ended but which have not been evicted yet; on mainnet it downloads the whole live state, several gigabytes compressed. It does not record an entry's lifetime (it writes every entry as live until ledger 4,294,967,295) and leaves out entries that were archived and evicted (stellar-cli 30.0.1, read in source). The [fork testing guide][fork-testing-guide] shows it.
 
 Each line of the file is a key as a base64-encoded `ScVal`, the form `--key-xdr` takes. `stellar xdr encode --type ScVal` builds it from JSON; this is the `DataKey::Deposit` key of a sample address:
 
@@ -107,14 +107,14 @@ The line matches the SDK's own encoding of the key (soroban-sdk 30.0.0). A comma
 
 ## Before you start {#before-you-start}
 
-- stellar-cli 30.0.1 ([install the Stellar CLI](/docs/tools/cli/install-cli)).
+- stellar-cli 30.0.1 ([install the Stellar CLI][install-the-stellar-cli]).
 - A funded account for the job. `stellar keys generate keeper` creates the key. On Testnet, add `--network testnet --fund` to fund it. On Mainnet, send XLM to the address that `stellar keys address keeper` prints.
 - The vault's contract ID and its key file. For a production job set `EXPECTED_KEYS` from an independent inventory of unique active keys. The script rejects duplicate lines. A count can detect truncation but can't prove membership. Use `EXPECTED_KEYS=0` only for a verified empty list.
 - A mainnet RPC URL and the network passphrase, since stellar-cli 30.0.1 has no default mainnet RPC address.
 
 ## Steps {#steps}
 
-The script below runs these steps, with two differences: it does not restore an archived entry (it reports it and exits with status 1), and after it extends, it reads each entry back where step 5 checks the simulated footprint. Each command takes `--rpc-url` and `--network-passphrase`, left out here. The [CLI manual](/docs/tools/cli/stellar-cli#stellar-contract-extend) lists every option of `stellar contract extend`. The [SDK extension guide](/docs/build/guides/archival/extend-persistent-entry) builds the same operation from code.
+The script below runs these steps, with two differences: it does not restore an archived entry (it reports it and exits with status 1), and after it extends, it reads each entry back where step 5 checks the simulated footprint. Each command takes `--rpc-url` and `--network-passphrase`, left out here. The [CLI manual][cli-manual] lists every option of `stellar contract extend`. The [SDK extension guide][sdk-extension-guide] builds the same operation from code.
 
 <Steps>
 
@@ -512,4 +512,21 @@ The list follows from the steps above.
 6. Check the readback for every extension, including the code and instance. Investigate any missing result or short lifetime.
 7. Each month, compare the key file with a snapshot from `stellar snapshot create --address`.
 
-The [lifetime testing guide](/docs/build/guides/archival/test-ttl-extension#expired-entry) moves a test's ledger past an entry's lifetime.
+The [lifetime testing guide][lifetime-testing-guide] moves a test's ledger past an entry's lifetime.
+
+[lifetime-2]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[rpc-providers]: /docs/data/apis/rpc/providers
+[restored-by-the-next-contract-call]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[minimum-lifetime]: /docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl
+[three-ways-to-extend]: #ways-to-extend
+[rent-2]: /docs/learn/fundamentals/fees-resource-limits-metering#rent
+[default-lifetime-policies]: /docs/build/guides/storage/storage-strategies#default-policies
+[lifetime-settings]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[getevents]: /docs/data/apis/rpc/api-reference/methods/getEvents
+[indexer-2]: /docs/data/indexers
+[fork-testing-guide]: /docs/build/guides/testing/fork-testing
+[install-the-stellar-cli]: /docs/tools/cli/install-cli
+[cli-manual]: /docs/tools/cli/stellar-cli#stellar-contract-extend
+[sdk-extension-guide]: /docs/build/guides/archival/extend-persistent-entry
+[lifetime-testing-guide]: /docs/build/guides/archival/test-ttl-extension#expired-entry

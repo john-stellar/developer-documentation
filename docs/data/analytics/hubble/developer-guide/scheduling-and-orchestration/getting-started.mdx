@@ -3,21 +3,21 @@ title: Getting Started
 description: "stellar-etl-airflow GitHub repository."
 ---
 
-[stellar-etl-airflow GitHub repository](https://github.com/stellar/stellar-etl-airflow/tree/master)
+[stellar-etl-airflow GitHub repository][stellar-etl-airflow-github-repository]
 
 ## GCP Account Setup
 
-[The SDF](/docs/learn/glossary#sdf) runs Hubble in GCP using Composer and BigQuery. To follow the same deployment you will need to have access to a GCP project. Instructions can be found in the [Get Started](https://cloud.google.com/docs/get-started) documentation from Google.
+[The SDF][the-sdf] runs Hubble in GCP using Composer and BigQuery. To follow the same deployment you will need to have access to a GCP project. Instructions can be found in the [Get Started][get-started] documentation from Google.
 
 <Note>
 
-BigQuery and Composer should be available by default. If they are not you can find instructions for enabling them in the [BigQuery](https://cloud.google.com/bigquery?hl=en) or [Composer](https://cloud.google.com/composer?hl=en) Google documentation.
+BigQuery and Composer should be available by default. If they are not you can find instructions for enabling them in the [BigQuery][bigquery-2] or [Composer][composer-2] Google documentation.
 
 </Note>
 
 ## Create GCP Composer Instance to Run Airflow
 
-Instructions on bringing up a GCP Composer instance to run Hubble can be found in the [Installation and Setup](https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#installation-and-setup) section in the [stellar-etl-airflow](https://github.com/stellar/stellar-etl-airflow) repository.
+Instructions on bringing up a GCP Composer instance to run Hubble can be found in the [Installation and Setup][installation-and-setup] section in the [stellar-etl-airflow][stellar-etl-airflow-2] repository.
 
 <Note>
 
@@ -32,17 +32,17 @@ There are two things required for the configuration and setup of GCP Composer Ai
 - Upload DAGs to the Composer Airflow Bucket
 - Configure the Airflow variables for your GCP setup
 
-For more detailed instructions please see the [stellar-etl-airflow Installation and Setup](https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#installation-and-setup) documentation.
+For more detailed instructions please see the [stellar-etl-airflow Installation and Setup][installation-and-setup] documentation.
 
 ### Uploading DAGs
 
-Within the [stellar-etl-airflow](https://github.com/stellar/stellar-etl-airflow) repo there is an [upload_static_to_gcs.sh](https://github.com/stellar/stellar-etl-airflow/blob/master/upload_static_to_gcs.sh) shell script that will upload all the DAGs and schemas into your Composer Airflow bucket.
+Within the [stellar-etl-airflow][stellar-etl-airflow-2] repo there is an [upload_static_to_gcs.sh][upload-static-to-gcs-sh] shell script that will upload all the DAGs and schemas into your Composer Airflow bucket.
 
-This can also be done using the [gcloud CLI or console](https://cloud.google.com/storage/docs/uploading-objects) and manually selecting the dags and schemas you wish to upload.
+This can also be done using the [gcloud CLI or console][gcloud-cli-or-console] and manually selecting the dags and schemas you wish to upload.
 
 ### Configuring Airflow Variables
 
-Please see the [Airflow Variables Explanation](https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#airflow-variables-explanation) documentation for more information about what should and needs to be configured.
+Please see the [Airflow Variables Explanation][airflow-variables-explanation] documentation for more information about what should and needs to be configured.
 
 ## Running the DAGs
 
@@ -50,15 +50,15 @@ To run a DAG all you have to do is toggle the DAG on/off as seen below
 
 ![Toggle DAGs](/img/hubble/airflow_dag_toggle.png)
 
-More information about each DAG can be found in the [DAG Diagrams](https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#dag-diagrams) documentation.
+More information about each DAG can be found in the [DAG Diagrams][dag-diagrams] documentation.
 
 ## Available DAGs
 
-More information can be found [here](https://github.com/stellar/stellar-etl-airflow/blob/master/README.md#public-dags)
+More information can be found [here][here-2]
 
 ### History Table Export DAG
 
-[This DAG](https://github.com/stellar/stellar-etl-airflow/blob/master/dags/history_tables_dag.py):
+[This DAG][this-dag]:
 
 - Exports part of sources: ledgers, operations, transactions, trades, effects and assets from Stellar using the data lake of LedgerCloseMeta files
   - Optionally this can ingest data using captive-core but that is not ideal nor recommended for usage with Airflow
@@ -68,7 +68,7 @@ More information can be found [here](https://github.com/stellar/stellar-etl-airf
 
 ### State Table Export DAG
 
-[This DAG](https://github.com/stellar/stellar-etl-airflow/blob/master/dags/state_table_dag.py)
+[This DAG][this-dag-2]
 
 - Exports accounts, account_signers, offers, claimable_balances, liquidity pools, trustlines, contract_data, contract_code, config_settings and ttl.
 - Inserts into BigQuery
@@ -77,7 +77,7 @@ More information can be found [here](https://github.com/stellar/stellar-etl-airf
 
 ### DBT Enriched Base Tables DAG
 
-[This DAG](https://github.com/stellar/stellar-etl-airflow/blob/master/dags/dbt_enriched_base_tables_dag.py)
+[This DAG][this-dag-3]
 
 - Creates the DBT staging views for models
 - Updates the enriched_history_operations table
@@ -85,3 +85,19 @@ More information can be found [here](https://github.com/stellar/stellar-etl-airf
 - (Optional) warnings and errors are sent to slack.
 
 <img src="/img/hubble/dbt_enriched_base_tables.png" width="300" />
+
+[stellar-etl-airflow-github-repository]: https://github.com/stellar/stellar-etl-airflow/tree/master
+[the-sdf]: /docs/learn/glossary#sdf
+[get-started]: https://cloud.google.com/docs/get-started
+[bigquery-2]: https://cloud.google.com/bigquery?hl=en
+[composer-2]: https://cloud.google.com/composer?hl=en
+[installation-and-setup]: https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#installation-and-setup
+[stellar-etl-airflow-2]: https://github.com/stellar/stellar-etl-airflow
+[upload-static-to-gcs-sh]: https://github.com/stellar/stellar-etl-airflow/blob/master/upload_static_to_gcs.sh
+[gcloud-cli-or-console]: https://cloud.google.com/storage/docs/uploading-objects
+[airflow-variables-explanation]: https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#airflow-variables-explanation
+[dag-diagrams]: https://github.com/stellar/stellar-etl-airflow?tab=readme-ov-file#dag-diagrams
+[here-2]: https://github.com/stellar/stellar-etl-airflow/blob/master/README.md#public-dags
+[this-dag]: https://github.com/stellar/stellar-etl-airflow/blob/master/dags/history_tables_dag.py
+[this-dag-2]: https://github.com/stellar/stellar-etl-airflow/blob/master/dags/state_table_dag.py
+[this-dag-3]: https://github.com/stellar/stellar-etl-airflow/blob/master/dags/dbt_enriched_base_tables_dag.py

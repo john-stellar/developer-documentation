@@ -16,7 +16,7 @@ The [custom types example] demonstrates how to define your own types.
 </Info>
 <Info>
 
-Error enum types are another type contracts can define that have some unique behaviors. See [Errors](../errors-and-debugging/errors) for more information.
+Error enum types are another type contracts can define that have some unique behaviors. See [Errors][errors-2] for more information.
 
 </Info>
 
@@ -46,7 +46,7 @@ When converted to XDR, the value becomes an `ScVal`, containing an `ScMap`, cont
 }
 ```
 
-From soroban-sdk 28, a struct read from storage does not have to match the stored map exactly: a field missing from the map reads as `None` when the field is an `Option`, and a key the struct does not define is ignored, and lost if the struct is written back. A missing field of another type, such as `bool`, fails the read. [Migrate contract storage data when upgrading data structures](/docs/build/guides/storage/migrate-contract-storage) shows how to change a stored struct.
+From soroban-sdk 28, a struct read from storage does not have to match the stored map exactly: a field missing from the map reads as `None` when the field is an `Option`, and a key the struct does not define is ignored, and lost if the struct is written back. A missing field of another type, such as `bool`, fails the read. [Migrate contract storage data when upgrading data structures][migrate-contract-storage-data-when-upgrading-dat] shows how to change a stored struct.
 
 ## Structs (with Unnamed Fields)
 
@@ -129,3 +129,6 @@ The SDK's macros check the length of a contract's names when it is built. These 
 Keep the case names of an integer enum or an error enum within 60 characters, since the build does not report a longer one.
 
 A type's name in the interface of a contract built with `stellar contract build` is its own name, without its module path. When two types in different modules share a name, the one whose full path sorts first keeps it, and the others get a number added to the end, in the order of their paths: `State`, `State2`, `State3`. The build prints a warning that names each renamed type. A type named like one of the SDK's types, such as `Address` or `Vec`, fails the build with ``type `Address` conflicts with a soroban_sdk type and cannot be used as a user-defined type``.
+
+[errors-2]: /docs/learn/fundamentals/contract-development/errors-and-debugging/errors
+[migrate-contract-storage-data-when-upgrading-dat]: /docs/build/guides/storage/migrate-contract-storage

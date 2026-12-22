@@ -3,7 +3,7 @@ title: Integer Arithmetic
 description: What overflow, division by zero, rounding and shifts do in a Stellar smart contract, and how to compute amounts with i128 and U256.
 ---
 
-A contract computes with Rust's integer types and with the SDK's 256-bit `U256` and `I256`. In a contract built with `overflow-checks = true`, an arithmetic operator, or a method such as `pow`, whose result does not fit its type fails the call, and a cast with `as` does not. To compute with amounts, multiply before you divide, on a `U256` product where the product can pass `i128::MAX`, and choose the direction each division rounds. The primitive integer types are listed on [Built-In Types](/docs/learn/fundamentals/contract-development/types/built-in-types).
+A contract computes with Rust's integer types and with the SDK's 256-bit `U256` and `I256`. In a contract built with `overflow-checks = true`, an arithmetic operator, or a method such as `pow`, whose result does not fit its type fails the call, and a cast with `as` does not. To compute with amounts, multiply before you divide, on a `U256` product where the product can pass `i128::MAX`, and choose the direction each division rounds. The primitive integer types are listed on [Built-In Types][built-in-types].
 
 The error texts and CPU figures on this page come from the SDK's test host, calling a contract built by `stellar contract build` with `overflow-checks = true`.
 
@@ -69,7 +69,7 @@ test test::add_to_total_overflow ... try_add(i128::MAX, 1) returned Err(Ok(Overf
 
 ## Division and rounding {#division}
 
-Integer division rounds toward zero: for values of zero or more it rounds down, and the remainder is dropped. Dividing by zero fails the call: `i128` division by zero traps the contract, and `U256::div` by 0 fails in the host ([What the caller sees](#caller-errors)). `i128::MIN / -1` fails the call in the same way, because the quotient does not fit an `i128`; `checked_div` returns `None` for it and for a divisor of 0.
+Integer division rounds toward zero: for values of zero or more it rounds down, and the remainder is dropped. Dividing by zero fails the call: `i128` division by zero traps the contract, and `U256::div` by 0 fails in the host ([What the caller sees][what-the-caller-sees]). `i128::MIN / -1` fails the call in the same way, because the quotient does not fit an `i128`; `checked_div` returns `None` for it and for a divisor of 0.
 
 ### Two shares of one amount {#shares}
 
@@ -85,7 +85,7 @@ fn split_fee(amount: i128, fee_bps: i128) -> (i128, i128) {
 }
 ```
 
-This version rounds the fee down, so a small amount pays no fee: at 30 basis points, any amount up to 333. To charge at least one unit, compute the fee with `mul_div` and `Rounding::Ceil` from [Multiply, then divide](#multiply-then-divide). The function checks neither argument, so first check that `amount` is positive and that `fee_bps` is between 0 and 10,000.
+This version rounds the fee down, so a small amount pays no fee: at 30 basis points, any amount up to 333. To charge at least one unit, compute the fee with `mul_div` and `Rounding::Ceil` from [Multiply, then divide][multiply-then-divide]. The function checks neither argument, so first check that `amount` is positive and that `fee_bps` is between 0 and 10,000.
 
 Both shares by division, then `split_fee` on the same amount:
 
@@ -96,7 +96,7 @@ split(99999, 30) returned (299, 99700), sum 99999
 
 ### Rounding up {#rounding-up}
 
-To round a quotient of values zero or more up, add 1 when the division leaves a remainder. On a `U256`, `rem_euclid` returns the remainder; the `mul_div_wide` function in [Multiply, then divide](#multiply-then-divide) adds 1 this way for `Rounding::Ceil`.
+To round a quotient of values zero or more up, add 1 when the division leaves a remainder. On a `U256`, `rem_euclid` returns the remainder; the `mul_div_wide` function in [Multiply, then divide][multiply-then-divide] adds 1 this way for `Rounding::Ceil`.
 
 Choose the rounding direction of each calculation, and name it in the function's arguments or its name. Round down what the contract pays out or credits, and round up what it charges or takes in, so that a unit lost to rounding stays in the contract and a caller can't gain one by repeating a call.
 
@@ -226,18 +226,18 @@ mul_div_u256: 376793 CPU instructions
 above noop: mul_div_i128 6850, mul_div_u256 26057
 ```
 
-With `x`, `y` and `d` of 10^18, the same functions cost 12,694 and 26,057 above the empty call, a ratio of 2.05. These counts are test-host figures for this code, which is the bare calculation: the `mul_div` of [Multiply, then divide](#multiply-then-divide) also compares the denominator with zero and, with `Rounding::Ceil`, takes the remainder, so it costs more. The counts depend on the code measured, on the rest of the contract it is built into, and on the cost parameters, which the network can update through consensus; [Fees, Resource Limits, and Metering](/docs/learn/fundamentals/fees-resource-limits-metering) covers how CPU instructions are charged.
+With `x`, `y` and `d` of 10^18, the same functions cost 12,694 and 26,057 above the empty call, a ratio of 2.05. These counts are test-host figures for this code, which is the bare calculation: the `mul_div` of [Multiply, then divide][multiply-then-divide] also compares the denominator with zero and, with `Rounding::Ceil`, takes the remainder, so it costs more. The counts depend on the code measured, on the rest of the contract it is built into, and on the cost parameters, which the network can update through consensus; [Fees, Resource Limits, and Metering][fees-resource-limits-and-metering] covers how CPU instructions are charged.
 
 An amount is an `i128`, so a contract function receives zero and negative amounts as well as positive ones. The Stellar Asset Contract refuses an amount below zero in `transfer`, `approve`, `mint` and its other functions that move or allow an amount, with `Error(Contract, #8)`, `negative amount is not allowed`; for a `transfer` of -5, the `try_` call returns `Err(Ok(Error(Contract, #8)))`, and the plain call panics with `HostError: Error(Contract, #8)` and the message in its diagnostic event.
 
-A `transfer` of 0 to a contract address succeeds on the Stellar Asset Contract: it checks only for a negative amount, still requires the sender's authorization, and publishes a `transfer` event with an amount of 0. A `transfer` of 0 XLM to an account that does not exist fails with `Error(Contract, #6)` ([Native XLM](/docs/tokens/stellar-asset-contract#native-xlm)).
+A `transfer` of 0 to a contract address succeeds on the Stellar Asset Contract: it checks only for a negative amount, still requires the sender's authorization, and publishes a `transfer` event with an amount of 0. A `transfer` of 0 XLM to an account that does not exist fails with `Error(Contract, #6)` ([Native XLM][native-xlm]).
 
 Whether a contract refuses an amount of zero depends on its role:
 
 | Contract | An amount of zero | What follows from the other choice |
 | --- | --- | --- |
-| A token contract, in the functions of the [token interface](/docs/tokens/token-interface) | Accept it, as the Stellar Asset Contract does, and refuse only a negative amount | A token that refuses zero returns an error to every caller that sends it zero, such as a payout whose share rounded down to 0. A caller that calls without `try_` then fails, and every transfer it made before in the call is rolled back. [SEP-41](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/ecosystem/sep-0041.md#L85-L86) removes an allowance with an `approve` of 0. |
-| A contract that moves value: a deposit, a charge, a payout, a vault | Refuse it at the top of the function, with the contract's own error | A call with 0 changes no balance and still runs: it publishes events, the token's `transfer` of 0 among them, and can create storage entries, such as the caller's entry in the contract and the contract's balance entry in the token, whose rent the call pays. A 0 that reaches a division as the divisor fails the call ([Division and rounding](#division)). |
+| A token contract, in the functions of the [token interface][token-interface] | Accept it, as the Stellar Asset Contract does, and refuse only a negative amount | A token that refuses zero returns an error to every caller that sends it zero, such as a payout whose share rounded down to 0. A caller that calls without `try_` then fails, and every transfer it made before in the call is rolled back. [SEP-41][sep-41-2] removes an allowance with an `approve` of 0. |
+| A contract that moves value: a deposit, a charge, a payout, a vault | Refuse it at the top of the function, with the contract's own error | A call with 0 changes no balance and still runs: it publishes events, the token's `transfer` of 0 among them, and can create storage entries, such as the caller's entry in the contract and the contract's balance entry in the token, whose rent the call pays. A 0 that reaches a division as the divisor fails the call ([Division and rounding][division-and-rounding]). |
 
 In a contract that moves value, refuse an amount that is zero or negative at the top of each function that takes one, before using it, with the contract's own error; in a token contract, refuse only a negative amount. A negative amount turns a deposit into a withdrawal in the contract's own arithmetic, and the Stellar Asset Contract's check catches only the negative case, and only when the contract passes the amount on to it.
 
@@ -258,11 +258,11 @@ try_deposit(-5) returned Err(Ok(InvalidAmount))
 deposit(1) returned 1
 ```
 
-How an asset's amount is scaled to its integer value, and how many decimal places it has, is on [Assets, Amount precision](/docs/learn/fundamentals/stellar-data-structures/assets#amount-precision).
+How an asset's amount is scaled to its integer value, and how many decimal places it has, is on [Assets, Amount precision][assets-amount-precision].
 
 ## Scaled integers {#scaled-integers}
 
-Store a fraction, such as a price or a rate, as an integer with a fixed scale, and compute with it in the order this page gives. To compute a quantity times a price, multiply the two, then divide by the scale once, after the multiplication, and round in the direction you chose. This function charges a cost, so it rounds up, with the `mul_div` of [Multiply, then divide](#multiply-then-divide):
+Store a fraction, such as a price or a rate, as an integer with a fixed scale, and compute with it in the order this page gives. To compute a quantity times a price, multiply the two, then divide by the scale once, after the multiplication, and round in the direction you chose. This function charges a cost, so it rounds up, with the `mul_div` of [Multiply, then divide][multiply-then-divide]:
 
 ```rust
 /// A price is stored as an integer scaled by 10^18.
@@ -340,6 +340,18 @@ test test::i128_mul_overflow_fails_call ... try_i128_mul(i128::MAX, 2) returned 
 
 ## Related pages {#related}
 
-- [Built-In Types](/docs/learn/fundamentals/contract-development/types/built-in-types): the primitive integer types a contract can take and return.
-- [Contract Rust Dialect](/docs/learn/fundamentals/contract-development/rust-dialect): how contract Rust differs from ordinary Rust.
-- [Debugging Contract Errors](/docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors): how to read a host error and its diagnostic events.
+- [Built-In Types][built-in-types]: the primitive integer types a contract can take and return.
+- [Contract Rust Dialect][contract-rust-dialect]: how contract Rust differs from ordinary Rust.
+- [Debugging Contract Errors][debugging-contract-errors]: how to read a host error and its diagnostic events.
+
+[built-in-types]: /docs/learn/fundamentals/contract-development/types/built-in-types
+[what-the-caller-sees]: #caller-errors
+[multiply-then-divide]: #multiply-then-divide
+[fees-resource-limits-and-metering]: /docs/learn/fundamentals/fees-resource-limits-metering
+[native-xlm]: /docs/tokens/stellar-asset-contract#native-xlm
+[token-interface]: /docs/tokens/token-interface
+[sep-41-2]: https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/ecosystem/sep-0041.md#L85-L86
+[division-and-rounding]: #division
+[assets-amount-precision]: /docs/learn/fundamentals/stellar-data-structures/assets#amount-precision
+[contract-rust-dialect]: /docs/learn/fundamentals/contract-development/rust-dialect
+[debugging-contract-errors]: /docs/learn/fundamentals/contract-development/errors-and-debugging/debugging-errors

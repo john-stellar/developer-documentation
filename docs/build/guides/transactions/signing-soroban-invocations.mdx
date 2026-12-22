@@ -389,7 +389,7 @@ Auth-entry signing decouples authorization from transaction submission. The auth
 - Building smart contract protocols where the end-user doesn't submit the transaction
 - Building payment protocols where the transaction source account will be defined at a later point in time
 
-To choose which account acts as the transaction source and pays the fees, see [Choose a fee sponsorship approach](/docs/build/guides/transactions/fee-sponsorship).
+To choose which account acts as the transaction source and pays the fees, see [Choose a fee sponsorship approach][choose-a-fee-sponsorship-approach].
 
 ### How it works {#how-it-works-1}
 
@@ -398,7 +398,7 @@ To choose which account acts as the transaction source and pays the fees, see [C
 3. **Client** signs the auth entries using `signAuthEntries`
 4. **Client** re-simulates (Enforcing Mode) to validate their signatures. This step is optional in this flow because the fee-payer re-simulates in step 8. A client that submits the transaction itself must re-simulate if a C-account or a multisig G-account signed.
 5. **Client** sends the transaction XDR to the fee-payer
-6. **Fee-payer** parses the XDR and checks what it is about to sign and pay for 🚨 ([What the fee-payer checks before signing](#fee-payer-checks)).
+6. **Fee-payer** parses the XDR and checks what it is about to sign and pay for 🚨 ([What the fee-payer checks before signing][what-the-fee-payer-checks-before-signing]).
 7. **Fee-payer** rebuilds with its own G-account as source
 8. **Fee-payer** re-simulates (Enforcing Mode) to get accurate resource estimates and catch errors before paying fees
 9. **Fee-payer** signs the transaction envelope and submits
@@ -430,7 +430,7 @@ Running Enforcing Mode simulation provides two critical benefits:
 - **Validates signatures and execution** — Catches auth errors and contract failures before submission. Failed simulations cost nothing; failed submissions cost real fees.
 - **Returns accurate resource estimates** — Recording Mode underestimates CPU instructions and can miss storage entries because it skips auth validation. A transaction authorized by a C-account or a multisig G-account usually fails with the Recording Mode resources, even when every signature is valid. It fails with `INVOKE_HOST_FUNCTION_RESOURCE_LIMIT_EXCEEDED` when the signature checks use more instructions than the transaction declared, or with `INVOKE_HOST_FUNCTION_TRAPPED` when `__check_auth` reads or writes a storage entry that the recorded footprint doesn't allow.
 
-See [Transaction Simulation - Authorization](../../../learn/fundamentals/contract-development/contract-interactions/transaction-simulation#authorization) for more details.
+See [Transaction Simulation - Authorization][transaction-simulation-authorization] for more details.
 
 </Warning>
 
@@ -441,7 +441,7 @@ An auth entry signature authorizes a specific invocation tree and includes:
 - **Address**: The account authorizing the invocation
 - **Signature expiration ledger**: When the signature becomes invalid (ledger-based, not timestamp)
 - **Nonce**: A unique value for replay protection
-- **Signature**: Signs the SHA-256 hash of the authorization preimage. For `SOROBAN_CREDENTIALS_ADDRESS` credentials, this is the `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION` preimage. For `SOROBAN_CREDENTIALS_ADDRESS_V2` and delegated credentials, it is the `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS` preimage, which also contains the address. Simulation through the JavaScript and Python SDKs requests `SOROBAN_CREDENTIALS_ADDRESS_V2` credentials by default ([Simulate from another source account](#simulate-from-another-source-account)).
+- **Signature**: Signs the SHA-256 hash of the authorization preimage. For `SOROBAN_CREDENTIALS_ADDRESS` credentials, this is the `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION` preimage. For `SOROBAN_CREDENTIALS_ADDRESS_V2` and delegated credentials, it is the `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS` preimage, which also contains the address. Simulation through the JavaScript and Python SDKs requests `SOROBAN_CREDENTIALS_ADDRESS_V2` credentials by default ([Simulate from another source account][simulate-from-another-source-account]).
 
 <Note>
 
@@ -449,7 +449,7 @@ An auth entry signature authorizes a specific invocation tree and includes:
 
 Auth entry signatures expire based on ledger numbers, not timestamps. A typical offset is between 12 and 60 ledgers (approximately 1-5 minutes). The signature is valid until and including the `signatureExpirationLedger`, but invalid at `signatureExpirationLedger + 1`.
 
-An entry used after its expiration ledger fails with `Error(Auth, InvalidInput)`, "signature has expired". The expiration ledger can be at most the network's [maximum TTL](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl) ahead of the ledger that uses the entry, counting that ledger; a later one fails with `Error(Auth, InvalidInput)`, "signature expiration is too late". [`require_auth` implementation details](/docs/learn/fundamentals/contract-development/authorization#require_auth-implementation-details) lists the expiration check.
+An entry used after its expiration ledger fails with `Error(Auth, InvalidInput)`, "signature has expired". The expiration ledger can be at most the network's [maximum TTL][maximum-ttl] ahead of the ledger that uses the entry, counting that ledger; a later one fails with `Error(Auth, InvalidInput)`, "signature expiration is too late". [`require_auth` implementation details][require-auth-implementation-details] lists the expiration check.
 
 Keep expiration windows as small as viable – shorter windows are safer and result in lower transaction costs.
 
@@ -466,7 +466,7 @@ The kind of address credentials in that entry depends on the request:
 | RPC's `simulateTransaction` with `useUpgradedAuth` omitted or `false`; the Go SDK, unless you set `UseUpgradedAuth`; the Stellar CLI | `SOROBAN_CREDENTIALS_ADDRESS` | `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION` |
 | RPC's `simulateTransaction` with `useUpgradedAuth: true`; the JavaScript, Python, and Java SDKs, which set it by default | `SOROBAN_CREDENTIALS_ADDRESS_V2` | `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS` |
 
-Each kind is accepted only over its own preimage. A signature over the other one fails in an Enforcing Mode simulation with `Error(Auth, InvalidAction)`, and, for a Stellar account signer on testnet, on the network with "failed ED25519 verification". The JavaScript SDK's `signAuthEntries` and `authorizeEntry` sign the preimage that matches the entry: run on testnet, the JavaScript client code below received `SOROBAN_CREDENTIALS_ADDRESS_V2` credentials and its transaction succeeded. If you build the preimage yourself, check the credential kind first. The full XDR of both kinds is in [Authorization Data](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#authorization-data).
+Each kind is accepted only over its own preimage. A signature over the other one fails in an Enforcing Mode simulation with `Error(Auth, InvalidAction)`, and, for a Stellar account signer on testnet, on the network with "failed ED25519 verification". The JavaScript SDK's `signAuthEntries` and `authorizeEntry` sign the preimage that matches the entry: run on testnet, the JavaScript client code below received `SOROBAN_CREDENTIALS_ADDRESS_V2` credentials and its transaction succeeded. If you build the preimage yourself, check the credential kind first. The full XDR of both kinds is in [Authorization Data][authorization-data].
 
 ### Code example: Using `AssembledTransaction`
 
@@ -884,7 +884,7 @@ These checks don't limit how often a client calls. Each valid call costs the fee
 
 #### Step 2: Fee-payer rebuilds and submits
 
-This code is tested with `@stellar/stellar-sdk` v17. For the v17 XDR changes, see the [XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/).
+This code is tested with `@stellar/stellar-sdk` v17. For the v17 XDR changes, see the [XDR migration guide][xdr-migration-guide].
 
 The fee-payer rebuilds with an inclusion fee only. In the JavaScript SDK, `TransactionBuilder.build()` adds the Soroban data's resource fee to the `fee` it is given, and `clientTx.fee` already holds the client's resource fee: rebuilt with `fee: clientTx.fee`, a testnet transaction bid the resource fee twice, the second time as inclusion fee.
 
@@ -1446,7 +1446,7 @@ public final class FeePayer {
 
 </CodeGroup>
 
-`sendTransaction` returns right away, with a status such as `PENDING`, before the transaction is in a ledger. [Submit a transaction to Stellar RPC](/docs/build/guides/transactions/submit-transaction-wait) shows how to wait for the result.
+`sendTransaction` returns right away, with a status such as `PENDING`, before the transaction is in a ledger. [Submit a transaction to Stellar RPC][submit-a-transaction-to-stellar-rpc] shows how to wait for the result.
 
 ### Withdraw a signed entry {#withdraw-a-signed-entry}
 
@@ -1454,7 +1454,7 @@ A signed entry can be used by anyone who holds it until it expires, so a short e
 
 - This is a race. If the first entry is submitted before yours, it takes effect.
 - Your transaction must succeed. A failed transaction doesn't use up the nonce, so check its result.
-- The new entry needs address credentials, since source-account credentials have no nonce. Simulate it [from another source account](#simulate-from-another-source-account), and set its nonce before signing.
+- The new entry needs address credentials, since source-account credentials have no nonce. Simulate it [from another source account][simulate-from-another-source-account], and set its nonce before signing.
 - Give the new entry an expiration ledger no earlier than the withdrawn entry's. The host can forget a nonce after that ledger, and an entry that is still valid would then pass again.
 
 ### Key characteristics {#key-characteristics-1}
@@ -1560,7 +1560,7 @@ signedTransaction.sign(keypair);
 
 **Using Varial for G-accounts (browser/wallet)**
 
-[Varial](/docs/build/guides/freighter/sign-auth-entries)'s `signAuthEntry` signs the SHA-256 hash of the preimage with the key of the G-account that is selected in the wallet. If the preimage contains an address, Varial refuses to sign for any address other than the selected account, so it can't sign such an entry for a C-account (smart wallet).
+[Varial][varial-2]'s `signAuthEntry` signs the SHA-256 hash of the preimage with the key of the G-account that is selected in the wallet. If the preimage contains an address, Varial refuses to sign for any address other than the selected account, so it can't sign such an entry for a C-account (smart wallet).
 
 ```typescript
 import varialSdk from "@stellar/varial-sdk";
@@ -1636,7 +1636,7 @@ A common pattern in payment protocols is for a fee-payer to submit transactions 
 2. **Client** signs the auth entries (authorizing the payment)
 3. **Client** re-simulates (Enforcing Mode) to validate signatures. This step is optional in this flow because the fee-payer re-simulates in step 7.
 4. **Client** sends the signed auth entries to the fee-payer service
-5. **Fee-payer** checks what it is about to sign and pay for ([What the fee-payer checks before signing](#fee-payer-checks))
+5. **Fee-payer** checks what it is about to sign and pay for ([What the fee-payer checks before signing][what-the-fee-payer-checks-before-signing])
 6. **Fee-payer** rebuilds the transaction with its own G-account as source
 7. **Fee-payer** re-simulates (Enforcing Mode) to get accurate resource estimates and validate signatures
 8. **Fee-payer** signs the transaction envelope and submits
@@ -1647,11 +1647,11 @@ This allows the fee-payer to sponsor fees while the client retains exclusive con
 
 Regardless of the method, the user can still use fee bump transactions as an additional layer in order to separate the account spending their sequence number from the account paying the fees.
 
-More info on fee bump transactions can be found in the [Fee-bump transactions](./fee-bump-transactions) guide.
+More info on fee bump transactions can be found in the [Fee-bump transactions][fee-bump-transactions] guide.
 
 ## Common pitfalls and gotchas
 
-- **Using Horizon URLs**: Soroban signing requires Soroban RPC, not Horizon. Refer to [Soroban RPC Providers](../../../data/apis/rpc/providers) for the correct URL to use.
+- **Using Horizon URLs**: Soroban signing requires Soroban RPC, not Horizon. Refer to [Soroban RPC Providers][soroban-rpc-providers] for the correct URL to use.
 - **Forgetting to assemble**: Fee-payer flows must `assembleTransaction` after simulation to apply footprint + resource fees.
 - **Missing auth on rebuilt ops**: When rebuilding, include the signed `auth` entries in the `invokeHostFunction` operation. The `sorobanData` belongs to the transaction, so set it on the transaction builder (the Go SDK takes it in the operation's `Ext` field).
 - **Wrong signer**: C-accounts cannot sign envelopes, only auth entries.
@@ -1659,11 +1659,31 @@ More info on fee bump transactions can be found in the [Fee-bump transactions](.
 
 ## Further reading
 
-- [Transaction simulation](../../../learn/fundamentals/contract-development/contract-interactions/transaction-simulation) — Details on simulation and authorization modes
-- [Multi-party auth example](../../../learn/fundamentals/contract-development/contract-interactions/transaction-simulation#example-2-multi-party-authentication) — Walkthrough of multi-party signing in simulation using full transaction signing
-- [Contract authorization](../auth/contract-authorization) — How `require_auth` works in contracts
-- [Sign authorization entries with Varial](../freighter/sign-auth-entries) — Wallet integration for auth entry signing
-- [Send to and receive from C-accounts](./send-and-receive-c-accounts) — Working with contract accounts
-- [Fee-bump transactions](./fee-bump-transactions) — Using fee bump transactions to pay for transaction fees on behalf of another account without re-signing the transaction
-- [Stellar auth example (community)](https://github.com/fazzatti/stellar-auth-example) — End-to-end auth-entry signing walkthrough
-- [Stellar Asset Contract (SAC)](../tokens/stellar-asset-contract) — Background on the SAC `transfer`, used in the code examples above
+- [Transaction simulation][transaction-simulation] — Details on simulation and authorization modes
+- [Multi-party auth example][multi-party-auth-example] — Walkthrough of multi-party signing in simulation using full transaction signing
+- [Contract authorization][contract-authorization] — How `require_auth` works in contracts
+- [Sign authorization entries with Varial][sign-authorization-entries-with-varial] — Wallet integration for auth entry signing
+- [Send to and receive from C-accounts][send-to-and-receive-from-c-accounts] — Working with contract accounts
+- [Fee-bump transactions][fee-bump-transactions] — Using fee bump transactions to pay for transaction fees on behalf of another account without re-signing the transaction
+- [Stellar auth example (community)][stellar-auth-example-community] — End-to-end auth-entry signing walkthrough
+- [Stellar Asset Contract (SAC)][stellar-asset-contract-sac] — Background on the SAC `transfer`, used in the code examples above
+
+[choose-a-fee-sponsorship-approach]: /docs/build/guides/transactions/fee-sponsorship
+[what-the-fee-payer-checks-before-signing]: #fee-payer-checks
+[transaction-simulation-authorization]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation#authorization
+[simulate-from-another-source-account]: #simulate-from-another-source-account
+[maximum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[require-auth-implementation-details]: /docs/learn/fundamentals/contract-development/authorization#require_auth-implementation-details
+[authorization-data]: /docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#authorization-data
+[xdr-migration-guide]: https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/
+[submit-a-transaction-to-stellar-rpc]: /docs/build/guides/transactions/submit-transaction-wait
+[varial-2]: /docs/build/guides/freighter/sign-auth-entries
+[fee-bump-transactions]: /docs/build/guides/transactions/fee-bump-transactions
+[soroban-rpc-providers]: /docs/data/apis/rpc/providers
+[transaction-simulation]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation
+[multi-party-auth-example]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation#example-2-multi-party-authentication
+[contract-authorization]: /docs/build/guides/auth/contract-authorization
+[sign-authorization-entries-with-varial]: /docs/build/guides/freighter/sign-auth-entries
+[send-to-and-receive-from-c-accounts]: /docs/build/guides/transactions/send-and-receive-c-accounts
+[stellar-auth-example-community]: https://github.com/fazzatti/stellar-auth-example
+[stellar-asset-contract-sac]: /docs/build/guides/tokens/stellar-asset-contract

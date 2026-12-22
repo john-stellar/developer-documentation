@@ -25,7 +25,7 @@ Muxed accounts are embedded into the protocol for convenience and standardizatio
 
 Muxed accounts do not exist on the ledger, but their shared underlying `GABC…` account does.
 
-Muxed accounts are defined in [CAP-27](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0027.md), introduced in Protocol 13, and their string representation is described in [SEP-23](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md).
+Muxed accounts are defined in [CAP-27][cap-27-2], introduced in Protocol 13, and their string representation is described in [SEP-23][sep-23-2].
 
 It is safe for all wallets to implement sending to muxed accounts.
 
@@ -33,7 +33,7 @@ If you wish to receive deposits to muxed accounts please keep in mind that they 
 
 <Note>
 
-From Protocol 30 ([CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md)), a contract address can also be multiplexed. A muxed contract address starts with `W` and combines a `C…` contract address with a 64-bit integer ID. You can use it only as an argument of a contract function that accepts a muxed address, such as the `to` argument of the Stellar Asset Contract `transfer` function. You can't use it in the operations listed below. See [Sending to a muxed address](/docs/tokens/stellar-asset-contract#sending-to-a-muxed-address).
+From Protocol 30 ([CAP-84][cap-84-2]), a contract address can also be multiplexed. A muxed contract address starts with `W` and combines a `C…` contract address with a 64-bit integer ID. You can use it only as an argument of a contract function that accepts a muxed address, such as the `to` argument of the Stellar Asset Contract `transfer` function. You can't use it in the operations listed below. See [Sending to a muxed address][sending-to-a-muxed-address].
 
 </Note>
 
@@ -61,7 +61,7 @@ Not all operations can be used with muxed accounts. Here is what you can use the
 
 <Note>
 
-From Protocol 25, a transaction with an `InvokeHostFunction` operation cannot use a muxed account as the transaction source or the operation source. It also cannot carry a memo. The network rejects it with `txSOROBAN_INVALID`. This rule does not apply to the fee source of a fee-bump transaction, or to the `ExtendFootprintTtl` and `RestoreFootprint` operations. A contract call can carry a muxed ID only when the contract takes a `MuxedAddress` argument, such as the `to` argument of the Stellar Asset Contract's `transfer` function. See [Send to and receive payments from Contract Accounts](/docs/build/guides/transactions/send-and-receive-c-accounts).
+From Protocol 25, a transaction with an `InvokeHostFunction` operation cannot use a muxed account as the transaction source or the operation source. It also cannot carry a memo. The network rejects it with `txSOROBAN_INVALID`. This rule does not apply to the fee source of a fee-bump transaction, or to the `ExtendFootprintTtl` and `RestoreFootprint` operations. A contract call can carry a muxed ID only when the contract takes a `MuxedAddress` argument, such as the `to` argument of the Stellar Asset Contract's `transfer` function. See [Send to and receive payments from Contract Accounts][send-to-and-receive-payments-from-contract-accou].
 
 </Note>
 
@@ -1249,7 +1249,7 @@ public final class MuxedAccounts {
 
 ### More Examples
 
-As is the case for most protocol-level features, you can find more usage examples and inspiration in the relevant test suite for your favorite SDK. For example, [here](https://github.com/stellar/js-stellar-base/blob/master/test/unit/muxed_account_test.js) are some of the JavaScript test cases.
+As is the case for most protocol-level features, you can find more usage examples and inspiration in the relevant test suite for your favorite SDK. For example, [here][here-2] are some of the JavaScript test cases.
 
 ### FAQs
 
@@ -1317,7 +1317,7 @@ This error message indicates that the `trustor` failed to parse as a Stellar acc
 
 **How do I validate Stellar addresses?**
 
-You should use the validation methods provided by your SDK or carefully adhere to [SEP-23](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md). For example, the JavaScript SDK provides the following methods for validating Stellar addresses:
+You should use the validation methods provided by your SDK or carefully adhere to [SEP-23][sep-23-2]. For example, the JavaScript SDK provides the following methods for validating Stellar addresses:
 
 ```ts
 namespace StrKey {
@@ -1332,12 +1332,21 @@ There are also abstractions for constructing and managing both muxed and regular
 
 Prior to the introduction of muxed accounts, products and services that relied on pooled accounts often used transaction memos to differentiate between users. Supporting muxed accounts is better in the long term, but for now you may want to support both memos and muxed accounts as all exchanges, anchors, and wallets may not support muxed accounts.
 
-To learn about what other purposes memos can be used for, see our [Memos section](../../../learn/fundamentals/transactions/operations-and-transactions#memo).
+To learn about what other purposes memos can be used for, see our [Memos section][memos-section].
 
 ## Why are muxed accounts better in the long term?
 
 Muxed accounts are a better approach to differentiating between individuals in a pooled account because they have better:
 
 - Shareability — rather than worrying about error-prone things like copy-pasting memo IDs, you can just share your M... address.
-- SDK support — the various SDKs support this abstraction natively, letting you create, manage, and work with muxed accounts easily. This means that you may see muxed addresses appear when parsing any of the fields that support them, so you should be ready to handle them. Refer to your SDK’s documentation for details; for example, [v7.0.0](https://github.com/stellar/js-stellar-base/releases/tag/v7.0.0) of the JavaScript SDK library stellar-base describes all of the fields and functions that relate to muxed accounts.
+- SDK support — the various SDKs support this abstraction natively, letting you create, manage, and work with muxed accounts easily. This means that you may see muxed addresses appear when parsing any of the fields that support them, so you should be ready to handle them. Refer to your SDK’s documentation for details; for example, [v7.0.0][v7-0-0] of the JavaScript SDK library stellar-base describes all of the fields and functions that relate to muxed accounts.
 - Efficiency — by combining related virtual accounts under a single account’s umbrella, you can avoid holding reserves and paying fees for all of them to exist in the ledger individually. You can also combine multiple payments to multiple destinations within a single transaction since you do not need the per-transaction memo field anymore.
+
+[cap-27-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0027.md
+[sep-23-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md
+[cap-84-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md
+[sending-to-a-muxed-address]: /docs/tokens/stellar-asset-contract#sending-to-a-muxed-address
+[send-to-and-receive-payments-from-contract-accou]: /docs/build/guides/transactions/send-and-receive-c-accounts
+[here-2]: https://github.com/stellar/js-stellar-base/blob/master/test/unit/muxed_account_test.js
+[memos-section]: /docs/learn/fundamentals/transactions/operations-and-transactions#memo
+[v7-0-0]: https://github.com/stellar/js-stellar-base/releases/tag/v7.0.0

@@ -9,7 +9,7 @@ Each SEP is a distinct blueprint meant to help users build a product or service 
 
 <Note>
 
-This page covers Stellar Ecosystem Proposals (SEPs), which define standards and protocols for projects building on the Stellar network. SEPs differ from Core Advancement Proposals (CAPs), which propose changes to the Stellar network’s core protocol. You can learn more about CAPs on [GitHub](https://github.com/stellar/stellar-protocol/tree/master/core).
+This page covers Stellar Ecosystem Proposals (SEPs), which define standards and protocols for projects building on the Stellar network. SEPs differ from Core Advancement Proposals (CAPs), which propose changes to the Stellar network’s core protocol. You can learn more about CAPs on [GitHub][github-2].
 
 </Note>
 
@@ -17,11 +17,11 @@ When you build on Stellar, you generally use the Stellar RPC API to interact wit
 
 SEPs define standards for building that infrastructure on top of the Stellar network. They are designed to help different entities, such as asset issuers, wallets, exchanges, and other service providers interoperate using a single common integration. Generally, they define two sides of an interaction — often a server-side and a client-side — and using them as a blueprint allows you to connect to multiple counterparties without starting from scratch every time.
 
-SEPs are publicly-created, open-source documents that live in the [GitHub repository](https://github.com/stellar/stellar-protocol/tree/master/ecosystem) and have a lightweight approval process. New SEPs and upgrades are discussed constantly. We encourage participation in these discussions to help build new standards and make Stellar services more accessible.
+SEPs are publicly-created, open-source documents that live in the [GitHub repository][github-repository] and have a lightweight approval process. New SEPs and upgrades are discussed constantly. We encourage participation in these discussions to help build new standards and make Stellar services more accessible.
 
 ## Notable SEPs
 
-There are many SEPs, and they cover a wide variety of standards for interoperation (see the full list of active SEPs [below](#complete-list-of-active-proposals)). Whatever you're building, you may want to take a look at the complete list to see if there's a standard for your use case.
+There are many SEPs, and they cover a wide variety of standards for interoperation (see the full list of active SEPs [below][below-2]). Whatever you're building, you may want to take a look at the complete list to see if there's a standard for your use case.
 
 This section will cover a few notable SEPs that define the standards for some common Stellar use cases.
 
@@ -33,7 +33,7 @@ Using the `set_options` operation, you can link your Stellar account to the doma
 
 **Used by anchors, issuers, and validators.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md)
+[Link to GitHub][link-to-github]
 
 ### SEP-5 - Key Derivation Methods for Stellar Accounts {#sep-5---key-derivation-methods-for-stellar-accounts}
 
@@ -46,7 +46,7 @@ Describes methods for key derivation for Stellar, improving key storage and movi
 
 **Used by wallets and other applications.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md)
+[Link to GitHub][link-to-github-2]
 
 ### SEP-6 - Deposit and Withdrawal API {#sep-6---deposit-and-withdrawal-api}
 
@@ -66,7 +66,7 @@ SEP-24 is the alternative to SEP-6 which supports hosted deposits and withdrawal
 
 **Used by anchors, wallets, and other applications.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md)
+[Link to GitHub][link-to-github-3]
 
 ### SEP-7 - URI Scheme to Facilitate Delegated Signing {#sep-7---uri-scheme-to-facilitate-delegated-signing}
 
@@ -81,7 +81,7 @@ This SEP defines a standard protocol enabling the following features within a wa
 
 **Used by wallets and other applications.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0007.md)
+[Link to GitHub][link-to-github-4]
 
 ### SEP-10 - Stellar Authentication {#sep-10---stellar-authentication}
 
@@ -91,7 +91,7 @@ Proves that the user has a Stellar account and that they control the account wit
 
 **Used by wallets and exchanges.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md)
+[Link to GitHub][link-to-github-5]
 
 ### SEP-12 - KYC API {#sep-12---kyc-api}
 
@@ -106,7 +106,7 @@ Allows for sharing of KYC data and defines a standard way for Stellar clients to
 
 **Used by anchors, wallets, and other applications.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md)
+[Link to GitHub][link-to-github-6]
 
 ### SEP-20 - Self-Verification of Validator Nodes {#sep-20---self-verification-of-validator-nodes}
 
@@ -114,7 +114,7 @@ Defines how validators self-verify by setting the home domain of their Stellar a
 
 **Used by validators.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md)
+[Link to GitHub][link-to-github-7]
 
 ### SEP-24 - Hosted Deposit and Withdrawal {#sep-24---hosted-deposit-and-withdrawal}
 
@@ -126,7 +126,7 @@ SEP-6 is the alternative to SEP-24 that supports an API-style solution for the s
 
 **Used by anchors, wallets, and other applications.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md)
+[Link to GitHub][link-to-github-8]
 
 ### SEP-30 - Account Recovery: Multi-Party Recovery of Stellar Accounts {#sep-30---account-recovery-multi-party-recovery-of-stellar-accounts}
 
@@ -141,7 +141,7 @@ This SEP enables the following use cases for a user:
 
 **Used by wallets and other applications.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0030.md)
+[Link to GitHub][link-to-github-9]
 
 ### SEP-31 - Cross-Border Payment API {#sep-31---cross-border-payment-api}
 
@@ -149,33 +149,62 @@ Defines the protocol for two financial accounts that exist outside the Stellar n
 
 **Used by anchors.**
 
-[Link to GitHub](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md)
+[Link to GitHub][link-to-github-10]
 
 ## Complete list of active proposals
 
 | Number | Title | Status |
 | --- | --- | --- |
-| [SEP-1](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) | Stellar Info File | Active |
-| [SEP-2](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md) | Federation Protocol | Final |
-| [SEP-4](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0004.md) | Tx Status Endpoint | Final |
-| [SEP-5](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md) | Key Derivation Methods for Stellar Accounts | Final |
-| [SEP-6](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md) | Deposit and Withdrawal API | Active |
-| [SEP-7](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0007.md) | URI Scheme to facilitate delegated signing | Active |
-| [SEP-8](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md) | Regulated Assets | Active |
-| [SEP-9](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0009.md) | Standard KYC Fields | Active |
-| [SEP-10](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md) | Stellar Authentication | Active |
-| [SEP-11](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0011.md) | Txrep: Human-Readable Low-Level Representation of Stellar Transactions | Active |
-| [SEP-12](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md) | KYC API | Active |
-| [SEP-14](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0014.md) | Dynamic Asset Metadata | Active |
-| [SEP-18](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0018.md) | Data Entry Namespaces | Active |
-| [SEP-20](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md) | Self-verification of validator nodes | Active |
-| [SEP-23](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md) | Muxed Account Strkeys | Active |
-| [SEP-24](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md) | Hosted Deposit and Withdrawal | Active |
-| [SEP-28](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0028.md) | XDR Base64 Encoding | Final |
-| [SEP-29](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0029.md) | Account Memo Requirements | Active |
-| [SEP-31](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md) | Cross-Border Payments API | Active |
-| [SEP-33](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0033.md) | Identicons for Stellar Accounts | Active |
-| [SEP-46](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md) | Contract Meta | Active |
-| [SEP-48](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0048.md) | Contract Interface Specification | Active |
-| [SEP-53](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0053.md) | Sign and Verify Messages | Final |
-| [SEP-54](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0054.md) | Ledger Metadata Storage | Active |
+| [SEP-1][link-to-github] | Stellar Info File | Active |
+| [SEP-2][sep-2-2] | Federation Protocol | Final |
+| [SEP-4][sep-4-2] | Tx Status Endpoint | Final |
+| [SEP-5][link-to-github-2] | Key Derivation Methods for Stellar Accounts | Final |
+| [SEP-6][link-to-github-3] | Deposit and Withdrawal API | Active |
+| [SEP-7][link-to-github-4] | URI Scheme to facilitate delegated signing | Active |
+| [SEP-8][sep-8-2] | Regulated Assets | Active |
+| [SEP-9][sep-9-2] | Standard KYC Fields | Active |
+| [SEP-10][link-to-github-5] | Stellar Authentication | Active |
+| [SEP-11][sep-11-2] | Txrep: Human-Readable Low-Level Representation of Stellar Transactions | Active |
+| [SEP-12][link-to-github-6] | KYC API | Active |
+| [SEP-14][sep-14-2] | Dynamic Asset Metadata | Active |
+| [SEP-18][sep-18-2] | Data Entry Namespaces | Active |
+| [SEP-20][link-to-github-7] | Self-verification of validator nodes | Active |
+| [SEP-23][sep-23-2] | Muxed Account Strkeys | Active |
+| [SEP-24][link-to-github-8] | Hosted Deposit and Withdrawal | Active |
+| [SEP-28][sep-28-2] | XDR Base64 Encoding | Final |
+| [SEP-29][sep-29-2] | Account Memo Requirements | Active |
+| [SEP-31][link-to-github-10] | Cross-Border Payments API | Active |
+| [SEP-33][sep-33-2] | Identicons for Stellar Accounts | Active |
+| [SEP-46][sep-46-2] | Contract Meta | Active |
+| [SEP-48][sep-48-2] | Contract Interface Specification | Active |
+| [SEP-53][sep-53-2] | Sign and Verify Messages | Final |
+| [SEP-54][sep-54-2] | Ledger Metadata Storage | Active |
+
+[github-2]: https://github.com/stellar/stellar-protocol/tree/master/core
+[github-repository]: https://github.com/stellar/stellar-protocol/tree/master/ecosystem
+[below-2]: #complete-list-of-active-proposals
+[link-to-github]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
+[link-to-github-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md
+[link-to-github-3]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md
+[link-to-github-4]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0007.md
+[link-to-github-5]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
+[link-to-github-6]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md
+[link-to-github-7]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0020.md
+[link-to-github-8]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+[link-to-github-9]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0030.md
+[link-to-github-10]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md
+[sep-2-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md
+[sep-4-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0004.md
+[sep-8-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md
+[sep-9-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0009.md
+[sep-11-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0011.md
+[sep-14-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0014.md
+[sep-18-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0018.md
+[sep-23-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md
+[sep-28-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0028.md
+[sep-29-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0029.md
+[sep-33-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0033.md
+[sep-46-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md
+[sep-48-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0048.md
+[sep-53-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0053.md
+[sep-54-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0054.md

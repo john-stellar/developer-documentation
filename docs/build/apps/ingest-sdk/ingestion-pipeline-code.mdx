@@ -3,11 +3,11 @@ title: CDP Consumer Pipeline Sample Code
 description: "Complete code for a small sample of a consumer pipeline of Stellar network ledger metadata using the Stellar Go Ingest SDK to demonstrate data pipeline from ledger metadata to derived data model with event-driven, distributed processing to sample microservice (Python script) as subscriber."
 ---
 
-Complete code for a small sample of a consumer pipeline of Stellar network ledger metadata using the Stellar Go [Ingest SDK](/docs/build/apps/ingest-sdk/overview#the-ingestion-sdk-packages) to demonstrate data pipeline from ledger metadata to derived data model with event-driven, distributed processing to sample microservice (Python script) as subscriber.
+Complete code for a small sample of a consumer pipeline of Stellar network ledger metadata using the Stellar Go [Ingest SDK][ingest-sdk] to demonstrate data pipeline from ledger metadata to derived data model with event-driven, distributed processing to sample microservice (Python script) as subscriber.
 
-This example uses the ZeroMQ [goczmq](https://github.com/zeromq/goczmq) Go wrapper SDK, which requires a few o/s [dependent libraries to also be installed on the host machine](https://github.com/zeromq/goczmq?tab=readme-ov-file#dependencies).
+This example uses the ZeroMQ [goczmq][goczmq-2] Go wrapper SDK, which requires a few o/s [dependent libraries to also be installed on the host machine][dependent-libraries-to-also-be-installed-on-the-].
 
-This example requires having access to a public ledger metadata lake that is actively populated with latest ledgers from Stellar mainnet. For purposes of the example it uses a reference data lake hosted on [AWS Open Data S3](../../../data/apis/rpc/admin-guide/data-lake-integration#1-accessing-a-data-lake)
+This example requires having access to a public ledger metadata lake that is actively populated with latest ledgers from Stellar mainnet. For purposes of the example it uses a reference data lake hosted on [AWS Open Data S3][aws-open-data-s3]
 
 ### Step# 1 - Create example directory and copy following files to your workstation. {#step-1---create-example-directory-and-copy-following-files-to-your-workstation}
 
@@ -234,7 +234,7 @@ func main() {
 
 ### `config.toml` {#configtoml}
 
-The CDP configuration settings, this file defines the data storage which contains the pre-generated Ledger Metadata files. The [S3 Public Blockchain](https://registry.opendata.aws/aws-public-blockchain) bucket for [Stellar Pubnet](https://aws-public-blockchain.s3.us-east-2.amazonaws.com/index.html#v1.1/stellar/ledgers/pubnet) is used in this example.
+The CDP configuration settings, this file defines the data storage which contains the pre-generated Ledger Metadata files. The [S3 Public Blockchain][s3-public-blockchain] bucket for [Stellar Pubnet][stellar-pubnet] is used in this example.
 
 <CodeGroup>
 
@@ -306,3 +306,10 @@ In separate terminal, run `python distributed_payment_subsciber.py`, this will p
 ```
 
 ```
+
+[ingest-sdk]: /docs/build/apps/ingest-sdk/overview#the-ingestion-sdk-packages
+[goczmq-2]: https://github.com/zeromq/goczmq
+[dependent-libraries-to-also-be-installed-on-the-]: https://github.com/zeromq/goczmq?tab=readme-ov-file#dependencies
+[aws-open-data-s3]: /docs/data/apis/rpc/admin-guide/data-lake-integration#1-accessing-a-data-lake
+[s3-public-blockchain]: https://registry.opendata.aws/aws-public-blockchain
+[stellar-pubnet]: https://aws-public-blockchain.s3.us-east-2.amazonaws.com/index.html#v1.1/stellar/ledgers/pubnet

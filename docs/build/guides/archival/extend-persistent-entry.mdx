@@ -9,9 +9,9 @@ Every persistent entry on the ledger is a key-value pair made up of:
 
 - a key (the identifier for the data),
 - a value (the data itself), and
-- a [Time To Live](../../../learn/fundamentals/contract-development/storage/state-archival#ttl) (TTL), which is how many ledgers remain until the entry is no longer live. (The absolute cutoff is stored on the entry itself as its [`liveUntilLedger`](../../../learn/fundamentals/contract-development/storage/state-archival#live-until-ledger).)
+- a [Time To Live][time-to-live] (TTL), which is how many ledgers remain until the entry is no longer live. (The absolute cutoff is stored on the entry itself as its [`liveUntilLedger`][liveuntilledger].)
 
-Once an entry's TTL runs out, the network archives it. Archived persistent data isn't lost (it can be [restored](/docs/build/guides/archival/restore-data)), but nothing can read it until that happens. Keeping the TTL topped up before it expires is the cheaper, less exciting path, and that's what we'll walk through here.
+Once an entry's TTL runs out, the network archives it. Archived persistent data isn't lost (it can be [restored][restored-2]), but nothing can read it until that happens. Keeping the TTL topped up before it expires is the cheaper, less exciting path, and that's what we'll walk through here.
 
 By the end of this guide you'll have four helper functions you can drop into a project: one that extends a single persistent entry, one for a contract's instance, one for the Wasm code that instance points to, and one that extends all three together in a single operation.
 
@@ -23,9 +23,9 @@ By the end of this guide you'll have four helper functions you can drop into a p
 
 <Note>
 
-`extendFootprintTtl` sets a _floor_, not an exact value. Per the [`ExtendFootprintTTLOp` semantics](../../../learn/fundamentals/contract-development/storage/state-archival#extendfootprintttlop), the operation guarantees each entry in the read-only footprint lives for _at least_ `extendTo` ledgers from now. Entries that already live longer than your target are left alone, so a repeated extension is harmless.
+`extendFootprintTtl` sets a _floor_, not an exact value. Per the [`ExtendFootprintTTLOp` semantics][extendfootprintttlop-semantics], the operation guarantees each entry in the read-only footprint lives for _at least_ `extendTo` ledgers from now. Entries that already live longer than your target are left alone, so a repeated extension is harmless.
 
-There's also a ceiling: an entry can only be extended up to the network's [maximum TTL](../../../learn/fundamentals/contract-development/storage/state-archival#maximum-ttl), which is a network parameter (check the [network limits](https://lab.stellar.org/network-limits) in the Stellar Lab for the current value).
+There's also a ceiling: an entry can only be extended up to the network's [maximum TTL][maximum-ttl], which is a network parameter (check the [network limits][network-limits] in the Stellar Lab for the current value).
 
 </Note>
 
@@ -836,7 +836,7 @@ static SendTransactionResponse extendContractCodeTTL(String contractId, KeyPair 
 
 <Warning>
 
-`getWasmHash` assumes the contract runs an executable that _was deployed_. A [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) instance has a built-in executable instead of a Wasm hash, so `getWasmHash` throws a `TypeError` for one of those (in Go, it returns an error; in Java, it throws an `IllegalArgumentException`). Check `instance.executable.type` first if your code has to handle both.
+`getWasmHash` assumes the contract runs an executable that _was deployed_. A [Stellar Asset Contract][stellar-asset-contract] instance has a built-in executable instead of a Wasm hash, so `getWasmHash` throws a `TypeError` for one of those (in Go, it returns an error; in Java, it throws an `IllegalArgumentException`). Check `instance.executable.type` first if your code has to handle both.
 
 </Warning>
 
@@ -1154,3 +1154,11 @@ public static void main(String[] args) {
 ```
 
 </CodeGroup>
+
+[time-to-live]: /docs/learn/fundamentals/contract-development/storage/state-archival#ttl
+[liveuntilledger]: /docs/learn/fundamentals/contract-development/storage/state-archival#live-until-ledger
+[restored-2]: /docs/build/guides/archival/restore-data
+[extendfootprintttlop-semantics]: /docs/learn/fundamentals/contract-development/storage/state-archival#extendfootprintttlop
+[maximum-ttl]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[network-limits]: https://lab.stellar.org/network-limits
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract

@@ -7,7 +7,7 @@ description: Learn about smart contract auth on Stellar
 
 Smart contracts can be invoked without any caller authorization by default. The functionality of the smart contract can either justify, or even require, authorization. Let’s say we want to read or write sensitive information: then access to the contract should be restricted through authorization. A function also needs authorization when it acts on behalf of an address, for example when it moves tokens from that address.
 
-For a deeper understanding of how authorization works, see [Authorization](/docs/learn/fundamentals/contract-development/authorization).
+For a deeper understanding of how authorization works, see [Authorization][authorization-2].
 
 ### Address-based authorization
 
@@ -43,7 +43,7 @@ The function will call `require_auth()` on the user when the function is invoked
 
 The function will first check if the user is authorized, then get the current `count` value (or 0 if there’s no value stored). Then `count` is incremented by adding the argument `value` to the current `count`. The incremented count is stored and returned. The `user` address is used as the storage key to get and set the `count` value in storage.
 
-Build this contract as [Hello World](/docs/build/smart-contracts/getting-started/hello-world#build-the-contract) builds its own, and deploy it with the command that [2. Deploy to Testnet](/docs/build/smart-contracts/getting-started/deploy-to-testnet) uses. Run the following command to invoke the contract function. Replace `C...` with the ID of your deployed contract. The `alice` identity is both the source account and the `user`, so signing the transaction also authorizes the call. If you don't have an `alice` identity yet, create one with `stellar keys generate alice --network testnet --fund`.
+Build this contract as [Hello World][hello-world] builds its own, and deploy it with the command that [2. Deploy to Testnet][2-deploy-to-testnet] uses. Run the following command to invoke the contract function. Replace `C...` with the ID of your deployed contract. The `alice` identity is both the source account and the `user`, so signing the transaction also authorizes the call. If you don't have an `alice` identity yet, create one with `stellar keys generate alice --network testnet --fund`.
 
 ```bash
 stellar contract invoke \
@@ -64,11 +64,11 @@ The function call should return the following output:
 
 If the authorization doesn’t pass, the function will cause a contract panic.
 
-This example is based on the auth contract example in the [Soroban examples repository](https://github.com/stellar/soroban-examples/tree/main/auth).
+This example is based on the auth contract example in the [Soroban examples repository][soroban-examples-repository].
 
 #### Test
 
-A test of `increment()` mocks the user's authorization with `env.mock_all_auths()`, then checks with `env.auths()` that the call required only the user's authorization of `increment` with its two arguments. [Test Authorization](/docs/build/guides/testing/test-contract-auth#assert-auths) shows how to write this test.
+A test of `increment()` mocks the user's authorization with `env.mock_all_auths()`, then checks with `env.auths()` that the call required only the user's authorization of `increment` with its two arguments. [Test Authorization][test-authorization] shows how to write this test.
 
 ### `require_auth_for_args()`
 
@@ -115,13 +115,13 @@ If the authorization doesn’t pass, the function will not reach the return line
 
 #### Test {#test-1}
 
-The test of this version differs in one place: `env.auths()` records the arguments passed to `require_auth_for_args()`, here `value` alone, in place of the function's arguments. [Test Authorization](/docs/build/guides/testing/test-contract-auth#require-auth-for-args) shows how to write and run this test.
+The test of this version differs in one place: `env.auths()` records the arguments passed to `require_auth_for_args()`, here `value` alone, in place of the function's arguments. [Test Authorization][test-authorization-2] shows how to write and run this test.
 
 ## 2. Cross-contract authorization
 
 Smart contracts can invoke functions in other contracts (called cross-contract calls). These direct calls are implicitly authorized by the invoker and do not need to be authorized. However, the contract function being invoked may require authorization from a user other than the contract itself. An example could be a transfer function, where an external user may have to authorize the transfer to the current contract.
 
-To illustrate how to add authorization to a simple cross-contract invocation, we use the [Cross Contract Calls example contract](../../smart-contracts/example-contracts/cross-contract-call), which consists of two separate contracts, one that has a simple addition contract function, and another contract to invoke the first one.
+To illustrate how to add authorization to a simple cross-contract invocation, we use the [Cross Contract Calls example contract][cross-contract-calls-example-contract], which consists of two separate contracts, one that has a simple addition contract function, and another contract to invoke the first one.
 
 ### Invoking contract
 
@@ -177,7 +177,7 @@ By using `env.current_contract_address()`, we can get the invoker's address and 
 
 ### A contract whose callee acts for it {#callee-acts}
 
-A contract authorizes the calls it makes directly, as [Contract Invoker](/docs/learn/fundamentals/contract-development/authorization#contract-invoker) describes; that authorization does not reach a call its callee makes in turn. When a contract, such as a treasury, deposits its own tokens into a vault and the vault pulls them, the token sees the vault as its direct caller, so the treasury authorizes that `transfer` with `env.authorize_as_current_contract` before the call. The authorization covers only the next contract call the treasury makes: call `authorize_as_current_contract` immediately before the call to the vault, and again before each further call; with another contract call in between, or a second call to the vault, the pull fails with `Error(Auth, InvalidAction)`, "Unauthorized function call for address" (test host, soroban-sdk 30.0.0). In simulation and under `mock_all_auths()`, the message is instead "encountered unauthorized call for a contract earlier in the call stack, make sure that you have called `authorize_as_current_contract()`".
+A contract authorizes the calls it makes directly, as [Contract Invoker][contract-invoker] describes; that authorization does not reach a call its callee makes in turn. When a contract, such as a treasury, deposits its own tokens into a vault and the vault pulls them, the token sees the vault as its direct caller, so the treasury authorizes that `transfer` with `env.authorize_as_current_contract` before the call. The authorization covers only the next contract call the treasury makes: call `authorize_as_current_contract` immediately before the call to the vault, and again before each further call; with another contract call in between, or a second call to the vault, the pull fails with `Error(Auth, InvalidAction)`, "Unauthorized function call for address" (test host, soroban-sdk 30.0.0). In simulation and under `mock_all_auths()`, the message is instead "encountered unauthorized call for a contract earlier in the call stack, make sure that you have called `authorize_as_current_contract()`".
 
 The treasury and the vault in this section and the next are examples whose full code is not public yet. The page shows only the parts it describes, with the output of their tests.
 
@@ -213,15 +213,15 @@ Without the `authorize_as_current_contract` call, the pull fails with `Error(Aut
 deposit_to_vault without authorize_as_current_contract: HostError: Error(Auth, InvalidAction)
 ```
 
-Test this function with `mock_all_auths()`, or with `mock_auths()` and an entry for the admin. Both fail when the `authorize_as_current_contract` call is missing. Don't use `mock_all_auths_allowing_non_root_auth()`: under it, the pull passes even without that call ([Test Authorization](/docs/build/guides/testing/test-contract-auth#non-root)).
+Test this function with `mock_all_auths()`, or with `mock_auths()` and an entry for the admin. Both fail when the `authorize_as_current_contract` call is missing. Don't use `mock_all_auths_allowing_non_root_auth()`: under it, the pull passes even without that call ([Test Authorization][test-authorization-3]).
 
-The other route is an allowance: the treasury approves the vault with the token's `approve`, and the vault pulls with `transfer_from`. When the approval is missing, the pull fails on the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract)'s own allowance check, `Error(Contract, #9)`, with no authorization error; another token returns its own error.
+The other route is an allowance: the treasury approves the vault with the token's `approve`, and the vault pulls with `transfer_from`. When the approval is missing, the pull fails on the [Stellar Asset Contract][stellar-asset-contract]'s own allowance check, `Error(Contract, #9)`, with no authorization error; another token returns its own error.
 
 Use `authorize_as_current_contract` when the treasury knows the token call's arguments before it calls the vault, because the authorization names that one `transfer`, amount included, and leaves no allowance on the token. Use an allowance when only the vault knows the amount, and approve no more than the vault may pull, because what the vault leaves unpulled stays approved until the allowance expires or is set to zero.
 
 ### Amounts the contract computes {#computed-amounts}
 
-[Simulation](/docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation) runs the contract against the state at that moment, and the user signs the [tree of calls](/docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees) it records, with the token amount the contract computed. Take a vault that takes deposits of a token and issues shares. Its `deposit_for_shares(user, shares)` pulls the number of shares times the share price. A price move before the transaction applies makes it ask for an amount the signed tree does not hold, and the host refuses the `transfer` with `Error(Auth, InvalidAction)`, "Unauthorized function call for address" (test host, soroban-sdk 30.0.0).
+[Simulation][simulation-2] runs the contract against the state at that moment, and the user signs the [tree of calls][tree-of-calls] it records, with the token amount the contract computed. Take a vault that takes deposits of a token and issues shares. Its `deposit_for_shares(user, shares)` pulls the number of shares times the share price. A price move before the transaction applies makes it ask for an amount the signed tree does not hold, and the host refuses the `transfer` with `Error(Auth, InvalidAction)`, "Unauthorized function call for address" (test host, soroban-sdk 30.0.0).
 
 ```rust
 /// The amount is computed from the share price when the call runs.
@@ -263,9 +263,9 @@ The test host prints, for a move of 1% between signing and the call:
 share price moved by 1%: HostError: Error(Auth, InvalidAction)
 ```
 
-A move of one unit in a million fails the same way. The [transaction lifecycle](/docs/learn/fundamentals/transactions/transaction-lifecycle) shows why state can change in between: the sender does not choose where in a ledger its transaction applies.
+A move of one unit in a million fails the same way. The [transaction lifecycle][transaction-lifecycle] shows why state can change in between: the sender does not choose where in a ledger its transaction applies.
 
-In the table below, the user deposits for 10 shares. Some rows use an allowance: the amount a holder approves a spender to move out of its balance with the token's `approve`, which the spender then pulls with `transfer_from`, until the ledger the approval names ([Token Interface](/docs/tokens/token-interface#allowances)). Where the user signs a maximum, it is 1,050 and the share price moves from 100 to 104, or to 106 in the last row; in the expiry row the share price stays and the ledger moves on by one.
+In the table below, the user deposits for 10 shares. Some rows use an allowance: the amount a holder approves a spender to move out of its balance with the token's `approve`, which the spender then pulls with `transfer_from`, until the ledger the approval names ([Token Interface][token-interface]). Where the user signs a maximum, it is 1,050 and the share price moves from 100 to 104, or to 106 in the last row; in the expiry row the share price stays and the ledger moves on by one.
 
 | Way, and what the user signs | Result, and the allowance left |
 | --- | --- |
@@ -290,7 +290,7 @@ The function `__check_auth()` may be invoked for a given contract if two conditi
 
 #### How it works
 
-`__check_auth()` verifies the credentials and policy for an account address. The host calls it once for each authorization entry that the call uses, even when one entry covers several `require_auth` calls. A minimal implementation, shown below and documented end-to-end in the [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account), loads a stored Ed25519 key and verifies the signature payload against it:
+`__check_auth()` verifies the credentials and policy for an account address. The host calls it once for each authorization entry that the call uses, even when one entry covers several `require_auth` calls. A minimal implementation, shown below and documented end-to-end in the [Simple Account example][simple-account-example], loads a stored Ed25519 key and verifies the signature payload against it:
 
 ```rust
    pub fn __check_auth(
@@ -309,9 +309,9 @@ The function `__check_auth()` may be invoked for a given contract if two conditi
    }
 ```
 
-More advanced accounts build on the same structure: the [Complex Account example](/docs/build/smart-contracts/example-contracts/complex-account) adds multiple signers and per-token spend limits enforced via `auth_context` traversal.
+More advanced accounts build on the same structure: the [Complex Account example][complex-account-example] adds multiple signers and per-token spend limits enforced via `auth_context` traversal.
 
-For an account that verifies a post-quantum signature in `__check_auth()`, see the [ML-DSA Account example](/docs/build/smart-contracts/example-contracts/ml-dsa-account) and [Quantum Readiness](/docs/build/quantum-readiness).
+For an account that verifies a post-quantum signature in `__check_auth()`, see the [ML-DSA Account example][ml-dsa-account-example] and [Quantum Readiness][quantum-readiness].
 
 #### Authorization logic
 
@@ -319,4 +319,24 @@ You can customize `__check_auth()` to enforce whatever rules the account require
 
 ### How to test
 
-`env.mock_all_auths()` does not call `__check_auth()`, so a contract account's own logic needs a test that does. `env.try_invoke_contract_check_auth` calls `__check_auth()` directly with a payload, a signature and an authorization context; `set_auths()` with real authorization entries makes the host call it during the contract call, as on the network. [Test Authorization](/docs/build/guides/testing/test-contract-auth#contract-accounts) shows how to write both tests.
+`env.mock_all_auths()` does not call `__check_auth()`, so a contract account's own logic needs a test that does. `env.try_invoke_contract_check_auth` calls `__check_auth()` directly with a payload, a signature and an authorization context; `set_auths()` with real authorization entries makes the host call it during the contract call, as on the network. [Test Authorization][test-authorization-4] shows how to write both tests.
+
+[authorization-2]: /docs/learn/fundamentals/contract-development/authorization
+[hello-world]: /docs/build/smart-contracts/getting-started/hello-world#build-the-contract
+[2-deploy-to-testnet]: /docs/build/smart-contracts/getting-started/deploy-to-testnet
+[soroban-examples-repository]: https://github.com/stellar/soroban-examples/tree/main/auth
+[test-authorization]: /docs/build/guides/testing/test-contract-auth#assert-auths
+[test-authorization-2]: /docs/build/guides/testing/test-contract-auth#require-auth-for-args
+[cross-contract-calls-example-contract]: /docs/build/smart-contracts/example-contracts/cross-contract-call
+[contract-invoker]: /docs/learn/fundamentals/contract-development/authorization#contract-invoker
+[test-authorization-3]: /docs/build/guides/testing/test-contract-auth#non-root
+[stellar-asset-contract]: /docs/tokens/stellar-asset-contract
+[simulation-2]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation
+[tree-of-calls]: /docs/learn/fundamentals/contract-development/authorization#matching-authorized-invocation-trees
+[transaction-lifecycle]: /docs/learn/fundamentals/transactions/transaction-lifecycle
+[token-interface]: /docs/tokens/token-interface#allowances
+[simple-account-example]: /docs/build/smart-contracts/example-contracts/simple-account
+[complex-account-example]: /docs/build/smart-contracts/example-contracts/complex-account
+[ml-dsa-account-example]: /docs/build/smart-contracts/example-contracts/ml-dsa-account
+[quantum-readiness]: /docs/build/quantum-readiness
+[test-authorization-4]: /docs/build/guides/testing/test-contract-auth#contract-accounts

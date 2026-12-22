@@ -5,7 +5,7 @@ sidebarTitle: Workspaces
 description: Organize contracts using Cargo workspaces
 ---
 
-Using Cargo's workspace [feature](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html) makes it very convenient to organize your smart contracts in subdirectories of your project's root.
+Using Cargo's workspace [feature][feature-2] makes it very convenient to organize your smart contracts in subdirectories of your project's root.
 
 It's very simple to get started using the cli:
 
@@ -75,7 +75,7 @@ impl ContractAdd {
 
 <Tip>
 
-In this tutorial we use workspaces to import contract client. However, it's also possible to use contract's compiled code instead (for example, if you don't have a source code for it). See [making cross-contract calls](./cross-contract) guide for more info
+In this tutorial we use workspaces to import contract client. However, it's also possible to use contract's compiled code instead (for example, if you don't have a source code for it). See [making cross-contract calls][making-cross-contract-calls] guide for more info
 
 </Tip>
 
@@ -329,3 +329,6 @@ $ stellar contract invoke --id main_contract --network testnet -- add_with --con
 ℹ️ Send skipped because simulation identified as read-only. Send by rerunning with `--send=yes`.
 5
 ```
+
+[feature-2]: https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html
+[making-cross-contract-calls]: /docs/build/guides/conventions/cross-contract

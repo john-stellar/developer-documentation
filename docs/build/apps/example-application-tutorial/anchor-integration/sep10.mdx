@@ -192,7 +192,7 @@ function validateChallengeTransaction({
 
 ## Sign and submit the challenge transaction
 
-In response, the user signs the transaction. You may have noticed we present this challenge transaction to the user with our regular confirmation modal. Once they've signed the transaction, the application sends it back to the anchor with a `POST` request. If the signature checks out, the success response will contain a [JSON Web Token (JWT)](https://jwt.io), which BasicPay stores in the `webAuthStore` store to use for future interactions with the anchor.
+In response, the user signs the transaction. You may have noticed we present this challenge transaction to the user with our regular confirmation modal. Once they've signed the transaction, the application sends it back to the anchor with a `POST` request. If the signature checks out, the success response will contain a [JSON Web Token (JWT)][json-web-token-jwt], which BasicPay stores in the `webAuthStore` store to use for future interactions with the anchor.
 
 ```html title=/src/routes/dashboard/transfers/+page.svelte highlight={10-13}
 <script>
@@ -319,3 +319,5 @@ Now that we have successfully authenticated our user with an asset anchor, we ca
   width="70%"
   alt="SEP-10 authenticated state"
 />
+
+[json-web-token-jwt]: https://jwt.io

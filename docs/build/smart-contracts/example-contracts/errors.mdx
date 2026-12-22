@@ -112,7 +112,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/v23.0.0/errors
 
 ## How it Works
 
-Open the [`errors/src/lib.rs`](https://github.com/stellar/soroban-examples/tree/v23.0.0/errors/src/lib.rs) file to follow along.
+Open the [`errors/src/lib.rs`][errors-src-lib-rs] file to follow along.
 
 ### Defining an Error
 
@@ -185,11 +185,11 @@ Functions that do not return a `Result<_, E>` type do not include in their speci
 
 </Warning>
 
-A caller's `try_` call then receives the code as a plain `soroban_sdk::Error`, with no variant of the contract's enum. For the `increment` above that panics with `LimitReached`, `try_increment` returns `Err(Ok(Error(Contract, #1)))`, where the version that returns `Result<u32, Error>` gives `Err(Ok(Error::LimitReached))`. [Making cross-contract calls](/docs/build/guides/conventions/cross-contract#four-outcomes) lists what a `try_` call returns in each case.
+A caller's `try_` call then receives the code as a plain `soroban_sdk::Error`, with no variant of the contract's enum. For the `increment` above that panics with `LimitReached`, `try_increment` returns `Err(Ok(Error(Contract, #1)))`, where the version that returns `Result<u32, Error>` gives `Err(Ok(Error::LimitReached))`. [Making cross-contract calls][making-cross-contract-calls] lists what a `try_` call returns in each case.
 
 ## Tests
 
-Open the [`errors/src/test.rs`](https://github.com/stellar/soroban-examples/tree/v23.0.0/errors/src/test.rs) file to follow along.
+Open the [`errors/src/test.rs`][errors-src-test-rs] file to follow along.
 
 ```rust title="errors/src/test.rs"
 #[test]
@@ -379,3 +379,7 @@ stellar contract read `
 </Tabs>
 
 [`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli
+
+[errors-src-lib-rs]: https://github.com/stellar/soroban-examples/tree/v23.0.0/errors/src/lib.rs
+[making-cross-contract-calls]: /docs/build/guides/conventions/cross-contract#four-outcomes
+[errors-src-test-rs]: https://github.com/stellar/soroban-examples/tree/v23.0.0/errors/src/test.rs

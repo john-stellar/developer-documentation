@@ -5,7 +5,7 @@ og:description: "Build on the Simple Account example to add multisig rules and p
 description: Implement a contract account with multisig and custom authorization policies.
 ---
 
-Start with the [Simple Account example](./simple-account) to learn the single-signer basics. This Complex Account extends that baseline with multisig and customizable authorization policies. Any time an `Address` pointing at this contract instance is used, the logic defined here runs through the Soroban auth framework.
+Start with the [Simple Account example][simple-account-example] to learn the single-signer basics. This Complex Account extends that baseline with multisig and customizable authorization policies. Any time an `Address` pointing at this contract instance is used, the logic defined here runs through the Soroban auth framework.
 
 Contract accounts are exclusive to Soroban and can't be used to perform other Stellar operations.
 
@@ -16,7 +16,7 @@ Implementing a contract account requires a very good understanding of authentica
 </Danger>
 <Warning>
 
-Simulation works for contract accounts and returns the authorization entry the account must sign, but the default recording mode doesn't run `__check_auth`. The client signs the entry in the form `__check_auth` expects, then simulates again so the transaction's resources include it. See [Signing Soroban invocations](/docs/build/guides/transactions/signing-soroban-invocations#method-2-auth-entry-signing) for the full flow.
+Simulation works for contract accounts and returns the authorization entry the account must sign, but the default recording mode doesn't run `__check_auth`. The client signs the entry in the form `__check_auth` expects, then simulates again so the transaction's resources include it. See [Signing Soroban invocations][signing-soroban-invocations] for the full flow.
 
 </Warning>
 
@@ -63,7 +63,7 @@ Account contracts implement a special function `__check_auth` that takes the sig
 
 This example contract uses ed25519 keys for signature verification and supports multiple equally weighted signers. It also implements a policy that allows setting per-token limits on transfers. The token can be spent beyond the limit only if every signature is provided.
 
-For example, the user may initialize this contract with 2 keys and introduce 100 USDC spend limit. This way they can use a single key to sign their contract invocations and be sure that no single authorization they sign spends more than 100 USDC. The limit isn't a total for the transaction: one transaction can carry several authorizations from the account, and each one starts from the full limit, as [What the spend limit covers](#what-the-spend-limit-covers) explains.
+For example, the user may initialize this contract with 2 keys and introduce 100 USDC spend limit. This way they can use a single key to sign their contract invocations and be sure that no single authorization they sign spends more than 100 USDC. The limit isn't a total for the transaction: one transaction can carry several authorizations from the account, and each one starts from the full limit, as [What the spend limit covers][what-the-spend-limit-covers] explains.
 
 ### Initialization
 
@@ -242,7 +242,7 @@ impl CustomAccountInterface for AccountContract {
 
 Here it is implemented in two steps. First, authentication is performed using the signature payload and a vector of signatures. Second, authorization policy is enforced using the `auth_context` vector. This vector contains all the contract calls that are being authorized by the provided signatures.
 
-`__check_auth` is a reserved function and can only be called by the Soroban environment in response to a call to `require_auth`. Any direct call to `__check_auth` will fail. This makes it safe to write to the account contract storage from `__check_auth`, as it's guaranteed to not be called in unexpected context. For example, an account could write a running total of its spending from `__check_auth` without worrying that a bad actor will exhaust the limit by calling `__check_auth` directly. This example doesn't do that: it tracks the remaining limit only within one `__check_auth` call, as [What the spend limit covers](#what-the-spend-limit-covers) shows.
+`__check_auth` is a reserved function and can only be called by the Soroban environment in response to a call to `require_auth`. Any direct call to `__check_auth` will fail. This makes it safe to write to the account contract storage from `__check_auth`, as it's guaranteed to not be called in unexpected context. For example, an account could write a running total of its spending from `__check_auth` without worrying that a bad actor will exhaust the limit by calling `__check_auth` directly. This example doesn't do that: it tracks the remaining limit only within one `__check_auth` call, as [What the spend limit covers][what-the-spend-limit-covers] shows.
 
 ### Authentication
 
@@ -285,7 +285,7 @@ fn authenticate(
 
 Authentication here checks that there is at least one signature, that each one is valid for the payload, and that it belongs to a signer of this account contract. The check for an empty list matters: without it, anyone could authorize calls for the account by sending no signature at all.
 
-The client builds that signature: it hashes the preimage of the authorization entry, signs the hash with each key, and puts the signatures, sorted by public key, in the entry's credentials as a `Vec<AccSignature>`. [Signing Soroban invocations](/docs/build/guides/transactions/signing-soroban-invocations#auth-entry-structure) covers the entry and its preimage.
+The client builds that signature: it hashes the preimage of the authorization entry, signs the hash with each key, and puts the signatures, sorted by public key, in the entry's credentials as a `Vec<AccSignature>`. [Signing Soroban invocations][signing-soroban-invocations-2] covers the entry and its preimage.
 
 ### Authorization policy
 
@@ -401,7 +401,7 @@ recipient balance: 1200
 transfer 1001 signed by one signer: Err(Ok(Error(Context, InvalidAction)))
 ```
 
-To cap what a key spends over time, write the amount spent to storage from `__check_auth`, keyed by the period it belongs to, and check new spending against it: the host calls `__check_auth` only to verify an authorization, so no caller can change that total directly. [Advanced contract account patterns](/docs/build/guides/contract-accounts/advanced-patterns#spend-limits) describes the pattern. Count only the calls made for this account: when another account delegates to this one, the host also calls this account's `__check_auth`, with the contexts of the other account's authorization ([Delegate Auth](/docs/build/smart-contracts/example-contracts/delegate-auth) shows it), and the example's policy does not check that the `from` argument of a transfer is its own address. The rule that calls to this contract need every signer has the same gap: for an account that delegates to this one, a single key of this account can authorize that account's own admin functions. Check which account the calls are for before you use a policy like this one as a delegate.
+To cap what a key spends over time, write the amount spent to storage from `__check_auth`, keyed by the period it belongs to, and check new spending against it: the host calls `__check_auth` only to verify an authorization, so no caller can change that total directly. [Advanced contract account patterns][advanced-contract-account-patterns] describes the pattern. Count only the calls made for this account: when another account delegates to this one, the host also calls this account's `__check_auth`, with the contexts of the other account's authorization ([Delegate Auth][delegate-auth] shows it), and the example's policy does not check that the `from` argument of a transfer is its own address. The rule that calls to this contract need every signer has the same gap: for an account that delegates to this one, a single key of this account can authorize that account's own admin functions. Check which account the calls are for before you use a policy like this one as a delegate.
 
 The policy looks at three functions of a token that has a limit: `transfer` and `approve`, where it reads the amount as the third argument, and `burn`, where it reads the second. Apart from calls to the account itself and contract creation, which need every signer, everything else passes with one signature:
 
@@ -503,4 +503,12 @@ assert_eq!(
 
 ## Further Reading
 
-- [Delegate Auth example](./delegate-auth) — extends this example with CAP-71 auth delegation to registered delegate signers.
+- [Delegate Auth example][delegate-auth-example] — extends this example with CAP-71 auth delegation to registered delegate signers.
+
+[simple-account-example]: /docs/build/smart-contracts/example-contracts/simple-account
+[signing-soroban-invocations]: /docs/build/guides/transactions/signing-soroban-invocations#method-2-auth-entry-signing
+[what-the-spend-limit-covers]: #what-the-spend-limit-covers
+[signing-soroban-invocations-2]: /docs/build/guides/transactions/signing-soroban-invocations#auth-entry-structure
+[advanced-contract-account-patterns]: /docs/build/guides/contract-accounts/advanced-patterns#spend-limits
+[delegate-auth]: /docs/build/smart-contracts/example-contracts/delegate-auth
+[delegate-auth-example]: /docs/build/smart-contracts/example-contracts/delegate-auth

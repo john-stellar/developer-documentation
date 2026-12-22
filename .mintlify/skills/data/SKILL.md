@@ -41,21 +41,21 @@ Stellar provides two API paradigms:
 
 | Task | Section |
 |------|------|
-| RPC methods and usage | [Stellar RPC](#stellar-rpc) (below) |
-| Horizon endpoints, common operations, streaming, pagination | [Horizon API (Legacy)](#horizon-api-legacy) |
-| Migration strategy | [Migration: Horizon to RPC](#migration-horizon-to-rpc) (below) |
-| Data history/indexing options | [Historical Data Access](#historical-data-access) (below) |
-| Environment setup and endpoints | [Network Configuration](#network-configuration) (below) |
+| RPC methods and usage | [Stellar RPC][stellar-rpc] (below) |
+| Horizon endpoints, common operations, streaming, pagination | [Horizon API (Legacy)][horizon-api-legacy] |
+| Migration strategy | [Migration: Horizon to RPC][migration-horizon-to-rpc] (below) |
+| Data history/indexing options | [Historical Data Access][historical-data-access] (below) |
+| Environment setup and endpoints | [Network Configuration][network-configuration] (below) |
 
 ## Stellar RPC
 
 ### Endpoints
 
-> Note: SDF directly provides Futurenet public RPC. For Mainnet RPC, select a provider from the [RPC providers directory](https://developers.stellar.org/docs/data/apis/rpc/providers).
+> Note: SDF directly provides Futurenet public RPC. For Mainnet RPC, select a provider from the [RPC providers directory][rpc-providers-directory].
 
 | Network | RPC URL |
 |---------|---------|
-| Mainnet | Provider-specific endpoint (see [RPC providers directory](https://developers.stellar.org/docs/data/apis/rpc/providers)) |
+| Mainnet | Provider-specific endpoint (see [RPC providers directory][rpc-providers-directory]) |
 | Testnet | `https://soroban-testnet.stellar.org` |
 | Futurenet | `https://rpc-futurenet.stellar.org` |
 | Local | `http://localhost:8000/rpc` |
@@ -262,7 +262,7 @@ setInterval(pollForUpdates, 5000);
 
 ## Historical Data Access
 
-For data older than the RPC retention window (~7 days — not available via most RPC methods; `getLedgers` reaches further only on data-lake-backed providers, see [Data Lake](#data-lake) below):
+For data older than the RPC retention window (~7 days — not available via most RPC methods; `getLedgers` reaches further only on data-lake-backed providers, see [Data Lake][data-lake] below):
 
 ### Hubble (BigQuery)
 
@@ -285,7 +285,7 @@ Self-hosted data pipeline for processing Stellar ledger data:
 RPC "Infinite Scroll" is powered by the Stellar data lake — a cloud-based object store (SEP-0054 format). Deep `getLedgers` history is a property of the **provider**, not the method: an instance only serves history past its retention window if its operator wired a data lake in. Instances without one (the public SDF testnet RPC included) reject older start ledgers with JSON-RPC `-32600` — compare your target against `getHealth().oldestLedger` before paging back.
 - **Public access**: `s3://aws-public-blockchain/v1.1/stellar/ledgers/pubnet` (AWS Open Data)
 - **Self-host**: Use Galexie to export to AWS S3 or Google Cloud Storage
-- **Hosted**: [Quasar (Lightsail Network)](https://quasar.lightsail.network) provides hosted Galexie Data Lake + Archive RPC endpoints
+- **Hosted**: [Quasar (Lightsail Network)][quasar-lightsail-network] provides hosted Galexie Data Lake + Archive RPC endpoints
 - **Size**: ~3.8TB, growing ~0.5TB/year
 - **Cost**: ~$160/month self-hosted ($60 compute + $100 storage)
 - **Docs**: https://developers.stellar.org/docs/data/apis/rpc/admin-guide/data-lake-integration
@@ -303,8 +303,8 @@ See the full indexer directory: https://developers.stellar.org/docs/data/indexer
 
 ## Network Configuration
 
-> For a React/Next.js-specific setup, see the [dapp skill](/.well-known/agent-skills/dapp/skill.md).
-> For mainnet RPC, set `STELLAR_MAINNET_RPC_URL` from a provider in the [RPC providers directory](https://developers.stellar.org/docs/data/apis/rpc/providers).
+> For a React/Next.js-specific setup, see the [dapp skill][dapp-skill].
+> For mainnet RPC, set `STELLAR_MAINNET_RPC_URL` from a provider in the [RPC providers directory][rpc-providers-directory].
 
 ### Environment-Based Setup
 
@@ -430,7 +430,7 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3): Promise<T> {
 
 # Horizon API (Legacy)
 
-Horizon REST endpoints, common operations, streaming, and pagination. Companion to [SKILL.md](#stellar-data-rpc--horizon) — new projects should prefer Stellar RPC; see the [migration guide](#migration-horizon-to-rpc).
+Horizon REST endpoints, common operations, streaming, and pagination. Companion to [SKILL.md][skill-md] — new projects should prefer Stellar RPC; see the [migration guide][migration-horizon-to-rpc].
 
 ### Endpoints
 
@@ -597,3 +597,14 @@ if (page.records.length > 0) {
 // Previous page
 page = await page.prev();
 ```
+
+[stellar-rpc]: #stellar-rpc
+[horizon-api-legacy]: #horizon-api-legacy
+[migration-horizon-to-rpc]: #migration-horizon-to-rpc
+[historical-data-access]: #historical-data-access
+[network-configuration]: #network-configuration
+[rpc-providers-directory]: https://developers.stellar.org/docs/data/apis/rpc/providers
+[data-lake]: #data-lake
+[quasar-lightsail-network]: https://quasar.lightsail.network
+[dapp-skill]: /.well-known/agent-skills/dapp/skill.md
+[skill-md]: #stellar-data-rpc--horizon

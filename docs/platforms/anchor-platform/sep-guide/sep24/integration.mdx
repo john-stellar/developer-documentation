@@ -71,7 +71,7 @@ To support the exchange of non-equivalent assets, the Anchor Platform exposes a 
 
 SEP-24 deposit flow diagram defines sequence/rules of the transaction's status transition and a set of JSON-RPC methods that should be called to change that status. You can't define the status you want to set for a specific transaction in your requests. Each JSON-RPC method defines data structures that it expects in request. If request doesn't contain a required attributes, the Anchor Platform will return and error and won't change status of the transaction.
 
-[![sep24 deposit flow](/assets/ap/sep24-deposit-flow-diagram.png)](/assets/ap/sep24-deposit-flow-diagram.png)
+[![sep24 deposit flow](/assets/ap/sep24-deposit-flow-diagram.png)][link]
 
 <Tip>
 
@@ -148,7 +148,7 @@ When the KYC process is long (for example, ID verification), it's advised to fir
 
 <Tip>
 
-This step is optional. Most businesses don't use it. You can skip it and go to the [next step](#funds-received).
+This step is optional. Most businesses don't use it. You can skip it and go to the [next step][next-step].
 
 Using this status is recommended when KYC verification may need to be performed asynchronously.
 
@@ -458,7 +458,7 @@ If a sum of refunds is less than `amount_in`, the status of the transaction will
 
 ### Refund Pending
 
-It's similar to [Refund sent](#refund-sent), but it handles a case when a refund has been submitted to external network but is not yet confirmed. The status of the transaction is set to `pending_external`. This is the status that will be set when waiting for Bitcoin or other external crypto network to complete a transaction, or when waiting for a bank transfer.
+It's similar to [Refund sent][refund-sent], but it handles a case when a refund has been submitted to external network but is not yet confirmed. The status of the transaction is set to `pending_external`. This is the status that will be set when waiting for Bitcoin or other external crypto network to complete a transaction, or when waiting for a bank transfer.
 
 ### Transaction Error
 
@@ -608,7 +608,7 @@ To execute this, you need to run:
 
 This diagram defines a sequence/rules of transaction's status transition for SEP-24 withdrawal flow.
 
-[![sep24 withdrawal flow](/assets/ap/sep24-withdrawal-flow-diagram.png)](/assets/ap/sep24-withdrawal-flow-diagram.png)
+[![sep24 withdrawal flow](/assets/ap/sep24-withdrawal-flow-diagram.png)][link-2]
 
 <Tip>
 
@@ -696,7 +696,7 @@ The Stellar account that will be used to receive funds should be configured.
 
 ### Processing KYC Information {#processing-kyc-information-1}
 
-This step is optional, and it's similar to [Processing KYC Information](#processing-kyc-information) of the deposit flow.
+This step is optional, and it's similar to [Processing KYC Information][processing-kyc-information] of the deposit flow.
 
 ### Funds Received {#funds-received-1}
 
@@ -897,23 +897,23 @@ To execute this, you need to run:
 
 ### Refund Sent
 
-The refund logic works in the same way as for the deposit flow. For more details, see [Refund Sent](#refund-sent) of the deposit flow.
+The refund logic works in the same way as for the deposit flow. For more details, see [Refund Sent][refund-sent] of the deposit flow.
 
 ### Transaction Error {#transaction-error-1}
 
-Works in the same manner as for the deposit flow. For more details, see [Transaction Error](#transaction-error) of the deposit flow.
+Works in the same manner as for the deposit flow. For more details, see [Transaction Error][transaction-error] of the deposit flow.
 
 ### Expired Transaction {#expired-transaction-1}
 
-Works in the same manner as for the deposit flow. For more details, see [Expired Transaction](#expired-transaction) of the deposit flow.
+Works in the same manner as for the deposit flow. For more details, see [Expired Transaction][expired-transaction] of the deposit flow.
 
 ### On-Hold Transaction {#on-hold-transaction-1}
 
-Works in the same manner as for the deposit flow. For more details, see [On-Hold Transaction](#on-hold-transaction) of the deposit flow.
+Works in the same manner as for the deposit flow. For more details, see [On-Hold Transaction][on-hold-transaction] of the deposit flow.
 
 ### Transaction Recovery {#transaction-recovery-1}
 
-Works in the same manner as for the deposit flow. For more details, see [Transaction Recovery](#transaction-recovery) of the deposit flow.
+Works in the same manner as for the deposit flow. For more details, see [Transaction Recovery][transaction-recovery] of the deposit flow.
 
 ## Tracking Stellar Transactions
 
@@ -924,3 +924,13 @@ Works in the same manner as for the deposit flow. For more details, see [Transac
 [event-handling]: /docs/platforms/anchor-platform/admin-guide/events
 [rate-callback]: /docs/platforms/anchor-platform/api-reference/callbacks
 [json-rpc-methods]: /docs/platforms/anchor-platform/api-reference/platform/rpc/methods
+
+[link]: /assets/ap/sep24-deposit-flow-diagram.png
+[next-step]: #funds-received
+[refund-sent]: #refund-sent
+[link-2]: /assets/ap/sep24-withdrawal-flow-diagram.png
+[processing-kyc-information]: #processing-kyc-information
+[transaction-error]: #transaction-error
+[expired-transaction]: #expired-transaction
+[on-hold-transaction]: #on-hold-transaction
+[transaction-recovery]: #transaction-recovery

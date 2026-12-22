@@ -12,9 +12,9 @@ description: "Reference documentation for the Reflector Prices Data CEX Snapshot
 | Natural Key(s) | asset_code, valid_from |
 | Partition Field(s) | N/A |
 | Clustered Field(s) | asset_code |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.reflector_prices_data_cex_snapshot) |
+| Documentation | [dbt docs][dbt-docs] |
 
-This table captures historical snapshots of the exchange price of bridged assets or tokens in their native chains. Prices originate from the [Reflector](https://reflector.network/) oracle contracts on Stellar. The `valid_from` and `valid_to` timestamps identify when each record was active.
+This table captures historical snapshots of the exchange price of bridged assets or tokens in their native chains. Prices originate from the [Reflector][reflector-2] oracle contracts on Stellar. The `valid_from` and `valid_to` timestamps identify when each record was active.
 
 ## Column Details
 
@@ -30,3 +30,6 @@ This table captures historical snapshots of the exchange price of bridged assets
 | valid_to | The timestamp when this row is no longer valid. If `null`, the record is currently active. | TIMESTAMP |  | No |  |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.reflector_prices_data_cex_snapshot
+[reflector-2]: https://reflector.network/

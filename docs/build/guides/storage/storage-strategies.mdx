@@ -11,15 +11,15 @@ import LedgerLimits from "/snippets/network-settings/ledger-limits.mdx";
 import Sizes from "/snippets/network-settings/sizes.mdx";
 import Lifetimes from "/snippets/network-settings/lifetimes.mdx";
 
-How experienced teams lay out contract state on Stellar — from a first counter to protocol-scale data layouts. The strategies below are ordered from simplest to most complex and grounded in current production contracts and official examples. They are not mutually exclusive: each one applies to a _piece_ of state, not to a whole contract, and production contracts routinely compose several — a single lending pool keeps its config in instance storage (Strategy 1), one entry per user position (Strategy 2), and a bounded reserve list (Strategy 6). Use the [decision path](#decision-path-composing-strategies) to pick a strategy per piece of state.
+How experienced teams lay out contract state on Stellar — from a first counter to protocol-scale data layouts. The strategies below are ordered from simplest to most complex and grounded in current production contracts and official examples. They are not mutually exclusive: each one applies to a _piece_ of state, not to a whole contract, and production contracts routinely compose several — a single lending pool keeps its config in instance storage (Strategy 1), one entry per user position (Strategy 2), and a bounded reserve list (Strategy 6). Use the [decision path][decision-path] to pick a strategy per piece of state.
 
 <Info>
 
 **Protocol and limits snapshot**
 
-**Checked:** December 3, 2026, against Mainnet's settings at ledger 65,799,107. **Protocol:** Stellar Protocol 30. The per-ledger limits include the [SLP-0007](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0007.md) network settings upgrade, live on Mainnet since October 22, 2026.
+**Checked:** December 3, 2026, against Mainnet's settings at ledger 65,799,107. **Protocol:** Stellar Protocol 30. The per-ledger limits include the [SLP-0007][slp-0007-2] network settings upgrade, live on Mainnet since October 22, 2026.
 
-Mainnet resource limits are network settings that validators can change, and the strategy list itself can grow with the ecosystem. Verify any limit quoted here — such as the 200 disk-read-entry and 200 write-entry caps per transaction — with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (see [RPC providers](/docs/data/apis/rpc/providers) for a mainnet RPC URL) or on [Stellar Laboratory](https://lab.stellar.org/network-limits). The current values are tabulated in the [appendix](#appendix-mainnet-limits).
+Mainnet resource limits are network settings that validators can change, and the strategy list itself can grow with the ecosystem. Verify any limit quoted here — such as the 200 disk-read-entry and 200 write-entry caps per transaction — with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (see [RPC providers][rpc-providers] for a mainnet RPC URL) or on [Stellar Laboratory][stellar-laboratory]. The current values are tabulated in the [appendix][appendix-2].
 
 </Info>
 
@@ -111,10 +111,10 @@ pub fn deposit(e: Env, from: Address, amount: i128) {
 
 **In the wild**
 
-- [`stellar/soroban-examples`](https://github.com/stellar/soroban-examples) — [`liquidity_pool/src/lib.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/liquidity_pool/src/lib.rs#L10-L26) stores tokens, reserves, and total shares in instance storage; [`account/src/lib.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/account/src/lib.rs#L27-L53) stores its signer entries and signer count there.
-- [`soroswap/core`](https://github.com/soroswap/core) — [`contracts/pair/src/storage.rs`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/pair/src/storage.rs#L7-L40) keeps `Token0/Token1/Reserve0/Reserve1/Factory/KLast` in instance storage: every swap touches reserves, so co-locating them minimizes footprint.
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — [`pool/src/storage.rs`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L208-L223): admin, backstop, config under `Symbol` keys.
-- [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — fungible-token metadata in [`packages/tokens/src/fungible/storage.rs`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L33-L126) and the ownable `Owner` key in [`packages/access/src/ownable/storage.rs`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/ownable/storage.rs#L13-L51) use instance storage.
+- [`stellar/soroban-examples`][stellar-soroban-examples] — [`liquidity_pool/src/lib.rs`][liquidity-pool-src-lib-rs] stores tokens, reserves, and total shares in instance storage; [`account/src/lib.rs`][account-src-lib-rs] stores its signer entries and signer count there.
+- [`soroswap/core`][soroswap-core] — [`contracts/pair/src/storage.rs`][contracts-pair-src-storage-rs] keeps `Token0/Token1/Reserve0/Reserve1/Factory/KLast` in instance storage: every swap touches reserves, so co-locating them minimizes footprint.
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — [`pool/src/storage.rs`][pool-src-storage-rs]: admin, backstop, config under `Symbol` keys.
+- [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — fungible-token metadata in [`packages/tokens/src/fungible/storage.rs`][packages-tokens-src-fungible-storage-rs] and the ownable `Owner` key in [`packages/access/src/ownable/storage.rs`][packages-access-src-ownable-storage-rs] use instance storage.
 
 ## Strategy 2: One entry per entity — keyed by a `DataKey` enum {#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum}
 
@@ -145,7 +145,7 @@ pub fn read_balance(e: &Env, addr: Address) -> i128 {
 }
 ```
 
-Note the two idioms: **absent-means-default** (don't create entries to store zero), which holds where the storage type makes a missing entry mean "never set" ([what a missing entry means](#missing-entry)), and **bump-on-access** (see Strategy 5).
+Note the two idioms: **absent-means-default** (don't create entries to store zero), which holds where the storage type makes a missing entry mean "never set" ([what a missing entry means][what-a-missing-entry-means]), and **bump-on-access** (see Strategy 5).
 
 ### What a missing entry means {#missing-entry}
 
@@ -192,23 +192,23 @@ pub fn redeem_until(e: Env, nonce: u64, expires_at: u32) -> Result<(), Error> {
 }
 ```
 
-With the test host set to mainnet's [minimum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl) for a temporary entry, 17,280 ledgers (Protocol 30), the mark of `redeem` expires a day after it is written, and the same nonce is accepted again (test host, soroban-sdk 30.0.0):
+With the test host set to mainnet's [minimum lifetime][minimum-lifetime] for a temporary entry, 17,280 ledgers (Protocol 30), the mark of `redeem` expires a day after it is written, and the same nonce is accepted again (test host, soroban-sdk 30.0.0):
 
 ```text wrap
 test test::replay_default_unused_accepts_nonce_after_mark_expires ... ledger 0: first redeem Ok(Ok(())); mark lifetime 17279; replay Err(Ok(AlreadyUsed))
 ledger 17280, past the mark's lifetime: replay Ok(Ok(()))
 ```
 
-`redeem_until` takes the ledger the message expires at, refuses the message after it, and keeps the mark alive until then, so the mark disappears only once the message is refused anyway. A deadline more than `max_ttl()` ledgers ahead makes the call fail, since a temporary entry can't be extended past that lifetime ([Default lifetime policies](#default-policies)):
+`redeem_until` takes the ledger the message expires at, refuses the message after it, and keeps the mark alive until then, so the mark disappears only once the message is refused anyway. A deadline more than `max_ttl()` ledgers ahead makes the call fail, since a temporary entry can't be extended past that lifetime ([Default lifetime policies][default-lifetime-policies]):
 
 ```text wrap
 ...
 ledger 51841, past the mark's lifetime: replay Err(Ok(MessageExpired))
 ```
 
-Use a default for a missing entry only where "never set" and the default mean the same thing. For temporary data that guards a deadline, put the deadline in the value or the signed message and check it, or keep the guard in persistent storage. To check an expiry in a test, move the ledger past the entry's lifetime, as the [lifetime testing guide](/docs/build/guides/archival/test-ttl-extension#expired-entry) shows.
+Use a default for a missing entry only where "never set" and the default mean the same thing. For temporary data that guards a deadline, put the deadline in the value or the signed message and check it, or keep the guard in persistent storage. To check an expiry in a test, move the ledger past the entry's lifetime, as the [lifetime testing guide][lifetime-testing-guide] shows.
 
-The [state archival page](/docs/learn/fundamentals/contract-development/storage/state-archival) describes the storage types and lifetimes.
+The [state archival page][state-archival-page] describes the storage types and lifetimes.
 
 **Trade-offs**
 
@@ -218,9 +218,9 @@ The [state archival page](/docs/learn/fundamentals/contract-development/storage/
 
 **In the wild**
 
-- [`stellar/soroban-examples`](https://github.com/stellar/soroban-examples) — [`token/src/balance.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/balance.rs#L4-L22), the canonical per-holder persistent balance layout; [`liquidity_pool`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/liquidity_pool/src/lib.rs#L10-L62) (`Shares(Address)`).
-- [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — fungible [`Balance(Address)`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L34-L60) entries are persistent and extended explicitly; the smart account keeps [one persistent entry per signer](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/accounts/src/smart_account/storage.rs#L36-L41) (`SignerData(u32)`, deduplicated through a `SignerLookup` hash entry) and [extends the TTL on every read](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/accounts/src/smart_account/storage.rs#L1421-L1432).
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — one persistent [`Positions(Address)`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L176-L196) entry per user and separate [`ResConfig(Address)`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L338-L370) and [`ResData(Address)`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L432-L456) entries per reserve.
+- [`stellar/soroban-examples`][stellar-soroban-examples] — [`token/src/balance.rs`][token-src-balance-rs], the canonical per-holder persistent balance layout; [`liquidity_pool`][liquidity-pool] (`Shares(Address)`).
+- [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — fungible [`Balance(Address)`][balance-address] entries are persistent and extended explicitly; the smart account keeps [one persistent entry per signer][one-persistent-entry-per-signer] (`SignerData(u32)`, deduplicated through a `SignerLookup` hash entry) and [extends the TTL on every read][extends-the-ttl-on-every-read].
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — one persistent [`Positions(Address)`][positions-address] entry per user and separate [`ResConfig(Address)`][resconfig-address] and [`ResData(Address)`][resdata-address] entries per reserve.
 
 ## Strategy 3: Composite keys — multi-dimensional lookups {#strategy-3-composite-keys--multi-dimensional-lookups}
 
@@ -251,10 +251,10 @@ pub enum DataKey { Allowance(Address, Address) } // (from, spender)
 
 The difference is size versus safety: the tuple form is smaller (120 B vs 160 B for this key — meaningful under the 250 B cap), while named fields won't let you accidentally swap `from` and `spender` when building the key.
 
-**Variation — time-bucketed keys.** When one dimension is time, put the bucket in the key so data self-partitions: each epoch writes a new key, and old buckets expire on their own (the lifecycle half is Strategy 4). With no enumeration, a bucket is readable only if you can recompute its key — so bucket by time only when old data is disposable or its keys are derivable. The [`mint-lock`](https://github.com/stellar/soroban-examples/tree/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock) example implements this end-to-end:
+**Variation — time-bucketed keys.** When one dimension is time, put the bucket in the key so data self-partitions: each epoch writes a new key, and old buckets expire on their own (the lifecycle half is Strategy 4). With no enumeration, a bucket is readable only if you can recompute its key — so bucket by time only when old data is disposable or its keys are derivable. The [`mint-lock`][mint-lock] example implements this end-to-end:
 
-- [`StorageKey::MinterStats(contract, minter, epoch_length, epoch)`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L28-L31) — `epoch_length` sits in the key, so a config change does not orphan old buckets.
-- [`mint()`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L134-L163) — derives the epoch from the ledger sequence (`sequence / epoch_length`), tracks consumption under that key, and extends the temporary entry only to the end of its epoch.
+- [`StorageKey::MinterStats(contract, minter, epoch_length, epoch)`][storagekey-minterstats-contract-minter-epoch-len] — `epoch_length` sits in the key, so a config change does not orphan old buckets.
+- [`mint()`][mint] — derives the epoch from the ledger sequence (`sequence / epoch_length`), tracks consumption under that key, and extends the temporary entry only to the end of its epoch.
 
 **Trade-offs**
 
@@ -264,10 +264,10 @@ The difference is size versus safety: the tuple form is smaller (120 B vs 160 B 
 
 **In the wild**
 
-- [`stellar/soroban-examples`](https://github.com/stellar/soroban-examples) — [`token/src/allowance.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/allowance.rs#L5-L6) ([`(from, spender)`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/storage_types.rs#L12-L15)), [`mint-lock`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L27-L28) (epoch-bucketed minter stats).
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — [`UserBalance(PoolUserKey{pool,user})`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/storage.rs#L69-L77), [`UserEmis(UserReserveKey{user,reserve_id})`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L112-L138), and [auctions keyed by user plus auction type](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L119-L140).
-- [`soroswap/core`](https://github.com/soroswap/core) — [`PairAddressesByTokens(Pair(Address, Address))`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/storage.rs#L15) with the [sorted token tuple](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/pair.rs#L21-L27) → O(1) pair lookup.
-- [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — access-control membership uses [`HasRole(Address, Symbol)`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/access_control/storage.rs#L23).
+- [`stellar/soroban-examples`][stellar-soroban-examples] — [`token/src/allowance.rs`][token-src-allowance-rs] ([`(from, spender)`][from-spender]), [`mint-lock`][mint-lock-2] (epoch-bucketed minter stats).
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — [`UserBalance(PoolUserKey{pool,user})`][userbalance-pooluserkey-pool-user], [`UserEmis(UserReserveKey{user,reserve_id})`][useremis-userreservekey-user-reserve-id], and [auctions keyed by user plus auction type][auctions-keyed-by-user-plus-auction-type].
+- [`soroswap/core`][soroswap-core] — [`PairAddressesByTokens(Pair(Address, Address))`][pairaddressesbytokens-pair-address-address] with the [sorted token tuple][sorted-token-tuple] → O(1) pair lookup.
+- [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — access-control membership uses [`HasRole(Address, Symbol)`][hasrole-address-symbol].
 
 ## Strategy 4: Temporary storage for data with a deadline {#strategy-4-temporary-storage-for-data-with-a-deadline}
 
@@ -306,15 +306,15 @@ The TTL alone is not the whole guarantee, for two reasons: the network enforces 
 **Trade-offs**
 
 - Half-price rent; entries are deleted on TTL expiry without a cleanup transaction.
-- Deleted means deleted — never put funds-bearing or must-not-lose state here. If nobody extends the entry and it expires early, your code must treat "absent" identically to "expired" (see [what a missing entry means](#missing-entry)).
+- Deleted means deleted — never put funds-bearing or must-not-lose state here. If nobody extends the entry and it expires early, your code must treat "absent" identically to "expired" (see [what a missing entry means][what-a-missing-entry-means]).
 - Minimum TTL is about 1 day — shorter deadlines must be enforced by the value check, not the TTL.
 
 **In the wild**
 
-- [`stellar/soroban-examples`](https://github.com/stellar/soroban-examples) — [`token/src/allowance.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/allowance.rs#L4-L47), the canonical example; [`mint-lock`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L153-L163) epoch stats extended to the end of each epoch.
-- [`reflector-network/reflector-contract`](https://github.com/reflector-network/reflector-contract) — [`oracle/src/prices.rs`](https://github.com/reflector-network/reflector-contract/blob/4c6368f5d66ae848adb9cfa2591198b54c4db6e1/oracle/src/prices.rs#L168-L188) stores price updates in temporary entries keyed by timestamp. Its TTL is [derived from the configured retention period, a five-second-ledger estimate, and a 2× safety factor](https://github.com/reflector-network/reflector-contract/blob/4c6368f5d66ae848adb9cfa2591198b54c4db6e1/oracle/src/prices.rs#L183-L184); the instance cache is a bounded `Vec`.
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — [auctions](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L637-L647), [queued reserve configs](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L401-L408), and `ProposedAdmin` use temporary storage; [`ProposedAdmin` is initialized with a 10-day TTL](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L239-L247).
-- [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — [fungible allowances](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L18-L20) and pending role or ownership transfers use temporary storage and enforce a [stored `live_until_ledger`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/role_transfer/storage.rs#L132-L134).
+- [`stellar/soroban-examples`][stellar-soroban-examples] — [`token/src/allowance.rs`][token-src-allowance-rs-2], the canonical example; [`mint-lock`][mint-lock-3] epoch stats extended to the end of each epoch.
+- [`reflector-network/reflector-contract`][reflector-network-reflector-contract] — [`oracle/src/prices.rs`][oracle-src-prices-rs] stores price updates in temporary entries keyed by timestamp. Its TTL is [derived from the configured retention period, a five-second-ledger estimate, and a 2× safety factor][derived-from-the-configured-retention-period-a-f]; the instance cache is a bounded `Vec`.
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — [auctions][auctions-2], [queued reserve configs][queued-reserve-configs], and `ProposedAdmin` use temporary storage; [`ProposedAdmin` is initialized with a 10-day TTL][proposedadmin-is-initialized-with-a-10-day-ttl].
+- [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — [fungible allowances][fungible-allowances] and pending role or ownership transfers use temporary storage and enforce a [stored `live_until_ledger`][stored-live-until-ledger].
 
 ## Strategy 5: TTL management — bump-on-access {#strategy-5-ttl-management--bump-on-access}
 
@@ -373,13 +373,13 @@ The same threshold → bump call exists on temporary storage and suits regenerab
 
 **In the wild.** Every contract with instance or persistent state deals with TTL management in some capacity. Three examples:
 
-- [`stellar/soroban-examples`](https://github.com/stellar/soroban-examples) — the token example's [`balance.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/balance.rs#L4-L14) explicitly extends balance TTLs.
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — [`get_persistent_default()`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/storage.rs#L97-L112) combines reads with explicit extensions.
-- [`soroswap/core`](https://github.com/soroswap/core) — [`get_persistent_extend_or_error()`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/storage.rs#L36-L49) reads and extends in one helper.
+- [`stellar/soroban-examples`][stellar-soroban-examples] — the token example's [`balance.rs`][balance-rs] explicitly extends balance TTLs.
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — [`get_persistent_default()`][get-persistent-default] combines reads with explicit extensions.
+- [`soroswap/core`][soroswap-core] — [`get_persistent_extend_or_error()`][get-persistent-extend-or-error] reads and extends in one helper.
 
 ### Default lifetime policies {#default-policies}
 
-A policy gives each kind of data a storage type, a threshold and a target for `extend_ttl`, and a moment when the contract extends it. The network bounds every policy: a new or restored persistent entry starts with the network's [minimum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl), 2,073,600 ledgers, about 120 days, and no entry lives longer than the [maximum lifetime](/docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl), 3,110,400 ledgers, about 180 days (mainnet, Protocol 30, ledger 65,799,107).
+A policy gives each kind of data a storage type, a threshold and a target for `extend_ttl`, and a moment when the contract extends it. The network bounds every policy: a new or restored persistent entry starts with the network's [minimum lifetime][minimum-lifetime], 2,073,600 ledgers, about 120 days, and no entry lives longer than the [maximum lifetime][maximum-lifetime], 3,110,400 ledgers, about 180 days (mainnet, Protocol 30, ledger 65,799,107).
 
 The table is a recommendation, with the reason for each row on its "Reason" line. Days are counted at 17,280 ledgers, the network's target of one ledger every five seconds.
 
@@ -389,11 +389,11 @@ The table is a recommendation, with the reason for each row on its "Reason" line
 | Shared state that doesn't belong in the instance entry (a capped list of reserves, per-asset data) | **Storage type:** Persistent<br/>**Threshold → target:** `max_ttl()` minus 30 days → `max_ttl()`<br/>**Extended when:** In every function that reads it<br/>**Reason:** Once archived, it makes the next caller pay to restore it |
 | Balances and other per-user records | **Storage type:** Persistent<br/>**Threshold → target:** 23 days (397,440) → 30 days (518,400)<br/>**Extended when:** On every read and write<br/>**Reason:** The call that touches a record pays its extension, so a transfer extends the recipient's record at the sender's cost. Once the policy has extended a record, an idle one has at most 30 days of rent paid ahead; a new or restored record starts at the minimum lifetime, 120 days, and the policy first extends it about 97 days later |
 | Data that must outlive its users' activity (escrowed funds, a vesting schedule) | **Storage type:** Persistent<br/>**Threshold → target:** `max_ttl()` minus 30 days → `max_ttl()`<br/>**Extended when:** On every access, and by a job outside the contract<br/>**Reason:** No call may come for months, and only an outside extension keeps it live |
-| Data bound to a deadline (allowances, replay marks) | **Storage type:** Temporary<br/>**Threshold → target:** The ledgers left until the deadline, for both<br/>**Extended when:** When written<br/>**Reason:** The deadline is stored in the value and checked, as in [the replay guard](#missing-entry). The record lives at least until the deadline (and at least the minimum temporary lifetime), and anyone can extend it, so the value check enforces the deadline; data read after the deadline, such as an auction's bids at settlement, goes in persistent storage |
+| Data bound to a deadline (allowances, replay marks) | **Storage type:** Temporary<br/>**Threshold → target:** The ledgers left until the deadline, for both<br/>**Extended when:** When written<br/>**Reason:** The deadline is stored in the value and checked, as in [the replay guard][what-a-missing-entry-means]. The record lives at least until the deadline (and at least the minimum temporary lifetime), and anyone can extend it, so the value check enforces the deadline; data read after the deadline, such as an auction's bids at settlement, goes in persistent storage |
 
 A new persistent entry starts with the minimum lifetime, about 120 days, which is longer than a 30-day target. A per-user policy therefore does nothing until the remaining lifetime falls to its threshold: 97 days after creation for the 23-day threshold of the per-user row, when 23 days of the minimum lifetime remain, and 91 days after creation for a 29-day threshold. Extending instance storage also extends the contract's code entry, so the configuration row keeps the contract's code live as well. A temporary entry can't be extended past the lifetime `max_ttl()` returns, 3,110,399 ledgers, about 180 days, so data whose deadline is further away goes in persistent storage.
 
-The gap between threshold and target sets how often an active entry is extended. With a one-day gap, an entry touched every day is extended at most once a day. Each extension pays a fixed fee of 1,271 stroops for writing the entry's lifetime record, besides its rent (mainnet, Protocol 30, ledger 65,799,107); [Resource Limits & Fees](/docs/networks/resource-limits-fees) says where to read the current rates. The measured balance entry takes 148 bytes with an account address as its key parameter and 144 bytes with a contract address. For the 148-byte entry touched daily under a one-day gap, the fixed fees, with the creation's, make 0.0350796 XLM of the first year's 0.1162863 XLM. A seven-day gap, as in the per-user row, pays that fee at most once a week.
+The gap between threshold and target sets how often an active entry is extended. With a one-day gap, an entry touched every day is extended at most once a day. Each extension pays a fixed fee of 1,271 stroops for writing the entry's lifetime record, besides its rent (mainnet, Protocol 30, ledger 65,799,107); [Resource Limits & Fees][resource-limits-fees] says where to read the current rates. The measured balance entry takes 148 bytes with an account address as its key parameter and 144 bytes with a contract address. For the 148-byte entry touched daily under a one-day gap, the fixed fees, with the creation's, make 0.0350796 XLM of the first year's 0.1162863 XLM. A seven-day gap, as in the per-user row, pays that fee at most once a week.
 
 `e.storage().max_ttl()` returns the longest lifetime an extension can give, one ledger less than the network's maximum lifetime: 3,110,399 ledgers under mainnet's settings (Protocol 30), and a persistent entry asked for more is capped there. Pass `max_ttl()` as the target in place of a constant, so the policy follows the network setting when a vote changes it.
 
@@ -430,13 +430,13 @@ max_entry_ttl 2592000: max_ttl 2591999, long policy threshold 2073599; touch_ins
 
 Under the long rows, the call that finds 30 days of the maximum gone pays 30 days of rent for each entry it extends. For instance storage, that includes the code entry, whose rent is charged on its encoded size plus its size in memory, at a third of the rate of other entries. For the example contract above, 2,361 bytes of Wasm, the 30-day extension comes to 0.9409487 XLM, computed with the host's rent formula from the entry sizes on the test host and mainnet's rates at ledger 65,799,107.
 
-The first call after deployment finds the instance and the code at the minimum lifetime, below the threshold, so it extends both to `max_ttl()`, 60 days further, and pays rent for every ledger it adds: 1.8816431 XLM, computed the same way. With any gap of up to 60 days, the first call pays for the whole 60 days; after that, a one-day gap spreads the extensions over daily calls, each paying one day of rent and a fixed fee per entry. These costs grow with the contract: at the same rates, one with 57 KB of Wasm pays about 19 XLM for a 30-day extension and about 38 XLM for the first one. Don't leave that to your users: extend the instance and the code yourself right after you deploy, then run [a scheduled job](/docs/build/guides/archival/keep-data-alive) that extends them before the contract's own threshold is reached.
+The first call after deployment finds the instance and the code at the minimum lifetime, below the threshold, so it extends both to `max_ttl()`, 60 days further, and pays rent for every ledger it adds: 1.8816431 XLM, computed the same way. With any gap of up to 60 days, the first call pays for the whole 60 days; after that, a one-day gap spreads the extensions over daily calls, each paying one day of rent and a fixed fee per entry. These costs grow with the contract: at the same rates, one with 57 KB of Wasm pays about 19 XLM for a 30-day extension and about 38 XLM for the first one. Don't leave that to your users: extend the instance and the code yourself right after you deploy, then run [a scheduled job][a-scheduled-job] that extends them before the contract's own threshold is reached.
 
 To bound how far one call extends an entry, use `extend_ttl_with_limits`, available on persistent and instance storage since soroban-sdk 26.
 
 A call simulated before the lifetime reaches the threshold and included after it fails with `insufficient_refundable_fee`, because the signed fee leaves out the extension's rent. Simulate again and resend. A job that extends the entry before the threshold is reached avoids this.
 
-An entry nobody touches expires whatever its policy, unless a job outside the contract extends it. [Keep your contract's data alive](/docs/build/guides/archival/keep-data-alive) builds such a job with `stellar contract extend`, and the guide to [extending a persistent entry](/docs/build/guides/archival/extend-persistent-entry) builds the extension operation with the JavaScript SDK.
+An entry nobody touches expires whatever its policy, unless a job outside the contract extends it. [Keep your contract's data alive][a-scheduled-job] builds such a job with `stellar contract extend`, and the guide to [extending a persistent entry][extending-a-persistent-entry] builds the extension operation with the JavaScript SDK.
 
 ## Strategy 6: Bounded collections — a capped Vec or Map in one entry {#strategy-6-bounded-collections--a-capped-vec-or-map-in-one-entry}
 
@@ -477,7 +477,7 @@ The list entry stores only _identifiers_; per-item detail lives in its own entry
 
 **In the wild**
 
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — the pool stores reserve identifiers in one persistent [`ResList`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L480-L495) entry and [rejects additions beyond 30 reserves](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/constants.rs#L16). Reserve details remain in per-asset entries.
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — the pool stores reserve identifiers in one persistent [`ResList`][reslist] entry and [rejects additions beyond 30 reserves][rejects-additions-beyond-30-reserves]. Reserve details remain in per-asset entries.
 
 ## Strategy 7: Pack vs. split — group state by access pattern {#strategy-7-pack-vs-split--group-state-by-access-pattern}
 
@@ -505,7 +505,7 @@ pub struct Positions {                       // ONE persistent entry per user
 Two details keep Blend's packed `Positions` entry small:
 
 1. The maps key by reserve index (`u32`) rather than asset `Address` — a smaller map key that doubles as a pointer into the pool's bounded reserve list from Strategy 6.
-2. The entry is explicitly capped: [`require_under_max`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/pool/pool.rs#L93-L98) rejects any action that would grow a user's count of liability plus collateral positions past the pool's [`max_positions`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L26-L32) config — Strategy 6's hard cap applied _inside_ an entry.
+2. The entry is explicitly capped: [`require_under_max`][require-under-max] rejects any action that would grow a user's count of liability plus collateral positions past the pool's [`max_positions`][max-positions] config — Strategy 6's hard cap applied _inside_ an entry.
 
 Blend's reserves show the split side of the same trade-off: each asset's state is divided into `ResConfig` (admin-set parameters, cold) and `ResData` (rates updated on every accrual, hot), so a rate update writes the small hot entry without rewriting the config.
 
@@ -519,12 +519,12 @@ Blend's reserves show the split side of the same trade-off: each asset's state i
 | Parallelism between parts | none | possible when transactions do not overlap |
 | Size ceiling | 64 KiB for the whole entry | 64 KiB per individual entry |
 
-To change the layout of stored entries after the contract is deployed, follow [Migrate contract storage data when upgrading data structures](/docs/build/guides/storage/migrate-contract-storage).
+To change the layout of stored entries after the contract is deployed, follow [Migrate contract storage data when upgrading data structures][migrate-contract-storage-data-when-upgrading-dat].
 
 **In the wild**
 
-- Packed: Blend stores a user's liabilities, collateral, and supply maps in one [`Positions(Address)`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/pool/user.rs#L11-L14) entry; backstop shares and queued withdrawals share one [`UserBalance`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/backstop/user.rs#L19-L21) entry; OZ's smart account packs a rule's metadata, signer IDs, and policy IDs into one [`ContextRuleEntry`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/accounts/src/smart_account/storage.rs#L56-L71), cutting auth-check reads from three to one.
-- Split: Blend [`ResConfig`/`ResData`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L126-L139) pairs; OZ fungible [`Balance` vs `Allowance` vs `Meta`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L33-L37); every token's balance-per-entry layout.
+- Packed: Blend stores a user's liabilities, collateral, and supply maps in one [`Positions(Address)`][positions-address-2] entry; backstop shares and queued withdrawals share one [`UserBalance`][userbalance] entry; OZ's smart account packs a rule's metadata, signer IDs, and policy IDs into one [`ContextRuleEntry`][contextruleentry], cutting auth-check reads from three to one.
+- Split: Blend [`ResConfig`/`ResData`][resconfig-resdata] pairs; OZ fungible [`Balance` vs `Allowance` vs `Meta`][balance-vs-allowance-vs-meta]; every token's balance-per-entry layout.
 
 ## Strategy 8: Enumeration — build the index yourself {#strategy-8-enumeration--build-the-index-yourself}
 
@@ -573,14 +573,14 @@ remove(OwnerTokensIndex(to_be_removed_id));                        // drop remov
 | (b) double map + swap-pop | O(1) | O(1) | O(1) | O(page) | no | 2 (forward + reverse) |
 | (c) events only | O(1) | O(1) | ✗ | ✗ | n/a | 0 |
 
-The number of updates stays constant as the list grows. Removing a non-tail item changes four index entries (two writes and two deletes). Removing the tail takes two deletes. If you also keep a separate count, updating it brings the totals to five and three. OpenZeppelin's [owner index](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/non_fungible/extensions/enumerable/storage.rs#L489-L529) instead uses the owner's already decremented balance as the last index.
+The number of updates stays constant as the list grows. Removing a non-tail item changes four index entries (two writes and two deletes). Removing the tail takes two deletes. If you also keep a separate count, updating it brings the totals to five and three. OpenZeppelin's [owner index][owner-index] instead uses the owner's already decremented balance as the last index.
 
 Budget for the full call, including the balance update. Keeping both directions live also adds two entries per item. If only off-chain consumers need the list, use events (variant c).
 
 **In the wild**
 
-- (a) [`soroswap/core`](https://github.com/soroswap/core) — [`contracts/factory/src/storage.rs`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/storage.rs#L11-L19), the dual-index registry.
-- (b) [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — [access-control role enumeration](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/access_control/storage.rs#L21-L29) and [`packages/tokens/src/non_fungible/extensions/enumerable/storage.rs`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/non_fungible/extensions/enumerable/storage.rs#L39-L45) use forward and reverse indexes and move the last item into a removed slot.
+- (a) [`soroswap/core`][soroswap-core] — [`contracts/factory/src/storage.rs`][contracts-factory-src-storage-rs], the dual-index registry.
+- (b) [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — [access-control role enumeration][access-control-role-enumeration] and [`packages/tokens/src/non_fungible/extensions/enumerable/storage.rs`][packages-tokens-src-non-fungible-extensions-enum] use forward and reverse indexes and move the last item into a removed slot.
 
 ## Strategy 9: Pull, don't push — lazy settlement for unbounded holders {#strategy-9-pull-dont-push--lazy-settlement-for-unbounded-holders}
 
@@ -618,14 +618,14 @@ The global `index` answers one question — how much has a single share earned s
 
 **Trade-offs**
 
-- O(1) entries touched per user action — the same cumulative-index pattern EVM DeFi knows as Synthetix's [`rewardPerTokenStored`](https://solidity-by-example.org/defi/staking-rewards/) or MasterChef's [`accSushiPerShare`](https://github.com/sushiswap/masterchef/blob/4153a98c34e06ee3c373fcff566d1048dcd01666/contracts/MasterChef.sol#L36-L50).
+- O(1) entries touched per user action — the same cumulative-index pattern EVM DeFi knows as Synthetix's [`rewardPerTokenStored`][rewardpertokenstored] or MasterChef's [`accSushiPerShare`][accsushipershare].
 - Rounding, scaling, and index monotonicity are protocol invariants and need focused tests and review.
 - Nothing ever runs on a passive user's behalf: rewards keep accruing by formula and settle whenever the user finally shows up, but the pattern cannot push _obligations_ (fees, penalties) onto accounts that never transact.
 - TTL pairing: Blend gives shared emission data a 45 → 46 day policy and per-user emission data a 100 → 120 day policy — the shared entry is bumped by every user's interaction, while a user's entry is bumped only when that user shows up, so it needs the longer lease.
 
 **In the wild**
 
-- [`blend-capital/blend-contracts-v2`](https://github.com/blend-capital/blend-contracts-v2) — [pool](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L84-L98) and [backstop](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/storage.rs#L33-L51) emissions each keep shared emission data and separate per-user emission data; the settlement delta is computed in [`distributor.rs`](https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/emissions/distributor.rs#L200-L207).
+- [`blend-capital/blend-contracts-v2`][blend-capital-blend-contracts-v2] — [pool][pool-2] and [backstop][backstop-2] emissions each keep shared emission data and separate per-user emission data; the settlement delta is computed in [`distributor.rs`][distributor-rs].
 
 ## Strategy 10: Checkpoints — read state as of a past ledger {#strategy-10-checkpoints--read-state-as-of-a-past-ledger}
 
@@ -664,8 +664,8 @@ Checkpoints before the tail are never rewritten — that is what makes binary se
 
 **In the wild**
 
-- [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — the votes module keeps [per-delegate and total-supply checkpoint series](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/votes/storage.rs#L25-L66), [collapses same-ledger writes into the tail](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/votes/storage.rs#L444-L489), and answers past-power queries with a [binary search](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/votes/storage.rs#L367-L400). The Governor applies the same shape to [quorum changes](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/governor/storage.rs#L1088-L1113), so raising the quorum today does not retroactively affect proposals voted under the old one.
-- [`Phoenix-Protocol-Group/phoenix-contracts`](https://github.com/Phoenix-Protocol-Group/phoenix-contracts) — the stake contract stores each reward token's [distribution history as one persistent `Map<u64, u128>` keyed by day](https://github.com/Phoenix-Protocol-Group/phoenix-contracts/blob/aa9bfc000166e3ccdc30281b5181bbd8046fd35d/contracts/stake/src/distribution.rs#L11-L41) — the single-entry variant: simpler while the history is short, but every update rewrites the whole map, which grows for as long as rewards run.
+- [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — the votes module keeps [per-delegate and total-supply checkpoint series][per-delegate-and-total-supply-checkpoint-series], [collapses same-ledger writes into the tail][collapses-same-ledger-writes-into-the-tail], and answers past-power queries with a [binary search][binary-search]. The Governor applies the same shape to [quorum changes][quorum-changes], so raising the quorum today does not retroactively affect proposals voted under the old one.
+- [`Phoenix-Protocol-Group/phoenix-contracts`][phoenix-protocol-group-phoenix-contracts] — the stake contract stores each reward token's [distribution history as one persistent `Map<u64, u128>` keyed by day][distribution-history-as-one-persistent-map-u64-u] — the single-entry variant: simpler while the history is short, but every update rewrites the whole map, which grows for as long as rewards run.
 
 ## Strategy 11: Merkle roots and derived state — replace storage with verification {#strategy-11-merkle-roots-and-derived-state--replace-storage-with-verification}
 
@@ -704,8 +704,8 @@ What must stay on-chain can still shrink to a **sentinel**. The Governor's compa
 
 **In the wild**
 
-- [`stellar/soroban-examples`](https://github.com/stellar/soroban-examples) — [`merkle_distribution/src/lib.rs`](https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/merkle_distribution/src/lib.rs#L19-L20) stores the root and `Claimed(index)` flags in instance storage; its claim count is bounded by the instance-entry size.
-- [`OpenZeppelin/stellar-contracts`](https://github.com/OpenZeppelin/stellar-contracts) — its reusable [`merkle_distributor`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/contract-utils/src/merkle_distributor/storage.rs#L13-L18) module is the unbounded-distribution variant: one persistent [`Claimed(u32)`](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/contract-utils/src/merkle_distributor/storage.rs#L18) entry per claimed index. [Governor proposal IDs](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/governor/storage.rs#L771-L783) and [Timelock operation IDs](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/timelock/storage.rs#L403-L413) are derived from caller-supplied inputs; the Timelock stores [one ledger-number sentinel per operation](https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/timelock/mod.rs#L353-L357).
+- [`stellar/soroban-examples`][stellar-soroban-examples] — [`merkle_distribution/src/lib.rs`][merkle-distribution-src-lib-rs] stores the root and `Claimed(index)` flags in instance storage; its claim count is bounded by the instance-entry size.
+- [`OpenZeppelin/stellar-contracts`][openzeppelin-stellar-contracts] — its reusable [`merkle_distributor`][merkle-distributor] module is the unbounded-distribution variant: one persistent [`Claimed(u32)`][claimed-u32] entry per claimed index. [Governor proposal IDs][governor-proposal-ids] and [Timelock operation IDs][timelock-operation-ids] are derived from caller-supplied inputs; the Timelock stores [one ledger-number sentinel per operation][one-ledger-number-sentinel-per-operation].
 
 ## Strategy 12: Scale out — contract-per-entity via factory {#strategy-12-scale-out--contract-per-entity-via-factory}
 
@@ -731,41 +731,41 @@ The deployment is deterministic: the salt hashes the sorted token pair, so a pai
 **Trade-offs**
 
 - Isolation: pair-local entries for pair A do not conflict with pair-local entries for pair B. Transactions that write shared token, router, or factory entries still contend.
-- Sharding buys parallelism, not headroom: network-wide per-ledger resource caps apply across all contracts combined. The parallelism itself is capped by the network's dependent-transaction-cluster setting (see the [appendix](#appendix-mainnet-limits)).
+- Sharding buys parallelism, not headroom: network-wide per-ledger resource caps apply across all contracts combined. The parallelism itself is capped by the network's dependent-transaction-cluster setting (see the [appendix][appendix-2]).
 - Cross-entity operations become cross-contract calls (CPU + footprint per hop); a router contract usually papers over this — Soroswap's router holds exactly one storage key: the factory address.
-- Fleet upgrades are real operational work (N contracts to upgrade), and each instance needs its own TTL extensions. The upgrade half is solvable since protocol 28 by [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) — a beacon pattern: the fleet shares one externally managed executable, so a single update upgrades every instance.
+- Fleet upgrades are real operational work (N contracts to upgrade), and each instance needs its own TTL extensions. The upgrade half is solvable since protocol 28 by [CAP-85][cap-85-2] — a beacon pattern: the fleet shares one externally managed executable, so a single update upgrades every instance.
 
 **In the wild**
 
-- [`soroswap/core`](https://github.com/soroswap/core) — [`contracts/factory`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/lib.rs#L275-L298), [`contracts/pair`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/pair/src/lib.rs#L86-L89), and [`contracts/router`](https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/router/src/storage.rs#L1-L8): the full Uniswap-v2 topology.
-- [`kalepail/smart-account-kit`](https://github.com/kalepail/smart-account-kit) — [one smart-account contract per user](https://github.com/kalepail/smart-account-kit/blob/a7a1b0b4d94f363253ccb36106375d319c59367b/src/kit/deploy-ops.ts#L84-L122), deployed on passkey registration with a salt derived from the credential ID.
+- [`soroswap/core`][soroswap-core] — [`contracts/factory`][contracts-factory], [`contracts/pair`][contracts-pair], and [`contracts/router`][contracts-router]: the full Uniswap-v2 topology.
+- [`kalepail/smart-account-kit`][kalepail-smart-account-kit] — [one smart-account contract per user][one-smart-account-contract-per-user], deployed on passkey registration with a salt derived from the credential ID.
 
 ## Decision path: composing strategies {#decision-path-composing-strategies}
 
 For each piece of state, answer every question in order — steps 1–3 pick the lifecycle, steps 4–9 the layout. Several steps can match one piece of state, and the contract as a whole composes the strategies its pieces land on.
 
 1. **Can you avoid storing it?** Data that callers can hold and prove needs only a hash commitment on-chain; data derivable from other state should be recomputed; data read only by off-chain consumers can be emitted as events.
-   - [S11: Merkle roots and derived state — replace storage with verification](#strategy-11-merkle-roots-and-derived-state--replace-storage-with-verification)
-   - [S8: Enumeration — build the index yourself](#strategy-8-enumeration--build-the-index-yourself) (variant c: events + off-chain indexer)
+   - [S11: Merkle roots and derived state — replace storage with verification][s11-merkle-roots-and-derived-state-replace-stora]
+   - [S8: Enumeration — build the index yourself][s8-enumeration-build-the-index-yourself] (variant c: events + off-chain indexer)
 2. **Is it small, global, and read by (almost) every call?** Keep it in instance storage, and keep the whole instance entry under a few KiB.
-   - [S1: Singleton config in instance storage](#strategy-1-singleton-config-in-instance-storage)
+   - [S1: Singleton config in instance storage][s1-singleton-config-in-instance-storage]
 3. **Does its validity end at a known ledger, or is losing it acceptable?** Use temporary storage: align the TTL with the deadline, and also store the deadline in the value so the contract can enforce it.
-   - [S4: Temporary storage for data with a deadline](#strategy-4-temporary-storage-for-data-with-a-deadline)
+   - [S4: Temporary storage for data with a deadline][s4-temporary-storage-for-data-with-a-deadline]
 4. **Is it per-entity data with an unbounded population?** Give each entity its own persistent entry, use composite keys when lookups need more than one dimension, and extend TTLs on access.
-   - [S2: One entry per entity — keyed by a `DataKey` enum](#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum)
-   - [S3: Composite keys — multi-dimensional lookups](#strategy-3-composite-keys--multi-dimensional-lookups)
-   - [S5: TTL management — bump-on-access](#strategy-5-ttl-management--bump-on-access)
+   - [S2: One entry per entity — keyed by a `DataKey` enum][s2-one-entry-per-entity-keyed-by-a-datakey-enum]
+   - [S3: Composite keys — multi-dimensional lookups][s3-composite-keys-multi-dimensional-lookups]
+   - [S5: TTL management — bump-on-access][s5-ttl-management-bump-on-access]
 5. **Are several pieces usually read and written together?** Pack them into one bounded entry; if they are updated independently or by different actors, split them into separate entries instead.
-   - [S7: Pack vs. split — group state by access pattern](#strategy-7-pack-vs-split--group-state-by-access-pattern)
+   - [S7: Pack vs. split — group state by access pattern][s7-pack-vs-split-group-state-by-access-pattern]
 6. **Must the contract iterate over it?** A small, admin-managed set fits in one bounded-collection entry; a large or user-managed set needs counter-plus-index entries, adding a reverse map with swap-and-pop when items can be removed.
-   - [S6: Bounded collections — a capped Vec or Map in one entry](#strategy-6-bounded-collections--a-capped-vec-or-map-in-one-entry)
-   - [S8: Enumeration — build the index yourself](#strategy-8-enumeration--build-the-index-yourself)
+   - [S6: Bounded collections — a capped Vec or Map in one entry][s6-bounded-collections-a-capped-vec-or-map-in-on]
+   - [S8: Enumeration — build the index yourself][s8-enumeration-build-the-index-yourself]
 7. **Are you distributing value across the population?** Pull, don't push: keep one global cumulative index and settle each holder lazily when they show up.
-   - [S9: Pull, don't push — lazy settlement for unbounded holders](#strategy-9-pull-dont-push--lazy-settlement-for-unbounded-holders)
+   - [S9: Pull, don't push — lazy settlement for unbounded holders][s9-pull-don-t-push-lazy-settlement-for-unbounded]
 8. **Must the contract read a value as of a past ledger?** Checkpoint it: append `(ledger, value)` snapshots and binary-search them at read time.
-   - [S10: Checkpoints — read state as of a past ledger](#strategy-10-checkpoints--read-state-as-of-a-past-ledger)
+   - [S10: Checkpoints — read state as of a past ledger][s10-checkpoints-read-state-as-of-a-past-ledger]
 9. **Is it still too big or too contended?** Shard it: deploy one contract per entity from a factory.
-   - [S12: Scale out — contract-per-entity via factory](#strategy-12-scale-out--contract-per-entity-via-factory)
+   - [S12: Scale out — contract-per-entity via factory][s12-scale-out-contract-per-entity-via-factory]
 
 ## Cheatsheet
 
@@ -783,20 +783,20 @@ For each piece of state, answer every question in order — steps 1–3 pick the
 
 ### Pattern → complexity {#pattern--complexity}
 
-Every pattern in this guide, costed per operation — use it to compare finalists once the [decision path](#decision-path-composing-strategies) has produced a shortlist. Complexity counts steps inside the contract, not ledger I/O: an O(1) swap-and-pop still writes up to four entries, and every entry touched counts toward the per-transaction read and write caps. **Ledger entries per item** is the rent side — how many entries the pattern keeps alive for each item it stores. An "n/a" cell means the pattern has no such operation.
+Every pattern in this guide, costed per operation — use it to compare finalists once the [decision path][decision-path] has produced a shortlist. Complexity counts steps inside the contract, not ledger I/O: an O(1) swap-and-pop still writes up to four entries, and every entry touched counts toward the per-transaction read and write caps. **Ledger entries per item** is the rent side — how many entries the pattern keeps alive for each item it stores. An "n/a" cell means the pattern has no such operation.
 
 | Pattern | Lookup | Insert | Remove | Enumerate | Ledger entries per item | Strategy |
 | --- | --- | --- | --- | --- | --- | --- |
-| Instance singleton | O(1)\* | O(1) | O(1) | n/a | 0 — shares the instance entry | [S1](#strategy-1-singleton-config-in-instance-storage) |
-| Entry per entity | O(1) | O(1) | O(1) | needs an S8 index | 1 | [S2](#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum) · [S3](#strategy-3-composite-keys--multi-dimensional-lookups) |
-| Bounded collection in one entry | O(n) in-mem | O(1) + full rewrite | O(n) + full rewrite | O(n), 1 read | 1 for all n items | [S6](#strategy-6-bounded-collections--a-capped-vec-or-map-in-one-entry) |
-| Packed struct per entity | O(1), whole blob | rewrite blob | rewrite blob | needs an S8 index | 1 | [S7](#strategy-7-pack-vs-split--group-state-by-access-pattern) |
-| Counter + index entries | O(1) by index | O(1) | append-only | O(page) | 1 + shared counter | [S8 (a)](#strategy-8-enumeration--build-the-index-yourself) |
-| Double map + swap-and-pop | O(1) | O(1) | O(1) | O(page), unordered | 2 — forward + reverse | [S8 (b)](#strategy-8-enumeration--build-the-index-yourself) |
-| Pull-based reward index | O(1) per user | n/a | n/a | n/a | 1 per user + 1 global | [S9](#strategy-9-pull-dont-push--lazy-settlement-for-unbounded-holders) |
-| Checkpoint series | O(1) latest · O(log n) past | O(1) append | n/a | O(page) by index | 1 per checkpoint + shared counter | [S10](#strategy-10-checkpoints--read-state-as-of-a-past-ledger) |
-| Merkle commitment | O(log n) verify | root update | root update | data lives off-chain | 0–1 claim flag† | [S11](#strategy-11-merkle-roots-and-derived-state--replace-storage-with-verification) |
-| Factory / contract-per-entity | O(1) + cross-contract call | deploy | registry only | via registry | its own contract | [S12](#strategy-12-scale-out--contract-per-entity-via-factory) |
+| Instance singleton | O(1)\* | O(1) | O(1) | n/a | 0 — shares the instance entry | [S1][s1-singleton-config-in-instance-storage] |
+| Entry per entity | O(1) | O(1) | O(1) | needs an S8 index | 1 | [S2][s2-one-entry-per-entity-keyed-by-a-datakey-enum] · [S3][s3-composite-keys-multi-dimensional-lookups] |
+| Bounded collection in one entry | O(n) in-mem | O(1) + full rewrite | O(n) + full rewrite | O(n), 1 read | 1 for all n items | [S6][s6-bounded-collections-a-capped-vec-or-map-in-on] |
+| Packed struct per entity | O(1), whole blob | rewrite blob | rewrite blob | needs an S8 index | 1 | [S7][s7-pack-vs-split-group-state-by-access-pattern] |
+| Counter + index entries | O(1) by index | O(1) | append-only | O(page) | 1 + shared counter | [S8 (a)][s8-enumeration-build-the-index-yourself] |
+| Double map + swap-and-pop | O(1) | O(1) | O(1) | O(page), unordered | 2 — forward + reverse | [S8 (b)][s8-enumeration-build-the-index-yourself] |
+| Pull-based reward index | O(1) per user | n/a | n/a | n/a | 1 per user + 1 global | [S9][s9-pull-don-t-push-lazy-settlement-for-unbounded] |
+| Checkpoint series | O(1) latest · O(log n) past | O(1) append | n/a | O(page) by index | 1 per checkpoint + shared counter | [S10][s10-checkpoints-read-state-as-of-a-past-ledger] |
+| Merkle commitment | O(log n) verify | root update | root update | data lives off-chain | 0–1 claim flag† | [S11][s11-merkle-roots-and-derived-state-replace-stora] |
+| Factory / contract-per-entity | O(1) + cross-contract call | deploy | registry only | via registry | its own contract | [S12][s12-scale-out-contract-per-entity-via-factory] |
 
 \* Loaded with every invocation, whether or not the call reads it.
 
@@ -804,25 +804,25 @@ Every pattern in this guide, costed per operation — use it to compare finalist
 
 ### 🚩 Red flags in review {#-red-flags-in-review}
 
-- **An unbounded `Map` or `Vec` under one key.** It grows toward the 64 KiB entry cap, every update rewrites the whole value, and all writers contend on one entry. Give each item its own entry ([S2](#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum)); add an index only if the contract must enumerate ([S8](#strategy-8-enumeration--build-the-index-yourself)).
-- **Variable-length data inside a key.** The serialized ledger key is capped at 250 bytes, so a string or vector in the key can fail at runtime. Compose keys from addresses and integers ([S3](#strategy-3-composite-keys--multi-dimensional-lookups)).
-- **Entries created to store a default value.** A stored zero pays rent to say nothing. Treat an absent entry as the default ([S2](#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum)), where the storage type makes that safe ([what a missing entry means](#missing-entry)).
-- **Hot mutable data in `instance()` with many independent writers.** Every write to the shared instance entry serializes those transactions, so ask whether the writes would conflict anyway: AMM reserves belong in instance because every swap must update them regardless of layout, while per-user balances are independent writes and belong in per-entity entries ([S2](#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum)).
-- **Funds-critical data in `temporary()`.** Expiry deletes it permanently; there is no restore. Anything the contract must not lose belongs in persistent storage ([S4](#strategy-4-temporary-storage-for-data-with-a-deadline) covers what temporary is for).
-- **TTL as the only expiry check.** Anyone can extend any entry's TTL, so a TTL never enforces a deadline. Store the deadline in the value and check it in code ([S4](#strategy-4-temporary-storage-for-data-with-a-deadline)).
-- **Persistent entries with no TTL-extension policy.** Every entry archives once its initial TTL runs out, and a later transaction must pay rent and resource fees to restore it. Extend on access ([S5](#strategy-5-ttl-management--bump-on-access)).
-- **A loop that updates every user.** It dies at the 200-writes-per-transaction cap as soon as the population outgrows it. Keep one cumulative index and settle each user lazily ([S9](#strategy-9-pull-dont-push--lazy-settlement-for-unbounded-holders)).
-- **Data paged across entries because it outgrew 64 KiB.** Paging is sometimes the right call, but it is often a symptom of a layout problem — first consider bounding the data ([S6](#strategy-6-bounded-collections--a-capped-vec-or-map-in-one-entry)), splitting it by access pattern ([S7](#strategy-7-pack-vs-split--group-state-by-access-pattern)), replacing it with a hash commitment ([S11](#strategy-11-merkle-roots-and-derived-state--replace-storage-with-verification)), or sharding by contract ([S12](#strategy-12-scale-out--contract-per-entity-via-factory)).
+- **An unbounded `Map` or `Vec` under one key.** It grows toward the 64 KiB entry cap, every update rewrites the whole value, and all writers contend on one entry. Give each item its own entry ([S2][s2-one-entry-per-entity-keyed-by-a-datakey-enum]); add an index only if the contract must enumerate ([S8][s8-enumeration-build-the-index-yourself]).
+- **Variable-length data inside a key.** The serialized ledger key is capped at 250 bytes, so a string or vector in the key can fail at runtime. Compose keys from addresses and integers ([S3][s3-composite-keys-multi-dimensional-lookups]).
+- **Entries created to store a default value.** A stored zero pays rent to say nothing. Treat an absent entry as the default ([S2][s2-one-entry-per-entity-keyed-by-a-datakey-enum]), where the storage type makes that safe ([what a missing entry means][what-a-missing-entry-means]).
+- **Hot mutable data in `instance()` with many independent writers.** Every write to the shared instance entry serializes those transactions, so ask whether the writes would conflict anyway: AMM reserves belong in instance because every swap must update them regardless of layout, while per-user balances are independent writes and belong in per-entity entries ([S2][s2-one-entry-per-entity-keyed-by-a-datakey-enum]).
+- **Funds-critical data in `temporary()`.** Expiry deletes it permanently; there is no restore. Anything the contract must not lose belongs in persistent storage ([S4][s4-temporary-storage-for-data-with-a-deadline] covers what temporary is for).
+- **TTL as the only expiry check.** Anyone can extend any entry's TTL, so a TTL never enforces a deadline. Store the deadline in the value and check it in code ([S4][s4-temporary-storage-for-data-with-a-deadline]).
+- **Persistent entries with no TTL-extension policy.** Every entry archives once its initial TTL runs out, and a later transaction must pay rent and resource fees to restore it. Extend on access ([S5][s5-ttl-management-bump-on-access]).
+- **A loop that updates every user.** It dies at the 200-writes-per-transaction cap as soon as the population outgrows it. Keep one cumulative index and settle each user lazily ([S9][s9-pull-don-t-push-lazy-settlement-for-unbounded]).
+- **Data paged across entries because it outgrew 64 KiB.** Paging is sometimes the right call, but it is often a symptom of a layout problem — first consider bounding the data ([S6][s6-bounded-collections-a-capped-vec-or-map-in-on]), splitting it by access pattern ([S7][s7-pack-vs-split-group-state-by-access-pattern]), replacing it with a hash commitment ([S11][s11-merkle-roots-and-derived-state-replace-stora]), or sharding by contract ([S12][s12-scale-out-contract-per-entity-via-factory]).
 
 ## Appendix: Mainnet limits {#appendix-mainnet-limits}
 
 <AsOf />
 
-Re-verify the values with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (see [RPC providers](/docs/data/apis/rpc/providers) for a mainnet RPC URL) or on [Stellar Laboratory](https://lab.stellar.org/network-limits).
+Re-verify the values with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (see [RPC providers][rpc-providers] for a mainnet RPC URL) or on [Stellar Laboratory][stellar-laboratory].
 
 <Info>
 
-**SLP-0007 (live on Mainnet since October 22, 2026).** [SLP-0007](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0007.md) doubled the per-ledger disk-read and write entry caps (1,000 → 2,000 each), raised per-ledger write bytes (286,720 → 297,000) and Soroban transaction bytes (266,240 → 864,000), raised the dependent transaction cluster count (2 → 3), and halved every Soroban resource fee rate (the state-size-based rent rate is not part of this change). The per-transaction limits below did not change, so a single transaction still reads and writes at most 200 entries; what changed is how many such transactions fit in one ledger, and how much each one costs.
+**SLP-0007 (live on Mainnet since October 22, 2026).** [SLP-0007][slp-0007-2] doubled the per-ledger disk-read and write entry caps (1,000 → 2,000 each), raised per-ledger write bytes (286,720 → 297,000) and Soroban transaction bytes (266,240 → 864,000), raised the dependent transaction cluster count (2 → 3), and halved every Soroban resource fee rate (the state-size-based rent rate is not part of this change). The per-transaction limits below did not change, so a single transaction still reads and writes at most 200 entries; what changed is how many such transactions fit in one ledger, and how much each one costs.
 
 </Info>
 
@@ -840,7 +840,7 @@ What each per-transaction limit means in practice:
 
 <LedgerLimits />
 
-**Dependent transaction clusters** are not a storage limit, but they decide how much of the ledger's capacity a contract can actually use. Since protocol 23 ([CAP-63](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0063.md)), validators group each ledger's smart-contract transactions into execution stages of parallel clusters: within a stage, two transactions land in the same cluster when one of them writes a key that the other reads or writes. Clusters run in parallel, while transactions inside a cluster run one after another, and stages run one after another. The per-ledger CPU limit above applies to the sum of each stage's longest cluster, so the network's effective instruction capacity grows with the cluster count. For storage layout, this is the formal reason behind one entry per entity ([Strategy 2](#strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum)) and contract-per-entity sharding ([Strategy 12](#strategy-12-scale-out--contract-per-entity-via-factory)): a hot key that every transaction writes forces all of those transactions to run one after another, in the same cluster or in separate stages, no matter how many clusters the network allows.
+**Dependent transaction clusters** are not a storage limit, but they decide how much of the ledger's capacity a contract can actually use. Since protocol 23 ([CAP-63][cap-63-2]), validators group each ledger's smart-contract transactions into execution stages of parallel clusters: within a stage, two transactions land in the same cluster when one of them writes a key that the other reads or writes. Clusters run in parallel, while transactions inside a cluster run one after another, and stages run one after another. The per-ledger CPU limit above applies to the sum of each stage's longest cluster, so the network's effective instruction capacity grows with the cluster count. For storage layout, this is the formal reason behind one entry per entity ([Strategy 2][s2-one-entry-per-entity-keyed-by-a-datakey-enum]) and contract-per-entity sharding ([Strategy 12][s12-scale-out-contract-per-entity-via-factory]): a hot key that every transaction writes forces all of those transactions to run one after another, in the same cluster or in separate stages, no matter how many clusters the network allows.
 
 <Sizes />
 
@@ -856,15 +856,127 @@ Two numbers to remember: **`17,280` ledgers is about one day at today's ~5-secon
 
 | Repository | What it is | Storage patterns |
 | --- | --- | --- |
-| [stellar/soroban-examples](https://github.com/stellar/soroban-examples) | Official examples | Persistent balances, temporary allowances, instance AMM reserves and account signers, temporary epoch-bucketed mint quotas, and an instance-backed Merkle distributor |
-| [OpenZeppelin/stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts) | Standard library | Persistent fungible balances, temporary allowances and role transfers, role-member and NFT swap-and-pop indexes, derived Governor/Timelock IDs, per-index Merkle claim flags, vote checkpoints, and a per-signer smart-account registry with packed context rules |
-| [blend-capital/blend-contracts-v2](https://github.com/blend-capital/blend-contracts-v2) | Lending protocol | 30-reserve list, packed positions, split reserve config/data, temporary auctions and queued configs, shared/user TTL gradient, and pool/backstop emissions |
-| [soroswap/core](https://github.com/soroswap/core) | AMM | Instance pair reserves, dual-index factory registry, deterministic contract-per-pair deployment, and a router with the factory address in instance storage |
-| [reflector-network/reflector-contract](https://github.com/reflector-network/reflector-contract) | Price oracle | Timestamp-keyed temporary price updates, a TTL derived from retention, and a bounded instance cache |
-| [kalepail/smart-account-kit](https://github.com/kalepail/smart-account-kit) | Passkey smart-account SDK | Deterministic per-user deployment of the OpenZeppelin smart account, with a salt derived from the credential ID |
-| [allbridge-public/allbridge-core-soroban-contracts](https://github.com/allbridge-public/allbridge-core-soroban-contracts) | Cross-chain bridge | Storage-tier abstraction trait plus persistent sent/received message-hash flags |
-| [Phoenix-Protocol-Group/phoenix-contracts](https://github.com/Phoenix-Protocol-Group/phoenix-contracts) | DEX, vesting, and staking | Per-user persistent bonding data plus persistent per-reward-token history maps |
-| [CometDEX/comet-contracts-v1](https://github.com/CometDEX/comet-contracts-v1) | Weighted AMM | Persistent LP-token balances, temporary composite-key allowances, and a factory pool registry |
-| [FredericRezeau/soroban-kit](https://github.com/FredericRezeau/soroban-kit) | Macro library | Type-safe storage macros that select instance, persistent, or temporary storage and bind key/value types |
+| [stellar/soroban-examples][stellar-soroban-examples] | Official examples | Persistent balances, temporary allowances, instance AMM reserves and account signers, temporary epoch-bucketed mint quotas, and an instance-backed Merkle distributor |
+| [OpenZeppelin/stellar-contracts][openzeppelin-stellar-contracts] | Standard library | Persistent fungible balances, temporary allowances and role transfers, role-member and NFT swap-and-pop indexes, derived Governor/Timelock IDs, per-index Merkle claim flags, vote checkpoints, and a per-signer smart-account registry with packed context rules |
+| [blend-capital/blend-contracts-v2][blend-capital-blend-contracts-v2] | Lending protocol | 30-reserve list, packed positions, split reserve config/data, temporary auctions and queued configs, shared/user TTL gradient, and pool/backstop emissions |
+| [soroswap/core][soroswap-core] | AMM | Instance pair reserves, dual-index factory registry, deterministic contract-per-pair deployment, and a router with the factory address in instance storage |
+| [reflector-network/reflector-contract][reflector-network-reflector-contract] | Price oracle | Timestamp-keyed temporary price updates, a TTL derived from retention, and a bounded instance cache |
+| [kalepail/smart-account-kit][kalepail-smart-account-kit] | Passkey smart-account SDK | Deterministic per-user deployment of the OpenZeppelin smart account, with a salt derived from the credential ID |
+| [allbridge-public/allbridge-core-soroban-contracts][allbridge-public-allbridge-core-soroban-contract] | Cross-chain bridge | Storage-tier abstraction trait plus persistent sent/received message-hash flags |
+| [Phoenix-Protocol-Group/phoenix-contracts][phoenix-protocol-group-phoenix-contracts] | DEX, vesting, and staking | Per-user persistent bonding data plus persistent per-reward-token history maps |
+| [CometDEX/comet-contracts-v1][cometdex-comet-contracts-v1] | Weighted AMM | Persistent LP-token balances, temporary composite-key allowances, and a factory pool registry |
+| [FredericRezeau/soroban-kit][fredericrezeau-soroban-kit] | Macro library | Type-safe storage macros that select instance, persistent, or temporary storage and bind key/value types |
 
-**Methodology.** Per-ledger values reflect [SLP-0007](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0007.md) as activated on Mainnet on 2026-10-22. The remaining network values were read with `stellar network settings` against a mainnet RPC and cross-checked against the Mainnet constants rendered by [Stellar Laboratory](https://lab.stellar.org/network-limits) on 2026-07-20; SLP-0007 does not change them. Repository claims above were checked against each repository's current default branch. Further reading: [state archival](/docs/learn/fundamentals/contract-development/storage/state-archival) · [persisting data](/docs/learn/fundamentals/contract-development/storage/persisting-data).
+**Methodology.** Per-ledger values reflect [SLP-0007][slp-0007-2] as activated on Mainnet on 2026-10-22. The remaining network values were read with `stellar network settings` against a mainnet RPC and cross-checked against the Mainnet constants rendered by [Stellar Laboratory][stellar-laboratory] on 2026-07-20; SLP-0007 does not change them. Repository claims above were checked against each repository's current default branch. Further reading: [state archival][state-archival-page] · [persisting data][persisting-data].
+
+[decision-path]: #decision-path-composing-strategies
+[slp-0007-2]: https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0007.md
+[rpc-providers]: /docs/data/apis/rpc/providers
+[stellar-laboratory]: https://lab.stellar.org/network-limits
+[appendix-2]: #appendix-mainnet-limits
+[stellar-soroban-examples]: https://github.com/stellar/soroban-examples
+[liquidity-pool-src-lib-rs]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/liquidity_pool/src/lib.rs#L10-L26
+[account-src-lib-rs]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/account/src/lib.rs#L27-L53
+[soroswap-core]: https://github.com/soroswap/core
+[contracts-pair-src-storage-rs]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/pair/src/storage.rs#L7-L40
+[blend-capital-blend-contracts-v2]: https://github.com/blend-capital/blend-contracts-v2
+[pool-src-storage-rs]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L208-L223
+[openzeppelin-stellar-contracts]: https://github.com/OpenZeppelin/stellar-contracts
+[packages-tokens-src-fungible-storage-rs]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L33-L126
+[packages-access-src-ownable-storage-rs]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/ownable/storage.rs#L13-L51
+[what-a-missing-entry-means]: #missing-entry
+[minimum-lifetime]: /docs/learn/fundamentals/contract-development/storage/state-archival#minimum-ttl
+[default-lifetime-policies]: #default-policies
+[lifetime-testing-guide]: /docs/build/guides/archival/test-ttl-extension#expired-entry
+[state-archival-page]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[token-src-balance-rs]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/balance.rs#L4-L22
+[liquidity-pool]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/liquidity_pool/src/lib.rs#L10-L62
+[balance-address]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L34-L60
+[one-persistent-entry-per-signer]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/accounts/src/smart_account/storage.rs#L36-L41
+[extends-the-ttl-on-every-read]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/accounts/src/smart_account/storage.rs#L1421-L1432
+[positions-address]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L176-L196
+[resconfig-address]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L338-L370
+[resdata-address]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L432-L456
+[mint-lock]: https://github.com/stellar/soroban-examples/tree/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock
+[storagekey-minterstats-contract-minter-epoch-len]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L28-L31
+[mint]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L134-L163
+[token-src-allowance-rs]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/allowance.rs#L5-L6
+[from-spender]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/storage_types.rs#L12-L15
+[mint-lock-2]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L27-L28
+[userbalance-pooluserkey-pool-user]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/storage.rs#L69-L77
+[useremis-userreservekey-user-reserve-id]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L112-L138
+[auctions-keyed-by-user-plus-auction-type]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L119-L140
+[pairaddressesbytokens-pair-address-address]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/storage.rs#L15
+[sorted-token-tuple]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/pair.rs#L21-L27
+[hasrole-address-symbol]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/access_control/storage.rs#L23
+[token-src-allowance-rs-2]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/allowance.rs#L4-L47
+[mint-lock-3]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/mint-lock/src/lib.rs#L153-L163
+[reflector-network-reflector-contract]: https://github.com/reflector-network/reflector-contract
+[oracle-src-prices-rs]: https://github.com/reflector-network/reflector-contract/blob/4c6368f5d66ae848adb9cfa2591198b54c4db6e1/oracle/src/prices.rs#L168-L188
+[derived-from-the-configured-retention-period-a-f]: https://github.com/reflector-network/reflector-contract/blob/4c6368f5d66ae848adb9cfa2591198b54c4db6e1/oracle/src/prices.rs#L183-L184
+[auctions-2]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L637-L647
+[queued-reserve-configs]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L401-L408
+[proposedadmin-is-initialized-with-a-10-day-ttl]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L239-L247
+[fungible-allowances]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L18-L20
+[stored-live-until-ledger]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/role_transfer/storage.rs#L132-L134
+[balance-rs]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/token/src/balance.rs#L4-L14
+[get-persistent-default]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/storage.rs#L97-L112
+[get-persistent-extend-or-error]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/storage.rs#L36-L49
+[maximum-lifetime]: /docs/learn/fundamentals/contract-development/storage/state-archival#maximum-ttl
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[a-scheduled-job]: /docs/build/guides/archival/keep-data-alive
+[extending-a-persistent-entry]: /docs/build/guides/archival/extend-persistent-entry
+[reslist]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L480-L495
+[rejects-additions-beyond-30-reserves]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/constants.rs#L16
+[require-under-max]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/pool/pool.rs#L93-L98
+[max-positions]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L26-L32
+[migrate-contract-storage-data-when-upgrading-dat]: /docs/build/guides/storage/migrate-contract-storage
+[positions-address-2]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/pool/user.rs#L11-L14
+[userbalance]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/backstop/user.rs#L19-L21
+[contextruleentry]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/accounts/src/smart_account/storage.rs#L56-L71
+[resconfig-resdata]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L126-L139
+[balance-vs-allowance-vs-meta]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/fungible/storage.rs#L33-L37
+[owner-index]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/non_fungible/extensions/enumerable/storage.rs#L489-L529
+[contracts-factory-src-storage-rs]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/storage.rs#L11-L19
+[access-control-role-enumeration]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/access/src/access_control/storage.rs#L21-L29
+[packages-tokens-src-non-fungible-extensions-enum]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/tokens/src/non_fungible/extensions/enumerable/storage.rs#L39-L45
+[rewardpertokenstored]: https://solidity-by-example.org/defi/staking-rewards/
+[accsushipershare]: https://github.com/sushiswap/masterchef/blob/4153a98c34e06ee3c373fcff566d1048dcd01666/contracts/MasterChef.sol#L36-L50
+[pool-2]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/storage.rs#L84-L98
+[backstop-2]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/backstop/src/storage.rs#L33-L51
+[distributor-rs]: https://github.com/blend-capital/blend-contracts-v2/blob/ba22b487b2c5057a4ecc28b05b5193c28e4bd117/pool/src/emissions/distributor.rs#L200-L207
+[per-delegate-and-total-supply-checkpoint-series]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/votes/storage.rs#L25-L66
+[collapses-same-ledger-writes-into-the-tail]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/votes/storage.rs#L444-L489
+[binary-search]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/votes/storage.rs#L367-L400
+[quorum-changes]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/governor/storage.rs#L1088-L1113
+[phoenix-protocol-group-phoenix-contracts]: https://github.com/Phoenix-Protocol-Group/phoenix-contracts
+[distribution-history-as-one-persistent-map-u64-u]: https://github.com/Phoenix-Protocol-Group/phoenix-contracts/blob/aa9bfc000166e3ccdc30281b5181bbd8046fd35d/contracts/stake/src/distribution.rs#L11-L41
+[merkle-distribution-src-lib-rs]: https://github.com/stellar/soroban-examples/blob/14c069cccf85e552d4d80c8122e00a61a5723aae/merkle_distribution/src/lib.rs#L19-L20
+[merkle-distributor]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/contract-utils/src/merkle_distributor/storage.rs#L13-L18
+[claimed-u32]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/contract-utils/src/merkle_distributor/storage.rs#L18
+[governor-proposal-ids]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/governor/storage.rs#L771-L783
+[timelock-operation-ids]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/timelock/storage.rs#L403-L413
+[one-ledger-number-sentinel-per-operation]: https://github.com/OpenZeppelin/stellar-contracts/blob/34fd71403d59dfc0947fcede227313f37dd23635/packages/governance/src/timelock/mod.rs#L353-L357
+[cap-85-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md
+[contracts-factory]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/factory/src/lib.rs#L275-L298
+[contracts-pair]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/pair/src/lib.rs#L86-L89
+[contracts-router]: https://github.com/soroswap/core/blob/bb90a65556d8eee0dc698ac75de0f280e547fedc/contracts/router/src/storage.rs#L1-L8
+[kalepail-smart-account-kit]: https://github.com/kalepail/smart-account-kit
+[one-smart-account-contract-per-user]: https://github.com/kalepail/smart-account-kit/blob/a7a1b0b4d94f363253ccb36106375d319c59367b/src/kit/deploy-ops.ts#L84-L122
+[s11-merkle-roots-and-derived-state-replace-stora]: #strategy-11-merkle-roots-and-derived-state--replace-storage-with-verification
+[s8-enumeration-build-the-index-yourself]: #strategy-8-enumeration--build-the-index-yourself
+[s1-singleton-config-in-instance-storage]: #strategy-1-singleton-config-in-instance-storage
+[s4-temporary-storage-for-data-with-a-deadline]: #strategy-4-temporary-storage-for-data-with-a-deadline
+[s2-one-entry-per-entity-keyed-by-a-datakey-enum]: #strategy-2-one-entry-per-entity--keyed-by-a-datakey-enum
+[s3-composite-keys-multi-dimensional-lookups]: #strategy-3-composite-keys--multi-dimensional-lookups
+[s5-ttl-management-bump-on-access]: #strategy-5-ttl-management--bump-on-access
+[s7-pack-vs-split-group-state-by-access-pattern]: #strategy-7-pack-vs-split--group-state-by-access-pattern
+[s6-bounded-collections-a-capped-vec-or-map-in-on]: #strategy-6-bounded-collections--a-capped-vec-or-map-in-one-entry
+[s9-pull-don-t-push-lazy-settlement-for-unbounded]: #strategy-9-pull-dont-push--lazy-settlement-for-unbounded-holders
+[s10-checkpoints-read-state-as-of-a-past-ledger]: #strategy-10-checkpoints--read-state-as-of-a-past-ledger
+[s12-scale-out-contract-per-entity-via-factory]: #strategy-12-scale-out--contract-per-entity-via-factory
+[cap-63-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0063.md
+[allbridge-public-allbridge-core-soroban-contract]: https://github.com/allbridge-public/allbridge-core-soroban-contracts
+[cometdex-comet-contracts-v1]: https://github.com/CometDEX/comet-contracts-v1
+[fredericrezeau-soroban-kit]: https://github.com/FredericRezeau/soroban-kit
+[persisting-data]: /docs/learn/fundamentals/contract-development/storage/persisting-data

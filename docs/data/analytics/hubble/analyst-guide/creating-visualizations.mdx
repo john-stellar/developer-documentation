@@ -3,19 +3,19 @@ title: "Creating Visualizations"
 description: "This page will show how you can create visualizations with Hubble and Google Looker Studio."
 ---
 
-This page will show how you can create visualizations with Hubble and [Google Looker Studio](https://cloud.google.com/looker-studio?hl=en).
+This page will show how you can create visualizations with Hubble and [Google Looker Studio][google-looker-studio].
 
 By the end of the tutorial you will have created two graphs that will help visualize temporary VS persistent contract data entry distribution and expiration.
 
 <img src="/img/hubble/hubble_visualization_demo.gif" width="1000" alt="Demo" />
 
-As you can see, persistent contract data entries account for roughly 25% of all contract data entries with the rest being temporary. There are also a lot more expired temporary contract data entries. This is expected because temporay entries cannot be bumped whereas persistent entries can be bumped/restored. For more information, you can read about [State Archival and the Contract Data Lifecycle](../../../../learn/fundamentals/contract-development/storage/state-archival#contract-data-type-descriptions).
+As you can see, persistent contract data entries account for roughly 25% of all contract data entries with the rest being temporary. There are also a lot more expired temporary contract data entries. This is expected because temporay entries cannot be bumped whereas persistent entries can be bumped/restored. For more information, you can read about [State Archival and the Contract Data Lifecycle][state-archival-and-the-contract-data-lifecycle].
 
 ## Prerequisites
 
-1. Make sure you have connected to Hubble by following the instructions in the [Connecting](/docs/data/analytics/hubble/developer-guide/connecting-to-bigquery) page
-2. You have access to [Google Looker Studio](https://cloud.google.com/looker-studio?hl=en)
-3. You have read and understand the general [Best Practices](./optimizing-queries#best-practices) for querying BigQuery data
+1. Make sure you have connected to Hubble by following the instructions in the [Connecting][connecting-2] page
+2. You have access to [Google Looker Studio][google-looker-studio]
+3. You have read and understand the general [Best Practices][best-practices] for querying BigQuery data
 
 ## Create a Report in Looker Studio
 
@@ -144,3 +144,8 @@ order by 1 desc, 2
 4. Your charts should now be filtered and show only `ContractDataDurabilityPersistent` data
 
 <img src="/img/hubble/filtered-report.png" width="500" alt="Clean Report" />
+
+[google-looker-studio]: https://cloud.google.com/looker-studio?hl=en
+[state-archival-and-the-contract-data-lifecycle]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-type-descriptions
+[connecting-2]: /docs/data/analytics/hubble/developer-guide/connecting-to-bigquery
+[best-practices]: /docs/data/analytics/hubble/analyst-guide/optimizing-queries#best-practices

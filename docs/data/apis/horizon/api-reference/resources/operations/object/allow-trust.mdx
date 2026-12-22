@@ -5,7 +5,7 @@ description: "Updates the “authorized” flag of an existing trust line."
 
 Updates the “authorized” flag of an existing trust line. This must be called by the issuer of the asset.
 
-See the [`Allow Trust` errors](../../../errors/result-codes/operation-specific/allow-trust).
+See the [`Allow Trust` errors][allow-trust-errors].
 
 <ResponseField name="asset_type" type="string">
 
@@ -78,3 +78,5 @@ The trusting account, or the account being authorized or unauthorized.
   "authorize": true
 }
 ```
+
+[allow-trust-errors]: /docs/data/apis/horizon/api-reference/errors/result-codes/operation-specific/allow-trust

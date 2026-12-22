@@ -15,8 +15,8 @@ This file carries the SEP/CAP standards routing map. The other two live alongsid
 | Task | Section |
 |------|------|
 | Pick the right SEP/CAP, check standard status, map a use case to standards docs | this file |
-| Find DeFi protocols, wallets, dev tools, indexers, oracles, bridges, builder teams, funding programs | [Stellar Ecosystem](#stellar-ecosystem) |
-| Locate official docs, SDKs, CLI tools, testing guides, RPC providers, learning resources, community links | [Curated Resources](#curated-resources) |
+| Find DeFi protocols, wallets, dev tools, indexers, oracles, bridges, builder teams, funding programs | [Stellar Ecosystem][stellar-ecosystem] |
+| Locate official docs, SDKs, CLI tools, testing guides, RPC providers, learning resources, community links | [Curated Resources][curated-resources] |
 
 ## When to use this skill
 - Picking the right SEP for an integration (anchors, deposits, federation, deep links, KYC, paths)
@@ -45,53 +45,53 @@ Use this when you need:
 ## Maintenance note
 Standards status can change quickly.
 Before implementation, verify current status in:
-- SEPs: [stellar-protocol/ecosystem](https://github.com/stellar/stellar-protocol/tree/master/ecosystem)
-- CAPs: [stellar-protocol/core](https://github.com/stellar/stellar-protocol/tree/master/core)
+- SEPs: [stellar-protocol/ecosystem][stellar-protocol-ecosystem]
+- CAPs: [stellar-protocol/core][stellar-protocol-core]
 
 Treat this file as a routing map, not a source of final governance/status truth.
 
 ## High-value SEPs for app developers
 
 ### Contracts and token interfaces
-- [SEP-0041](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md): Soroban token interface
-- [SEP-0046](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md): Contract metadata in Wasm
-- [SEP-0048](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0048.md): Contract interface specification
-- [SEP-0049](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0049.md): Upgradeable-contract guidance
-- [SEP-0050](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md): NFT standard work
-- [SEP-0055](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md): Contract build verification
-- [SEP-0056](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0056.md): Vault-style tokenized products
-- [SEP-0057](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0057.md): Regulated token patterns (T-REX)
-- [SEP-0008](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md): Regulated classic assets (per-transaction issuer approval server)
+- [SEP-0041][sep-0041-2]: Soroban token interface
+- [SEP-0046][sep-0046-2]: Contract metadata in Wasm
+- [SEP-0048][sep-0048-2]: Contract interface specification
+- [SEP-0049][sep-0049-2]: Upgradeable-contract guidance
+- [SEP-0050][sep-0050-2]: NFT standard work
+- [SEP-0055][sep-0055-2]: Contract build verification
+- [SEP-0056][sep-0056-2]: Vault-style tokenized products
+- [SEP-0057][sep-0057-2]: Regulated token patterns (T-REX)
+- [SEP-0008][sep-0008-2]: Regulated classic assets (per-transaction issuer approval server)
 
 ### Auth, identity, and metadata
-- [SEP-0010](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md): Web authentication
-- [SEP-0023](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md): StrKey encoding
-- [SEP-0001](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md): `stellar.toml`
+- [SEP-0010][sep-0010-2]: Web authentication
+- [SEP-0023][sep-0023-2]: StrKey encoding
+- [SEP-0001][sep-0001-2]: `stellar.toml`
 
 ### Anchor and fiat integration
-- [SEP-0006](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md): Programmatic deposit/withdrawal API
-- [SEP-0024](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md): Hosted interactive anchor flow
-- [SEP-0031](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md): Cross-border payment flow
-- [SEP-0012](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md): KYC data exchange
+- [SEP-0006][sep-0006-2]: Programmatic deposit/withdrawal API
+- [SEP-0024][sep-0024-2]: Hosted interactive anchor flow
+- [SEP-0031][sep-0031-2]: Cross-border payment flow
+- [SEP-0012][sep-0012-2]: KYC data exchange
 
 ## High-value CAPs for smart contract developers
 
 ### Smart contract foundations
-- [CAP-0046](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046.md): Soroban overview
+- [CAP-0046][cap-0046-2]: Soroban overview
 - CAP-0046 subdocuments (`cap-0046-*.md`): runtime, lifecycle, host functions, storage, auth, metering
 
 ### Frequently used contract capabilities
-- [CAP-0051](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0051.md): secp256r1 verification (passkey-related cryptography)
-- [CAP-0053](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0053.md): TTL extension behavior
-- [CAP-0058](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0058.md): constructors (`__constructor`)
-- [CAP-0059](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0059.md): BLS12-381 primitives
-- [CAP-0067](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md): protocol/runtime improvements including asset/event model changes
+- [CAP-0051][cap-0051-2]: secp256r1 verification (passkey-related cryptography)
+- [CAP-0053][cap-0053-2]: TTL extension behavior
+- [CAP-0058][cap-0058-2]: constructors (`__constructor`)
+- [CAP-0059][cap-0059-2]: BLS12-381 primitives
+- [CAP-0067][cap-0067-2]: protocol/runtime improvements including asset/event model changes
 
 ### Newer and draft crypto/features
-- [CAP-0074](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md): BN254 host functions (G1 add/mul, pairing check) — Final, Protocol 25+
-- [CAP-0075](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md): Poseidon/Poseidon2 permutation primitives — Final, Protocol 25+
-- [CAP-0079](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md): muxed-address strkey conversion proposal
-- [CAP-0080](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md): BN254 G1 MSM, Fr arithmetic, on-curve checks — Implemented, Protocol 26+
+- [CAP-0074][cap-0074-2]: BN254 host functions (G1 add/mul, pairing check) — Final, Protocol 25+
+- [CAP-0075][cap-0075-2]: Poseidon/Poseidon2 permutation primitives — Final, Protocol 25+
+- [CAP-0079][cap-0079-2]: muxed-address strkey conversion proposal
+- [CAP-0080][cap-0080-2]: BN254 G1 MSM, Fr arithmetic, on-curve checks — Implemented, Protocol 26+
 
 Use the CAP preamble status fields as the source of truth for implementation readiness.
 
@@ -126,10 +126,10 @@ Use the CAP preamble status fields as the source of truth for implementation rea
 - Step 5: Document dependencies on draft standards explicitly.
 
 ## Related docs
-- Contract implementation details: [`/.well-known/agent-skills/smart-contracts/skill.md`](/.well-known/agent-skills/smart-contracts/skill.md)
-- Advanced architecture guidance: [`/.well-known/agent-skills/smart-contracts/skill.md#development-patterns`](/.well-known/agent-skills/smart-contracts/skill.md#development-patterns)
-- RPC and data access: [`/.well-known/agent-skills/data/skill.md`](/.well-known/agent-skills/data/skill.md)
-- Security considerations: [`/.well-known/agent-skills/smart-contracts/skill.md#security`](/.well-known/agent-skills/smart-contracts/skill.md#security)
+- Contract implementation details: [`/.well-known/agent-skills/smart-contracts/skill.md`][well-known-agent-skills-smart-contracts-skill-md]
+- Advanced architecture guidance: [`/.well-known/agent-skills/smart-contracts/skill.md#development-patterns`][well-known-agent-skills-smart-contracts-skill-md-2]
+- RPC and data access: [`/.well-known/agent-skills/data/skill.md`][well-known-agent-skills-data-skill-md]
+- Security considerations: [`/.well-known/agent-skills/smart-contracts/skill.md#security`][well-known-agent-skills-smart-contracts-skill-md-3]
 
 ---
 
@@ -138,12 +138,12 @@ Use the CAP preamble status fields as the source of truth for implementation rea
 
 This guide catalogs the major projects, protocols, and tools in the Stellar ecosystem. Use this as a reference when building on Stellar to find relevant integrations, examples, and community projects.
 
-Companion to [SKILL.md](#standards-ecosystem-and-resources) (SEP/CAP standards routing); curated docs/SDK/learning links live in [Curated Resources](#curated-resources).
+Companion to [SKILL.md][skill-md] (SEP/CAP standards routing); curated docs/SDK/learning links live in [Curated Resources][curated-resources].
 
 > **Canonical directories** — For the most up-to-date project lists, check:
-> - [Stellar Ecosystem](https://stellar.org/ecosystem) — Official directory (searchable by country, asset, category)
-> - [SCF Projects](https://communityfund.stellar.org/projects) — Funded projects with status tracking
-> - [Stellar on DefiLlama](https://defillama.com/chain/stellar) — Live DeFi TVL data
+> - [Stellar Ecosystem][stellar-ecosystem-2] — Official directory (searchable by country, asset, category)
+> - [SCF Projects][scf-projects] — Funded projects with status tracking
+> - [Stellar on DefiLlama][stellar-on-defillama] — Live DeFi TVL data
 >
 > Treat project metrics/status as volatile. Validate latest activity and production readiness before taking dependencies.
 
@@ -162,7 +162,7 @@ Universal liquidity protocol enabling permissionless lending pools.
 Money market on Stellar with a modular router architecture (Aave V3-inspired). Live on mainnet.
 - **Use Case**: Supply to earn variable interest, borrow against collateral, collateral swaps, flash loans
 - **Website**: https://k2lend.com
-- **Docs**: https://docs.k2lend.com — agent-friendly: every page has a `.md` twin, plus [llms.txt](https://docs.k2lend.com/llms.txt) and a full corpus export at [llms-full.txt](https://docs.k2lend.com/llms-full.txt)
+- **Docs**: https://docs.k2lend.com — agent-friendly: every page has a `.md` twin, plus [llms.txt][llms-txt] and a full corpus export at [llms-full.txt][llms-full-txt]
 - **Position model**: per reserve, an **aToken** (interest-bearing supply receipt) and a **debt ledger** token; balances are `scaled balance x current index`, so they accrue without user action. Separate liquidity index (linear approximation per interval) and borrow index (full compound). The index updates on the first interaction with a reserve in a ledger.
 - **Rates**: variable only, two-slope curve with a kink at optimal utilization (typically 80%). `Supply Rate = Borrow Rate x Utilization x (1 - Reserve Factor)`. Up to 64 reserves.
 - **Risk**: liquidation threshold 65–85% by asset (85% stables, 65% volatile); health factor < 1.0 is liquidatable with no grace period; partial liquidation by default, 100% when HF < 0.5 or the debt/collateral leg is under $2,000. Liquidation bonus 10% for XLM/SolvBTC/wBTC.
@@ -203,7 +203,7 @@ wBTC appears in K2's risk-parameter and liquidation tables as a supported asset 
 
 **External contracts K2 reads or routes through** (not K2-owned): Reflector Stellar mainnet DEX oracle `CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M`, Reflector external CEX/DEX oracle `CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN`, RedStone batch adapter `CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG`.
 
-> Every address above was resolved on pubnet (2026-07-31). Legacy manual reserve tokens and published-but-uninstantiated WASM hashes are omitted; [docs.k2lend.com/contracts](https://docs.k2lend.com/contracts) is the source of truth — re-check it before hard-coding, since reserves and adapters can be added or rotated.
+> Every address above was resolved on pubnet (2026-07-31). Legacy manual reserve tokens and published-but-uninstantiated WASM hashes are omitted; [docs.k2lend.com/contracts][docs-k2lend-com-contracts] is the source of truth — re-check it before hard-coding, since reserves and adapters can be added or rotated.
 
 #### Slender
 First non-custodial lending protocol on Stellar with flash loan support.
@@ -214,15 +214,15 @@ First non-custodial lending protocol on Stellar with flash loan support.
 #### XOXNO Lending
 Money market on Stellar with a hub-and-spoke architecture: one central liquidity pool and a controller that orchestrates everything. An NFT is the position (collateral and debt together) and can be transferred between wallets. Health factor is per NFT; one user can hold an unlimited number of NFTs. Live on mainnet and testnet.
 
-**Load the skill** when the task names XOXNO Lending or a distinctive identifier: `rs-lending-xlm`, hub/spoke, `HubAssetKey`, position NFT, `flash_position` (vs `flash_loan`), `@xoxno/sdk-js` `stellar-lending`, `xoxno-contract-sdk`, `api.xoxno.com/stellar-lending`, or `stellar-swap.xoxno.com`. Fetch [skills/xoxno-lending/SKILL.md](https://raw.githubusercontent.com/XOXNO/rs-lending-xlm/main/skills/xoxno-lending/SKILL.md) and follow its routing table.
+**Load the skill** when the task names XOXNO Lending or a distinctive identifier: `rs-lending-xlm`, hub/spoke, `HubAssetKey`, position NFT, `flash_position` (vs `flash_loan`), `@xoxno/sdk-js` `stellar-lending`, `xoxno-contract-sdk`, `api.xoxno.com/stellar-lending`, or `stellar-swap.xoxno.com`. Fetch [skills/xoxno-lending/SKILL.md][skills-xoxno-lending-skill-md] and follow its routing table.
 
 - **Use Case**: Supply, borrow, leverage, collateral and debt swaps, flash loans, liquidations
 - **GitHub**: https://github.com/XOXNO/rs-lending-xlm
-- **Docs**: [overview](https://xoxno.com/docs/stellar-lending/overview), [llms.txt](https://xoxno.com/llms.txt). Developer guides: [App integration](https://xoxno.com/docs/stellar-lending/dev/wallet-integration) (`@xoxno/sdk-js`), [Integrator API](https://xoxno.com/docs/stellar-lending/dev/integrator-api) (v1 REST routes, no API key), [Contract SDK](https://xoxno.com/docs/stellar-lending/dev/contract-sdk) (`xoxno-contract-sdk`)
-- **Types / API spec**: `@xoxno/sdk-js` (`stellar-lending`) is fully typed TypeScript. Lending REST: Swagger UI at [api.xoxno.com](https://api.xoxno.com/) (`GET /swagger.json`); the testnet root is `https://testnet-api.xoxno.com` (no Swagger UI). Swap quotes and XDR: Swagger UI at [stellar-swap.xoxno.com](https://stellar-swap.xoxno.com/) (`GET /api-docs/openapi.json`)
-- **Rust SDK**: `xoxno-contract-sdk` ([crates.io](https://crates.io/crates/xoxno-contract-sdk)) calls the protocol from a Soroban contract. Its `testutils` feature adds `LendingFixture`, which deploys the lending contracts and mock oracles in a test `Env`.
-- **License / audit**: `xoxno-contract-sdk` is [MIT](https://github.com/XOXNO/xoxno-contract-sdk/blob/main/LICENSE). The protocol contract source (`rs-lending-xlm`) uses [PolyForm Noncommercial 1.0.0](https://github.com/XOXNO/rs-lending-xlm/blob/main/LICENSE); commercial use of that source needs a written agreement with XOXNO. No audit report is listed.
-- **Entry point (mainnet)**: lending — `controller` `CAUCMIN5KSXEVZ7NMXR3LZATGD5EFIEUI5XWTFLYRO2R5OTXI22WE5JX` (not the pool). Swaps — aggregator router `CCVENFSVCBYDHVOACFZXMNNYVOZ3LKXPZYU5LUI4N7KTXOKRVYD7F3TR`. Testnet IDs differ; resolve the testnet controller and router, plus hubs, spokes, listed markets, and every other address on either network, from [addresses.md](https://github.com/XOXNO/rs-lending-xlm/blob/main/skills/xoxno-lending/addresses.md), generated from `configs/networks.json` — re-check before hard-coding.
+- **Docs**: [overview][overview-2], [llms.txt][llms-txt-2]. Developer guides: [App integration][app-integration] (`@xoxno/sdk-js`), [Integrator API][integrator-api] (v1 REST routes, no API key), [Contract SDK][contract-sdk] (`xoxno-contract-sdk`)
+- **Types / API spec**: `@xoxno/sdk-js` (`stellar-lending`) is fully typed TypeScript. Lending REST: Swagger UI at [api.xoxno.com][api-xoxno-com] (`GET /swagger.json`); the testnet root is `https://testnet-api.xoxno.com` (no Swagger UI). Swap quotes and XDR: Swagger UI at [stellar-swap.xoxno.com][stellar-swap-xoxno-com] (`GET /api-docs/openapi.json`)
+- **Rust SDK**: `xoxno-contract-sdk` ([crates.io][crates-io]) calls the protocol from a Soroban contract. Its `testutils` feature adds `LendingFixture`, which deploys the lending contracts and mock oracles in a test `Env`.
+- **License / audit**: `xoxno-contract-sdk` is [MIT][mit-2]. The protocol contract source (`rs-lending-xlm`) uses [PolyForm Noncommercial 1.0.0][polyform-noncommercial-1-0-0]; commercial use of that source needs a written agreement with XOXNO. No audit report is listed.
+- **Entry point (mainnet)**: lending — `controller` `CAUCMIN5KSXEVZ7NMXR3LZATGD5EFIEUI5XWTFLYRO2R5OTXI22WE5JX` (not the pool). Swaps — aggregator router `CCVENFSVCBYDHVOACFZXMNNYVOZ3LKXPZYU5LUI4N7KTXOKRVYD7F3TR`. Testnet IDs differ; resolve the testnet controller and router, plus hubs, spokes, listed markets, and every other address on either network, from [addresses.md][addresses-md], generated from `configs/networks.json` — re-check before hard-coding.
 
 ### DEXs & AMMs
 
@@ -255,9 +255,9 @@ DEX aggregator that splits and routes swaps across Soroswap, Aquarius, Phoenix, 
 - **Use Case**: Best-price swaps, multi-venue routing, swaps inside lending strategies
 - **Website**: https://xoxno.com
 - **Docs**: https://xoxno.com/docs/stellar-aggregator/overview (append `.md` for Markdown)
-- **Agent skill**: [`xoxno-swap-aggregator/SKILL.md`](https://raw.githubusercontent.com/XOXNO/rs-lending-xlm/main/skills/xoxno-swap-aggregator/SKILL.md)
-- **API**: https://stellar-swap.xoxno.com (quotes and unsigned XDR, [OpenAPI](https://stellar-swap.xoxno.com/api-docs/openapi.json)), no API key
-- **SDK**: TypeScript [`@xoxno/sdk-js`](https://github.com/XOXNO/sdk-js) (`stellar-lending`: `getStellarAggregatorQuote`, `buildStellarExecuteStrategyTx`)
+- **Agent skill**: [`xoxno-swap-aggregator/SKILL.md`][xoxno-swap-aggregator-skill-md]
+- **API**: https://stellar-swap.xoxno.com (quotes and unsigned XDR, [OpenAPI][openapi-2]), no API key
+- **SDK**: TypeScript [`@xoxno/sdk-js`][xoxno-sdk-js] (`stellar-lending`: `getStellarAggregatorQuote`, `buildStellarExecuteStrategyTx`)
 - **Router (mainnet)**: `CCVENFSVCBYDHVOACFZXMNNYVOZ3LKXPZYU5LUI4N7KTXOKRVYD7F3TR`
 
 ### Yield & Vaults
@@ -344,7 +344,7 @@ Open protocol that connects mobile wallets to dapps. It defines a `stellar` name
 - **Methods**: `stellar_signXDR`, `stellar_signAndSubmitXDR`, `stellar_signMessage`, `stellar_signAuthEntry`
 - **Events**: `accountsChanged`, `chainChanged`
 - **Status**: the Stellar RPC standard is a proposal under review, so shapes can change
-- **Dapp integration**: the Stellar Wallets Kit WalletConnect module needs a project ID and app metadata. See [dapp/walletconnect.md](/.well-known/agent-skills/dapp/skill.md#walletconnect-on-stellar)
+- **Dapp integration**: the Stellar Wallets Kit WalletConnect module needs a project ID and app metadata. See [dapp/walletconnect.md][dapp-walletconnect-md]
 
 #### WalletConnect Pay
 Payment network where WalletConnect Pay builds the payment and the wallet only signs. Supports Stellar since 29 October 2026; LOBSTR was the first live wallet.
@@ -356,7 +356,7 @@ Payment network where WalletConnect Pay builds the payment and the wallet only s
   - Advertise only `G...` accounts. Muxed (`M...`) accounts are not valid
   - The account must exist and hold a USDC trustline with enough USDC, or the gateway does not offer Stellar
   - Do not change the fee, sequence number, time bounds, memo or operations. The gateway rejects a changed envelope
-- **Implementation guide**: [dapp/walletconnect.md](/.well-known/agent-skills/dapp/skill.md#wallet-accept-walletconnect-pay)
+- **Implementation guide**: [dapp/walletconnect.md][dapp-walletconnect-md-2]
 
 ## Developer Tools
 
@@ -367,7 +367,7 @@ Comprehensive TypeScript SDK for OpenZeppelin Smart Accounts on Stellar.
 - **GitHub**: https://github.com/stellar/smart-account-kit
 - **Authorization model**: OpenZeppelin context rules + an auth digest
 - **Use Case**: Production smart wallets with passkeys
-- **Built On**: [OpenZeppelin stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts)
+- **Built On**: [OpenZeppelin stellar-contracts][openzeppelin-stellar-contracts]
 - **Features**:
   - Context rules with fine-grained authorization scopes
   - Policy support (threshold multisig, spending limits, custom policies)
@@ -382,8 +382,8 @@ TypeScript SDK for passkey-based smart wallets. Sibling to Smart Account Kit, wi
 - **Authorization model**: A flat multi-signer `Signatures` map
 - **Use Case**: Passkey wallet integration where the flat signer model is enough
 - **Integration**: OpenZeppelin Relayer (gasless tx), Mercury (indexing)
-- **Demo**: [passkey-kit-demo.pages.dev](https://passkey-kit-demo.pages.dev)
-- **Example**: [Super Peach](https://github.com/kalepail/superpeach)
+- **Demo**: [passkey-kit-demo.pages.dev][passkey-kit-demo-pages-dev]
+- **Example**: [Super Peach][super-peach]
 
 #### OpenZeppelin Relayer
 Service for fee-sponsored transaction submission.
@@ -392,7 +392,7 @@ Service for fee-sponsored transaction submission.
 
 ### Data Indexing
 
-For a full directory of indexing options, see [Stellar Indexer Docs](https://developers.stellar.org/docs/data/indexers).
+For a full directory of indexing options, see [Stellar Indexer Docs][stellar-indexer-docs].
 
 #### Mercury
 Stellar-native data indexing platform with Retroshades technology.
@@ -438,13 +438,13 @@ Audited smart contract library for Stellar (track latest release tags before pin
 
 ### Security Tools
 
-Usage details, detector lists, and workflow guidance live in [the smart contract security guide](/.well-known/agent-skills/smart-contracts/skill.md#tooling). Catalog:
+Usage details, detector lists, and workflow guidance live in [the smart contract security guide][the-smart-contract-security-guide]. Catalog:
 
-- [Scout Soroban](https://github.com/CoinFabrik/scout-soroban) (CoinFabrik) - static analysis, 20+ detectors, VSCode extension, SARIF output ([examples](https://github.com/CoinFabrik/scout-soroban-examples))
-- [Security Detectors SDK](https://github.com/OpenZeppelin/soroban-security-detectors-sdk) (OpenZeppelin) - pre-built detectors plus a framework for custom ones
-- [Certora Sunbeam Prover](https://docs.certora.com/en/latest/docs/sunbeam/index.html) - formal verification at WASM level, CVLR spec language ([Blend V1 report](https://www.certora.com/reports/blend-smart-contract-verification-report))
-- [Komet](https://docs.runtimeverification.com/komet) (Runtime Verification) - property testing and formal verification via KWasm semantics ([reports](https://github.com/runtimeverification/publications))
-- [Soroban Security Portal](https://sorobansecurity.com) (Inferara) - searchable audit reports and vulnerability database
+- [Scout Soroban][scout-soroban] (CoinFabrik) - static analysis, 20+ detectors, VSCode extension, SARIF output ([examples][examples-2])
+- [Security Detectors SDK][security-detectors-sdk] (OpenZeppelin) - pre-built detectors plus a framework for custom ones
+- [Certora Sunbeam Prover][certora-sunbeam-prover] - formal verification at WASM level, CVLR spec language ([Blend V1 report][blend-v1-report])
+- [Komet][komet-2] (Runtime Verification) - property testing and formal verification via KWasm semantics ([reports][reports-2])
+- [Soroban Security Portal][soroban-security-portal] (Inferara) - searchable audit reports and vulnerability database
 
 ### CLI & SDKs
 
@@ -504,7 +504,7 @@ Each oracle below returns a timestamp and leaves the freshness check to your con
 
 `now` is `env.ledger().timestamp()`, in seconds. Pyth Pro timestamps are in microseconds.
 
-**Two sources for funds.** A contract that liquidates or mints against a price should read two independent oracles and refuse when they diverge past a set bound. Oracle input validation is covered in [the smart contract security guide](/.well-known/agent-skills/smart-contracts/skill.md#security).
+**Two sources for funds.** A contract that liquidates or mints against a price should read two independent oracles and refuse when they diverge past a set bound. Oracle input validation is covered in [the smart contract security guide][well-known-agent-skills-smart-contracts-skill-md-3].
 
 #### Reflector Network
 Community-powered price oracle for Stellar.
@@ -682,23 +682,23 @@ Omnichain interoperability protocol with Stellar support.
 
 ## Builder Teams & Companies
 
-Notable teams shipping production-level code on Stellar. For a broader directory, see [Stellar Ecosystem](https://stellar.org/ecosystem).
+Notable teams shipping production-level code on Stellar. For a broader directory, see [Stellar Ecosystem][stellar-ecosystem-2].
 
 | Team | Website | GitHub | X/Twitter | Notable Projects |
 |------|---------|--------|-----------|-----------------|
-| **Lightsail Network** | [lightsail.network](https://lightsail.network) | [lightsail-network](https://github.com/lightsail-network) | [@overcat_me](https://x.com/overcat_me) | Quasar RPC, Java/Python SDKs, Ledger app, validators |
-| **PaltaLabs** | [paltalabs.io](https://paltalabs.io) | [paltalabs](https://github.com/paltalabs) | [@PaltaLabs](https://x.com/PaltaLabs) | Soroswap, DeFindex |
-| **The Aha Company** | [theaha.co](https://theaha.co) | [theahaco](https://github.com/theahaco) | [@theahaco](https://x.com/theahaco) | Stellar Scaffold, Stellar Registry, Soroban CLI contributions |
-| **OpenZeppelin** | [openzeppelin.com](https://www.openzeppelin.com/networks/stellar) | [OpenZeppelin](https://github.com/OpenZeppelin/stellar-contracts) | [@OpenZeppelin](https://x.com/OpenZeppelin) | Contracts library, Relayer, Monitor, Security Detectors SDK |
-| **Cheesecake Labs** | [cheesecakelabs.com](https://cheesecakelabs.com) | [CheesecakeLabs](https://github.com/CheesecakeLabs) | [@CheesecakeLabs](https://x.com/CheesecakeLabs) | Stellar Plus library |
-| **Script3 / Blend Capital** | [script3.io](https://script3.io) | [script3](https://github.com/script3), [blend-capital](https://github.com/blend-capital) | [@script3official](https://x.com/script3official) | Blend Protocol |
-| **Xycloo Labs** | [xycloo.com](https://xycloo.com) | [Xycloo](https://github.com/Xycloo) | [@heytdep](https://x.com/heytdep) | Mercury indexer, Zephyr VM |
-| **CoinFabrik** | [coinfabrik.com](https://www.coinfabrik.com) | [CoinFabrik](https://github.com/CoinFabrik) | [@coinfabrik](https://x.com/coinfabrik) | Scout Soroban (static analysis) |
-| **Creit Tech** | [creit.tech](https://creit.tech) | [Creit-Tech](https://github.com/Creit-Tech) | [@CreitTech_](https://x.com/CreitTech_) | Stellar Wallets Kit, xBull, SorobanHub |
-| **Ultra Stellar** | [ultrastellar.com](https://ultrastellar.com) | [lobstrco](https://github.com/lobstrco) | [@Lobstrco](https://x.com/Lobstrco) | LOBSTR wallet, StellarExpert |
-| **Trustless Work** | [trustlesswork.com](https://www.trustlesswork.com) | [Trustless-Work](https://github.com/Trustless-Work) | [@TrustlessWork](https://x.com/TrustlessWork) | Escrow-as-a-Service platform |
-| **Boundless** | [boundlessfi.xyz](https://www.boundlessfi.xyz) | [boundlessfi](https://github.com/boundlessfi) | [@boundless_fi](https://x.com/boundless_fi) | Hackathon, bounty, grant, and crowdfunding platform |
-| **TroqPay** | [troqpay.com](https://troqpay.com) | [troqpay](https://github.com/troqpay) | [@troqpay](https://x.com/troqpay) | Global account API and TypeScript SDK: USDC on Stellar, payouts to local bank accounts |
+| **Lightsail Network** | [lightsail.network][lightsail-network-2] | [lightsail-network][lightsail-network-3] | [@overcat_me][overcat-me] | Quasar RPC, Java/Python SDKs, Ledger app, validators |
+| **PaltaLabs** | [paltalabs.io][paltalabs-io] | [paltalabs][paltalabs-2] | [@PaltaLabs][paltalabs-3] | Soroswap, DeFindex |
+| **The Aha Company** | [theaha.co][theaha-co] | [theahaco][theahaco-2] | [@theahaco][theahaco-3] | Stellar Scaffold, Stellar Registry, Soroban CLI contributions |
+| **OpenZeppelin** | [openzeppelin.com][openzeppelin-com] | [OpenZeppelin][openzeppelin-stellar-contracts] | [@OpenZeppelin][openzeppelin-2] | Contracts library, Relayer, Monitor, Security Detectors SDK |
+| **Cheesecake Labs** | [cheesecakelabs.com][cheesecakelabs-com] | [CheesecakeLabs][cheesecakelabs-2] | [@CheesecakeLabs][cheesecakelabs-3] | Stellar Plus library |
+| **Script3 / Blend Capital** | [script3.io][script3-io] | [script3][script3-2], [blend-capital][blend-capital-2] | [@script3official][script3official] | Blend Protocol |
+| **Xycloo Labs** | [xycloo.com][xycloo-com] | [Xycloo][xycloo-2] | [@heytdep][heytdep-2] | Mercury indexer, Zephyr VM |
+| **CoinFabrik** | [coinfabrik.com][coinfabrik-com] | [CoinFabrik][coinfabrik-2] | [@coinfabrik][coinfabrik-3] | Scout Soroban (static analysis) |
+| **Creit Tech** | [creit.tech][creit-tech-2] | [Creit-Tech][creit-tech-3] | [@CreitTech_][creittech] | Stellar Wallets Kit, xBull, SorobanHub |
+| **Ultra Stellar** | [ultrastellar.com][ultrastellar-com] | [lobstrco][lobstrco-2] | [@Lobstrco][lobstrco-3] | LOBSTR wallet, StellarExpert |
+| **Trustless Work** | [trustlesswork.com][trustlesswork-com] | [Trustless-Work][trustless-work-2] | [@TrustlessWork][trustlesswork] | Escrow-as-a-Service platform |
+| **Boundless** | [boundlessfi.xyz][boundlessfi-xyz] | [boundlessfi][boundlessfi-2] | [@boundless_fi][boundless-fi] | Hackathon, bounty, grant, and crowdfunding platform |
+| **TroqPay** | [troqpay.com][troqpay-com] | [troqpay][troqpay-2] | [@troqpay][troqpay-3] | Global account API and TypeScript SDK: USDC on Stellar, payouts to local bank accounts |
 
 ## Project Directories
 
@@ -731,7 +731,7 @@ Security audit funding for SCF projects.
 #### Boundless
 Platform for Stellar hackathons, bounties, grants, and crowdfunding. Builders find open programs and submit work. Organizers fund prizes into a Soroban escrow contract and winners are paid in USDC.
 - **Website**: https://www.boundlessfi.xyz
-- **Browse**: [Hackathons](https://www.boundlessfi.xyz/hackathons), [Bounties](https://www.boundlessfi.xyz/bounties), [Grants](https://www.boundlessfi.xyz/grants)
+- **Browse**: [Hackathons][hackathons-2], [Bounties][bounties-2], [Grants][grants-2]
 - **Docs**: https://docs.boundlessfi.xyz
 - **GitHub**: https://github.com/boundlessfi
 - **Mainnet Escrow Contract**: `CCFVEGOQJEM47LRAJU2LHEK4KTL5VYN7AOGZ2HH2GNHAMXTILNMMJGQZ`
@@ -765,240 +765,240 @@ Major companies building on Stellar:
 
 # Curated Resources
 
-Curated documentation, SDK, tooling, and learning links. Companion to [SKILL.md](#standards-ecosystem-and-resources) (SEP/CAP standards routing); project/protocol catalog lives in [Stellar Ecosystem](#stellar-ecosystem).
+Curated documentation, SDK, tooling, and learning links. Companion to [SKILL.md][skill-md] (SEP/CAP standards routing); project/protocol catalog lives in [Stellar Ecosystem][stellar-ecosystem].
 
 
 ## Official Documentation
 
 ### Stellar Developer Docs
-- [Stellar Documentation](https://developers.stellar.org/docs) - Primary documentation
-- [Build Smart Contracts](https://developers.stellar.org/docs/build/smart-contracts) - smart contract guides
-- [Build Apps](https://developers.stellar.org/docs/build/apps) - Client application guides
-- [Tools & SDKs](https://developers.stellar.org/docs/tools) - Available tooling
-- [Networks](https://developers.stellar.org/docs/networks) - Network configuration
-- [Learn Fundamentals](https://developers.stellar.org/docs/learn/fundamentals) - Core concepts
-- [Security Best Practices](https://developers.stellar.org/docs/build/security-docs)
+- [Stellar Documentation][stellar-documentation] - Primary documentation
+- [Build Smart Contracts][build-smart-contracts] - smart contract guides
+- [Build Apps][build-apps] - Client application guides
+- [Tools & SDKs][tools-sdks] - Available tooling
+- [Networks][networks-2] - Network configuration
+- [Learn Fundamentals][learn-fundamentals] - Core concepts
+- [Security Best Practices][security-best-practices]
 
 ### API References
-- [Stellar RPC Methods](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods) - RPC API
-- [Horizon API](https://developers.stellar.org/docs/data/apis/horizon/api-reference) - REST API (legacy-focused)
-- [Oracle Providers](https://developers.stellar.org/docs/data/oracles/oracle-providers)
+- [Stellar RPC Methods][stellar-rpc-methods] - RPC API
+- [Horizon API][horizon-api] - REST API (legacy-focused)
+- [Oracle Providers][oracle-providers]
 
 ## SDKs
 
 ### Client SDKs (Application Development)
-- [JavaScript SDK](https://github.com/stellar/js-stellar-sdk) - `@stellar/stellar-sdk`
-- [Python SDK](https://github.com/StellarCN/py-stellar-base) - `stellar-sdk`
-- [Java SDK](https://github.com/lightsail-network/java-stellar-sdk) - `network.lightsail:stellar-sdk` (Lightsail Network)
-- [Go SDK](https://github.com/stellar/go-stellar-sdk) - `txnbuild`, Horizon & RPC clients
-- [Rust SDK (RPC Client)](https://github.com/stellar/rs-stellar-rpc-client)
-- [SDK Documentation](https://developers.stellar.org/docs/tools/sdks/client-sdks)
+- [JavaScript SDK][javascript-sdk] - `@stellar/stellar-sdk`
+- [Python SDK][python-sdk] - `stellar-sdk`
+- [Java SDK][java-sdk] - `network.lightsail:stellar-sdk` (Lightsail Network)
+- [Go SDK][go-sdk] - `txnbuild`, Horizon & RPC clients
+- [Rust SDK (RPC Client)][rust-sdk-rpc-client]
+- [SDK Documentation][sdk-documentation]
 
 ### Contract SDK (Rust)
-- [Soroban Rust SDK](https://github.com/stellar/rs-soroban-sdk) - `soroban-sdk`
-- [Soroban SDK Docs](https://docs.rs/soroban-sdk/latest/soroban_sdk/) - Rust docs
+- [Soroban Rust SDK][soroban-rust-sdk] - `soroban-sdk`
+- [Soroban SDK Docs][soroban-sdk-docs] - Rust docs
 
 ## CLI Tools
 
 ### Stellar CLI
-- [Stellar CLI Repository](https://github.com/stellar/stellar-cli)
-- [CLI Installation](https://developers.stellar.org/docs/tools/stellar-cli)
-- [CLI Commands Reference](https://developers.stellar.org/docs/tools/stellar-cli/stellar-cli-commands)
+- [Stellar CLI Repository][stellar-cli-repository]
+- [CLI Installation][cli-installation]
+- [CLI Commands Reference][cli-commands-reference]
 
 ### Scaffold Stellar
-- [Scaffold Stellar](https://scaffoldstellar.org) - Full-stack dApp scaffolding (contracts + React/Vite/TS frontend)
-- [Scaffold Docs](https://developers.stellar.org/docs/tools/scaffold-stellar) - Official documentation
-- [GitHub](https://github.com/theahaco/scaffold-stellar) - Open source (Apache 2.0)
+- [Scaffold Stellar][scaffold-stellar] - Full-stack dApp scaffolding (contracts + React/Vite/TS frontend)
+- [Scaffold Docs][scaffold-docs] - Official documentation
+- [GitHub][github-2] - Open source (Apache 2.0)
 
 ### Quickstart (Local Development)
-- [Quickstart Docker](https://github.com/stellar/quickstart)
-- [Quickstart Guide](https://developers.stellar.org/docs/tools/quickstart)
+- [Quickstart Docker][quickstart-docker]
+- [Quickstart Guide][quickstart-guide]
 
 ## Contract Libraries & Tools
 
 ### OpenZeppelin Stellar Contracts
-- [OpenZeppelin Contracts](https://github.com/OpenZeppelin/stellar-contracts)
-- [Documentation](https://developers.stellar.org/docs/tools/openzeppelin-contracts)
-- [Contract Wizard](https://wizard.openzeppelin.com/stellar) - Generate contracts
+- [OpenZeppelin Contracts][openzeppelin-stellar-contracts]
+- [Documentation][documentation-2]
+- [Contract Wizard][contract-wizard] - Generate contracts
 
 ### Smart Account SDKs
-- [Smart Account Kit](https://github.com/stellar/smart-account-kit) - Smart wallet SDK using OpenZeppelin context rules + auth digest
-- [Passkey Kit](https://github.com/stellar/passkey-kit) - Sibling smart wallet SDK using a flat multi-signer `Signatures` map
-- [Super Peach](https://github.com/kalepail/superpeach) - Smart wallet implementation example
+- [Smart Account Kit][smart-account-kit] - Smart wallet SDK using OpenZeppelin context rules + auth digest
+- [Passkey Kit][passkey-kit] - Sibling smart wallet SDK using a flat multi-signer `Signatures` map
+- [Super Peach][super-peach] - Smart wallet implementation example
 
 ### Developer Tools
-- [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit) - Multi-wallet integration
-- [OpenZeppelin Relayer](https://docs.openzeppelin.com/relayer) - Fee-sponsored transactions
+- [Stellar Wallets Kit][stellar-wallets-kit] - Multi-wallet integration
+- [OpenZeppelin Relayer][openzeppelin-relayer] - Fee-sponsored transactions
 
 ## Example Repositories
 
-Official and community example repos are cataloged in [ecosystem.md](#example-repositories). See also [Stellar Repositories](https://github.com/orgs/stellar/repositories) for everything under the stellar org.
+Official and community example repos are cataloged in [ecosystem.md][ecosystem-md]. See also [Stellar Repositories][stellar-repositories] for everything under the stellar org.
 
 ## Ecosystem Projects
 
-For DeFi protocols, wallets, oracles, gaming/NFTs, cross-chain bridges, and builder teams, see [Stellar Ecosystem](#stellar-ecosystem).
+For DeFi protocols, wallets, oracles, gaming/NFTs, cross-chain bridges, and builder teams, see [Stellar Ecosystem][stellar-ecosystem].
 
 ## Security
 
-Vulnerability patterns, checklists, tooling (static analysis, formal verification, monitoring), the Audit Bank, and the Immunefi bounty programs are covered in [the smart contract security guide](/.well-known/agent-skills/smart-contracts/skill.md#security). The [Security Tools catalog in ecosystem.md](#security-tools) lists the tool links.
+Vulnerability patterns, checklists, tooling (static analysis, formal verification, monitoring), the Audit Bank, and the Immunefi bounty programs are covered in [the smart contract security guide][well-known-agent-skills-smart-contracts-skill-md-3]. The [Security Tools catalog in ecosystem.md][security-tools-catalog-in-ecosystem-md] lists the tool links.
 
 Additional resources not covered there:
-- [HackerOne VDP](https://stellar.org/grants-and-funding/bug-bounty) - Web application vulnerabilities
-- [Audited Projects List](https://stellar.org/audit-bank/projects) - Public audit registry
-- [Veridise Security Checklist](https://veridise.com/blog/audit-insights/building-on-stellar-soroban-grab-this-security-checklist-to-avoid-vulnerabilities/) - smart-contract security checklist
-- [CoinFabrik Audit Reports](https://www.coinfabrik.com/smart-contract-audit-reports/)
-- [Certora Security Reports](https://github.com/Certora/SecurityReports) - Includes Stellar verifications
+- [HackerOne VDP][hackerone-vdp] - Web application vulnerabilities
+- [Audited Projects List][audited-projects-list] - Public audit registry
+- [Veridise Security Checklist][veridise-security-checklist] - smart-contract security checklist
+- [CoinFabrik Audit Reports][coinfabrik-audit-reports]
+- [Certora Security Reports][certora-security-reports] - Includes Stellar verifications
 
 ## Zero-Knowledge Proofs (Status-Sensitive)
 
-For comprehensive ZK development guidance, see the [zk-proofs skill](/.well-known/agent-skills/zk-proofs/skill.md).
+For comprehensive ZK development guidance, see the [zk-proofs skill][zk-proofs-skill].
 
 Always verify CAP status and network support before treating any ZK primitive as production-available.
 
 ### Protocol & Specifications
-- [Protocol upgrades](https://stellar.org/protocol-upgrades) - Upgrade timeline and network context
-- [CAP-0074](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md) - BN254 host functions (G1 add/mul, pairing check) — Final, Protocol 25+
-- [CAP-0075](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md) - Poseidon/Poseidon2 permutation primitives — Final, Protocol 25+
-- [CAP-0080](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md) - BN254 G1 MSM, Fr arithmetic, on-curve checks — Implemented, Protocol 26+
+- [Protocol upgrades][protocol-upgrades] - Upgrade timeline and network context
+- [CAP-0074][cap-0074-2] - BN254 host functions (G1 add/mul, pairing check) — Final, Protocol 25+
+- [CAP-0075][cap-0075-2] - Poseidon/Poseidon2 permutation primitives — Final, Protocol 25+
+- [CAP-0080][cap-0080-2] - BN254 G1 MSM, Fr arithmetic, on-curve checks — Implemented, Protocol 26+
 
 ### SDK Documentation
-- [Soroban SDK BN254 module](https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/bn254/) - Verify availability in your pinned SDK version
-- [Soroban SDK Crypto](https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/) - Full crypto module reference
+- [Soroban SDK BN254 module][soroban-sdk-bn254-module] - Verify availability in your pinned SDK version
+- [Soroban SDK Crypto][soroban-sdk-crypto] - Full crypto module reference
 
 ### Proving Systems & Tooling
-- [Noir Documentation](https://noir-lang.org/docs/) - Aztec's ZK domain-specific language
-- [RISC Zero](https://dev.risczero.com/) - General-purpose zkVM for Rust programs
+- [Noir Documentation][noir-documentation] - Aztec's ZK domain-specific language
+- [RISC Zero][risc-zero] - General-purpose zkVM for Rust programs
 
 ### Example Contracts
-- [Soroban Examples](https://github.com/stellar/soroban-examples) - Official examples (includes `groth16_verifier`, `privacy-pools`, `import_ark_bn254`)
+- [Soroban Examples][soroban-examples] - Official examples (includes `groth16_verifier`, `privacy-pools`, `import_ark_bn254`)
 
 ## Testing
 
 ### Testing Guides
-- [Definitive Guide to Testing Smart Contracts](https://stellar.org/blog/developers/the-definitive-guide-to-testing-smart-contracts-on-stellar) - Comprehensive overview
-- [Fuzzing Guide](https://developers.stellar.org/docs/build/guides/testing/fuzzing) - cargo-fuzz + SorobanArbitrary
-- [Fuzzing Example Contract](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/fuzzing)
-- [Differential Testing](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots) - Automatic test snapshots
-- [Fork Testing](https://developers.stellar.org/docs/build/guides/testing/fork-testing) - Test against production state
-- [Mutation Testing](https://developers.stellar.org/docs/build/guides/testing/mutation-testing) - cargo-mutants
+- [Definitive Guide to Testing Smart Contracts][definitive-guide-to-testing-smart-contracts] - Comprehensive overview
+- [Fuzzing Guide][fuzzing-guide] - cargo-fuzz + SorobanArbitrary
+- [Fuzzing Example Contract][fuzzing-example-contract]
+- [Differential Testing][differential-testing] - Automatic test snapshots
+- [Fork Testing][fork-testing] - Test against production state
+- [Mutation Testing][mutation-testing] - cargo-mutants
 
 ### Local Development
-- [Stellar Quickstart](https://github.com/stellar/quickstart)
-- [Docker Setup](https://developers.stellar.org/docs/tools/quickstart)
+- [Stellar Quickstart][quickstart-docker]
+- [Docker Setup][quickstart-guide]
 
 ### Test Networks
-- [Testnet Info](https://developers.stellar.org/docs/networks/testnet)
-- [Friendbot](https://friendbot.stellar.org) - Testnet faucet
+- [Testnet Info][testnet-info]
+- [Friendbot][friendbot-2] - Testnet faucet
 
 ## Data & Analytics
 
 ### Data Documentation Hub
-- [Stellar Data Overview](https://developers.stellar.org/docs/data) - Choose the right tool (APIs, indexers, analytics, oracles)
-- [Indexer Directory](https://developers.stellar.org/docs/data/indexers) - All supported indexers
-- [RPC Provider Directory](https://developers.stellar.org/docs/data/apis/rpc/providers) - All RPC infrastructure providers
+- [Stellar Data Overview][stellar-data-overview] - Choose the right tool (APIs, indexers, analytics, oracles)
+- [Indexer Directory][stellar-indexer-docs] - All supported indexers
+- [RPC Provider Directory][rpc-provider-directory] - All RPC infrastructure providers
 
 ### Block Explorers
-- [StellarExpert](https://stellar.expert) - Network explorer & analytics
-- [StellarExpert API](https://stellar.expert/openapi.html) - Free REST API (no auth, CORS-enabled)
-- [Stellar Lab](https://lab.stellar.org) - Developer tools
-- [StellarChain](https://stellarchain.io) - Alternative explorer
+- [StellarExpert][stellarexpert-2] - Network explorer & analytics
+- [StellarExpert API][stellarexpert-api] - Free REST API (no auth, CORS-enabled)
+- [Stellar Lab][stellar-lab] - Developer tools
+- [StellarChain][stellarchain-2] - Alternative explorer
 
 ### Data Indexers
 
-Mercury, SubQuery, Goldsky, and Zephyr VM are cataloged with docs links in [ecosystem.md](#data-indexing). Full directory: [Indexer Directory](https://developers.stellar.org/docs/data/indexers).
+Mercury, SubQuery, Goldsky, and Zephyr VM are cataloged with docs links in [ecosystem.md][ecosystem-md-2]. Full directory: [Indexer Directory][stellar-indexer-docs].
 
 ### Historical Data & Analytics
-- [Hubble](https://developers.stellar.org/docs/data/analytics/hubble) - BigQuery dataset (updated every 30 min)
-- [Galexie](https://developers.stellar.org/docs/data/indexers/build-your-own/galexie) - Data pipeline for building data lakes
-- [Data Lake](https://developers.stellar.org/docs/data/apis/rpc/admin-guide/data-lake-integration) - Powers RPC Infinite Scroll (public via AWS Open Data)
+- [Hubble][hubble-2] - BigQuery dataset (updated every 30 min)
+- [Galexie][galexie-2] - Data pipeline for building data lakes
+- [Data Lake][data-lake] - Powers RPC Infinite Scroll (public via AWS Open Data)
 
 ## Infrastructure
 
-Anchors, on/off ramps, and the Stellar Disbursement Platform are cataloged in [ecosystem.md](#infrastructure). See also the [Anchor Platform docs](https://developers.stellar.org/docs/category/anchor-platform).
+Anchors, on/off ramps, and the Stellar Disbursement Platform are cataloged in [ecosystem.md][ecosystem-md-3]. See also the [Anchor Platform docs][anchor-platform-docs].
 
 ### RPC Providers
-- [RPC Provider Directory](https://developers.stellar.org/docs/data/apis/rpc/providers) - Full list of providers
-- [Quasar (Lightsail Network)](https://quasar.lightsail.network) - Stellar-native RPC, Archive RPC, hosted Galexie Data Lake
-- [Blockdaemon](https://www.blockdaemon.com/soroban) - Enterprise RPC
-- [Validation Cloud](https://www.validationcloud.io) - Testnet & Mainnet
-- [QuickNode](https://www.quicknode.com) - Testnet, Mainnet & Dedicated
-- [Ankr](https://www.ankr.com) - Testnet & Mainnet
-- [NOWNodes](https://nownodes.io) - All networks incl. Futurenet
-- [GetBlock](https://getblock.io) - Testnet & Mainnet
+- [RPC Provider Directory][rpc-provider-directory] - Full list of providers
+- [Quasar (Lightsail Network)][quasar-lightsail-network] - Stellar-native RPC, Archive RPC, hosted Galexie Data Lake
+- [Blockdaemon][blockdaemon-2] - Enterprise RPC
+- [Validation Cloud][validation-cloud] - Testnet & Mainnet
+- [QuickNode][quicknode-2] - Testnet, Mainnet & Dedicated
+- [Ankr][ankr-2] - Testnet & Mainnet
+- [NOWNodes][nownodes-2] - All networks incl. Futurenet
+- [GetBlock][getblock-2] - Testnet & Mainnet
 
 ## Protocol & Governance
 
 ### Stellar Protocol
-- [Stellar Protocol Repo](https://github.com/stellar/stellar-protocol)
-- [CAPs](https://github.com/stellar/stellar-protocol/tree/master/core) - Core Advancement Proposals
-- [SEPs](https://github.com/stellar/stellar-protocol/tree/master/ecosystem) - Stellar Ecosystem Proposals
+- [Stellar Protocol Repo][stellar-protocol-repo]
+- [CAPs][stellar-protocol-core] - Core Advancement Proposals
+- [SEPs][stellar-protocol-ecosystem] - Stellar Ecosystem Proposals
 
 ### Key SEP Standards
-- [SEP-0001](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) - stellar.toml
-- [SEP-0008](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md) - Regulated Assets (approval server)
-- [SEP-0010](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md) - Web Authentication
-- [SEP-0024](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md) - Hosted Deposit/Withdrawal
-- [SEP-0030](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0030.md) - Account Recovery
-- [SEP-0031](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md) - Cross-Border Payments
-- [SEP-0041](https://developers.stellar.org/docs/tokens/token-interface) - Token Interface
-- [SEP-0045](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md) - Web Auth for Contract Accounts (Draft)
-- [SEP-0046](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md) - Contract Meta (Active)
-- [SEP-0048](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0048.md) - Contract Interface Specification (Active)
-- [SEP-0050](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md) - Non-Fungible Tokens (Draft)
-- [SEP-0056](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0056.md) - Tokenized Vault Standard (Draft, ERC-4626 equivalent)
+- [SEP-0001][sep-0001-2] - stellar.toml
+- [SEP-0008][sep-0008-2] - Regulated Assets (approval server)
+- [SEP-0010][sep-0010-2] - Web Authentication
+- [SEP-0024][sep-0024-2] - Hosted Deposit/Withdrawal
+- [SEP-0030][sep-0030-2] - Account Recovery
+- [SEP-0031][sep-0031-2] - Cross-Border Payments
+- [SEP-0041][sep-0041-3] - Token Interface
+- [SEP-0045][sep-0045-2] - Web Auth for Contract Accounts (Draft)
+- [SEP-0046][sep-0046-2] - Contract Meta (Active)
+- [SEP-0048][sep-0048-2] - Contract Interface Specification (Active)
+- [SEP-0050][sep-0050-2] - Non-Fungible Tokens (Draft)
+- [SEP-0056][sep-0056-2] - Tokenized Vault Standard (Draft, ERC-4626 equivalent)
 
 ### Network Upgrades
-- [Protocol Upgrades](https://stellar.org/protocol-upgrades)
-- [SDF Blog](https://stellar.org/blog)
+- [Protocol Upgrades][protocol-upgrades]
+- [SDF Blog][sdf-blog]
 
 ## Project Directories & Funding
 
-Directories (Stellar Ecosystem, SCF Project Tracker) and funding programs (SCF, Audit Bank) are cataloged in [ecosystem.md](#project-directories). See also the [$100M Soroban Adoption Fund](https://stellar.org/soroban).
+Directories (Stellar Ecosystem, SCF Project Tracker) and funding programs (SCF, Audit Bank) are cataloged in [ecosystem.md][ecosystem-md-4]. See also the [$100M Soroban Adoption Fund][100m-soroban-adoption-fund].
 
 ## Learning Resources
 
 ### Official Tutorials
-- [Getting Started](https://developers.stellar.org/docs/build/smart-contracts/getting-started)
-- [Hello World Contract](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world)
-- [Deploy to Testnet](https://developers.stellar.org/docs/build/smart-contracts/getting-started/deploy-to-testnet)
-- [TypeScript Bindings](https://developers.stellar.org/docs/build/apps/guestbook/bindings)
-- [Passkey Prerequisites](https://developers.stellar.org/docs/build/apps/guestbook/passkeys-prerequisites)
+- [Getting Started][getting-started]
+- [Hello World Contract][hello-world-contract]
+- [Deploy to Testnet][deploy-to-testnet]
+- [TypeScript Bindings][typescript-bindings]
+- [Passkey Prerequisites][passkey-prerequisites]
 
 ### Video Content
-- [Stellar YouTube](https://www.youtube.com/@StellarDevelopmentFoundation)
-- [Learn Rust for Smart Contracts (DAO Series)](https://www.youtube.com/watch?v=VeQM5N-0DrI)
-- [Call Option Contract Walkthrough](https://www.youtube.com/watch?v=Z8FHVllP_D0)
-- [Blend Protocol Tutorial](https://www.youtube.com/watch?v=58j0QkXKiDU)
+- [Stellar YouTube][stellar-youtube]
+- [Learn Rust for Smart Contracts (DAO Series)][learn-rust-for-smart-contracts-dao-series]
+- [Call Option Contract Walkthrough][call-option-contract-walkthrough]
+- [Blend Protocol Tutorial][blend-protocol-tutorial]
 
 ### Developer Tools
-- [Stella AI Bot](https://developers.stellar.org/docs/tools/developer-tools) - AI assistant for Stellar developer questions
-- [Soroban Playground](https://soropg.com) - Browser-based smart contract IDE ([GitHub](https://github.com/jamesbachini/Soroban-Playground))
+- [Stella AI Bot][stella-ai-bot] - AI assistant for Stellar developer questions
+- [Soroban Playground][soroban-playground] - Browser-based smart contract IDE ([GitHub][github-3])
 
 ### Blog Posts & Guides
-- [Composability on Stellar](https://stellar.org/blog/developers/composability-on-stellar-from-concept-to-reality)
-- [Testing Smart Contracts Guide](https://stellar.org/blog/developers/the-definitive-guide-to-testing-smart-contracts-on-stellar)
-- [Sorobounty Spectacular Tutorials](https://stellar.org/blog/developers/sorobounty-spectacular-dapp-tutorials)
-- [Learn Soroban 1-2-3 (Community Tools)](https://stellar.org/blog/developers/learn-soroban-as-easy-as-1-2-3-with-community-made-tooling)
-- [SCF Infrastructure Recap](https://stellar.org/blog/ecosystem/stellar-community-fund-recap-soroban-infrastructure)
-- [Native vs Soroban Tokens](https://cheesecakelabs.com/blog/native-tokens-vs-soroban-tokens/)
-- [57Blocks Integration Testing](https://57blocks.com/blog/soroban-integration-testing-best-practices)
+- [Composability on Stellar][composability-on-stellar]
+- [Testing Smart Contracts Guide][definitive-guide-to-testing-smart-contracts]
+- [Sorobounty Spectacular Tutorials][sorobounty-spectacular-tutorials]
+- [Learn Soroban 1-2-3 (Community Tools)][learn-soroban-1-2-3-community-tools]
+- [SCF Infrastructure Recap][scf-infrastructure-recap]
+- [Native vs Soroban Tokens][native-vs-soroban-tokens]
+- [57Blocks Integration Testing][57blocks-integration-testing]
 
 ## Stablecoins on Stellar
 
 ### Major Stablecoins
-- [USDC on Stellar](https://www.circle.com/usdc/stellar) - Circle
-- [EURC on Stellar](https://www.circle.com/en/eurc) - Circle
+- [USDC on Stellar][usdc-on-stellar] - Circle
+- [EURC on Stellar][eurc-on-stellar] - Circle
 - PYUSD (PayPal) - Verify current issuer/distribution details before integration
 
 ### Asset Discovery
-- [StellarExpert Asset Directory](https://stellar.expert/explorer/public/asset)
+- [StellarExpert Asset Directory][stellarexpert-asset-directory]
 
 ## Community
 
 ### Developer Resources
-- [Stellar Developers Discord](https://discord.gg/stellardev)
-- [Stellar Stack Exchange](https://stellar.stackexchange.com)
-- [GitHub Discussions](https://github.com/stellar/stellar-protocol/discussions)
+- [Stellar Developers Discord][stellar-developers-discord]
+- [Stellar Stack Exchange][stellar-stack-exchange]
+- [GitHub Discussions][github-discussions]
 
 ### Key People to Follow
 
@@ -1006,26 +1006,273 @@ Builders and contributors actively shaping the Stellar ecosystem:
 
 | Name | GitHub | X/Twitter | Focus |
 |------|--------|-----------|-------|
-| Tyler van der Hoeven | [kalepail](https://github.com/kalepail) | [@kalepail](https://x.com/kalepail) | SDF DevRel, Smart Account Kit, Passkey Kit, Launchtube |
-| Leigh McCulloch | [leighmcculloch](https://github.com/leighmcculloch) | [@___leigh___](https://x.com/___leigh___) | SDF core engineer, Stellar CLI, Soroban SDK |
-| James Bachini | [jamesbachini](https://github.com/jamesbachini) | [@james_bachini](https://x.com/james_bachini) | SDF Dev in Residence, Soroban Playground, tutorials |
-| Elliot Voris | [ElliotFriend](https://github.com/ElliotFriend) | [@ElliotFriend](https://x.com/ElliotFriend) | SDF DevRel, community education |
-| Carsten Jacobsen | [carstenjacobsen](https://github.com/carstenjacobsen) | — | SDF, weekly dev meetings, Soroban examples |
-| Esteban Iglesias | [esteblock](https://github.com/esteblock) | [@esteblock_dev](https://x.com/esteblock_dev) | PaltaLabs, Soroswap, DeFindex |
-| Markus Paulson-Luna | [markuspluna](https://github.com/markuspluna) | [@script3official](https://x.com/script3official) | Script3, Blend Protocol |
-| Alexander Mootz | [mootz12](https://github.com/mootz12) | — | Script3, Blend contracts |
-| Tommaso | [heytdep](https://github.com/heytdep) | [@heytdep](https://x.com/heytdep) | Xycloo Labs, Mercury indexer, ZephyrVM |
-| OrbitLens | [orbitlens](https://github.com/orbitlens) | [@orbitlens](https://x.com/orbitlens) | Reflector oracle, StellarExpert, Albedo |
-| Frederic Rezeau | [FredericRezeau](https://github.com/FredericRezeau) | [@FredericRezeau](https://x.com/FredericRezeau) | Litemint, soroban-kit, gaming |
-| Jun Luo (Overcat) | [overcat](https://github.com/overcat) | [@overcat_me](https://x.com/overcat_me) | Lightsail Network, Quasar RPC, Java/Python SDKs, Ledger app |
-| Jay Geng | [jayz22](https://github.com/jayz22) | — | SDF, Soroban SDK, confidential tokens |
-| Chad Ostrowski | [chadoh](https://github.com/chadoh) | [@chadoh](https://x.com/chadoh) | Aha Labs CEO, Scaffold Stellar, Soroban CLI |
-| Willem Wyndham | [willemneal](https://github.com/willemneal) | [@willemneal](https://x.com/willemneal) | Aha Labs co-founder, Scaffold Stellar, JS contract client |
+| Tyler van der Hoeven | [kalepail][kalepail-2] | [@kalepail][kalepail-3] | SDF DevRel, Smart Account Kit, Passkey Kit, Launchtube |
+| Leigh McCulloch | [leighmcculloch][leighmcculloch-2] | [@___leigh___][link] | SDF core engineer, Stellar CLI, Soroban SDK |
+| James Bachini | [jamesbachini][jamesbachini-2] | [@james_bachini][james-bachini] | SDF Dev in Residence, Soroban Playground, tutorials |
+| Elliot Voris | [ElliotFriend][elliotfriend-2] | [@ElliotFriend][elliotfriend-3] | SDF DevRel, community education |
+| Carsten Jacobsen | [carstenjacobsen][carstenjacobsen-2] | — | SDF, weekly dev meetings, Soroban examples |
+| Esteban Iglesias | [esteblock][esteblock-2] | [@esteblock_dev][esteblock-dev] | PaltaLabs, Soroswap, DeFindex |
+| Markus Paulson-Luna | [markuspluna][markuspluna-2] | [@script3official][script3official] | Script3, Blend Protocol |
+| Alexander Mootz | [mootz12][mootz12-2] | — | Script3, Blend contracts |
+| Tommaso | [heytdep][heytdep-3] | [@heytdep][heytdep-2] | Xycloo Labs, Mercury indexer, ZephyrVM |
+| OrbitLens | [orbitlens][orbitlens-2] | [@orbitlens][orbitlens-3] | Reflector oracle, StellarExpert, Albedo |
+| Frederic Rezeau | [FredericRezeau][fredericrezeau-2] | [@FredericRezeau][fredericrezeau-3] | Litemint, soroban-kit, gaming |
+| Jun Luo (Overcat) | [overcat][overcat-2] | [@overcat_me][overcat-me] | Lightsail Network, Quasar RPC, Java/Python SDKs, Ledger app |
+| Jay Geng | [jayz22][jayz22-2] | — | SDF, Soroban SDK, confidential tokens |
+| Chad Ostrowski | [chadoh][chadoh-2] | [@chadoh][chadoh-3] | Aha Labs CEO, Scaffold Stellar, Soroban CLI |
+| Willem Wyndham | [willemneal][willemneal-2] | [@willemneal][willemneal-3] | Aha Labs co-founder, Scaffold Stellar, JS contract client |
 
 ### Builder Teams & Companies
-See the [Builder Teams table in ecosystem.md](#builder-teams--companies) for teams shipping production code on Stellar, with GitHub orgs, websites, and Twitter handles.
+See the [Builder Teams table in ecosystem.md][builder-teams-table-in-ecosystem-md] for teams shipping production code on Stellar, with GitHub orgs, websites, and Twitter handles.
 
 ### Foundation
-- [Stellar Development Foundation](https://stellar.org/foundation)
-- [Foundation Roadmap](https://stellar.org/foundation/roadmap)
-- [Ecosystem Blog](https://stellar.org/blog/ecosystem)
+- [Stellar Development Foundation][stellar-development-foundation]
+- [Foundation Roadmap][foundation-roadmap]
+- [Ecosystem Blog][ecosystem-blog]
+
+[stellar-ecosystem]: #stellar-ecosystem
+[curated-resources]: #curated-resources
+[stellar-protocol-ecosystem]: https://github.com/stellar/stellar-protocol/tree/master/ecosystem
+[stellar-protocol-core]: https://github.com/stellar/stellar-protocol/tree/master/core
+[sep-0041-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md
+[sep-0046-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md
+[sep-0048-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0048.md
+[sep-0049-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0049.md
+[sep-0050-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0050.md
+[sep-0055-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md
+[sep-0056-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0056.md
+[sep-0057-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0057.md
+[sep-0008-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md
+[sep-0010-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
+[sep-0023-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md
+[sep-0001-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
+[sep-0006-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md
+[sep-0024-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+[sep-0031-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md
+[sep-0012-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0012.md
+[cap-0046-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046.md
+[cap-0051-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0051.md
+[cap-0053-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0053.md
+[cap-0058-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0058.md
+[cap-0059-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0059.md
+[cap-0067-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md
+[cap-0074-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0074.md
+[cap-0075-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md
+[cap-0079-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md
+[cap-0080-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md
+[well-known-agent-skills-smart-contracts-skill-md]: /.well-known/agent-skills/smart-contracts/skill.md
+[well-known-agent-skills-smart-contracts-skill-md-2]: /.well-known/agent-skills/smart-contracts/skill.md#development-patterns
+[well-known-agent-skills-data-skill-md]: /.well-known/agent-skills/data/skill.md
+[well-known-agent-skills-smart-contracts-skill-md-3]: /.well-known/agent-skills/smart-contracts/skill.md#security
+[skill-md]: #standards-ecosystem-and-resources
+[stellar-ecosystem-2]: https://stellar.org/ecosystem
+[scf-projects]: https://communityfund.stellar.org/projects
+[stellar-on-defillama]: https://defillama.com/chain/stellar
+[llms-txt]: https://docs.k2lend.com/llms.txt
+[llms-full-txt]: https://docs.k2lend.com/llms-full.txt
+[docs-k2lend-com-contracts]: https://docs.k2lend.com/contracts
+[skills-xoxno-lending-skill-md]: https://raw.githubusercontent.com/XOXNO/rs-lending-xlm/main/skills/xoxno-lending/SKILL.md
+[overview-2]: https://xoxno.com/docs/stellar-lending/overview
+[llms-txt-2]: https://xoxno.com/llms.txt
+[app-integration]: https://xoxno.com/docs/stellar-lending/dev/wallet-integration
+[integrator-api]: https://xoxno.com/docs/stellar-lending/dev/integrator-api
+[contract-sdk]: https://xoxno.com/docs/stellar-lending/dev/contract-sdk
+[api-xoxno-com]: https://api.xoxno.com/
+[stellar-swap-xoxno-com]: https://stellar-swap.xoxno.com/
+[crates-io]: https://crates.io/crates/xoxno-contract-sdk
+[mit-2]: https://github.com/XOXNO/xoxno-contract-sdk/blob/main/LICENSE
+[polyform-noncommercial-1-0-0]: https://github.com/XOXNO/rs-lending-xlm/blob/main/LICENSE
+[addresses-md]: https://github.com/XOXNO/rs-lending-xlm/blob/main/skills/xoxno-lending/addresses.md
+[xoxno-swap-aggregator-skill-md]: https://raw.githubusercontent.com/XOXNO/rs-lending-xlm/main/skills/xoxno-swap-aggregator/SKILL.md
+[openapi-2]: https://stellar-swap.xoxno.com/api-docs/openapi.json
+[xoxno-sdk-js]: https://github.com/XOXNO/sdk-js
+[dapp-walletconnect-md]: /.well-known/agent-skills/dapp/skill.md#walletconnect-on-stellar
+[dapp-walletconnect-md-2]: /.well-known/agent-skills/dapp/skill.md#wallet-accept-walletconnect-pay
+[openzeppelin-stellar-contracts]: https://github.com/OpenZeppelin/stellar-contracts
+[passkey-kit-demo-pages-dev]: https://passkey-kit-demo.pages.dev
+[super-peach]: https://github.com/kalepail/superpeach
+[stellar-indexer-docs]: https://developers.stellar.org/docs/data/indexers
+[the-smart-contract-security-guide]: /.well-known/agent-skills/smart-contracts/skill.md#tooling
+[scout-soroban]: https://github.com/CoinFabrik/scout-soroban
+[examples-2]: https://github.com/CoinFabrik/scout-soroban-examples
+[security-detectors-sdk]: https://github.com/OpenZeppelin/soroban-security-detectors-sdk
+[certora-sunbeam-prover]: https://docs.certora.com/en/latest/docs/sunbeam/index.html
+[blend-v1-report]: https://www.certora.com/reports/blend-smart-contract-verification-report
+[komet-2]: https://docs.runtimeverification.com/komet
+[reports-2]: https://github.com/runtimeverification/publications
+[soroban-security-portal]: https://sorobansecurity.com
+[lightsail-network-2]: https://lightsail.network
+[lightsail-network-3]: https://github.com/lightsail-network
+[overcat-me]: https://x.com/overcat_me
+[paltalabs-io]: https://paltalabs.io
+[paltalabs-2]: https://github.com/paltalabs
+[paltalabs-3]: https://x.com/PaltaLabs
+[theaha-co]: https://theaha.co
+[theahaco-2]: https://github.com/theahaco
+[theahaco-3]: https://x.com/theahaco
+[openzeppelin-com]: https://www.openzeppelin.com/networks/stellar
+[openzeppelin-2]: https://x.com/OpenZeppelin
+[cheesecakelabs-com]: https://cheesecakelabs.com
+[cheesecakelabs-2]: https://github.com/CheesecakeLabs
+[cheesecakelabs-3]: https://x.com/CheesecakeLabs
+[script3-io]: https://script3.io
+[script3-2]: https://github.com/script3
+[blend-capital-2]: https://github.com/blend-capital
+[script3official]: https://x.com/script3official
+[xycloo-com]: https://xycloo.com
+[xycloo-2]: https://github.com/Xycloo
+[heytdep-2]: https://x.com/heytdep
+[coinfabrik-com]: https://www.coinfabrik.com
+[coinfabrik-2]: https://github.com/CoinFabrik
+[coinfabrik-3]: https://x.com/coinfabrik
+[creit-tech-2]: https://creit.tech
+[creit-tech-3]: https://github.com/Creit-Tech
+[creittech]: https://x.com/CreitTech_
+[ultrastellar-com]: https://ultrastellar.com
+[lobstrco-2]: https://github.com/lobstrco
+[lobstrco-3]: https://x.com/Lobstrco
+[trustlesswork-com]: https://www.trustlesswork.com
+[trustless-work-2]: https://github.com/Trustless-Work
+[trustlesswork]: https://x.com/TrustlessWork
+[boundlessfi-xyz]: https://www.boundlessfi.xyz
+[boundlessfi-2]: https://github.com/boundlessfi
+[boundless-fi]: https://x.com/boundless_fi
+[troqpay-com]: https://troqpay.com
+[troqpay-2]: https://github.com/troqpay
+[troqpay-3]: https://x.com/troqpay
+[hackathons-2]: https://www.boundlessfi.xyz/hackathons
+[bounties-2]: https://www.boundlessfi.xyz/bounties
+[grants-2]: https://www.boundlessfi.xyz/grants
+[stellar-documentation]: https://developers.stellar.org/docs
+[build-smart-contracts]: https://developers.stellar.org/docs/build/smart-contracts
+[build-apps]: https://developers.stellar.org/docs/build/apps
+[tools-sdks]: https://developers.stellar.org/docs/tools
+[networks-2]: https://developers.stellar.org/docs/networks
+[learn-fundamentals]: https://developers.stellar.org/docs/learn/fundamentals
+[security-best-practices]: https://developers.stellar.org/docs/build/security-docs
+[stellar-rpc-methods]: https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods
+[horizon-api]: https://developers.stellar.org/docs/data/apis/horizon/api-reference
+[oracle-providers]: https://developers.stellar.org/docs/data/oracles/oracle-providers
+[javascript-sdk]: https://github.com/stellar/js-stellar-sdk
+[python-sdk]: https://github.com/StellarCN/py-stellar-base
+[java-sdk]: https://github.com/lightsail-network/java-stellar-sdk
+[go-sdk]: https://github.com/stellar/go-stellar-sdk
+[rust-sdk-rpc-client]: https://github.com/stellar/rs-stellar-rpc-client
+[sdk-documentation]: https://developers.stellar.org/docs/tools/sdks/client-sdks
+[soroban-rust-sdk]: https://github.com/stellar/rs-soroban-sdk
+[soroban-sdk-docs]: https://docs.rs/soroban-sdk/latest/soroban_sdk/
+[stellar-cli-repository]: https://github.com/stellar/stellar-cli
+[cli-installation]: https://developers.stellar.org/docs/tools/stellar-cli
+[cli-commands-reference]: https://developers.stellar.org/docs/tools/stellar-cli/stellar-cli-commands
+[scaffold-stellar]: https://scaffoldstellar.org
+[scaffold-docs]: https://developers.stellar.org/docs/tools/scaffold-stellar
+[github-2]: https://github.com/theahaco/scaffold-stellar
+[quickstart-docker]: https://github.com/stellar/quickstart
+[quickstart-guide]: https://developers.stellar.org/docs/tools/quickstart
+[documentation-2]: https://developers.stellar.org/docs/tools/openzeppelin-contracts
+[contract-wizard]: https://wizard.openzeppelin.com/stellar
+[smart-account-kit]: https://github.com/stellar/smart-account-kit
+[passkey-kit]: https://github.com/stellar/passkey-kit
+[stellar-wallets-kit]: https://github.com/Creit-Tech/Stellar-Wallets-Kit
+[openzeppelin-relayer]: https://docs.openzeppelin.com/relayer
+[ecosystem-md]: #example-repositories
+[stellar-repositories]: https://github.com/orgs/stellar/repositories
+[security-tools-catalog-in-ecosystem-md]: #security-tools
+[hackerone-vdp]: https://stellar.org/grants-and-funding/bug-bounty
+[audited-projects-list]: https://stellar.org/audit-bank/projects
+[veridise-security-checklist]: https://veridise.com/blog/audit-insights/building-on-stellar-soroban-grab-this-security-checklist-to-avoid-vulnerabilities/
+[coinfabrik-audit-reports]: https://www.coinfabrik.com/smart-contract-audit-reports/
+[certora-security-reports]: https://github.com/Certora/SecurityReports
+[zk-proofs-skill]: /.well-known/agent-skills/zk-proofs/skill.md
+[protocol-upgrades]: https://stellar.org/protocol-upgrades
+[soroban-sdk-bn254-module]: https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/bn254/
+[soroban-sdk-crypto]: https://docs.rs/soroban-sdk/latest/soroban_sdk/crypto/
+[noir-documentation]: https://noir-lang.org/docs/
+[risc-zero]: https://dev.risczero.com/
+[soroban-examples]: https://github.com/stellar/soroban-examples
+[definitive-guide-to-testing-smart-contracts]: https://stellar.org/blog/developers/the-definitive-guide-to-testing-smart-contracts-on-stellar
+[fuzzing-guide]: https://developers.stellar.org/docs/build/guides/testing/fuzzing
+[fuzzing-example-contract]: https://developers.stellar.org/docs/build/smart-contracts/example-contracts/fuzzing
+[differential-testing]: https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots
+[fork-testing]: https://developers.stellar.org/docs/build/guides/testing/fork-testing
+[mutation-testing]: https://developers.stellar.org/docs/build/guides/testing/mutation-testing
+[testnet-info]: https://developers.stellar.org/docs/networks/testnet
+[friendbot-2]: https://friendbot.stellar.org
+[stellar-data-overview]: https://developers.stellar.org/docs/data
+[rpc-provider-directory]: https://developers.stellar.org/docs/data/apis/rpc/providers
+[stellarexpert-2]: https://stellar.expert
+[stellarexpert-api]: https://stellar.expert/openapi.html
+[stellar-lab]: https://lab.stellar.org
+[stellarchain-2]: https://stellarchain.io
+[ecosystem-md-2]: #data-indexing
+[hubble-2]: https://developers.stellar.org/docs/data/analytics/hubble
+[galexie-2]: https://developers.stellar.org/docs/data/indexers/build-your-own/galexie
+[data-lake]: https://developers.stellar.org/docs/data/apis/rpc/admin-guide/data-lake-integration
+[ecosystem-md-3]: #infrastructure
+[anchor-platform-docs]: https://developers.stellar.org/docs/category/anchor-platform
+[quasar-lightsail-network]: https://quasar.lightsail.network
+[blockdaemon-2]: https://www.blockdaemon.com/soroban
+[validation-cloud]: https://www.validationcloud.io
+[quicknode-2]: https://www.quicknode.com
+[ankr-2]: https://www.ankr.com
+[nownodes-2]: https://nownodes.io
+[getblock-2]: https://getblock.io
+[stellar-protocol-repo]: https://github.com/stellar/stellar-protocol
+[sep-0030-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0030.md
+[sep-0041-3]: https://developers.stellar.org/docs/tokens/token-interface
+[sep-0045-2]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md
+[sdf-blog]: https://stellar.org/blog
+[ecosystem-md-4]: #project-directories
+[100m-soroban-adoption-fund]: https://stellar.org/soroban
+[getting-started]: https://developers.stellar.org/docs/build/smart-contracts/getting-started
+[hello-world-contract]: https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world
+[deploy-to-testnet]: https://developers.stellar.org/docs/build/smart-contracts/getting-started/deploy-to-testnet
+[typescript-bindings]: https://developers.stellar.org/docs/build/apps/guestbook/bindings
+[passkey-prerequisites]: https://developers.stellar.org/docs/build/apps/guestbook/passkeys-prerequisites
+[stellar-youtube]: https://www.youtube.com/@StellarDevelopmentFoundation
+[learn-rust-for-smart-contracts-dao-series]: https://www.youtube.com/watch?v=VeQM5N-0DrI
+[call-option-contract-walkthrough]: https://www.youtube.com/watch?v=Z8FHVllP_D0
+[blend-protocol-tutorial]: https://www.youtube.com/watch?v=58j0QkXKiDU
+[stella-ai-bot]: https://developers.stellar.org/docs/tools/developer-tools
+[soroban-playground]: https://soropg.com
+[github-3]: https://github.com/jamesbachini/Soroban-Playground
+[composability-on-stellar]: https://stellar.org/blog/developers/composability-on-stellar-from-concept-to-reality
+[sorobounty-spectacular-tutorials]: https://stellar.org/blog/developers/sorobounty-spectacular-dapp-tutorials
+[learn-soroban-1-2-3-community-tools]: https://stellar.org/blog/developers/learn-soroban-as-easy-as-1-2-3-with-community-made-tooling
+[scf-infrastructure-recap]: https://stellar.org/blog/ecosystem/stellar-community-fund-recap-soroban-infrastructure
+[native-vs-soroban-tokens]: https://cheesecakelabs.com/blog/native-tokens-vs-soroban-tokens/
+[57blocks-integration-testing]: https://57blocks.com/blog/soroban-integration-testing-best-practices
+[usdc-on-stellar]: https://www.circle.com/usdc/stellar
+[eurc-on-stellar]: https://www.circle.com/en/eurc
+[stellarexpert-asset-directory]: https://stellar.expert/explorer/public/asset
+[stellar-developers-discord]: https://discord.gg/stellardev
+[stellar-stack-exchange]: https://stellar.stackexchange.com
+[github-discussions]: https://github.com/stellar/stellar-protocol/discussions
+[kalepail-2]: https://github.com/kalepail
+[kalepail-3]: https://x.com/kalepail
+[leighmcculloch-2]: https://github.com/leighmcculloch
+[link]: https://x.com/___leigh___
+[jamesbachini-2]: https://github.com/jamesbachini
+[james-bachini]: https://x.com/james_bachini
+[elliotfriend-2]: https://github.com/ElliotFriend
+[elliotfriend-3]: https://x.com/ElliotFriend
+[carstenjacobsen-2]: https://github.com/carstenjacobsen
+[esteblock-2]: https://github.com/esteblock
+[esteblock-dev]: https://x.com/esteblock_dev
+[markuspluna-2]: https://github.com/markuspluna
+[mootz12-2]: https://github.com/mootz12
+[heytdep-3]: https://github.com/heytdep
+[orbitlens-2]: https://github.com/orbitlens
+[orbitlens-3]: https://x.com/orbitlens
+[fredericrezeau-2]: https://github.com/FredericRezeau
+[fredericrezeau-3]: https://x.com/FredericRezeau
+[overcat-2]: https://github.com/overcat
+[jayz22-2]: https://github.com/jayz22
+[chadoh-2]: https://github.com/chadoh
+[chadoh-3]: https://x.com/chadoh
+[willemneal-2]: https://github.com/willemneal
+[willemneal-3]: https://x.com/willemneal
+[builder-teams-table-in-ecosystem-md]: #builder-teams--companies
+[stellar-development-foundation]: https://stellar.org/foundation
+[foundation-roadmap]: https://stellar.org/foundation/roadmap
+[ecosystem-blog]: https://stellar.org/blog/ecosystem

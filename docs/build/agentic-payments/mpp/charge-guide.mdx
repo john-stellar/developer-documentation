@@ -3,7 +3,7 @@ title: MPP Charge Guide
 description: Build a paid API with Node.js and Stellar settlement using the Machine Payments Protocol (MPP).
 ---
 
-The [**charge** intent](https://mpp.dev/intents/charge) is for immediate, one-time payments. Each API request triggers a Soroban SAC `transfer` that settles on-chain individually — no channel setup, no pre-funding, and no external facilitator required. This is the simplest way to get started with MPP on Stellar.
+The [**charge** intent][intent] is for immediate, one-time payments. Each API request triggers a Soroban SAC `transfer` that settles on-chain individually — no channel setup, no pre-funding, and no external facilitator required. This is the simplest way to get started with MPP on Stellar.
 
 ## How charge payments work
 
@@ -48,7 +48,7 @@ In **pull** mode (default), the client builds and signs the full transaction env
 
 This tutorial walks through building a payment-gated API with Node.js and Express using `@stellar/mpp`.
 
-To follow this guide, you will need [Node.js](https://nodejs.org) installed locally. Recommend using the latest LTS version.
+To follow this guide, you will need [Node.js][node-js] installed locally. Recommend using the latest LTS version.
 
 ## Create a project
 
@@ -153,7 +153,7 @@ app.listen(PORT, () => {
 });
 ```
 
-Set `STELLAR_RECIPIENT` to the Stellar public key (`G...`) for the account that should receive USDC payments. Your account will need a testnet USDC trustline — see [Setting up a testnet wallet](#setting-up-a-testnet-wallet) below.
+Set `STELLAR_RECIPIENT` to the Stellar public key (`G...`) for the account that should receive USDC payments. Your account will need a testnet USDC trustline — see [Setting up a testnet wallet][setting-up-a-testnet-wallet] below.
 
 Start the API locally:
 
@@ -441,16 +441,27 @@ When `feePayer` is configured, the server automatically signals fee sponsorship 
 
 **Channel open removal**
 
-The channel `open` MPP action was removed in v0.7 as it was dead code — the Soroban contract has no on-chain open entrypoint. Channels are created on-chain directly by signing and broadcasting a deploy transaction. See the [MPP Session Guide](./channel-guide) for channel setup details.
+The channel `open` MPP action was removed in v0.7 as it was dead code — the Soroban contract has no on-chain open entrypoint. Channels are created on-chain directly by signing and broadcasting a deploy transaction. See the [MPP Session Guide][mpp-session-guide] for channel setup details.
 
 </Info>
 
 ## Learn more
 
-- [@stellar/mpp on GitHub](https://github.com/stellar/stellar-mpp-sdk) — Full API reference, channel mode, and examples
-- [@stellar/mpp (npm)](https://www.npmjs.com/package/@stellar/mpp) — npm package for MPP on Stellar
-- [MPP Specification](https://mpp.dev) — Official MPP protocol specification and whitepaper
-- [mppx (npm)](https://www.npmjs.com/package/mppx) — Core MPP framework library used by both server and client
-- [Signing Soroban invocations](../../guides/transactions/signing-soroban-invocations) — Auth-entry signing on Stellar
-- [one-way-channel contract](https://github.com/stellar-experimental/one-way-channel) — Soroban contract powering the channel payment mode
-- [MPP Session Guide](./channel-guide) — Set up off-chain payment channels for high-frequency payments
+- [@stellar/mpp on GitHub][stellar-mpp-on-github] — Full API reference, channel mode, and examples
+- [@stellar/mpp (npm)][stellar-mpp-npm] — npm package for MPP on Stellar
+- [MPP Specification][mpp-specification] — Official MPP protocol specification and whitepaper
+- [mppx (npm)][mppx-npm] — Core MPP framework library used by both server and client
+- [Signing Soroban invocations][signing-soroban-invocations] — Auth-entry signing on Stellar
+- [one-way-channel contract][one-way-channel-contract] — Soroban contract powering the channel payment mode
+- [MPP Session Guide][mpp-session-guide] — Set up off-chain payment channels for high-frequency payments
+
+[intent]: https://mpp.dev/intents/charge
+[node-js]: https://nodejs.org
+[setting-up-a-testnet-wallet]: #setting-up-a-testnet-wallet
+[mpp-session-guide]: /docs/build/agentic-payments/mpp/channel-guide
+[stellar-mpp-on-github]: https://github.com/stellar/stellar-mpp-sdk
+[stellar-mpp-npm]: https://www.npmjs.com/package/@stellar/mpp
+[mpp-specification]: https://mpp.dev
+[mppx-npm]: https://www.npmjs.com/package/mppx
+[signing-soroban-invocations]: /docs/build/guides/transactions/signing-soroban-invocations
+[one-way-channel-contract]: https://github.com/stellar-experimental/one-way-channel

@@ -22,9 +22,9 @@ The metadata of a ledger returned by `getLedgers` may vary depending on its sour
 You have two options for utilizing a data lake:
 
 - **Public Data Lake:** The simplest way is to use a publicly available data lake. For example, Stellar ledger data lake is available through the AWS Open Data program at `s3://aws-public-blockchain/v1.1/stellar/ledgers/pubnet`.
-- **Self-Hosted Data Lake:** This method lets you have more control over data integrity, availability and access, but requires you to create and manage your own data lake. The **Galexie** tool can help you deploy a data lake on either AWS S3 or Google Cloud Storage (GCS). For detailed instructions, refer to the [Galexie Admin Guide](/docs/data/indexers/build-your-own/galexie).
+- **Self-Hosted Data Lake:** This method lets you have more control over data integrity, availability and access, but requires you to create and manage your own data lake. The **Galexie** tool can help you deploy a data lake on either AWS S3 or Google Cloud Storage (GCS). For detailed instructions, refer to the [Galexie Admin Guide][galexie-admin-guide].
 
-RPC reads the data lake for you. If you also want to read the stored files directly, see [Data Lake Storage Format](/docs/data/indexers/build-your-own/galexie/data-lake-format).
+RPC reads the data lake for you. If you also want to read the stored files directly, see [Data Lake Storage Format][data-lake-storage-format].
 
 ### 2. Configuring RPC for Data Lake Integration
 
@@ -38,7 +38,7 @@ Update your RPC node's configuration file with the following settings:
 
 1.  **Specify Storage Path:** Define the storage backend (`GCS` or `S3`) and provide the full path to the bucket (e.g., `my-bucket/path/to/data`).
 2.  **Enable the Feature Flag:** Set `SERVE_LEDGERS_FROM_DATASTORE` to `true`.
-3.  **Configure Ledger Backend:** Configure how data is read from the datastore through [BufferedStorageBackend](../../../../data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/bufferedstoragebackend).
+3.  **Configure Ledger Backend:** Configure how data is read from the datastore through [BufferedStorageBackend][bufferedstoragebackend-2].
 
 #### Configuration Examples
 
@@ -114,3 +114,7 @@ curl -X POST https://<rpc-host>/ \
     }
 }'
 ```
+
+[galexie-admin-guide]: /docs/data/indexers/build-your-own/galexie
+[data-lake-storage-format]: /docs/data/indexers/build-your-own/galexie/data-lake-format
+[bufferedstoragebackend-2]: /docs/data/indexers/build-your-own/ingest-sdk/developer_guide/ledgerbackends/bufferedstoragebackend

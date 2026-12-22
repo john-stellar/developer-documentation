@@ -12,7 +12,7 @@ description: "Reference documentation for the Soroban Core Metrics table in Hubb
 | Natural Key(s) | transaction_hash, metric_key |
 | Partition Field(s) | closed_at (DAY partition) |
 | Clustered Field(s) | contract_id |
-| Documentation | [dbt docs](https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.soroban_core_metrics) |
+| Documentation | [dbt docs][dbt-docs] |
 
 Denormalized Soroban host-emitted `core_metrics` diagnostic events extracted from `history_contract_events` and joined to the root contract from each transaction's `invoke_host_function` operation. One row per `(transaction_hash, metric_key)`.
 
@@ -33,3 +33,5 @@ Includes both successful and failed Soroban transactions, since the host emits `
 | airflow_start_ts | Timestamp when the Airflow DAG run started. | STRING |  | No | Used for pipeline metadata and debugging. |
 
 </div>
+
+[dbt-docs]: https://stellar-dbt-docs.com/#!/model/model.stellar_dbt_public.soroban_core_metrics

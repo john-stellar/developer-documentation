@@ -21,20 +21,20 @@ Stellar has three networks: the public network (Mainnet, also called Pubnet or t
 | **Validator Nodes** | Run by the public | SDF runs three core validator nodes | SDF runs core validator nodes |
 | **Validator** | `core-live-a.stellar.org` `core-live-b.stellar.org` `core-live-c.stellar.org` | `core-live-testnet.stellar.org` | `core-live-futurenet.stellar.org` |
 | **Funding** | Real XLM required from another account | Free via Friendbot | Free via Friendbot |
-| **Horizon API** | [Multiple providers available](/docs/data/apis/horizon/providers) | https://horizon-testnet.stellar.org | https://horizon-futurenet.stellar.org |
-| **Stellar RPC** | [Third-party providers only](/docs/data/apis/rpc/providers) | `https://soroban-testnet.stellar.org` | `https://rpc-futurenet.stellar.org` |
+| **Horizon API** | [Multiple providers available][multiple-providers-available] | https://horizon-testnet.stellar.org | https://horizon-futurenet.stellar.org |
+| **Stellar RPC** | [Third-party providers only][third-party-providers-only] | `https://soroban-testnet.stellar.org` | `https://rpc-futurenet.stellar.org` |
 | **Operations per Ledger** | 1,000\* | 200\* | 1,000\* |
 | **Smart Contract Transactions per Ledger** | Max 2,000\* | Max 2,000\* | Max 2,000\* |
 | **Network Resets** | Never | Regular cadence | As needed (unpredictable) |
 | **Friendbot Available** | No | Yes (10,000 XLM) | Yes (10,000 XLM) |
 | **Friendbot API** | N/A | `https://friendbot.stellar.org` | `https://friendbot-futurenet.stellar.org` |
-| **History Archive** | `http://history.stellar.org/prd/core-live/core_live_001/`, `http://history.stellar.org/prd/core-live/core_live_002/`, `http://history.stellar.org/prd/core-live/core_live_003/` | `http://history.stellar.org/prd/core-testnet/core_testnet_001`, `http://history.stellar.org/prd/core-testnet/core_testnet_002`, `http://history.stellar.org/prd/core-testnet/core_testnet_003` ([more info](https://github.com/stellar/stellar-core/blob/master/docs/stellar-core_testnet.cfg)) | `http://history.stellar.org/dev/core-futurenet/core_futurenet_001/`, `http://history.stellar.org/dev/core-futurenet/core_futurenet_002/`, `http://history.stellar.org/dev/core-futurenet/core_futurenet_003/` |
+| **History Archive** | `http://history.stellar.org/prd/core-live/core_live_001/`, `http://history.stellar.org/prd/core-live/core_live_002/`, `http://history.stellar.org/prd/core-live/core_live_003/` | `http://history.stellar.org/prd/core-testnet/core_testnet_001`, `http://history.stellar.org/prd/core-testnet/core_testnet_002`, `http://history.stellar.org/prd/core-testnet/core_testnet_003` ([more info][more-info]) | `http://history.stellar.org/dev/core-futurenet/core_futurenet_001/`, `http://history.stellar.org/dev/core-futurenet/core_futurenet_002/`, `http://history.stellar.org/dev/core-futurenet/core_futurenet_003/` |
 
-\*Values as of July 2026. These limits are set by validator vote and can change over time — check the current values on Stellar Lab's [Network Limits](https://lab.stellar.org/network-limits) page, or see [Resource Limits & Fees](/docs/networks/resource-limits-fees) for other ways to query them live. The precise smart contract capacity per ledger can also vary based on [resource limits](/docs/learn/fundamentals/fees-resource-limits-metering#resource-limitations). See [Fees and Metering](/docs/learn/fundamentals/fees-resource-limits-metering) for detailed smart contract network settings.
+\*Values as of July 2026. These limits are set by validator vote and can change over time — check the current values on Stellar Lab's [Network Limits][network-limits] page, or see [Resource Limits & Fees][resource-limits-fees] for other ways to query them live. The precise smart contract capacity per ledger can also vary based on [resource limits][resource-limits]. See [Fees and Metering][fees-and-metering] for detailed smart contract network settings.
 
 ## Friendbot
 
-Friendbot is a bot that funds accounts and contracts with fake XLM on Testnet or Futurenet. You can request XLM from Friendbot using the [Stellar Lab](/docs/tools/lab/account#fund-account) or with various SDKs.
+Friendbot is a bot that funds accounts and contracts with fake XLM on Testnet or Futurenet. You can request XLM from Friendbot using the [Stellar Lab][stellar-lab] or with various SDKs.
 
 **Key details:**
 
@@ -57,13 +57,13 @@ Testnet and Futurenet are reset periodically to the genesis ledger to declutter 
 
 Futurenet resets are on a less regular cadence than Testnet resets and don't have a set schedule.
 
-Testnet resets typically happen 2-4 times per year at 17:00 UTC and are announced at least two weeks in advance on the [Stellar Dashboard](https://dashboard.stellar.org) and through several developer community channels.
+Testnet resets typically happen 2-4 times per year at 17:00 UTC and are announced at least two weeks in advance on the [Stellar Dashboard][stellar-dashboard] and through several developer community channels.
 
 There are no more resets scheduled for 2026. Scheduled reset dates have not yet been announced for 2027.
 
-If you run a Testnet or Futurenet Horizon instance, you need to re-join and re-sync to the network after a reset. Check out how to do that here: [Testnet Reset](https://github.com/stellar/packages/blob/master/docs/testnet-reset.md).
+If you run a Testnet or Futurenet Horizon instance, you need to re-join and re-sync to the network after a reset. Check out how to do that here: [Testnet Reset][testnet-reset].
 
-Check out [this How-To Guide](/docs/build/guides/basics/automate-reset-data) on automating Testnet and Futurenet reset data.
+Check out [this How-To Guide][this-how-to-guide] on automating Testnet and Futurenet reset data.
 
 ## Test data automation
 
@@ -130,4 +130,16 @@ See above sections for the network passphrase for each network.
 
 For applications that don’t rely on the state of the network (such as specific accounts needing to exist), you move to production by changing the network passphrase and ensuring your Horizon instance is connected to Mainnet.
 
-If you’ve been running a Stellar Core or Horizon instance against the Testnet and want to switch to production, changing the passphrase will require both respective databases to be completely reinitialized. If you run your own RPC on Testnet or Futurenet, you may want to use an RPC service when you move to Mainnet. Check out the RPC service providers [here](/docs/data/apis/rpc/providers).
+If you’ve been running a Stellar Core or Horizon instance against the Testnet and want to switch to production, changing the passphrase will require both respective databases to be completely reinitialized. If you run your own RPC on Testnet or Futurenet, you may want to use an RPC service when you move to Mainnet. Check out the RPC service providers [here][third-party-providers-only].
+
+[multiple-providers-available]: /docs/data/apis/horizon/providers
+[third-party-providers-only]: /docs/data/apis/rpc/providers
+[more-info]: https://github.com/stellar/stellar-core/blob/master/docs/stellar-core_testnet.cfg
+[network-limits]: https://lab.stellar.org/network-limits
+[resource-limits-fees]: /docs/networks/resource-limits-fees
+[resource-limits]: /docs/learn/fundamentals/fees-resource-limits-metering#resource-limitations
+[fees-and-metering]: /docs/learn/fundamentals/fees-resource-limits-metering
+[stellar-lab]: /docs/tools/lab/account#fund-account
+[stellar-dashboard]: https://dashboard.stellar.org
+[testnet-reset]: https://github.com/stellar/packages/blob/master/docs/testnet-reset.md
+[this-how-to-guide]: /docs/build/guides/basics/automate-reset-data

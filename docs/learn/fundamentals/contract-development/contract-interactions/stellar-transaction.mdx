@@ -7,11 +7,11 @@ description: Invoke and deploy smart contracts with the InvokeHostFunctionOp ope
 
 ## Example SDK Usage
 
-Some (but not all yet) of the Stellar SDKs have functions built-in to handle most of the process of building a Stellar transaction to interact with a Soroban smart contract. Below, we demonstrate in JavaScript, Python, Go, and Java how to build and submit a Stellar transaction that will invoke an instance of the [increment example](/docs/build/smart-contracts/getting-started/storing-data) smart contract.
+Some (but not all yet) of the Stellar SDKs have functions built-in to handle most of the process of building a Stellar transaction to interact with a Soroban smart contract. Below, we demonstrate in JavaScript, Python, Go, and Java how to build and submit a Stellar transaction that will invoke an instance of the [increment example][increment-example] smart contract.
 
 Each example reads two environment variables:
 
-- `CONTRACT_ID`: the ID of your own instance of the increment contract. To deploy one, see [Deploy the Increment Contract](/docs/build/smart-contracts/getting-started/deploy-increment-contract).
+- `CONTRACT_ID`: the ID of your own instance of the increment contract. To deploy one, see [Deploy the Increment Contract][deploy-the-increment-contract].
 - `SECRET_KEY`: the secret key of a funded Testnet account, which signs and pays for the transaction.
 
 <Tabs>
@@ -19,7 +19,7 @@ Each example reads two environment variables:
 
 <Tip>
 
-The existing [JavaScript SDK](https://github.com/stellar/js-stellar-sdk) now incorporates all of the elements needed for Soroban. All you need to do is install it using your preferred package manager.
+The existing [JavaScript SDK][javascript-sdk] now incorporates all of the elements needed for Soroban. All you need to do is install it using your preferred package manager.
 
 ```bash
 npm install --save @stellar/stellar-sdk
@@ -137,7 +137,7 @@ npm install --save @stellar/stellar-sdk
 
 <Tip>
 
-The [`py-stellar-base`](https://stellar-sdk.readthedocs.io/en/soroban) Python SDK has stable support for interacting with Soroban smart contracts as of [v9.0.0](https://github.com/StellarCN/py-stellar-base/releases/tag/9.0.0).
+The [`py-stellar-base`][py-stellar-base] Python SDK has stable support for interacting with Soroban smart contracts as of [v9.0.0][v9-0-0].
 
 ```bash
 pip install stellar-sdk
@@ -206,7 +206,7 @@ print(result)
 
 <Tip>
 
-The [Go SDK](https://github.com/stellar/go-stellar-sdk) builds Soroban transactions with `txnbuild.InvokeHostFunction` and talks to RPC with its `rpcclient` package. It has no `prepareTransaction`, so this example defines a small one.
+The [Go SDK][go-sdk] builds Soroban transactions with `txnbuild.InvokeHostFunction` and talks to RPC with its `rpcclient` package. It has no `prepareTransaction`, so this example defines a small one.
 
 ```bash
 go get github.com/stellar/go-stellar-sdk
@@ -407,7 +407,7 @@ func check(err error) {
 
 <Tip>
 
-[java-stellar-sdk](https://github.com/lightsail-network/java-stellar-sdk) provides support for Soroban. Please visit the project homepage for more information.
+[java-stellar-sdk][java-stellar-sdk-2] provides support for Soroban. Please visit the project homepage for more information.
 
 </Tip>
 
@@ -537,7 +537,7 @@ The `InvokeHostFunctionOp` can be used to perform the following Soroban operatio
 
 - Invoke contract functions.
 - Upload Wasm of the new contracts.
-- Deploy new contracts using the uploaded Wasm or built-in implementations (this currently includes only the [token contract](../../../../tokens/stellar-asset-contract)).
+- Deploy new contracts using the uploaded Wasm or built-in implementations (this currently includes only the [token contract][token-contract]).
 
 [`stellar-cli`]: ../../../../build/smart-contracts/getting-started/setup#install-the-stellar-cli
 
@@ -549,7 +549,7 @@ Additionally, Soroban transactions containing `InvokeHostFunctionOp` have the fo
 - The transaction **source account cannot be a muxed account**.
 - The **operation source account, if set, cannot be a muxed account**.
 
-See [Send to and receive payments from Contract Accounts](../../../../build/guides/transactions/send-and-receive-c-accounts) for information on how to provide a muxed ID when making payments in Soroban.
+See [Send to and receive payments from Contract Accounts][send-to-and-receive-payments-from-contract-accou] for information on how to provide a muxed ID when making payments in Soroban.
 
 ### InvokeHostFunctionOp
 
@@ -600,7 +600,7 @@ The `hostFunction` in `InvokeHostFunctionOp` will be executed by the Soroban hos
    - This will upload the contract Wasm using the provided `wasm` blob.
    - Uploaded Wasm can be identified by the SHA-256 hash of the uploaded Wasm.
 3. `HOST_FUNCTION_TYPE_CREATE_CONTRACT`
-   - This will deploy a contract instance to the network using the specified `executable`. The 32-byte contract identifier is based on `contractIDPreimage` value and the network identifier (so every network has a separate contract identifier namespace). See [Contract ID derivation](#contract-id-derivation) for the exact formula.
+   - This will deploy a contract instance to the network using the specified `executable`. The 32-byte contract identifier is based on `contractIDPreimage` value and the network identifier (so every network has a separate contract identifier namespace). See [Contract ID derivation][contract-id-derivation] for the exact formula.
 
    ```cpp
    struct CreateContractArgs
@@ -651,12 +651,12 @@ The `hostFunction` in `InvokeHostFunctionOp` will be executed by the Soroban hos
 
 ##### JavaScript Usage
 
-Each of these variations of host function invocation has convenience methods in the [JavaScript SDK](../../../../tools/sdks/client-sdks#javascript-sdk):
+Each of these variations of host function invocation has convenience methods in the [JavaScript SDK][javascript-sdk-2]:
 
-- [`Operation.invokeHostFunction`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationinvokehostfunction) is the lowest-level method that corresponds directly to the XDR.
-- [`Operation.invokeContractFunction`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationinvokecontractfunction) is an abstraction to invoke the method of a particular contract, similar to [`Contract.call`](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#contractcallmethod-params).
-- [`Operation.createStellarAssetContract`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationcreatestellarassetcontract) and [`Operation.createCustomContract`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationcreatecustomcontract) are abstractions to instantiate contracts: the former is for wrapping an existing [Stellar asset](../../../../tokens/how-to-issue-an-asset) into a smart contract and the latter is for deploying your own contract.
-- [`Operation.uploadContractWasm`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationuploadcontractwasm) corresponds to the above `HOST_FUNCTION_TYPE_UPLOAD_CONTRACT_WASM` variant, letting you upload the raw WASM buffer to the ledger.
+- [`Operation.invokeHostFunction`][operation-invokehostfunction] is the lowest-level method that corresponds directly to the XDR.
+- [`Operation.invokeContractFunction`][operation-invokecontractfunction] is an abstraction to invoke the method of a particular contract, similar to [`Contract.call`][contract-call].
+- [`Operation.createStellarAssetContract`][operation-createstellarassetcontract] and [`Operation.createCustomContract`][operation-createcustomcontract] are abstractions to instantiate contracts: the former is for wrapping an existing [Stellar asset][stellar-asset] into a smart contract and the latter is for deploying your own contract.
+- [`Operation.uploadContractWasm`][operation-uploadcontractwasm] corresponds to the above `HOST_FUNCTION_TYPE_UPLOAD_CONTRACT_WASM` variant, letting you upload the raw WASM buffer to the ledger.
 
 #### Contract ID derivation {#contract-id-derivation}
 
@@ -678,7 +678,7 @@ case CONTRACT_ID_PREIMAGE_FROM_ASSET:
 };
 ```
 
-- `CONTRACT_ID_PREIMAGE_FROM_ADDRESS` specifies that the contract will be created using the provided address and salt. This operation has to be authorized by `address` (see [Authorization Data](#authorization-data) for details).
+- `CONTRACT_ID_PREIMAGE_FROM_ADDRESS` specifies that the contract will be created using the provided address and salt. This operation has to be authorized by `address` (see [Authorization Data][authorization-data] for details).
 - `CONTRACT_ID_PREIMAGE_FROM_ASSET` specifies that the contract will be created using the Stellar asset. This is only supported when `executable == CONTRACT_EXECUTABLE_STELLAR_ASSET`. Note that the asset doesn't need to exist when this is applied. However, the issuer of the asset will be the initial token administrator. Anyone can deploy asset contracts.
 
 The contract ID is the SHA-256 hash of the XDR-encoded [`HashIDPreimage`] in its `ENVELOPE_TYPE_CONTRACT_ID` form:
@@ -698,9 +698,9 @@ case ENVELOPE_TYPE_CONTRACT_ID:
 ...
 ```
 
-`networkID` is the [network ID](/docs/networks#network-ids), the SHA-256 hash of the network passphrase. The same address and salt give a different contract ID on each network.
+`networkID` is the [network ID][network-id], the SHA-256 hash of the network passphrase. The same address and salt give a different contract ID on each network.
 
-To compute a contract ID without deploying, use [`stellar contract id wasm`](/docs/tools/cli/stellar-cli#stellar-contract-id-wasm) with the deployer address and salt, or [`stellar contract id asset`](/docs/tools/cli/stellar-cli#stellar-contract-id-asset) with a Stellar asset. Inside a contract, `env.deployer().with_address(address, salt).deployed_address()` returns the same address.
+To compute a contract ID without deploying, use [`stellar contract id wasm`][stellar-contract-id-wasm] with the deployer address and salt, or [`stellar contract id asset`][stellar-contract-id-asset] with a Stellar asset. Inside a contract, `env.deployer().with_address(address, salt).deployed_address()` returns the same address.
 
 For example, this command derives the contract ID for a deployer address and a salt of `1` on Testnet:
 
@@ -715,7 +715,7 @@ It prints `CCPQXR32LL752CVJJNCPBKWWZOVSTNTKQAWMLW6FPIPCKM4IHIDK5TEV`.
 
 #### Authorization Data {#authorization-data}
 
-Soroban's [authorization framework](../authorization) provides a standardized way for passing authorization data to the contract invocations via `SorobanAuthorizationEntry` structures.
+Soroban's [authorization framework][authorization-framework] provides a standardized way for passing authorization data to the contract invocations via `SorobanAuthorizationEntry` structures.
 
 ```cpp
 struct SorobanAuthorizationEntry
@@ -848,7 +848,7 @@ pub struct AccountEd25519Signature {
 
 There are a couple of helpful methods in the SDK to make dealing with authorization easier:
 
-- Once you've gotten the authorization entries from [`simulateTransaction`](/docs/data/apis/rpc/api-reference/methods/simulateTransaction), you can use the [`authorizeEntry`](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#authorizeentry) helper to "fill out" the empty entry accordingly. It chooses the preimage from the entry's credential type. You will, of course, need the appropriate signer for each of the entries if you are in a multi-party situation.
+- Once you've gotten the authorization entries from [`simulateTransaction`][simulatetransaction], you can use the [`authorizeEntry`][authorizeentry] helper to "fill out" the empty entry accordingly. It chooses the preimage from the entry's credential type. You will, of course, need the appropriate signer for each of the entries if you are in a multi-party situation.
 
 ```typescript
 const signedEntries = await Promise.all(
@@ -869,11 +869,11 @@ const signedEntries = await Promise.all(
 );
 ```
 
-- If you, instead, want to _build_ an authorization entry from scratch rather than relying on simulation, you can use [`authorizeInvocation`](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#authorizeinvocation), which will build the structure with the appropriate fields.
+- If you, instead, want to _build_ an authorization entry from scratch rather than relying on simulation, you can use [`authorizeInvocation`][authorizeinvocation], which will build the structure with the appropriate fields.
 
 ### Transaction resources
 
-Every Soroban transaction has to have a `SorobanTransactionData` transaction [extension] populated. This is needed to compute the [Soroban resource fee](../../../fundamentals/fees-resource-limits-metering).
+Every Soroban transaction has to have a `SorobanTransactionData` transaction [extension] populated. This is needed to compute the [Soroban resource fee][soroban-resource-fee].
 
 [extension]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-transaction.x#L957-L964
 
@@ -916,12 +916,46 @@ struct SorobanTransactionData
 };
 ```
 
-This data comprises the Soroban `resources` and the `resourceFee`. The `resourceFee` is the portion of the transaction fee allocated to Soroban resource fees. It has a non-refundable part (fees for instructions, ledger I/O, and transaction size) and a refundable part that is charged based on actual consumption of refundable resources: the contract events emitted by the transaction, the return value of the host function invocation, and the [ledger space rent](../storage/state-archival).
+This data comprises the Soroban `resources` and the `resourceFee`. The `resourceFee` is the portion of the transaction fee allocated to Soroban resource fees. It has a non-refundable part (fees for instructions, ledger I/O, and transaction size) and a refundable part that is charged based on actual consumption of refundable resources: the contract events emitted by the transaction, the return value of the host function invocation, and the [ledger space rent][ledger-space-rent].
 
 The `SorobanResources` structure includes the ledger footprint and the resource values, which together determine the resource consumption limit and the resource fee. The footprint must contain the `LedgerKey`s that will be read and/or written.
 
-The simplest method to determine the values in `SorobanResources` and `resourceFee` is to use the [`simulateTransaction` mechanism](/docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation).
+The simplest method to determine the values in `SorobanResources` and `resourceFee` is to use the [`simulateTransaction` mechanism][simulatetransaction-mechanism].
 
 #### JavaScript Usage {#javascript-usage-2}
 
-You can use the [`SorobanDataBuilder`](https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#sorobandatabuilder) to leverage the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern) and get/set all of the above resources accordingly. Then, you call `.build()` and pass the resulting structure to the [`setSorobanData`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#transactionbuildersetsorobandatasorobandata) method of the corresponding [`TransactionBuilder`](https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#transactionbuilder).
+You can use the [`SorobanDataBuilder`][sorobandatabuilder] to leverage the [builder pattern][builder-pattern] and get/set all of the above resources accordingly. Then, you call `.build()` and pass the resulting structure to the [`setSorobanData`][setsorobandata] method of the corresponding [`TransactionBuilder`][transactionbuilder].
+
+[increment-example]: /docs/build/smart-contracts/getting-started/storing-data
+[deploy-the-increment-contract]: /docs/build/smart-contracts/getting-started/deploy-increment-contract
+[javascript-sdk]: https://github.com/stellar/js-stellar-sdk
+[py-stellar-base]: https://stellar-sdk.readthedocs.io/en/soroban
+[v9-0-0]: https://github.com/StellarCN/py-stellar-base/releases/tag/9.0.0
+[go-sdk]: https://github.com/stellar/go-stellar-sdk
+[java-stellar-sdk-2]: https://github.com/lightsail-network/java-stellar-sdk
+[token-contract]: /docs/tokens/stellar-asset-contract
+[send-to-and-receive-payments-from-contract-accou]: /docs/build/guides/transactions/send-and-receive-c-accounts
+[contract-id-derivation]: #contract-id-derivation
+[javascript-sdk-2]: /docs/tools/sdks/client-sdks#javascript-sdk
+[operation-invokehostfunction]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationinvokehostfunction
+[operation-invokecontractfunction]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationinvokecontractfunction
+[contract-call]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#contractcallmethod-params
+[operation-createstellarassetcontract]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationcreatestellarassetcontract
+[operation-createcustomcontract]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationcreatecustomcontract
+[stellar-asset]: /docs/tokens/how-to-issue-an-asset
+[operation-uploadcontractwasm]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#operationuploadcontractwasm
+[authorization-data]: #authorization-data
+[network-id]: /docs/networks#network-ids
+[stellar-contract-id-wasm]: /docs/tools/cli/stellar-cli#stellar-contract-id-wasm
+[stellar-contract-id-asset]: /docs/tools/cli/stellar-cli#stellar-contract-id-asset
+[authorization-framework]: /docs/learn/fundamentals/contract-development/authorization
+[simulatetransaction]: /docs/data/apis/rpc/api-reference/methods/simulateTransaction
+[authorizeentry]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#authorizeentry
+[authorizeinvocation]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#authorizeinvocation
+[soroban-resource-fee]: /docs/learn/fundamentals/fees-resource-limits-metering
+[ledger-space-rent]: /docs/learn/fundamentals/contract-development/storage/state-archival
+[simulatetransaction-mechanism]: /docs/learn/fundamentals/contract-development/contract-interactions/transaction-simulation
+[sorobandatabuilder]: https://stellar.github.io/js-stellar-sdk/reference/core-soroban-primitives/#sorobandatabuilder
+[builder-pattern]: https://en.wikipedia.org/wiki/Builder_pattern
+[setsorobandata]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#transactionbuildersetsorobandatasorobandata
+[transactionbuilder]: https://stellar.github.io/js-stellar-sdk/reference/core-transactions/#transactionbuilder

@@ -5,7 +5,7 @@ description: Quickstart supports the network modes local, testnet, futurenet and
 
 Quickstart can operate in different network modes, and you need to decide which mode is suitable for your purpose before starting the container. The four available network modes are `local`, `testnet`, `futurenet` and `pubnet` (mainnet).
 
-The [Stellar Lab](https://lab.stellar.org) can connect to Quickstart, which makes it easy to create and fund accounts.
+The [Stellar Lab][stellar-lab] can connect to Quickstart, which makes it easy to create and fund accounts.
 
 ## Local
 
@@ -16,7 +16,7 @@ The local network mode allows you to customize Quickstart by adding parameters t
   - `default` leaves limits set extremely low which is stellar-core's default configuration
   - `testnet` sets limits to match those used on testnet (the default quickstart configuration)
   - `unlimited` sets limits to the maximum resources that can be configured
-- `--enable-core-manual-close` to turn off automatic ledger closing, so ledgers advance only when you trigger them yourself (defaults to `false`). See [Operation Modes](./advanced-usage/operation-modes#manual-close-mode).
+- `--enable-core-manual-close` to turn off automatic ledger closing, so ledgers advance only when you trigger them yourself (defaults to `false`). See [Operation Modes][operation-modes].
 
 Some settings and values are specific to the local network mode, which you must be aware of when running Quickstart in local network mode.
 
@@ -39,7 +39,7 @@ Public Key: GBZXN7PIRZGNMHGA7MUUUF4GWPY5AYPV6LY4UV2GL6VJGIQRXFDNMADI
 Secret Key: S...
 ```
 
-The root account is derived from the network passphrase and if the network passphrase is changed, the root account will change. To retrieve the root account details when changing the network passphrase, view the logs for stellar-core on its first start. See [Viewing](https://github.com/stellar/quickstart?tab=readme-ov-file#viewing-logs) logs for more details.
+The root account is derived from the network passphrase and if the network passphrase is changed, the root account will change. To retrieve the root account details when changing the network passphrase, view the logs for stellar-core on its first start. See [Viewing][viewing-2] logs for more details.
 
 In local network mode, a ledger occurs every one second and so transactions are finalized faster than on deployed networks.
 
@@ -60,3 +60,7 @@ In pubnet network mode, Quickstart will be a part of the public production Stell
 Quickstart is not suitable for any production use as it has a fixed root account. Any private network intended for production use would also require a unique network passphrase.
 
 </Warning>
+
+[stellar-lab]: https://lab.stellar.org
+[operation-modes]: /docs/tools/quickstart/advanced-usage/operation-modes#manual-close-mode
+[viewing-2]: https://github.com/stellar/quickstart?tab=readme-ov-file#viewing-logs

@@ -36,7 +36,7 @@ rustup install nightly
 
 <Warning>
 
-The fuzz targets in the repository set `protocol_version: 1` and TTL values of `u32::MAX`, which make every run panic during setup. Before you run them, change those values as shown in [A Simple Fuzz Test](#a-simple-fuzz-test), and set `protocol_version` to the major version of the `soroban-sdk` dependency in `fuzz/Cargo.toml`.
+The fuzz targets in the repository set `protocol_version: 1` and TTL values of `u32::MAX`, which make every run panic during setup. Before you run them, change those values as shown in [A Simple Fuzz Test][a-simple-fuzz-test], and set `protocol_version` to the major version of the `soroban-sdk` dependency in `fuzz/Cargo.toml`.
 
 </Warning>
 
@@ -49,7 +49,7 @@ cargo +nightly fuzz run fuzz_target_1
 
 <Info>
 
-On macOS, the command needs two more flags: `cargo +nightly fuzz run --sanitizer=thread --build-std fuzz_target_1`. `--sanitizer=thread` works around [known linking errors](https://github.com/stellar/rs-soroban-sdk/issues/1056), and with it recent nightly toolchains need `--build-std`, which requires the Rust source code: `rustup component add rust-src --toolchain nightly`. Add both flags to every `cargo fuzz run` command on this page.
+On macOS, the command needs two more flags: `cargo +nightly fuzz run --sanitizer=thread --build-std fuzz_target_1`. `--sanitizer=thread` works around [known linking errors][known-linking-errors], and with it recent nightly toolchains need `--build-std`, which requires the Rust source code: `rustup component add rust-src --toolchain nightly`. Add both flags to every `cargo fuzz run` command on this page.
 
 </Info>
 
@@ -798,3 +798,6 @@ The great benefit of property tests though is that they can be included in stand
 The [`proptest.rs`] file is a translation of `fuzz_target_1.rs` to a property test.
 
 [`proptest.rs`]: https://github.com/stellar/soroban-examples/tree/main/fuzzing/src/proptest.rs
+
+[a-simple-fuzz-test]: #a-simple-fuzz-test
+[known-linking-errors]: https://github.com/stellar/rs-soroban-sdk/issues/1056

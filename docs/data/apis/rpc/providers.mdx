@@ -9,27 +9,27 @@ These providers allow access to the Futurenet, Testnet and Mainnet network.
 
 | Provider | Futurenet | Testnet | Mainnet | Dedicated Nodes | RPC Archive |
 | --- | --- | --- | --- | --- | --- |
-| [Blockdaemon](https://www.blockdaemon.com/apply/soroban) | ❌ | ✅ | ✅ | ✅ | ❌ |
-| [Validation Cloud\*](https://app.validationcloud.io) | ❌ | ✅ | ✅ | ✅ | ✅ |
-| [QuickNode](https://www.quicknode.com/docs/stellar) | ❌ | ✅ | ✅ | ✅ | ❌ |
-| [NowNodes](https://nownodes.io/nodes/stellar-xlm) | ✅ | ✅ | ✅ | ✅ | ❌ |
-| [Gateway\*](https://gateway.fm/public-rpc) | ❌ | ✅ | ✅ | ✅ | ✅ |
-| [Ankr](https://www.ankr.com/rpc/stellar) | ❌ | ✅ | ✅ | ❌ | ✅ |
-| [Infstones](https://infstones.com) | ❌ | ❌ | ✅ | ✅ | ❌ |
-| [Obsrvr\*](https://www.withObsrvr.com) | ❌ | ✅ | ✅ | ❌ | ✅ |
-| [Nodies](https://nodies.org) | ❌ | ✅ | ✅ | ❌ | ❌ |
-| [OnFinality\*](https://onfinality.io/networks/stellar) | ❌ | ❌ | ✅ | ✅ | ✅ |
-| [Lightsail Network - Quasar\*](https://quasar.lightsail.network) | ❌ | ❌ | ✅ | ❌ | ✅ |
-| [Uniblock](https://www.uniblock.dev) | ❌ | ✅ | ✅ | ❌ | ❌ |
-| [Exaion](https://crypto.exaion.com) | ❌ | ❌ | ✅ | ✅ | ✅ |
-| [Alchemy](https://dashboard.alchemy.com) | ❌ | ✅ | ✅ | ✅ | ❌ |
-| [GetBlock](https://getblock.io/nodes/xlm/) | ❌ | ❌ | ✅ | ✅ | ✅ |
-| [node101](https://node101.io/en/rpc/stellar) | ❌ | ✅ | ✅ | ✅ | ✅ |
-| [Spectrum Nodes](https://spectrumnodes.com) | ❌ | ❌ | ✅ | ✅ | ❌ |
-| [Chainstack](https://chainstack.com/build-better-with-stellar/) | ❌ | ✅ | ✅ | ✅ | ❌ |
-| [Tatum](https://tatum.io/chain/stellar) | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [Blockdaemon][blockdaemon-2] | ❌ | ✅ | ✅ | ✅ | ❌ |
+| [Validation Cloud\*][validation-cloud] | ❌ | ✅ | ✅ | ✅ | ✅ |
+| [QuickNode][quicknode-2] | ❌ | ✅ | ✅ | ✅ | ❌ |
+| [NowNodes][nownodes-2] | ✅ | ✅ | ✅ | ✅ | ❌ |
+| [Gateway\*][gateway-2] | ❌ | ✅ | ✅ | ✅ | ✅ |
+| [Ankr][ankr-2] | ❌ | ✅ | ✅ | ❌ | ✅ |
+| [Infstones][infstones-2] | ❌ | ❌ | ✅ | ✅ | ❌ |
+| [Obsrvr\*][obsrvr] | ❌ | ✅ | ✅ | ❌ | ✅ |
+| [Nodies][nodies-2] | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [OnFinality\*][onfinality-2] | ❌ | ❌ | ✅ | ✅ | ✅ |
+| [Lightsail Network - Quasar\*][lightsail-network-quasar] | ❌ | ❌ | ✅ | ❌ | ✅ |
+| [Uniblock][uniblock-2] | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [Exaion][exaion-2] | ❌ | ❌ | ✅ | ✅ | ✅ |
+| [Alchemy][alchemy-2] | ❌ | ✅ | ✅ | ✅ | ❌ |
+| [GetBlock][getblock-2] | ❌ | ❌ | ✅ | ✅ | ✅ |
+| [node101][node101-2] | ❌ | ✅ | ✅ | ✅ | ✅ |
+| [Spectrum Nodes][spectrum-nodes] | ❌ | ❌ | ✅ | ✅ | ❌ |
+| [Chainstack][chainstack-2] | ❌ | ✅ | ✅ | ✅ | ❌ |
+| [Tatum][tatum-2] | ❌ | ✅ | ✅ | ❌ | ❌ |
 
-\*_RPC Archive is a new option for those looking to retrieve full ledger history. Currently only the [getLedgers](./api-reference/methods/getLedgers) RPC method supports this feature. You can choose one of the providers above, or create your own getLedgers archive by following [these steps](./admin-guide/data-lake-integration)._
+\*_RPC Archive is a new option for those looking to retrieve full ledger history. Currently only the [getLedgers][getledgers-2] RPC method supports this feature. You can choose one of the providers above, or create your own getLedgers archive by following [these steps][these-steps]._
 
 _The "Dedicated Nodes" column represents providers who host full nodes as a service._
 
@@ -37,21 +37,47 @@ _The "Dedicated Nodes" column represents providers who host full nodes as a serv
 
 | Provider | Network | URL |
 | --- | --- | --- |
-| [Liquify](https://www.liquify.io) | Futurenet | RPC: `https://stellar.liquify.com/api=41EEWAH79Y5OCGI7/futurenet` |
+| [Liquify][liquify-2] | Futurenet | RPC: `https://stellar.liquify.com/api=41EEWAH79Y5OCGI7/futurenet` |
 |  | Testnet | RPC: `https://stellar.liquify.com/api=41EEWAH79Y5OCGI7/testnet` |
 |  | Mainnet | RPC: `https://stellar-mainnet.liquify.com/api=41EEWAH79Y5OCGI7/mainnet` |
-| [Gateway](https://gateway.fm) | Testnet | RPC: `https://soroban-rpc.testnet.stellar.gateway.fm` |
+| [Gateway][gateway-3] | Testnet | RPC: `https://soroban-rpc.testnet.stellar.gateway.fm` |
 |  | Mainnet | RPC: `https://soroban-rpc.mainnet.stellar.gateway.fm` |
-| [sorobanrpc.com](https://sorobanrpc.com) | Mainnet | RPC: `https://mainnet.sorobanrpc.com` |
-| [Nodies](https://nodies.org) | Testnet | RPC: `https://stellar-soroban-testnet-public.nodies.app` |
+| [sorobanrpc.com][sorobanrpc-com] | Mainnet | RPC: `https://mainnet.sorobanrpc.com` |
+| [Nodies][nodies-2] | Testnet | RPC: `https://stellar-soroban-testnet-public.nodies.app` |
 |  | Mainnet | RPC: `https://stellar-soroban-public.nodies.app` |
-| [SDF](https://stellar.org) | Futurenet | RPC: `https://rpc-futurenet.stellar.org` |
+| [SDF][sdf-2] | Futurenet | RPC: `https://rpc-futurenet.stellar.org` |
 |  | Testnet | RPC: `https://soroban-testnet.stellar.org` |
-| [OnFinality](https://onfinality.io/networks/stellar) | Mainnet | RPC: `https://stellar.api.onfinality.io/public` |
-| [Lightsail Network - Quasar](https://quasar.lightsail.network) | Mainnet | RPC `https://rpc.lightsail.network/` |
+| [OnFinality][onfinality-2] | Mainnet | RPC: `https://stellar.api.onfinality.io/public` |
+| [Lightsail Network - Quasar][lightsail-network-quasar] | Mainnet | RPC `https://rpc.lightsail.network/` |
 |  | Mainnet | Full Archive RPC: `https://archive-rpc.lightsail.network/` |
-| [Ankr](https://www.ankr.com/rpc/stellar) | Mainnet | Full Archive RPC `https://rpc.ankr.com/stellar_soroban` |
-| [Tatum\*\*](https://tatum.io/chain/stellar) | Testnet | RPC: `https://stellar-testnet-soroban.gateway.tatum.io` |
+| [Ankr][ankr-2] | Mainnet | Full Archive RPC `https://rpc.ankr.com/stellar_soroban` |
+| [Tatum\*\*][tatum-2] | Testnet | RPC: `https://stellar-testnet-soroban.gateway.tatum.io` |
 |  | Mainnet | RPC: `https://stellar-mainnet-soroban.gateway.tatum.io` |
 
 \*\*_Tatum's public RPC endpoints work without an API key at 5 requests per minute, for development and testing._
+
+[blockdaemon-2]: https://www.blockdaemon.com/apply/soroban
+[validation-cloud]: https://app.validationcloud.io
+[quicknode-2]: https://www.quicknode.com/docs/stellar
+[nownodes-2]: https://nownodes.io/nodes/stellar-xlm
+[gateway-2]: https://gateway.fm/public-rpc
+[ankr-2]: https://www.ankr.com/rpc/stellar
+[infstones-2]: https://infstones.com
+[obsrvr]: https://www.withObsrvr.com
+[nodies-2]: https://nodies.org
+[onfinality-2]: https://onfinality.io/networks/stellar
+[lightsail-network-quasar]: https://quasar.lightsail.network
+[uniblock-2]: https://www.uniblock.dev
+[exaion-2]: https://crypto.exaion.com
+[alchemy-2]: https://dashboard.alchemy.com
+[getblock-2]: https://getblock.io/nodes/xlm/
+[node101-2]: https://node101.io/en/rpc/stellar
+[spectrum-nodes]: https://spectrumnodes.com
+[chainstack-2]: https://chainstack.com/build-better-with-stellar/
+[tatum-2]: https://tatum.io/chain/stellar
+[getledgers-2]: /docs/data/apis/rpc/api-reference/methods/getLedgers
+[these-steps]: /docs/data/apis/rpc/admin-guide/data-lake-integration
+[liquify-2]: https://www.liquify.io
+[gateway-3]: https://gateway.fm
+[sorobanrpc-com]: https://sorobanrpc.com
+[sdf-2]: https://stellar.org

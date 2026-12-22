@@ -3,7 +3,7 @@ title: "2026-08-20"
 description: "This week was a coding session rather than a project spotlight: six wallet infrastructures, one demo app, and a running list of gotchas for each."
 ---
 
-_August 20, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advocate
+_August 20, 2026_ · [Kaan Kacar][kaan-kacar], Developer Advocate
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -17,7 +17,7 @@ _August 20, 2026_ · [Kaan Kacar](https://github.com/kaankacar), Developer Advoc
 
 This week was a coding session rather than a project spotlight: **six wallet infrastructures, one demo app**, and a running list of gotchas for each. The topic came straight out of the Builder Summit in Brazil, where I spent a week with the local builders and our partners at **NearX**. Watching what people shipped reminded me of a pattern I had been noticing in Turkey and had assumed was a local quirk. It is not. Worldwide, when builders ship something on Stellar — at a hackathon or in an SCF application — they reach for the **Stellar Wallets Kit** almost by reflex, because a modal full of extension wallets feels like building on EVM.
 
-The kit is great and I am not here to talk you out of it. But a site that demands "connect your wallet" the second you land on it is a bit of a red flag, and extension wallets are the default in Web3 only because nobody questioned it. I would love to see more experiments with **C-addresses**, smart accounts, and passkeys, and above all with **social login** — connect with Google or an email code and you are in. So I built a small gallery app that wires the same flow (show the wallet anatomy, fund with Friendbot, swap XLM to test USDC through Soroswap's router contracts, sign a payment) through each of six kits, and walked through what each one does under the hood. The code is public: [kaankacar/stellar-wallet-gallery](https://github.com/kaankacar/stellar-wallet-gallery). If you want the whole thing as a single skill, tell me — **skills.stellar.org** was at **29 community skills** alongside the official ones as of this call, and I am happy to add another.
+The kit is great and I am not here to talk you out of it. But a site that demands "connect your wallet" the second you land on it is a bit of a red flag, and extension wallets are the default in Web3 only because nobody questioned it. I would love to see more experiments with **C-addresses**, smart accounts, and passkeys, and above all with **social login** — connect with Google or an email code and you are in. So I built a small gallery app that wires the same flow (show the wallet anatomy, fund with Friendbot, swap XLM to test USDC through Soroswap's router contracts, sign a payment) through each of six kits, and walked through what each one does under the hood. The code is public: [kaankacar/stellar-wallet-gallery][kaankacar-stellar-wallet-gallery]. If you want the whole thing as a single skill, tell me — **skills.stellar.org** was at **29 community skills** alongside the official ones as of this call, and I am happy to add another.
 
 One housekeeping item before the code: **testnet upgrades to Protocol 28 next week**, around this same time on Thursday. The chain keeps running, but do not pin your project config to Protocol 27, and maybe take a 30-minute break instead of testing right through the upgrade window. Better safe than sorry.
 
@@ -85,3 +85,6 @@ I ran out of time for a deep dive, so here is the differential. Both give you **
 ## Closing
 
 Adrian in chat brought up **Cavos**, another embedded-wallet layer with Stellar support that I had not seen yet. We will give it a proper look in a future meeting. We ended around 200 viewers, I promised to drop the gallery repo in the comments, and I meant it when I said I want more of these strictly-coding sessions — comparing infrastructures side by side instead of only showcasing projects. If there is a comparison you want next, say so. See you next week.
+
+[kaan-kacar]: https://github.com/kaankacar
+[kaankacar-stellar-wallet-gallery]: https://github.com/kaankacar/stellar-wallet-gallery

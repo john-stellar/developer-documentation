@@ -5,13 +5,22 @@ description: Quickstart is packaged as a docker container
 
 Quickstart is packaged as a docker container image and provides a default, non-validating, ephemeral configuration that should work for most developers. By configuring a container using this image with a host-based volume (described below in the "Configuration" section) an operator gains access to full configuration customization and persistence of data.
 
-The Quickstart [docker image](https://hub.docker.com/r/stellar/quickstart) uses the following software:
+The Quickstart [docker image][docker-image] uses the following software:
 
-- [PostgreSQL](https://www.postgresql.org)
-- [stellar-core](https://github.com/stellar/stellar-core)
-- [horizon](https://github.com/stellar/stellar-horizon)
-- [friendbot](https://github.com/stellar/friendbot)
-- [stellar-rpc](https://github.com/stellar/stellar-rpc/tree/main/cmd/stellar-rpc)
-- [supervisord](http://supervisord.org)
+- [PostgreSQL][postgresql-2]
+- [stellar-core][stellar-core-2]
+- [horizon][horizon-2]
+- [friendbot][friendbot-2]
+- [stellar-rpc][stellar-rpc-2]
+- [supervisord][supervisord-2]
 
-The Stellar CLI has commands for starting and stopping a Quickstart container, and also a command to get logs from a running container. See Stellar CLI [documentation](../../cli/stellar-cli#stellar-container) for more information.
+The Stellar CLI has commands for starting and stopping a Quickstart container, and also a command to get logs from a running container. See Stellar CLI [documentation][documentation-2] for more information.
+
+[docker-image]: https://hub.docker.com/r/stellar/quickstart
+[postgresql-2]: https://www.postgresql.org
+[stellar-core-2]: https://github.com/stellar/stellar-core
+[horizon-2]: https://github.com/stellar/stellar-horizon
+[friendbot-2]: https://github.com/stellar/friendbot
+[stellar-rpc-2]: https://github.com/stellar/stellar-rpc/tree/main/cmd/stellar-rpc
+[supervisord-2]: http://supervisord.org
+[documentation-2]: /docs/tools/cli/stellar-cli#stellar-container

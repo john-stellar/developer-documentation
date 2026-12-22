@@ -3,7 +3,7 @@ title: Getting Started
 description: "stellar-dbt-public GitHub repository."
 ---
 
-[stellar-dbt-public GitHub repository](https://github.com/stellar/stellar-dbt-public/tree/master)
+[stellar-dbt-public GitHub repository][stellar-dbt-public-github-repository]
 
 ## Recommended Usage
 
@@ -105,7 +105,7 @@ dbt deps
 
 ### Running dbt
 
-- There are many useful commands that come with dbt which can be found in the [dbt documentation](https://docs.getdbt.com/reference/dbt-commands#available-commands)
+- There are many useful commands that come with dbt which can be found in the [dbt documentation][dbt-documentation]
 - stellar-dbt-public is designed to use the `dbt build` command which will `run` the model and `test` the model table output
 - (Optional) run with the `--full-refresh` option
 
@@ -125,4 +125,8 @@ dbt build
 dbt build --select <model name or tag>
 ```
 
-Please see the [stellar-dbt-public/models/marts](https://github.com/stellar/stellar-dbt-public/tree/master/models/marts) directory to see a full list of the available models that dbt can run
+Please see the [stellar-dbt-public/models/marts][stellar-dbt-public-models-marts] directory to see a full list of the available models that dbt can run
+
+[stellar-dbt-public-github-repository]: https://github.com/stellar/stellar-dbt-public/tree/master
+[dbt-documentation]: https://docs.getdbt.com/reference/dbt-commands#available-commands
+[stellar-dbt-public-models-marts]: https://github.com/stellar/stellar-dbt-public/tree/master/models/marts

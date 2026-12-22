@@ -9,16 +9,16 @@ This guide helps you diagnose and resolve common issues with the Stellar Disburs
 
 | Symptom | Likely Cause | Jump to |
 | --- | --- | --- |
-| Payment stuck in "Pending" | TSS issue, missing accounts, or insufficient funds | [Pending Payments](#payment-stuck-in-pending) |
-| "Resource Missing" in logs | Account doesn't exist on network | [Pending Payments](#payment-stuck-in-pending) |
-| Payment failed with `op_no_trust` | Receiver missing trustline for asset | [Operation Errors](#payment-failed-operation-error) |
-| Payment failed with `op_underfunded` | Distribution account low on funds | [Operation Errors](#payment-failed-operation-error) |
-| Payment failed with `op_no_destination` | Receiver account doesn't exist | [Operation Errors](#payment-failed-operation-error) |
-| Receiver didn't get invitation | Scheduler config or messaging provider issue | [Invitation Issues](#receiver-not-receiving-invitation) |
-| Receiver didn't get OTP | Mismatched contact info or provider issue | [OTP Issues](#receiver-not-receiving-otp) |
-| Channel account errors after testnet reset | Channel accounts were wiped | [Recreating Channel Accounts](#recreating-channel-accounts) |
-| Payments processing slowly | Not enough channel accounts | [Slow Payments](#slow-payments-due-to-insufficient-channel-accounts) |
-| "Max attempts exceeded" on verification | Receiver entered wrong verification value too many times | [Verification Locked](#receiver-verification-locked-out) |
+| Payment stuck in "Pending" | TSS issue, missing accounts, or insufficient funds | [Pending Payments][pending-payments] |
+| "Resource Missing" in logs | Account doesn't exist on network | [Pending Payments][pending-payments] |
+| Payment failed with `op_no_trust` | Receiver missing trustline for asset | [Operation Errors][operation-errors] |
+| Payment failed with `op_underfunded` | Distribution account low on funds | [Operation Errors][operation-errors] |
+| Payment failed with `op_no_destination` | Receiver account doesn't exist | [Operation Errors][operation-errors] |
+| Receiver didn't get invitation | Scheduler config or messaging provider issue | [Invitation Issues][invitation-issues] |
+| Receiver didn't get OTP | Mismatched contact info or provider issue | [OTP Issues][otp-issues] |
+| Channel account errors after testnet reset | Channel accounts were wiped | [Recreating Channel Accounts][recreating-channel-accounts] |
+| Payments processing slowly | Not enough channel accounts | [Slow Payments][slow-payments] |
+| "Max attempts exceeded" on verification | Receiver entered wrong verification value too many times | [Verification Locked][verification-locked] |
 
 ---
 
@@ -49,7 +49,7 @@ If TSS is down or unreachable, restart it and monitor the logs for errors.
 
 The distribution account must hold enough of the asset being sent to cover the payment amount, plus enough XLM for transaction fees and the account's base reserve. If your organization has more than one, check the account named in the payment's **Account** column.
 
-Use [Stellar Expert](https://stellar.expert/explorer/public) or the Stellar CLI to check the balance.
+Use [Stellar Expert][stellar-expert] or the Stellar CLI to check the balance.
 
 #### 3. Validate Channel Accounts
 
@@ -63,7 +63,7 @@ time="2025-12-19T18:43:37.017Z" level=error msg="[DRY_RUN Crash Reporter] unexpe
 
 </Accordion>
 
-**Diagnosis:** This error means either the **destination account** or the **channel account** doesn't exist on the network. Check both using [Stellar Expert](https://stellar.expert/explorer/public).
+**Diagnosis:** This error means either the **destination account** or the **channel account** doesn't exist on the network. Check both using [Stellar Expert][stellar-expert].
 
 **Solution:**
 
@@ -75,7 +75,7 @@ The receiver's account hasn't been created on the Stellar network. The account m
 </Tab>
 <Tab title="Channel Accounts Missing">
 
-Channel accounts may disappear after testnet resets. See [Recreating Channel Accounts](#recreating-channel-accounts) below.
+Channel accounts may disappear after testnet resets. See [Recreating Channel Accounts][recreating-channel-accounts] below.
 
 </Tab>
 </Tabs>
@@ -112,7 +112,7 @@ The operation code (e.g., `op_no_trust`) tells you exactly what went wrong.
 
 On Stellar, accounts must explicitly "trust" an asset before receiving it. This is a security feature—it prevents spam tokens. The receiver needs to add a trustline for the specific asset (like EURC) using their wallet or a Stellar tool.
 
-Accounts added from the dashboard get their trustlines automatically. If that step fails and the account is active with no trustline for the asset, add it from the Trustlines panel on the [Distribution Accounts](./user-interface/distribution-accounts) page.
+Accounts added from the dashboard get their trustlines automatically. If that step fails and the account is active with no trustline for the asset, add it from the Trustlines panel on the [Distribution Accounts][distribution-accounts] page.
 
 </Info>
 
@@ -134,7 +134,7 @@ Extras=transaction: tx_fee_bump_inner_failed - inner transaction: tx_failed - op
 
 **Solution:** The receiver must add a trustline for the asset before the payment can succeed. Once they've done so, use the **Retry** button in the dashboard to resubmit the payment.
 
-For a complete list of operation result codes, see the [Stellar documentation](https://developers.stellar.org/docs/data/apis/horizon/api-reference/errors/result-codes/operation-specific/payment).
+For a complete list of operation result codes, see the [Stellar documentation][stellar-documentation].
 
 ---
 
@@ -265,7 +265,7 @@ If you see the receiver's attempted contact info here, it means:
 
 #### 2. Check for Provider Issues
 
-If the contact info matches but the OTP still isn't arriving, the issue is likely with the messaging provider. See [Check SDP Logs for Submission Failures](#check-logs-submission-failures) above for common provider issues and how to diagnose them.
+If the contact info matches but the OTP still isn't arriving, the issue is likely with the messaging provider. See [Check SDP Logs for Submission Failures][check-sdp-logs-for-submission-failures] above for common provider issues and how to diagnose them.
 
 ---
 
@@ -346,4 +346,19 @@ If you've worked through the relevant sections and the issue persists:
 2. **Note the exact error message** and when it started occurring
 3. **Check for recent changes** to configuration, environment, or network (e.g., testnet reset)
 
-Contact us either by opening an issue on our [Backend GitHub repository](https://github.com/stellar/stellar-disbursement-platform-backend/issues) or [Frontend GitHub repository](https://github.com/stellar/stellar-disbursement-platform-frontend/issues) with the details above and the version of SDP you're running. We'll help you troubleshoot further! We're also available on Discord in the [#bulk-disbursements](https://discord.com/channels/897514728459468821/1310800776331006002) channel.
+Contact us either by opening an issue on our [Backend GitHub repository][backend-github-repository] or [Frontend GitHub repository][frontend-github-repository] with the details above and the version of SDP you're running. We'll help you troubleshoot further! We're also available on Discord in the [#bulk-disbursements][bulk-disbursements] channel.
+
+[pending-payments]: #payment-stuck-in-pending
+[operation-errors]: #payment-failed-operation-error
+[invitation-issues]: #receiver-not-receiving-invitation
+[otp-issues]: #receiver-not-receiving-otp
+[recreating-channel-accounts]: #recreating-channel-accounts
+[slow-payments]: #slow-payments-due-to-insufficient-channel-accounts
+[verification-locked]: #receiver-verification-locked-out
+[stellar-expert]: https://stellar.expert/explorer/public
+[distribution-accounts]: /docs/platforms/stellar-disbursement-platform/admin-guide/user-interface/distribution-accounts
+[stellar-documentation]: https://developers.stellar.org/docs/data/apis/horizon/api-reference/errors/result-codes/operation-specific/payment
+[check-sdp-logs-for-submission-failures]: #check-logs-submission-failures
+[backend-github-repository]: https://github.com/stellar/stellar-disbursement-platform-backend/issues
+[frontend-github-repository]: https://github.com/stellar/stellar-disbursement-platform-frontend/issues
+[bulk-disbursements]: https://discord.com/channels/897514728459468821/1310800776331006002

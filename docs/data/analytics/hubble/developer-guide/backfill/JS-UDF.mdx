@@ -11,11 +11,11 @@ Use Cases:
 - Backfix for a new column added
 - Temporary extraction of fields not parsed by stellar-etl
 
-We'll take the example of extracting the `fee_account_muxed` field from a transaction envelope (`tx_meta` XDR). However, this method can be adapted to other fields as well. It is worth noting that most users will not need to standup and run their own Hubble. The Stellar Development Foundation provides public access to the data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting](/docs/data/analytics/hubble/developer-guide/connecting-to-bigquery) section.
+We'll take the example of extracting the `fee_account_muxed` field from a transaction envelope (`tx_meta` XDR). However, this method can be adapted to other fields as well. It is worth noting that most users will not need to standup and run their own Hubble. The Stellar Development Foundation provides public access to the data through the public datasets and tables in GCP BigQuery. Instructions on how to access this data can be found in the [Connecting][connecting-2] section.
 
-We will use the [js-stellar-base](https://github.com/stellar/js-stellar-base) library to parse the XDR and employ JavaScript UDFs (User Defined Functions) in BigQuery to apply the transformation to the dataset.
+We will use the [js-stellar-base][js-stellar-base-2] library to parse the XDR and employ JavaScript UDFs (User Defined Functions) in BigQuery to apply the transformation to the dataset.
 
-For a deeper understanding, check out the [Medium article](https://medium.com/analytics-vidhya/using-npm-library-in-google-bigquery-udf-8aef01b868f4) on using NPM libraries in Google BigQuery UDFs.
+For a deeper understanding, check out the [Medium article][medium-article] on using NPM libraries in Google BigQuery UDFs.
 
 ## Step 1: Setting Up JS UDF in BigQuery
 
@@ -156,3 +156,7 @@ This query will update the `fee_account_muxed` field in the crypto_stellar.histo
 ## Conclusion
 
 By following these steps, you can effectively extract and manipulate XDR data fields in BigQuery using JavaScript UDFs, making it easier to process and analyze your Stellar network data. You can also apply bugfix for existing dataset.
+
+[connecting-2]: /docs/data/analytics/hubble/developer-guide/connecting-to-bigquery
+[js-stellar-base-2]: https://github.com/stellar/js-stellar-base
+[medium-article]: https://medium.com/analytics-vidhya/using-npm-library-in-google-bigquery-udf-8aef01b868f4

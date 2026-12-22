@@ -5,7 +5,7 @@ description: Learn how to implement state archival in your dapp
 
 When developing decentralized applications on Stellar, state archival is part of what we need to consider due to how data is stored on the network. This guide will help you understand how to work with state archival in your dapp.
 
-Some state archival terminology we will be using in this guide are described in the [state archival section](../../../learn/fundamentals/contract-development/storage/state-archival#terms-and-semantics).
+Some state archival terminology we will be using in this guide are described in the [state archival section][state-archival-section].
 
 ## Why managing state archival is important for applications
 
@@ -20,7 +20,7 @@ Managing state archival is crucial for Stellar dapps for several reasons:
 
 ### 1. Extending TTL from the smart contract
 
-This method involves invoking the [`extend_ttl()` method](https://docs.rs/soroban-sdk/latest/soroban_sdk/storage/struct.Instance.html#method.extend_ttl) from your smart contract to extend the TTL of the contract instance and its associated data. This method is useful when you want to keep the data accessible for a longer period. To use this method, your contract must not be archived at the time of calling.
+This method involves invoking the [`extend_ttl()` method][extend-ttl-method] from your smart contract to extend the TTL of the contract instance and its associated data. This method is useful when you want to keep the data accessible for a longer period. To use this method, your contract must not be archived at the time of calling.
 
 An entry's TTL, as the SDK defines it, is the number of ledgers between the current ledger and the last ledger in which the entry can still be accessed. `extend_ttl()` has two important parameters (T,N):
 
@@ -30,7 +30,7 @@ An entry's TTL, as the SDK defines it, is the number of ledgers between the curr
 - If T is greater than N, the call fails.
 - When the extension happens, the TTL becomes N. If N is above the network's maximum TTL, a persistent or instance entry gets the maximum, which is one ledger less than the `max_entry_ttl` setting, and the call fails for a temporary entry.
 
-The network's minimum and maximum TTLs are listed under [Entry lifetimes](/docs/networks/resource-limits-fees#lifetimes).
+The network's minimum and maximum TTLs are listed under [Entry lifetimes][entry-lifetimes].
 
 Passing ledger sequence numbers instead of numbers of ledgers is a mistake the compiler does not catch: with Mainnet's lifetime settings on the SDK's test host, `extend_ttl(&key, sequence + 1000, sequence + 5000)` extends a persistent entry to the maximum TTL on every call, and fails for a temporary entry with `Error(Storage, InvalidAction)`. A `try_` client of the contract returns `Error(Context, InvalidAction)` for the same call.
 
@@ -144,7 +144,7 @@ When developing a dapp on Stellar, you may encounter situations where contract d
 
 <Info>
 
-Since Protocol 23, an invocation usually restores archived persistent entries itself. Simulation adds them to the transaction's [restore list](/docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration) and returns no `restorePreamble`. The separate restore transaction below is needed only in [rare cases](/docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop).
+Since Protocol 23, an invocation usually restores archived persistent entries itself. Simulation adds them to the transaction's [restore list][restore-list] and returns no `restorePreamble`. The separate restore transaction below is needed only in [rare cases][rare-cases].
 
 </Info>
 
@@ -320,7 +320,7 @@ async function performContractAction(contractId, method, ...args) {
 
 For restoring an entire contract instance, you might need a separate function:
 
-Here we will be using the [`getLedgerEntries` method](../../../data/apis/rpc/api-reference/methods/getLedgerEntries#2-request-the-contractcode-using-the-retrieved-ledgerkey) to get the WASM code of the contract and also the [`restoreFootprint` operation](../../../learn/fundamentals/transactions/list-of-operations#restore-footprint) to restore the contract instance.
+Here we will be using the [`getLedgerEntries` method][getledgerentries-method] to get the WASM code of the contract and also the [`restoreFootprint` operation][restorefootprint-operation] to restore the contract instance.
 
 ```javascript
 async function restoreContractInstance(contractId) {
@@ -409,8 +409,8 @@ This function specifically restores a contract instance and its associated Wasm 
 
 ## When to use these functions
 
-1. [`performContractAction`](#step-3-use-the-helper-function-in-your-dapp) helper can be used when trying to invoke a smart contract function. It can help to restore persistent data associated with the call.
-2. [`restoreContractInstance`](#step-4-handling-contract-instance-restoration) helper can be used during app initialization after the app has not been used for a long time. Using an indexer to get this info (when last app was used) is a great approach.
+1. [`performContractAction`][performcontractaction] helper can be used when trying to invoke a smart contract function. It can help to restore persistent data associated with the call.
+2. [`restoreContractInstance`][restorecontractinstance] helper can be used during app initialization after the app has not been used for a long time. Using an indexer to get this info (when last app was used) is a great approach.
 
 ## Conclusion
 
@@ -419,3 +419,13 @@ By implementing these state archival and restoration techniques, your dapp will 
 Remember to handle errors appropriately and provide clear feedback to users throughout the restoration process. You may also want to implement a loading indicator in your UI while restoration is in progress, as it may take a moment to complete.
 
 Understanding and effectively managing state archival is crucial for creating robust and efficient Stellar-based dapps that can maintain functionality and data integrity over time.
+
+[state-archival-section]: /docs/learn/fundamentals/contract-development/storage/state-archival#terms-and-semantics
+[extend-ttl-method]: https://docs.rs/soroban-sdk/latest/soroban_sdk/storage/struct.Instance.html#method.extend_ttl
+[entry-lifetimes]: /docs/networks/resource-limits-fees#lifetimes
+[restore-list]: /docs/learn/fundamentals/contract-development/storage/state-archival#contract-data-automatic-restoration
+[rare-cases]: /docs/learn/fundamentals/contract-development/storage/state-archival#restorefootprintop
+[getledgerentries-method]: /docs/data/apis/rpc/api-reference/methods/getLedgerEntries#2-request-the-contractcode-using-the-retrieved-ledgerkey
+[restorefootprint-operation]: /docs/learn/fundamentals/transactions/list-of-operations#restore-footprint
+[performcontractaction]: #step-3-use-the-helper-function-in-your-dapp
+[restorecontractinstance]: #step-4-handling-contract-instance-restoration

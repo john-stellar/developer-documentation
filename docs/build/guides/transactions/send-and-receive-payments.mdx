@@ -5,20 +5,20 @@ description: "Learn to send payments and watch for received payments on the Stel
 
 ## Payments Overview
 
-A payment constitutes the transfer of a token from one account to another. On Stellar network a token can be either a Stellar asset or a custom contract token which follows the [SEP-41 token standard](../../../tokens/stellar-asset-contract#overview).
+A payment constitutes the transfer of a token from one account to another. On Stellar network a token can be either a Stellar asset or a custom contract token which follows the [SEP-41 token standard][sep-41-token-standard].
 
 There are two primary ways payments are transacted on Stellar:
 
-- Using Stellar's payment-related [operations](../../../learn/fundamentals/transactions/list-of-operations)
-- [Invoking a function](../../../learn/fundamentals/contract-development/contract-interactions/overview) on a token contract.
+- Using Stellar's payment-related [operations][operations-2]
+- [Invoking a function][invoking-a-function] on a token contract.
 
 The approach you should take depends on the use case:
 
-- If you want to make a payment of a Stellar asset between two Stellar accounts, use the payment operations. Transaction fees are cheaper when using them compared to the fees for invoking the asset's token contract directly which is referred to as the [Stellar Asset Contract](../../../tokens/stellar-asset-contract#overview).
+- If you want to make a payment of a Stellar asset between two Stellar accounts, use the payment operations. Transaction fees are cheaper when using them compared to the fees for invoking the asset's token contract directly which is referred to as the [Stellar Asset Contract][sep-41-token-standard].
 - If you want to make a payment of a Stellar asset between a Stellar account and a contract address, or between two contract addresses, then the asset's contract must be used. Stellar's payment-related operations cannot have contract addresses as their source or destination.
-- If you want to make a payment of a custom contract token which is not a Stellar asset but follows the [SEP-41 token standard](../../../tokens/stellar-asset-contract#overview), you must use the token's contract. Stellar's payment operations can only be used to transfer Stellar assets.
+- If you want to make a payment of a custom contract token which is not a Stellar asset but follows the [SEP-41 token standard][sep-41-token-standard], you must use the token's contract. Stellar's payment operations can only be used to transfer Stellar assets.
 
-To learn more about the differences between Stellar assets and contract tokens, see the [Tokens](/docs/tokens) overview.
+To learn more about the differences between Stellar assets and contract tokens, see the [Tokens][tokens-2] overview.
 
 <Info>
 
@@ -28,7 +28,7 @@ In the following code samples, proper error checking is omitted for brevity. How
 
 ## Using Payments Example
 
-This example highlights the approach mentioned for transacting payments using operations and assets and using the [Stellar RPC](/docs/data/apis/rpc) with [Stellar Client SDKs](/docs/tools/sdks/client-sdks) to perform all actions needed.
+This example highlights the approach mentioned for transacting payments using operations and assets and using the [Stellar RPC][stellar-rpc] with [Stellar Client SDKs][stellar-client-sdks] to perform all actions needed.
 
 ### Send a Payment
 
@@ -707,13 +707,13 @@ public class SendPaymentJavaExample {
 
 ### Monitoring Payments as event stream
 
-Leverage the latest [Protocol 23 (Whisk)](https://stellar.org/blog/developers/introducing-whisk-stellar-protocol-23) to capture payment activity as pure events. These events can be efficiently monitored using the RPC server's `getEvents` method, which provides server-side filtering and real-time payment detection.
+Leverage the latest [Protocol 23 (Whisk)][protocol-23-whisk] to capture payment activity as pure events. These events can be efficiently monitored using the RPC server's `getEvents` method, which provides server-side filtering and real-time payment detection.
 
 The RPC approach offers several advantages:
 
 - **Server-side event topic filtering**: Filter for specific events using topic patterns
 - **Efficient polling**: Use cursors and pagination for reliable event processing
-- **Unified event model**: supports [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md), all asset movements on the network are emitted as events with standardized topic names to indicate the type of movement (e.g., "transfer" for payments)
+- **Unified event model**: supports [CAP-67][cap-67-2], all asset movements on the network are emitted as events with standardized topic names to indicate the type of movement (e.g., "transfer" for payments)
 - **Better error handling**: RPC stateless HTTP polling is more resilient than persistent streaming protocols like SSE or WebSockets
 
 Demonstrate near real-time monitoring of transactions from the Stellar network by establishing an asynchronous listener to consume events from RPC and filter them by topic for just our example payments generated by our previous payments script.
@@ -1451,16 +1451,25 @@ go build -o monitor monitor/monitor.go
 
 ## Summary
 
-- Payments from transaction operations or contract invocations on Stellar network can be monitored by leveraging the unified events model as of [Protocol 23 (Whisk)](https://stellar.org/blog/developers/introducing-whisk-stellar-protocol-23) and the RPC `getEvents` method.
-  - **Payments are 'transfer' events**: the [unified events model](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md) ensures whether a payment happened through an operation or contract invocation it will result in the same 'transfer' event being emitted.
+- Payments from transaction operations or contract invocations on Stellar network can be monitored by leveraging the unified events model as of [Protocol 23 (Whisk)][protocol-23-whisk] and the RPC `getEvents` method.
+  - **Payments are 'transfer' events**: the [unified events model][cap-67-2] ensures whether a payment happened through an operation or contract invocation it will result in the same 'transfer' event being emitted.
   - **Event Type**: `"contract"` denotes payments are an application level event rather than 'system' event.
-  - **Transfer Topics Model**: an array of four topics, specified in [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md) and summarized:
+  - **Transfer Topics Model**: an array of four topics, specified in [CAP-67][cap-67-2] and summarized:
     - `topic[0]` = Event name 'transfer' determines the next 3 topics
     - `topic[1]` = Transfer Sender address
     - `topic[2]` = Transfer Recipient address
     - `topic[3]` = Asset identifier (only present for Stellar Assets, through their built-in contracts (SAC))
 
-- RPC provides precise filtering of Stellar network events and this includes event topics model defined for unified events in [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md). You save time by using the RPC server-side filter capabilities to focus on processing only events relative to your application such as payments from a specific account in this example.
+- RPC provides precise filtering of Stellar network events and this includes event topics model defined for unified events in [CAP-67][cap-67-2]. You save time by using the RPC server-side filter capabilities to focus on processing only events relative to your application such as payments from a specific account in this example.
   - **Wildcards**: The RPC `getEvents` allows to use "\*" to match any value in a topic position
   - **Server-side Filtering**: RPC `getEvents` applies the filters and only matching events are returned, reducing bandwidth
   - **Cursor-based Pagination**: RPC `getEvents` retrieves event data efficiently with a paging mechanism
+
+[sep-41-token-standard]: /docs/tokens/stellar-asset-contract#overview
+[operations-2]: /docs/learn/fundamentals/transactions/list-of-operations
+[invoking-a-function]: /docs/learn/fundamentals/contract-development/contract-interactions/overview
+[tokens-2]: /docs/tokens
+[stellar-rpc]: /docs/data/apis/rpc
+[stellar-client-sdks]: /docs/tools/sdks/client-sdks
+[protocol-23-whisk]: https://stellar.org/blog/developers/introducing-whisk-stellar-protocol-23
+[cap-67-2]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md

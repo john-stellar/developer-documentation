@@ -20,7 +20,7 @@ See examples of how to use the SAC in the [Tokens How-To Guides](/docs/build/gui
 
 <Note>
 
-Stellar assets are issued by Stellar accounts. Issue an asset on Stellar by following the [Issue an Asset Tutorial](./how-to-issue-an-asset).
+Stellar assets are issued by Stellar accounts. Issue an asset on Stellar by following the [Issue an Asset Tutorial](/docs/tokens/how-to-issue-an-asset).
 
 </Note>
 
@@ -65,7 +65,7 @@ The Stellar Asset Contract is the only way for contracts to interact with Stella
 
 The issuer of the asset will be the initial administrator of the deployed contract (administrative authority can later be moved with `set_admin`). Because the Native Stellar token doesn't have an issuer, it will not have an administrator either. It also cannot be burned.
 
-After the contract has been deployed, users can use their classic account (for lumens) or trustline (for other assets) balance. There are some differences depending on if you are using a classic account `Address` vs a contract `Address` (corresponding either to a regular contract or to a custom account contract). The following section references some issuer and trustline flags from Stellar classic, which you can learn more about [here](./control-asset-access#controlling-access-to-an-asset-with-flags).
+After the contract has been deployed, users can use their classic account (for lumens) or trustline (for other assets) balance. There are some differences depending on if you are using a classic account `Address` vs a contract `Address` (corresponding either to a regular contract or to a custom account contract). The following section references some issuer and trustline flags from Stellar classic, which you can learn more about [here](/docs/tokens/control-asset-access#controlling-access-to-an-asset-with-flags).
 
 - Using an account `Address` (`G...`)
   - The balance must exist in a trustline (or an account for the native balance). This means the contract will not store the balance in ContractData. If the trustline or account is missing, any function that tries to interact with that balance will fail (as of Yardstick, Protocol 26, a contract can create the missing trustline itself by first calling the SAC's [`trust` function](#creating-trustlines-from-a-contract)).
@@ -111,7 +111,7 @@ The multiplexing id changes nothing on the ledger. The SAC strips the id off the
 
 - The trustline rules for an account `Address` are unchanged: the underlying `G...` account still needs an authorized trustline for the asset, or the transfer fails.
 - The `to` topic of the emitted event is the underlying address, never the muxed address. The id travels in the event `data` instead. Only a call that passes a muxed address makes `data` a map, `{ amount: i128, to_muxed_id: u64 }`; a call that passes a plain address keeps the plain `amount: i128`.
-- When one side of the transfer is the asset issuer, the SAC emits `mint` or `burn` rather than `transfer`. The `mint` event keeps the id; the `burn` event drops it. See [Events: SEP-41 Tokens vs. Stellar Asset Contracts](./token-interface#events-sep-41-tokens-vs-stellar-asset-contracts).
+- When one side of the transfer is the asset issuer, the SAC emits `mint` or `burn` rather than `transfer`. The `mint` event keeps the id; the `burn` event drops it. See [Events: SEP-41 Tokens vs. Stellar Asset Contracts](/docs/tokens/token-interface#events-sep-41-tokens-vs-stellar-asset-contracts).
 
 A muxed address is not interchangeable with an address everywhere:
 
@@ -121,7 +121,7 @@ A muxed address is not interchangeable with an address everywhere:
 
 Both parts are readable from the contract. In the Rust SDK, `MuxedAddress::address()` returns the address part, and `MuxedAddress::id()` returns `Some(id)` for a muxed address and `None` for a plain one. From Protocol 30, an address with an id can be a contract, so use `address()` for the holder of the balance and never assume it is an account. On the client side, the JavaScript SDK builds the argument from the strkey with `new Address('M...').toScVal()` or `new Address('W...').toScVal()`.
 
-See [Send to and receive payments from Contract Accounts](../build/guides/transactions/send-and-receive-c-accounts) for a worked flow, including how the muxed id appears in Horizon and RPC responses.
+See [Send to and receive payments from Contract Accounts](/docs/build/guides/transactions/send-and-receive-c-accounts) for a worked flow, including how the muxed id appears in Horizon and RPC responses.
 
 ## Native XLM {#native-xlm}
 
@@ -135,9 +135,9 @@ Accounts are created this way from the protocol version that adopted [CAP-73](ht
 
 ## Authorization semantics
 
-See the [authorization overview](../learn/fundamentals/contract-development/authorization) and [auth example](../build/smart-contracts/example-contracts/auth) for general information about authorization in Soroban.
+See the [authorization overview](/docs/learn/fundamentals/contract-development/authorization) and [auth example](/docs/build/smart-contracts/example-contracts/auth) for general information about authorization in Soroban.
 
-The token contract contains three kinds of operations that follow the token [interface](./token-interface#code):
+The token contract contains three kinds of operations that follow the token [interface](/docs/tokens/token-interface#code):
 
 - getters, such as `balance`, which do not change the state of the contract
 - unprivileged mutators, such as `approve` and `transfer`, which change the state of the contract but do not require special privileges

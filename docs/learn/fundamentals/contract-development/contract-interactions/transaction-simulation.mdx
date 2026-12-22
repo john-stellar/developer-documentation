@@ -21,13 +21,13 @@ A footprint with the right keys is not enough on its own. The resource values re
 
 ## Resources
 
-Alongside the footprint, simulation records how much of each resource the transaction used, and returns these values as the transaction's [`SorobanResources`](./stellar-transaction#transaction-resources):
+Alongside the footprint, simulation records how much of each resource the transaction used, and returns these values as the transaction's [`SorobanResources`](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#transaction-resources):
 
 - `instructions`: the CPU instructions executed.
 - `diskReadBytes`: the bytes read from disk-backed ledger entries.
 - `writeBytes`: the total size of the ledger entries written.
 
-When these values are put into the transaction, they become that transaction's own resource limits. They are separate from, and usually much lower than, the [network's per-transaction limits](../../fees-resource-limits-metering#resource-limitations). The transaction's resource fee is also computed from these declared values.
+When these values are put into the transaction, they become that transaction's own resource limits. They are separate from, and usually much lower than, the [network's per-transaction limits](/docs/learn/fundamentals/fees-resource-limits-metering#resource-limitations). The transaction's resource fee is also computed from these declared values.
 
 At execution, the network measures the resources the transaction actually uses. If any measurement is larger than the value declared in the transaction, the transaction fails with `INVOKE_HOST_FUNCTION_RESOURCE_LIMIT_EXCEEDED`, even if the network limit is much higher. The diagnostic events name the resource that was exceeded, the declared limit, and the amount the transaction tried to use.
 

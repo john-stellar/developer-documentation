@@ -63,5 +63,5 @@ Most tests, whether they're unit, mocks, or integration tests, will look very si
 
 In this test the pause contract, registered from its Wasm file, runs in the Wasm virtual machine, and the test's cost figures from `env.cost_estimate()` include that cost. `IncrementContract`, registered from its Rust type, runs as native code and leaves that cost out. To include it, register `IncrementContract` from its own Wasm file too.
 
-[Integration Tests]: ./integration-tests
-[Making Cross-Contract Calls]: ../conventions/cross-contract
+[Integration Tests]: /docs/build/guides/testing/integration-tests
+[Making Cross-Contract Calls]: /docs/build/guides/conventions/cross-contract

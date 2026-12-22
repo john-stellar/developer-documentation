@@ -9,7 +9,7 @@ Authorization differs from _authentication_, which is the narrower problem of ju
 
 Authorization often uses cryptographic authentication (via signatures) to support its judgments, but is a broader, more general process.
 
-View the [authorization starter guide](../../../build/guides/auth/contract-authorization) to learn more about smart contract authorization on Stellar.
+View the [authorization starter guide](/docs/build/guides/auth/contract-authorization) to learn more about smart contract authorization on Stellar.
 
 ## Soroban Authorization Framework
 
@@ -29,7 +29,7 @@ We realize that it's not possible to cover each and every case, but we hope that
 
 #### Contract storage
 
-Contracts have an exclusive read and write access to their [storage](../../../build/smart-contracts/getting-started/storing-data) in the ledger. This allows contracts to safely control and manage user access to their data. For example, a token contract may ensure that only the administrator can mint more of the token by storing the administrator identity in its storage. Similarly, it can make sure that only an owner of the balance may transfer that balance.
+Contracts have an exclusive read and write access to their [storage](/docs/build/smart-contracts/getting-started/storing-data) in the ledger. This allows contracts to safely control and manage user access to their data. For example, a token contract may ensure that only the administrator can mint more of the token by storing the administrator identity in its storage. Similarly, it can make sure that only an owner of the balance may transfer that balance.
 
 #### `Address`
 
@@ -76,7 +76,7 @@ Account abstraction provides a convenient extension point for every contract tha
 
 Conceptually, every abstract account is a special contract that defines authentication rules and potentially some additional account-specific authorization policies. However, for the sake of optimization and integration with the existing Stellar accounts, Soroban supports 4 different kinds of the account implementations.
 
-Below are the general descriptions of these implementations. See the transaction [guide](../contract-development/contract-interactions/stellar-transaction) for the concrete information of how different accounts are represented.
+Below are the general descriptions of these implementations. See the transaction [guide](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction) for the concrete information of how different accounts are represented.
 
 #### Stellar Account {#stellar-account}
 
@@ -118,7 +118,7 @@ For the exact interface and more details, see the [Simple Account example](/docs
 
 ### Secp256r1, passkeys and contract accounts {#secp256r1-passkeys-and-contract-accounts}
 
-After a successful public validator vote to upgrade Stellar's Mainnet to Protocol 21, the secp256r1 signature scheme was enabled for smart contract transactions. This allows developers to implement passkeys to sign transactions instead of using secret keys or seed phrases. For guidance, see the [passkey wallet guide](../../../build/guides/contract-accounts/smart-wallets).
+After a successful public validator vote to upgrade Stellar's Mainnet to Protocol 21, the secp256r1 signature scheme was enabled for smart contract transactions. This allows developers to implement passkeys to sign transactions instead of using secret keys or seed phrases. For guidance, see the [passkey wallet guide](/docs/build/guides/contract-accounts/smart-wallets).
 
 ### ML-DSA and post-quantum signatures {#ml-dsa}
 

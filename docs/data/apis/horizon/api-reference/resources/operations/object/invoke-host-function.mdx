@@ -3,7 +3,7 @@ title: Invoke Host Function Object
 description: "Invokes a Soroban smart contract function."
 ---
 
-[Invokes](../../../../../../../learn/fundamentals/transactions/list-of-operations#invoke-host-function) a Soroban smart contract function.
+[Invokes](/docs/learn/fundamentals/transactions/list-of-operations#invoke-host-function) a Soroban smart contract function.
 
 <ResponseField name="function" type="string">
 
@@ -18,7 +18,7 @@ An array of parameters passed into the Soroban smart contract function (only pre
   <Expandable title="parameters properties">
     <ResponseField name="type" type="string">
 
-      The [type](../../../../../../../learn/fundamentals/contract-development/types/built-in-types) of the function parameter.
+      The [type](/docs/learn/fundamentals/contract-development/types/built-in-types) of the function parameter.
 
     </ResponseField>
 
@@ -45,7 +45,7 @@ The salt used to create the contract (only present when the type of `InvokeHostF
 
 <ResponseField name="asset_balance_changes" type="array">
 
-An array of [Stellar Asset Contract](../../../../../../../tokens/stellar-asset-contract) balance update events that occurred as a side effect of the `InvokeHostFunctionOp` (only present when the type of `InvokeHostFunctionOp` is `HostFunctionTypeHostFunctionTypeInvokeContract` _and_ the invocation is on a Stellar Asset Contract).
+An array of [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) balance update events that occurred as a side effect of the `InvokeHostFunctionOp` (only present when the type of `InvokeHostFunctionOp` is `HostFunctionTypeHostFunctionTypeInvokeContract` _and_ the invocation is on a Stellar Asset Contract).
 
   <Expandable title="asset_balance_changes properties">
     <ResponseField name="asset_type" type="string">
@@ -68,7 +68,7 @@ An array of [Stellar Asset Contract](../../../../../../../tokens/stellar-asset-c
 
     <ResponseField name="type" type="string">
 
-      The type of the [Stellar Asset Contract event](../../../../../../../tokens/stellar-asset-contract). It can be one of `transfer`, `mint`, `clawback`, or `burn`.
+      The type of the [Stellar Asset Contract event](/docs/tokens/stellar-asset-contract). It can be one of `transfer`, `mint`, `clawback`, or `burn`.
 
     </ResponseField>
 

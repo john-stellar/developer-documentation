@@ -1,7 +1,7 @@
 # Anchor Platform Documentation Contribution Guide
 
 This guide supplements the repository-wide
-[contribution guide](../../../CONTRIBUTING.md) with the paths and generation
+[contribution guide](/CONTRIBUTING) with the paths and generation
 steps specific to Anchor Platform documentation.
 
 ## Where to Make Changes
@@ -26,7 +26,7 @@ Edit prose in `docs/platforms/anchor-platform/`:
   editing it.
 
 Follow the repository's
-[content conventions](../../../CONTRIBUTING.md#content-conventions). In
+[content conventions](/CONTRIBUTING#content-conventions). In
 particular, link to other documentation with a root-relative path and no file
 extension:
 
@@ -100,7 +100,7 @@ directly.
    add its page to `docs.json` and the methods index; for a removed one, delete
    its page and those entries. The script prints a reminder in both cases.
 
-See [`openrpc/README.md`](../../../openrpc/README.md) for the OpenRPC object
+See [`openrpc/README.md`](/openrpc/README) for the OpenRPC object
 structure and `$ref` conventions.
 
 ### Validate the Changes

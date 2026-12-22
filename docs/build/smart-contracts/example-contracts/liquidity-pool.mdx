@@ -49,7 +49,7 @@ test test::swap_reserve_one_nonzero_other_zero - should panic ... ok
 test test::test ... ok
 ```
 
-[setup]: ../getting-started/setup
+[setup]: /docs/build/smart-contracts/getting-started/setup
 
 ## Code
 
@@ -425,7 +425,7 @@ pub fn __constructor(e: Env, token_a: Address, token_b: Address) {
 
 [creating its own `pool` token]: #minting-and-burning-lp-shares
 [interacting with contracts for `token_a` and `token_b`]: #token-transfers-tofrom-the-lp-contract
-[lexicographical order]: ../../../learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#liquidity-pool-participation
+[lexicographical order]: /docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#liquidity-pool-participation
 
 ### A "Constant Product" Liquidity Pool {#a-constant-product-liquidity-pool}
 
@@ -458,7 +458,7 @@ This liquidity pool contract will operate with a total of three different Soroba
 - **Pool Shares:** This example uses a very simple share token given to asset depositors in exchange for their deposit. These tokens are "traded in" by the user when they withdraw some amount of their original deposit (plus any earned swap fees). In this simplified system, shares are just added/subtracted whenever a user deposits or withdraws the underlying assets. No distinct _token contract_ will be used for these shares.
 - **`token_a`** and **`token_b`**: Will be the two "reserve tokens" that users will deposit into the pool. These could be "wrapped" tokens from pre-existing Stellar assets, or they could be Soroban-native tokens. This contract doesn't really care, as long as the functions it needs from the common [Token Interface] are available in the token contract.
 
-[token interface]: ../../../tokens/token-interface
+[token interface]: /docs/tokens/token-interface
 
 #### Minting and Burning LP Shares {#minting-and-burning-lp-shares}
 

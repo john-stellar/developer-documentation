@@ -41,7 +41,7 @@ From the contract perspective `Address` is an opaque identifier type. The contra
 
 Both functions ensure that the `Address` has authorized the call of the current function within the current context (where context is defined by `require_auth` calls in the current call stack; see more formal definition in the [section below][section-below]). The authentication rules for this authorization are defined by the `Address` and are enforced by the Soroban host. Replay protection is also implemented in the host, i.e., there is normally no need for a contract to manage its own nonces.
 
-[auth example]: ../../../build/smart-contracts/example-contracts/auth
+[auth example]: /docs/build/smart-contracts/example-contracts/auth
 
 #### Authorizing Sub-contract Calls
 
@@ -49,7 +49,7 @@ One of the key features of Soroban Authorization Framework is the ability to eas
 
 Contracts don't need to do anything special to benefit from this feature. Just calling a sub-contract that calls `require_auth` will ensure that the sub-contract call has been properly authorized.
 
-[timelock example]: ../../../build/smart-contracts/example-contracts/timelock
+[timelock example]: /docs/build/smart-contracts/example-contracts/timelock
 
 #### When to `require_auth`
 
@@ -63,7 +63,7 @@ The main authorization-related decision a contract writer needs to make for any 
 
 There is no explicit restriction on how many `Address` entities the contract uses and how many `Address`es have `require_auth` called. That means that it is possible to authorize a contract call on behalf of multiple users, which may even have different authorization contexts (customized via arguments in `require_auth_for_args`). [Atomic swap] is an example that deals with authorization of two `Address`es.
 
-[atomic swap]: ../../../build/smart-contracts/example-contracts/atomic-swap
+[atomic swap]: /docs/build/smart-contracts/example-contracts/atomic-swap
 
 Note though, that contracts that deal with multiple authorized `Address`es need a bit more complex support on the client side (to collect and attach the proper signatures).
 
@@ -89,7 +89,7 @@ This is a special, built-in 'account contract' that handles all the Stellar acco
 
 This supports the Stellar multisig with medium threshold. See Stellar [documentation] for more details on multisig and thresholds.
 
-[documentation]: ../transactions/signatures-multisig
+[documentation]: /docs/learn/fundamentals/transactions/signatures-multisig
 
 #### Transaction Invoker {#transaction-invoker}
 
@@ -119,7 +119,7 @@ Contract accounts can also be treated as a custodial wallet. It holds the user's
 
 For the exact interface and more details, see the [Simple Account example].
 
-[Simple Account example]: ../../../build/smart-contracts/example-contracts/simple-account
+[Simple Account example]: /docs/build/smart-contracts/example-contracts/simple-account
 
 ### Secp256r1, passkeys and contract accounts {#secp256r1-passkeys-and-contract-accounts}
 

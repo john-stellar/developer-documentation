@@ -5,26 +5,23 @@ og:description: "Use the allocator feature in the SDK. The lightweight bump-poin
 description: Use the allocator feature to emulate heap memory in a smart contract.
 ---
 
-The [allocator example] demonstrates how to utilize the allocator feature when writing a contract.
+The [allocator example](https://github.com/stellar/soroban-examples/tree/v23.0.0/alloc) demonstrates how to utilize the allocator feature when writing a contract.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[allocator example]: https://github.com/stellar/soroban-examples/tree/v23.0.0/alloc
 
 The `soroban-sdk` crate provides a lightweight bump-pointer allocator which can be used to emulate heap memory allocation in a Wasm smart contract.
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```sh
 git clone -b v23.0.0 https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `alloc` directory, and use `cargo test`.
 
@@ -88,9 +85,8 @@ Ref: https://github.com/stellar/soroban-examples/tree/v23.0.0/alloc
 extern crate alloc;
 ```
 
-Imports the `alloc` crate, which is required in order to support allocation under `no_std`. See [Contract Rust dialect] for more info about `no_std`.
+Imports the `alloc` crate, which is required in order to support allocation under `no_std`. See [Contract Rust dialect](/docs/learn/fundamentals/contract-development/rust-dialect) for more info about `no_std`.
 
-[contract rust dialect]: ../../../learn/fundamentals/contract-development/rust-dialect
 
 ```rust
 let mut v1 = alloc::vec![];

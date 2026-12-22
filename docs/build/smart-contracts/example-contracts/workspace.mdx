@@ -3,24 +3,21 @@ title: Workspace
 description: Develop multiple contracts side-by-side.
 ---
 
-The [workspace example] demonstrates how multiple smart contracts can be developed, tested, and built side-by-side in the same Rust workspace.
+The [workspace example](https://github.com/stellar/soroban-examples/tree/v23.0.0/workspace) demonstrates how multiple smart contracts can be developed, tested, and built side-by-side in the same Rust workspace.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[workspace example]: https://github.com/stellar/soroban-examples/tree/v23.0.0/workspace
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
 
-[Setup]: ../getting-started/setup
 
 ```sh
 git clone https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example use `cargo test`.
 
@@ -206,11 +203,11 @@ target/wasm32v1-none/release/soroban_workspace_contract_a.wasm
 target/wasm32v1-none/release/soroban_workspace_contract_b.wasm
 ```
 
-The [`stellar-cli`] knows the `contract_a_interface` is not intended to be compiled into a .wasm, because the `contract_a_interface`'s `Cargo.toml` has its `crate-type` configured as `rlib` (rust library). Nice!
+The [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) knows the `contract_a_interface` is not intended to be compiled into a .wasm, because the `contract_a_interface`'s `Cargo.toml` has its `crate-type` configured as `rlib` (rust library). Nice!
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can invoke contract the functions. Both contracts must be deployed.
+If you have [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) installed, you can invoke contract the functions. Both contracts must be deployed.
 
 <Tabs>
 <Tab title="macOS/Linux">
@@ -271,5 +268,3 @@ stellar contract invoke `
 
 </Tab>
 </Tabs>
-
-[`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli

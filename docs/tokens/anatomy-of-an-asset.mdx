@@ -12,8 +12,8 @@ The term "custom token" has been deprecated in favor of "contract token". View t
 This brief compares the three primary tokenization models available on the Stellar network:
 
 - Stellar Assets (with built-in Stellar Asset Contract),
-- [SEP-41][sep-41] Contract Tokens, and
-- [SEP-57][sep-57] T-REX Tokens for Regulated EXchanges
+- [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) Contract Tokens, and
+- [SEP-57](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0057.md) T-REX Tokens for Regulated EXchanges
 
 to help issuers select the most appropriate model for their use case.
 
@@ -31,12 +31,12 @@ to help issuers select the most appropriate model for their use case.
 | **Ledger Storage Fees/Expiry** | Accounts (`G...`): 0.5 XLM per trustline, no expiry <br /><br /> Contracts (`C...`): [Rent](/docs/learn/fundamentals/lumens#rent) and [Archives](/docs/learn/fundamentals/contract-development/storage/state-archival) | [Rent](/docs/learn/fundamentals/lumens#rent) and [Archives](/docs/learn/fundamentals/contract-development/storage/state-archival) | [Rent](/docs/learn/fundamentals/lumens#rent) and [Archives](/docs/learn/fundamentals/contract-development/storage/state-archival) |
 | **Ideal For** | Payments, simple assets (fiat based stablecoins), Stellar smart contracts integration | DeFi and custom tokenomics | Institutional RWAs with compliance |
 | **Source Code** | [Built-in Stellar Asset Contract](https://github.com/stellar/rs-soroban-env/tree/main/soroban-env-host/src/builtin_contracts) | [OpenZeppelin Fungible Token reference](https://github.com/OpenZeppelin/stellar-contracts/tree/main/packages/tokens/src/fungible) | [OpenZeppelin T-REX (RWA token) reference](https://github.com/OpenZeppelin/stellar-contracts/tree/main/packages/tokens/src/rwa) |
-| **Relevant SEPs** | [SEP-1 (Stellar Info File)][sep-1] <br /><br /> [SEP-14 (Dynamic Asset Metadata)][sep-14] <br /><br />[SEP-41 (Soroban Token Interface)][sep-41] | [SEP-41 (Soroban Token Interface)][sep-41] | [SEP-41 (Soroban Token Interface)][sep-41] <br /><br /> [SEP-57 (T-REX / Token for Regulated EXchanges)][sep-57] |
+| **Relevant SEPs** | [SEP-1 (Stellar Info File)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) <br /><br /> [SEP-14 (Dynamic Asset Metadata)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0014.md) <br /><br />[SEP-41 (Soroban Token Interface)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) | [SEP-41 (Soroban Token Interface)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) | [SEP-41 (Soroban Token Interface)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) <br /><br /> [SEP-57 (T-REX / Token for Regulated EXchanges)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0057.md) |
 | **Examples** | [USDC](https://stellar.expert/explorer/public/asset/USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN) (Circle) <br /><br /> [EURC](https://stellar.expert/explorer/public/asset/EURC-GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2) (Circle) <br /><br /> [AQUA](https://stellar.expert/explorer/public/asset/AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA) (Aquarius) | [SolvBTC](https://stellar.expert/explorer/public/asset/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN) (Solv Protocol) |  |
 
 _\* Starting with Yardstick, Protocol 26, smart contracts can create trustlines programmatically using the SAC's [`trust` function](/docs/tokens/stellar-asset-contract#creating-trustlines-from-a-contract), so a missing trustline no longer needs to be set up in a separate, prior transaction._
 
-## 1. Stellar Assets (with Built-in [Stellar Asset Contracts][sac])
+## 1. Stellar Assets (with Built-in [Stellar Asset Contracts](/docs/tokens/stellar-asset-contract))
 
 ### What this category encompasses
 
@@ -44,7 +44,7 @@ All assets issued by Stellar accounts (G…` addresses) are **Stellar Assets**. 
 
 - **Stellar Asset** Held in trustlines and transferred via payment operations.
 
-- **Built-in Smart Contract (Stellar Asset Contract)** A [Stellar Asset Contract (SAC)][sac] can be deployed to a contract address for the asset, implementing the SEP-41 token interface so the asset can be used in smart contracts. Anyone can deploy this contract to enable interacting with the asset in smart contracts.
+- **Built-in Smart Contract (Stellar Asset Contract)** A [Stellar Asset Contract (SAC)](/docs/tokens/stellar-asset-contract) can be deployed to a contract address for the asset, implementing the SEP-41 token interface so the asset can be used in smart contracts. Anyone can deploy this contract to enable interacting with the asset in smart contracts.
 
 ### How they work
 
@@ -55,7 +55,7 @@ All assets issued by Stellar accounts (G…` addresses) are **Stellar Assets**. 
 ### Strengths
 
 - Has the benefits of Stellar assets (low cost, less computationally expensive), making these great for remittances and micropayments.
-- Can be used in Stellar smart contracts via SAC with a [SEP-41][sep-41] interface.
+- Can be used in Stellar smart contracts via SAC with a [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) interface.
 - Maintains issuer controls and trustline semantics even when used from contracts.
 - Wide ecosystem wallet and indexer support. Assets issued by `G...` accounts are compatible with Stellar ecosystem products (such as Stellar wallets) and other ecosystem products (such as exchanges). For example, benefit from [anchors](../learn/fundamentals/anchors), the bridges between the Stellar network and traditional financial systems. Explore the global [Stellar anchor directory](https://anchors.stellar.org) for further details.
 - Give the issuer granular control over asset management with features that allow the issuer to [name the asset](./control-asset-access#naming-an-asset), [determine access control](./control-asset-access#controlling-access-to-an-asset-with-flags), [limit asset supply](./control-asset-access#limiting-the-supply-of-an-asset), [publish asset information](./publishing-asset-info), and [ensure compliance](./anatomy-of-an-asset#compliance). Stellar assets provide built-in issuer control mechanisms by default. In contrast, contract tokens offer flexibility but require all control and compliance features to be explicitly designed and implemented in the contract.
@@ -78,7 +78,7 @@ All assets issued by Stellar accounts (G…` addresses) are **Stellar Assets**. 
 
 ### What these are
 
-Fully customizable contract tokens that implement the **[SEP-41][sep-41] token standard**, with their own storage and logic. [Contract tokens][ti] issued by a deployed Wasm contract (`C...` addresses).
+Fully customizable contract tokens that implement the **[SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) token standard**, with their own storage and logic. [Contract tokens](/docs/tokens/token-interface) issued by a deployed Wasm contract (`C...` addresses).
 
 ### How they work {#how-they-work-1}
 
@@ -95,7 +95,7 @@ Fully customizable contract tokens that implement the **[SEP-41][sep-41] token s
 ### Strengths {#strengths-1}
 
 - Fully programmable token logic beyond what Stellar Asset Contract expresses.
-- [SEP-41][sep-41] standard ensures broad tooling compatibility.
+- [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) standard ensures broad tooling compatibility.
 - Can be integrated into existing applications and DeFi protocols.
 - Some ecosystem wallet support.
 
@@ -114,11 +114,11 @@ Fully customizable contract tokens that implement the **[SEP-41][sep-41] token s
 
 ### What these are {#what-these-are-1}
 
-A permissioned token standard for regulated, compliance-aware assets that extends [SEP-41][sep-41] with identity and rules enforcement. T-REX tokens are issued by a deployed Wasm contract (`C...` addresses) and implement compliance logic directly in the contract suite.
+A permissioned token standard for regulated, compliance-aware assets that extends [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) with identity and rules enforcement. T-REX tokens are issued by a deployed Wasm contract (`C...` addresses) and implement compliance logic directly in the contract suite.
 
 ### How they work
 
-- Extend [SEP-41][sep-41] with on-chain identity verification and compliance rules.
+- Extend [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md) with on-chain identity verification and compliance rules.
 - Enforce transfer restrictions based on identity status and compliance policies.
 - Support [role-based access control (RBAC)](https://github.com/OpenZeppelin/stellar-contracts/tree/main/packages/access) tailored for institutional use cases.
 - Balances are stored in contract data entries.
@@ -134,7 +134,7 @@ A permissioned token standard for regulated, compliance-aware assets that extend
 - Higher complexity.
 - Higher execution costs due to on-chain compliance and identity checks.
 - Current state:
-  - Balance display supported in some ecosystem wallets via [SEP-41][sep-41].
+  - Balance display supported in some ecosystem wallets via [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md).
   - Transfers and control functions not yet supported in wallets.
   - Indexer support is not provided out of the box and must be self-implemented.
 
@@ -203,10 +203,3 @@ As an asset issuer, you may need to comply with regulatory requirements that var
 
 - [Controlling access to an asset with flags](./control-asset-access#controlling-access-to-an-asset-with-flags)
 - [SEP-8: Regulated Assets](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md) - regulated assets are assets that require an issuer’s approval (or a delegated third party’s approval) on a per-transaction basis. Check out this Stellar Ecosystem Proposal to learn how to implement regulated assets into your use case.
-
-[sac]: ./stellar-asset-contract
-[ti]: ./token-interface
-[sep-1]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
-[sep-14]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0014.md
-[sep-41]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md
-[sep-57]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0057.md

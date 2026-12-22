@@ -3,7 +3,7 @@ title: Ingest events published from a contract
 description: Use Stellar RPC's getEvents method to query contract events and store them beyond the RPC retention window
 ---
 
-Stellar RPC provides a [`getEvents` method] which allows you to query events from a smart contract. However, an RPC keeps events only for a limited window of recent ledgers. Each RPC operator sets this window with the `history-retention-window` setting. The default is 120960 ledgers, about 7 days. The [`getHealth` method] returns the window and the oldest ledger that a given RPC serves. If you need access to a longer-lived record of these events you'll want to "ingest" the events as they are published, maintaining your own record or database as events are ingested.
+Stellar RPC provides a [`getEvents` method](/docs/data/apis/rpc/api-reference/methods/getEvents) which allows you to query events from a smart contract. However, an RPC keeps events only for a limited window of recent ledgers. Each RPC operator sets this window with the `history-retention-window` setting. The default is 120960 ledgers, about 7 days. The [`getHealth` method](/docs/data/apis/rpc/api-reference/methods/getHealth) returns the window and the oldest ledger that a given RPC serves. If you need access to a longer-lived record of these events you'll want to "ingest" the events as they are published, maintaining your own record or database as events are ingested.
 
 You can rely on one of the [indexers](/docs/data/indexers) that provide ingested event data, or ingest the events yourself.
 
@@ -269,7 +269,7 @@ We'll use this model to create and query for the events stored in our database.
 
 ## Query Events from Stellar RPC
 
-First, we'll need to query the events from Stellar RPC. This simple example makes an RPC request using the [`getEvents` method], filtering for all `transfer` events that are emitted by the native XLM contract.
+First, we'll need to query the events from Stellar RPC. This simple example makes an RPC request using the [`getEvents` method](/docs/data/apis/rpc/api-reference/methods/getEvents), filtering for all `transfer` events that are emitted by the native XLM contract.
 
 A filter names the contract and the topics to match. Each topic is written as its value encoded as XDR in base64: `AAAADwAAAAh0cmFuc2Zlcg==` is the symbol `transfer`, which the JavaScript SDK writes with `nativeToScVal("transfer", { type: "symbol" }).toXdr("base64")`. `*` matches any one topic, and `**`, allowed only as the last segment, matches any number of further topics. A filter without `**` matches only events with exactly as many topics as it has segments: the filter below has four segments, and matches the asset contract's `transfer` events, which have four topics (`transfer`, the sender, the recipient, and the asset). [Publish events from a Rust contract](/docs/build/guides/events/publish#find-events) shows how a contract's event definition sets its topics.
 
@@ -820,6 +820,3 @@ Here's another example that will run the script every 30 minutes:
 
 </Tab>
 </Tabs>
-
-[`getEvents` method]: /docs/data/apis/rpc/api-reference/methods/getEvents
-[`getHealth` method]: /docs/data/apis/rpc/api-reference/methods/getHealth

@@ -9,7 +9,7 @@ An event carries a list of topics and one data value. The topics can be any valu
 
 **Whisk Changes**
 
-With the release of Whisk, Protocol 23, the syntax for publishing smart contract events has changed. In order to provide the most up-to-date information, this guide has been updated to include the new patterns. Find more detailed information in the [Rust SDK documentation].
+With the release of Whisk, Protocol 23, the syntax for publishing smart contract events has changed. In order to provide the most up-to-date information, this guide has been updated to include the new patterns. Find more detailed information in the [Rust SDK documentation](https://docs.rs/soroban-sdk/latest/soroban_sdk/_migrating/v23_contractevent/index.html).
 
 </Info>
 
@@ -67,7 +67,7 @@ pub fn events_function(env: Env, invoker: Address, token: Address) {
 }
 ```
 
-A more realistic example can be found in the way the [token interface] works. For example, the interface requires an event to be published every time the `transfer` function is invoked, with the following information:
+A more realistic example can be found in the way the [token interface](/docs/tokens/token-interface) works. For example, the interface requires an event to be published every time the `transfer` function is invoked, with the following information:
 
 ```rust
 #[contractevent(data_format = "single-value")]
@@ -154,6 +154,3 @@ The recommendations below make your events easy for a reader, such as an app or 
    The contract's interface does not tell the two apart: apart from their names, a sparse and a `sparse = false` event with the same fields have identical entries. The interface does list every field and its type, so a reader can treat a missing key as a void field, which is right for both.
 
 6. **Publish a changed shape under a new name.** A filter selects events by their name topic, and events already published keep their old shape, so a reader that meets one name with two shapes has to handle both. The name topic is only the struct's name, so changing the fields does not change it.
-
-[token interface]: ../../../tokens/token-interface
-[Rust SDK documentation]: https://docs.rs/soroban-sdk/latest/soroban_sdk/_migrating/v23_contractevent/index.html

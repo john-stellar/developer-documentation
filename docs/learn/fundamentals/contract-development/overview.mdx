@@ -81,7 +81,7 @@ For more on writing metadata, see [Write metadata for your contract](/docs/build
 
 ### Contract Spec
 
-Contracts should contain a Wasm custom section with name `contractspecv0` and containing a serialized stream of [`SCSpecEntry`]. There should be a [`SCSpecEntry`] for every function the contract exports, and for every struct, union, enum, error enum, and event the contract uses. For reference, please see [SEP-48 Contract Interface Specification](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/ecosystem/sep-0048.md).
+Contracts should contain a Wasm custom section with name `contractspecv0` and containing a serialized stream of [`SCSpecEntry`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract-spec.x#L264). There should be a [`SCSpecEntry`](https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract-spec.x#L264) for every function the contract exports, and for every struct, union, enum, error enum, and event the contract uses. For reference, please see [SEP-48 Contract Interface Specification](https://github.com/stellar/stellar-protocol/blob/ced008c3727005ca4a775f430fe6fe346c30f58f/ecosystem/sep-0048.md).
 
 The spec is the contract's interface. A function's entry holds its name, each parameter's name and type, and its return type. A type's entry holds its definition, and an event's entry holds its topics and its data. The Rust SDK writes the entries when the contract compiles, from the items marked `#[contractimpl]`, `#[contracttype]`, `#[contracterror]`, and `#[contractevent]`. Each entry carries the item's `///` doc comment in a `doc` field, cut to 1,024 bytes. A `//` comment is not kept. A type alias is written as the type it stands for: a parameter declared as `by: Count`, with `type Count = u32`, appears in the spec as `by: u32`.
 
@@ -214,5 +214,3 @@ If you set the variable by hand, a plain `cargo build` finishes, but the spec it
 Having read the introduction of a Stellar contract, let's try to write a smart contract by following the [Getting Started guide](/docs/build/smart-contracts/getting-started).
 
 </Note>
-
-[`scspecentry`]: https://github.com/stellar/stellar-xdr/blob/v30.0/Stellar-contract-spec.x#L264

@@ -5,11 +5,11 @@ og:description: "Let several addresses mint a token, each up to a limit per peri
 description: Implement a contract that can delegate minting with limits.
 ---
 
-The [mint-lock example] demonstrates how to write a contract that can delegate minting tokens from another address with limits on how much those addresses can mint across a specified time period.
+The [mint-lock example](https://github.com/stellar/soroban-examples/tree/main/mint-lock) demonstrates how to write a contract that can delegate minting tokens from another address with limits on how much those addresses can mint across a specified time period.
 
 The admin of the token contracts used must be the mint-lock contract.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
 The mint-lock contract's own admin names minters, each with a limit on how much it can mint in a period of a fixed number of ledgers. A minter mints by calling the mint-lock contract, which checks the minter's signature and limit and then calls the token's `mint`; no minter holds the token's admin role.
 
@@ -19,8 +19,6 @@ The code on this page differs from the repository's in one call. `mint-lock/src/
 
 </Warning>
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[mint-lock example]: https://github.com/stellar/soroban-examples/tree/main/mint-lock
 
 ## Run the Example
 
@@ -321,9 +319,8 @@ Below the maximum, the repository's call succeeds but keeps the counter alive fa
 
 ### Tests
 
-Open the [`mint-lock/src/test.rs`] file to follow along.
+Open the [`mint-lock/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/mint-lock/src/test.rs) file to follow along.
 
-[`mint-lock/src/test.rs`]: https://github.com/stellar/soroban-examples/tree/main/mint-lock/src/test.rs
 
 `test` sets the ledger number to 1,505,000, registers the mint-lock contract and a Stellar Asset Contract whose admin is the mint-lock contract, and gives each call the authorization it needs with `mock_auths`. The admin mints 123, the admin gives a minter a limit of 100 per 10,000 ledgers, and the minter mints 97; the test then checks the balances, the result of `minter`, and the counter's TTL. `test_disallow_negative` checks that a negative amount returns `NegativeAmount` for the admin and for a minter.
 

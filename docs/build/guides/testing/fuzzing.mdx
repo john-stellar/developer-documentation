@@ -7,11 +7,11 @@ Fuzzing is the process of providing random data to programs to identify unexpect
 
 Fuzz tests can also be written as property tests that instead of seeking to identify panics and crashes, assert on some property remaining true. Fuzzing as demonstrated here and elsewhere in these docs will use principles from both property testing and fuzzing, but will only use the term fuzzing to refer to both.
 
-The following steps can be used in any Stellar contract workspace. If experimenting, try them in the [increment example]. The contract has an `increment` function that increases a counter value by one on every invocation.
+The following steps can be used in any Stellar contract workspace. If experimenting, try them in the [increment example](https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs). The contract has an `increment` function that increases a counter value by one on every invocation.
 
 <Tip>
 
-See the [Rust Fuzz Book] for a general tutorial on using both `cargo-fuzz` and `cargo-afl`.
+See the [Rust Fuzz Book](https://rust-fuzz.github.io/book) for a general tutorial on using both `cargo-fuzz` and `cargo-afl`.
 
 </Tip>
 
@@ -62,7 +62,7 @@ See the [Rust Fuzz Book] for a general tutorial on using both `cargo-fuzz` and `
    });
    ```
 
-7. Fill out the `fuzz_target!` call with test setup and assertions. For example, for the [increment example]:
+7. Fill out the `fuzz_target!` call with test setup and assertions. For example, for the [increment example](https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs):
 
    ```rust
    #![no_main]
@@ -110,7 +110,7 @@ See the [Rust Fuzz Book] for a general tutorial on using both `cargo-fuzz` and `
 
    </Info>
 
-This test uses the same patterns used in [unit tests] and [integration tests]:
+This test uses the same patterns used in [unit tests](/docs/build/guides/testing/unit-tests) and [integration tests](/docs/build/guides/testing/integration-tests):
 
 1. Create an environment, the `Env`.
 2. Register the contract to be tested.
@@ -119,13 +119,13 @@ This test uses the same patterns used in [unit tests] and [integration tests]:
 
 <Tip>
 
-For a full detailed example, see the [fuzzing example]. To run the same checks under `cargo test` with no extra tooling, write them as a property test: the example's section [Converting a Fuzz Test to a Property Test](/docs/build/smart-contracts/example-contracts/fuzzing#converting-a-fuzz-test-to-a-property-test) converts its first fuzz target.
+For a full detailed example, see the [fuzzing example](/docs/build/smart-contracts/example-contracts/fuzzing). To run the same checks under `cargo test` with no extra tooling, write them as a property test: the example's section [Converting a Fuzz Test to a Property Test](/docs/build/smart-contracts/example-contracts/fuzzing#converting-a-fuzz-test-to-a-property-test) converts its first fuzz target.
 
 </Tip>
 
 ## How to Write Fuzz Tests with `cargo-afl`
 
-[`cargo-afl`] drives [AFL++] and, unlike `cargo-fuzz`, runs on stable Rust.
+[`cargo-afl`](https://github.com/rust-fuzz/afl.rs) drives [AFL++](https://aflplus.plus) and, unlike `cargo-fuzz`, runs on stable Rust.
 
 1. Install `cargo-afl`. Installing it builds AFL++ from source, so a C compiler needs to be available.
 
@@ -166,7 +166,7 @@ For a full detailed example, see the [fuzzing example]. To run the same checks u
    members = ["."]
    ```
 
-5. Write the fuzz target at `src/fuzz_target_1.rs`, and delete the default `src/main.rs` `cargo new` created. An AFL++ target is a regular binary crate with a `main` function that calls the [`afl::fuzz!`] macro. For example, for the [increment example]:
+5. Write the fuzz target at `src/fuzz_target_1.rs`, and delete the default `src/main.rs` `cargo new` created. An AFL++ target is a regular binary crate with a `main` function that calls the [`afl::fuzz!`](https://docs.rs/afl/latest/afl/macro.fuzz.html) macro. For example, for the [increment example](https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs):
 
    ```rust
    use afl::fuzz;
@@ -243,7 +243,7 @@ Neither the SDK nor the Stellar CLI generates sequences of calls for you; a fuzz
 3. After each call, assert the invariants that must hold whatever came before, such as a total balance that never changes.
 4. Call `env.mock_all_auths()` before the first action, so that each call's `require_auth` passes for whichever address the input names ([Test Authorization](/docs/build/guides/testing/test-contract-auth#modes)).
 
-The second target of the [fuzzing example], in its section [A More Complex Fuzz Test](/docs/build/smart-contracts/example-contracts/fuzzing#a-more-complex-fuzz-test), applies this pattern to `deposit` and `claim` actions and moves time forward between steps: it saves the state with `env.to_snapshot()`, advances the snapshot's sequence number and timestamp, and runs the next step in a new `Env` created with `Env::from_snapshot`. A new `Env` starts without the previous one's authorization mode, and a contract registered from its Rust type is not registered in it, so call `env.mock_all_auths()` in each new `Env` and register the contract again at the same address with `env.register_at`. A contract registered from its Wasm is part of the snapshot, and the new `Env` calls it at the same address with no new registration.
+The second target of the [fuzzing example](/docs/build/smart-contracts/example-contracts/fuzzing), in its section [A More Complex Fuzz Test](/docs/build/smart-contracts/example-contracts/fuzzing#a-more-complex-fuzz-test), applies this pattern to `deposit` and `claim` actions and moves time forward between steps: it saves the state with `env.to_snapshot()`, advances the snapshot's sequence number and timestamp, and runs the next step in a new `Env` created with `Env::from_snapshot`. A new `Env` starts without the previous one's authorization mode, and a contract registered from its Rust type is not registered in it, so call `env.mock_all_auths()` in each new `Env` and register the contract again at the same address with `env.register_at`. A contract registered from its Wasm is part of the snapshot, and the new `Env` calls it at the same address with no new registration.
 
 Each new `Env` generates authorization nonces in the same order as the one before it, while the snapshot keeps the nonces that earlier steps stored. An address that authorizes in one step can therefore fail in a later step with `Error(Auth, ExistingValue)`, "nonce already exists for address". Calling `env.mock_all_auths_allowing_non_root_auth()` instead, or saving the state with `env.to_ledger_snapshot()` and loading it with `Env::from_ledger_snapshot`, fails the same way. Remove the nonce entries from the snapshot before you create each new `Env`:
 
@@ -297,24 +297,14 @@ Getting code coverage data for fuzz tests requires some different tooling than w
        > lcov.info
    ```
 
-   Load the `lcov.info` file into your IDE using its coverage feature. In VSCode this can be done by installing the [Coverage Gutters] extension and executing the `Coverage Gutters: Watch` command.
+   Load the `lcov.info` file into your IDE using its coverage feature. In VSCode this can be done by installing the [Coverage Gutters](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) extension and executing the `Coverage Gutters: Watch` command.
 
 <Tip>
 
-To measure code coverage of regular Rust tests, see [Code Coverage].
+To measure code coverage of regular Rust tests, see [Code Coverage](/docs/build/guides/testing/code-coverage).
 
 </Tip>
 
-[increment example]: https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs
 [Differential Testing with Test Snapshots]: ./differential-tests-with-test-snapshots
 [stellar contract fetch]: ../../../tools/cli/stellar-cli#stellar-contract-fetch
-[integration tests]: ./integration-tests
-[unit tests]: ./unit-tests
 [stellar/rs-soroban-sdk#1360]: https://github.com/stellar/rs-soroban-sdk/issues/1360
-[fuzzing example]: ../../smart-contracts/example-contracts/fuzzing
-[Rust Fuzz Book]: https://rust-fuzz.github.io/book
-[Code Coverage]: code-coverage
-[Coverage Gutters]: https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters
-[`cargo-afl`]: https://github.com/rust-fuzz/afl.rs
-[AFL++]: https://aflplus.plus
-[`afl::fuzz!`]: https://docs.rs/afl/latest/afl/macro.fuzz.html

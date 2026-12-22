@@ -5,24 +5,21 @@ og:description: "Use storage to retain the value of a counter in an incrementer 
 description: Increment a counter and store the incremented value
 ---
 
-The [increment example] demonstrates how to store and retrieve contract data.
+The [increment example](https://github.com/stellar/soroban-examples/tree/v23.0.0/increment) demonstrates how to store and retrieve contract data.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[increment example]: https://github.com/stellar/soroban-examples/tree/v23.0.0/increment
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```sh
 git clone -b v23.0.0 https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `increment` directory, and use `cargo test`.
 
@@ -97,9 +94,8 @@ The `get()` function gets the current value associated with the counter key.
 
 If no value is currently stored, the value given to `unwrap_or(...)` is returned instead.
 
-Values stored as contract data and retrieved are transmitted from [the environment] and expanded into the type specified. In this case a `u32`. If the value can be expanded, the type returned will be a `u32`. Otherwise, if a developer cast it to be some other type, a panic would occur at the unwrap.
+Values stored as contract data and retrieved are transmitted from [the environment](/docs/learn/fundamentals/contract-development/environment-concepts) and expanded into the type specified. In this case a `u32`. If the value can be expanded, the type returned will be a `u32`. Otherwise, if a developer cast it to be some other type, a panic would occur at the unwrap.
 
-[the environment]: ../../../learn/fundamentals/contract-development/environment-concepts
 
 ```rust
 env.storage()
@@ -178,7 +174,7 @@ target/wasm32v1-none/release/soroban_increment_contract.wasm
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can deploy the contract, and invoke the contract function.
+If you have [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) installed, you can deploy the contract, and invoke the contract function.
 
 ### Deploy
 
@@ -245,5 +241,3 @@ The following output should occur the first time the code above is used.
 ```
 
 The value will be incremented every time the contract function is invoked.
-
-[`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli

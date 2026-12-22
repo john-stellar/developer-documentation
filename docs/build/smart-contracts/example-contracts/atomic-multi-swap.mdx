@@ -5,30 +5,26 @@ og:description: "Swap a pair of tokens between two groups of users that authoriz
 description: Swap a token pair among groups of authorized users.
 ---
 
-The [atomic swap batching example] swaps a pair of tokens between the two groups of users that authorized the `swap` operation from the [Atomic Swap] example. The batching contract matches the users' offers by price and calls `swap` for each pair it matches.
+The [atomic swap batching example](https://github.com/stellar/soroban-examples/tree/main/atomic_multiswap) swaps a pair of tokens between the two groups of users that authorized the `swap` operation from the [Atomic Swap](/docs/build/smart-contracts/example-contracts/atomic-swap) example. The batching contract matches the users' offers by price and calls `swap` for each pair it matches.
 
 Each user authorizes a `swap` call and the token `transfer` under it. Nobody authorizes the `multi_swap` call that batches them, so the users' authorization trees start below the top-level call. The network accepts this because each signature is tied to the `swap` call and its arguments, not to the contract that makes the call. To test this kind of authorization, the example uses `env.mock_all_auths_allowing_non_root_auth()`.
 
-This example assumes you are familiar with the [Atomic Swap] example and with the [Authorization](/docs/learn/fundamentals/contract-development/authorization) concepts.
+This example assumes you are familiar with the [Atomic Swap](/docs/build/smart-contracts/example-contracts/atomic-swap) example and with the [Authorization](/docs/learn/fundamentals/contract-development/authorization) concepts.
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[atomic swap]: /docs/build/smart-contracts/example-contracts/atomic-swap
-[atomic swap batching example]: https://github.com/stellar/soroban-examples/tree/main/atomic_multiswap
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `soroban-examples` repository:
 
-[setup]: /docs/build/smart-contracts/getting-started/setup
 
 ```sh
 git clone https://github.com/stellar/soroban-examples
 cd soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 The batching contract imports the Wasm file of the Atomic Swap contract, so build that contract first. From the `soroban-examples` directory, build it, then run the tests in the `atomic_multiswap` directory:
 
@@ -133,7 +129,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/main/atomic_multiswap
 
 ## How it Works
 
-The contract takes two lists of offers, one per direction of the swap, and calls the [Atomic Swap] contract's `swap` for each pair of offers it matches. Each offer, a `SwapSpec`, names the user's address, the amount of the token they sell, and the minimum they accept of the other token.
+The contract takes two lists of offers, one per direction of the swap, and calls the [Atomic Swap](/docs/build/smart-contracts/example-contracts/atomic-swap) contract's `swap` for each pair of offers it matches. Each offer, a `SwapSpec`, names the user's address, the amount of the token they sell, and the minimum they accept of the other token.
 
 Open the `atomic_multiswap/src/lib.rs` file or see the code above to follow along.
 
@@ -160,9 +156,8 @@ Set the `authMode` parameter of [`simulateTransaction`](/docs/data/apis/rpc/api-
 
 ### Tests
 
-Open the [`atomic_multiswap/src/test.rs`] file to follow along.
+Open the [`atomic_multiswap/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/atomic_multiswap/src/test.rs) file to follow along.
 
-[`atomic_multiswap/src/test.rs`]: https://github.com/stellar/soroban-examples/tree/main/atomic_multiswap/src/test.rs
 
 ```rust title="atomic_multiswap/src/test.rs"
 #[test]

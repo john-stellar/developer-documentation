@@ -3,21 +3,21 @@ title: Fork Testing
 description: Integration testing using mainnet data.
 ---
 
-Fork testing is another form of [integration test], where not only mainnet contracts can be used, but also their data on mainnet. A snapshot of the ledger is taken and used to create an environment for testing. The test operates as a fork of that initial state.
+Fork testing is another form of [integration test](/docs/build/guides/testing/integration-tests), where not only mainnet contracts can be used, but also their data on mainnet. A snapshot of the ledger is taken and used to create an environment for testing. The test operates as a fork of that initial state.
 
 Our ability to test a contract that relies on another contract is limited to our own knowledge of this other contract and the different states it can get into. Integration testing, where real dependencies are used removes some assumptions, but if a dependency has complex state it may also be useful to test against mainnet data as it exists at different points in time.
 
 Testing with mainnet data is one way to further close the gap.
 
-The [Soroban Rust SDK] and [Stellar CLI] come together to make possible testing with mainnet data.
+The [Soroban Rust SDK](/docs/tools/sdks/contract-sdks#soroban-rust-sdk) and [Stellar CLI](/docs/tools/cli) come together to make possible testing with mainnet data.
 
 ## How to Write Tests with Mainnet Data
 
-The following is an example of a test that includes a dependency contract into the test, rather than mock it. The test is written to test the [increment-with-pause contract] and the [pause contract]. The contract has an `increment` function that increases a counter value by one on every invocation. The contract depends on the pause contract to control whether the increment functionality is paused.
+The following is an example of a test that includes a dependency contract into the test, rather than mock it. The test is written to test the [increment-with-pause contract](https://github.com/stellar/soroban-examples/blob/main/increment_with_pause/src/lib.rs) and the [pause contract](https://github.com/stellar/soroban-examples/blob/main/pause/src/lib.rs). The contract has an `increment` function that increases a counter value by one on every invocation. The contract depends on the pause contract to control whether the increment functionality is paused.
 
 The following tests set up the `increment-with-pause` contract, using a ledger snapshot that has the dependency `pause` contract already deployed along with its contract data.
 
-1. Use [stellar snapshot create] command to create a snapshot of the pause contract and its data.
+1. Use [stellar snapshot create](/docs/tools/cli/stellar-cli#stellar-snapshot-create) command to create a snapshot of the pause contract and its data.
 
    ```
    stellar snapshot create --network mainnet --address C... --output json --out snapshot.json
@@ -72,10 +72,4 @@ A snapshot can be created of any contract deployed to mainnet or testnet using t
 
 </Tip>
 
-[stellar snapshot create]: /docs/tools/cli/stellar-cli#stellar-snapshot-create
-[increment-with-pause contract]: https://github.com/stellar/soroban-examples/blob/main/increment_with_pause/src/lib.rs
-[pause contract]: https://github.com/stellar/soroban-examples/blob/main/pause/src/lib.rs
-[integration test]: ./integration-tests
 [Making Cross-Contract Calls]: ../conventions/cross-contract
-[Soroban Rust SDK]: ../../../tools/sdks/contract-sdks#soroban-rust-sdk
-[Stellar CLI]: /docs/tools/cli

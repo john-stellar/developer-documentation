@@ -163,13 +163,12 @@ stellar contract upload \
 --network testnet
 ```
 
-When deploying a smart contract to the network, you must specify an identity that will be used to sign the transactions. Change the `alice` [identity] to your own.
+When deploying a smart contract to the network, you must specify an identity that will be used to sign the transactions. Change the `alice` [identity](/docs/build/smart-contracts/getting-started/deploy-to-testnet#configure-a-source-account) to your own.
 
-[identity]: /docs/build/smart-contracts/getting-started/deploy-to-testnet#configure-a-source-account
 
 The command prints out the hash as hex. It will look something like `6bc6d975ef99c057231481c40f69f4c2a8a89ac56e8826ef0378f8e5c6abc4be`.
 
-We also need to deploy the `Deployer` contract. Since the `Deployer` contract's `__constructor` function requires an administrator address, we provide the `alice` [identity] as the `--admin` argument. Create and provide your own identity, where necessary.
+We also need to deploy the `Deployer` contract. Since the `Deployer` contract's `__constructor` function requires an administrator address, we provide the `alice` [identity](/docs/build/smart-contracts/getting-started/deploy-to-testnet#configure-a-source-account) as the `--admin` argument. Create and provide your own identity, where necessary.
 
 ```sh
 stellar contract deploy \

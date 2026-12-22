@@ -3,9 +3,9 @@ title: Tutorial Template
 description: A description of the tutorial that is being written.
 ---
 
-Quick note about what this [example demonstrates]. Maybe it's also based on some [other example].
+Quick note about what this [example demonstrates](https://github.com/stellar/soroban-examples/tree/main/hello_world). Maybe it's also based on some [other example](/docs/build/smart-contracts/getting-started/setup).
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
 <Tip>
 
@@ -13,19 +13,16 @@ Place each link definition at the bottom of the section it first is used in.
 
 </Tip>
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[example demonstrates]: https://github.com/stellar/soroban-examples/tree/main/hello_world
-[other example]: ../getting-started/setup
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `main` branch of the `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `main` branch of the `soroban-examples` repository:
 
 ```sh
 git clone -b main https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `hello_world` directory, and use `cargo test`.
 
@@ -41,7 +38,6 @@ running 1 test
 test test::test ... ok
 ```
 
-[setup]: ../getting-started/setup
 
 ## Code
 
@@ -139,7 +135,7 @@ target/wasm32v1-none/release/soroban_hello_world_contract.wasm
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can deploy the contract and invoke its functions.
+If you have [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) installed, you can deploy the contract and invoke its functions.
 
 ### Deploy
 
@@ -199,7 +195,6 @@ stellar contract invoke `
 </Tab>
 </Tabs>
 
-[`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli
 
 ## Further Reading
 

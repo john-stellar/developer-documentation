@@ -3,7 +3,7 @@ title: Deploy the Stellar Asset Contract for a Stellar asset
 description: Deploy an SAC for a Stellar asset so that it can interact with smart contracts
 ---
 
-The Stellar CLI can deploy a [Stellar Asset Contract] for a Stellar asset so that any Stellar smart contract can interact with the asset.
+The Stellar CLI can deploy a [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) for a Stellar asset so that any Stellar smart contract can interact with the asset.
 
 Every Stellar asset has reserved a contract that anyone can deploy. Once deployed any contract can interact with that asset by holding a balance of the asset, receiving the asset, or sending the asset.
 
@@ -22,7 +22,7 @@ stellar contract asset deploy \
 
 The `asset` argument corresponds to the symbol and it's issuer address, which is how assets are identified on Stellar.
 
-The same can be done for the native [Lumens] asset:
+The same can be done for the native [Lumens](/docs/learn/fundamentals/lumens) asset:
 
 ```bash cookbooktest.fail="" cookbooktest.stderr="contract already exists"
 stellar contract asset deploy \
@@ -45,8 +45,6 @@ stellar contract id asset \
     --asset native
 ```
 
-[stellar asset contract]: /docs/tokens/stellar-asset-contract
-[lumens]: /docs/learn/fundamentals/lumens
 [sep-41]: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md
 [`soroban_sdk::token`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/
 [`token::tokenclient`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.TokenClient.html

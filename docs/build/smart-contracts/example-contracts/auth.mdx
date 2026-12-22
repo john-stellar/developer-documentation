@@ -5,27 +5,23 @@ og:description: "Implement authentication and authorization into your smart cont
 description: Implement authentication and authorization.
 ---
 
-The [auth example] demonstrates how to implement authentication and authorization using the Soroban Host-managed auth framework.
+The [auth example](https://github.com/stellar/soroban-examples/tree/v23.0.0/auth) demonstrates how to implement authentication and authorization using the Soroban Host-managed auth framework.
 
-This example is an extension of the [storing data example].
+This example is an extension of the [storing data example](/docs/build/smart-contracts/getting-started/storing-data).
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[storing data example]: ../getting-started/storing-data
-[auth example]: https://github.com/stellar/soroban-examples/tree/v23.0.0/auth
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```
 git clone -b v23.0.0 https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `auth` directory, and use `cargo test`.
 
@@ -150,9 +146,8 @@ user.require_auth_for_args((value,).into_val(&env));
 
 ### Tests
 
-Open the [`auth/src/test.rs`] file to follow along.
+Open the [`auth/src/test.rs`](https://github.com/stellar/soroban-examples/tree/v23.0.0/auth/src/test.rs) file to follow along.
 
-[`auth/src/test.rs`]: https://github.com/stellar/soroban-examples/tree/v23.0.0/auth/src/test.rs
 
 ```rust title="auth/src/test.rs"
 #![cfg(test)]
@@ -296,7 +291,7 @@ target/wasm32v1-none/release/soroban_auth_contract.wasm
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can deploy the contract and invoke its functions.
+If you have [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) installed, you can deploy the contract and invoke its functions.
 
 But since we are dealing with authorization and signatures, we need to set up some identities to use for testing and get their public keys:
 
@@ -507,7 +502,6 @@ stellar contract invoke `
 
 The `auth` array of the `invoke_host_function` operation in the decoded transaction holds the authorization entries. Each entry names the address that must sign and the invocation it authorizes, here `increment` with the `user` and `value` arguments.
 
-[`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli
 
 ## Further reading
 

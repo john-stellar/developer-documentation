@@ -20,13 +20,12 @@ Simulation works for contract accounts and returns the authorization entry the a
 
 </Warning>
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
 
 ## Run the Example
 
-1. Finish the [Setup] checklist to install the Stellar CLI, Rust target, and required environment variables.
+1. Finish the [Setup](/docs/build/smart-contracts/getting-started/setup) checklist to install the Stellar CLI, Rust target, and required environment variables.
 2. Clone the `soroban-examples` repository:
 
 ```sh
@@ -51,7 +50,6 @@ test test::test ... ok
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
-[setup]: ../getting-started/setup
 
 ## Code
 
@@ -212,9 +210,8 @@ Any one registered delegate is enough for this example, for any call. The list o
 
 ## Tests
 
-Open [`modular_account/src/test.rs`][test-rs]. The test defines two helper contracts:
+Open [`modular_account/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/modular_account/src/test.rs). The test defines two helper contracts:
 
-[test-rs]: https://github.com/stellar/soroban-examples/tree/main/modular_account/src/test.rs
 
 - **`DelegateAccount`** — a simple custom account with `type Signature = ()` that always approves, and stores the received `auth_contexts` in instance storage for later assertion.
 - **`Protected`** — a contract with one function that calls `account.require_auth()`.

@@ -5,29 +5,25 @@ og:description: "Write a timelock that implements a simplified claimable balance
 description: Lockup some token to be claimed by another user under set conditions.
 ---
 
-The [timelock example] demonstrates how to write a timelock and implements a greatly simplified claimable balance similar to the [claimable balance] feature available on Stellar.
+The [timelock example](https://github.com/stellar/soroban-examples/tree/main/timelock) demonstrates how to write a timelock and implements a greatly simplified claimable balance similar to the [claimable balance](/docs/build/guides/transactions/claimable-balances) feature available on Stellar.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
 The contract accepts deposits of an amount of a token, and allows other users to claim it before or after a time point.
 
 A depositor moves an amount of a token into the contract and names up to ten claimants and a time bound; one of the claimants then takes the whole amount, before or after the time the depositor set. The contract keeps the deposit as a record in its own storage and pays it out when a claimant claims it, the pattern [Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract#record-and-claim) recommends when recipients may not be able to receive.
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[timelock example]: https://github.com/stellar/soroban-examples/tree/main/timelock
-[claimable balance]: /docs/build/guides/transactions/claimable-balances
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `soroban-examples` repository:
 
-[setup]: /docs/build/smart-contracts/getting-started/setup
 
 ```sh
 git clone https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `timelock` directory, and use `cargo test`.
 
@@ -204,15 +200,14 @@ A second `claim` finds no record, and `unwrap` panics. The `DataKey::Init` mark 
 
 ### Time bounds {#time-bounds}
 
-`check_time_bound` compares the bound with `env.ledger().timestamp()`, the close time of the ledger the call runs in, in seconds since the Unix epoch. A `Before` bound passes while the timestamp is at most the bound, and an `After` bound passes once the timestamp is at least the bound, so both pass at the bound itself. The network's own claimable balance treats the boundary of a "before" condition differently: the claim must close strictly before the time, as the [claimable balance] guide's predicates state.
+`check_time_bound` compares the bound with `env.ledger().timestamp()`, the close time of the ledger the call runs in, in seconds since the Unix epoch. A `Before` bound passes while the timestamp is at most the bound, and an `After` bound passes once the timestamp is at least the bound, so both pass at the bound itself. The network's own claimable balance treats the boundary of a "before" condition differently: the claim must close strictly before the time, as the [claimable balance](/docs/build/guides/transactions/claimable-balances) guide's predicates state.
 
 Contracts see time in whole seconds, and from Protocol 30 two consecutive ledgers can show a contract the same timestamp. Never assume a ledger's timestamp is greater than the previous ledger's.
 
 ### Tests
 
-Open the [`timelock/src/test.rs`] file to follow along.
+Open the [`timelock/src/test.rs`](https://github.com/stellar/soroban-examples/blob/main/timelock/src/test.rs) file to follow along.
 
-[`timelock/src/test.rs`]: https://github.com/stellar/soroban-examples/blob/main/timelock/src/test.rs
 
 ```rust title="timelock/src/test.rs"
 let env = Env::default();
@@ -254,7 +249,7 @@ Store the depositor in `__constructor`, which runs when the contract is created,
 
 No function moves tokens out of the contract except `claim`. When nobody claims a deposit with a `Before` bound in time, the amount stays in the contract for good: the claimants are refused, the depositor is refused, and a second deposit is refused.
 
-If a deposit can go unclaimed, add a function that returns it to the depositor once a `Before` bound has passed, checked with the depositor's authorization. The [claimable balance] guide gives the network's version of the same safety net: the sender lists themselves as a claimant from a later time.
+If a deposit can go unclaimed, add a function that returns it to the depositor once a `Before` bound has passed, checked with the depositor's authorization. The [claimable balance](/docs/build/guides/transactions/claimable-balances) guide gives the network's version of the same safety net: the sender lists themselves as a claimant from a later time.
 
 Also refuse a deposit that nobody can claim: check in `deposit` that the list of claimants isn't empty, and that a `Before` bound is still in the future. The example accepts both, and the amount is then locked from the start.
 
@@ -268,7 +263,7 @@ The contract never extends its instance, so the record lives as long as the inst
 
 ### Claimable balances without a contract {#claimable-balances}
 
-When the transfer is between accounts and only needs a time condition, the network's own [claimable balance] does it with no contract. A contract can't create or claim one, so a contract that holds an amount for later keeps its own record, as this example does.
+When the transfer is between accounts and only needs a time condition, the network's own [claimable balance](/docs/build/guides/transactions/claimable-balances) does it with no contract. A contract can't create or claim one, so a contract that holds an amount for later keeps its own record, as this example does.
 
 ## Build the Contract
 

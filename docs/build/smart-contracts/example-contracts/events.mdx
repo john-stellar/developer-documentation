@@ -5,34 +5,29 @@ og:description: "Publish events from a smart contract. Contract events let contr
 description: Publish events from a smart contract.
 ---
 
-The [events example] demonstrates how to publish events from a contract. This example is an extension of the [storing data example].
+The [events example](https://github.com/stellar/soroban-examples/tree/main/events) demonstrates how to publish events from a contract. This example is an extension of the [storing data example](/docs/build/smart-contracts/getting-started/storing-data).
 
 <Tip>
 
 **Whisk Changes**
 
-With the release of Whisk, Protocol 23, the syntax for publishing smart contract events has changed. In order to provide the most up-to-date information, this example has been updated to include the new patterns. Find more detailed information in the [Rust SDK documentation].
+With the release of Whisk, Protocol 23, the syntax for publishing smart contract events has changed. In order to provide the most up-to-date information, this example has been updated to include the new patterns. Find more detailed information in the [Rust SDK documentation](https://docs.rs/soroban-sdk/latest/soroban_sdk/_migrating/v23_contractevent/index.html).
 
 </Tip>
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[events example]: https://github.com/stellar/soroban-examples/tree/main/events
-[storing data example]: ../getting-started/storing-data
-[Rust SDK documentation]: https://docs.rs/soroban-sdk/latest/soroban_sdk/_migrating/v23_contractevent/index.html
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `main` branch of the `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `main` branch of the `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```sh
 git clone -b main https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `events` directory, and use `cargo test`.
 
@@ -144,7 +139,7 @@ An event also contains a data object of any value or type including types define
 #[contractevent(..., data_format = "single-value")]
 ```
 
-Event data will, by default, conform to the data structure in the defined `struct`. The `data_format` can also be specified as `vec` or `single-value`. Again, please refer to the [Rust SDK documentation] for more details.
+Event data will, by default, conform to the data structure in the defined `struct`. The `data_format` can also be specified as `vec` or `single-value`. Again, please refer to the [Rust SDK documentation](https://docs.rs/soroban-sdk/latest/soroban_sdk/_migrating/v23_contractevent/index.html) for more details.
 
 ### Publishing
 
@@ -285,7 +280,7 @@ target/wasm32v1-none/release/soroban_events_contract.wasm
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can deploy the contract and invoke its functions.
+If you have [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) installed, you can deploy the contract and invoke its functions.
 
 ### Deploy
 
@@ -353,5 +348,3 @@ The following output should occur using the code above.
 A single event is outputted, which is the contract event the contract published. The CLI decodes the event with the contract's interface, so the line shows the event's type name, `IncrementEvent`, its topic values, `COUNTER` and `increment` (each a `Symbol`), and its `u32` field `count` with its value.
 
 To read the event back later, run `stellar events --id events_example --start-ledger <LEDGER> --network testnet`, with a ledger sequence from shortly before the invocation (`stellar ledger latest --network testnet` prints the current one). Stellar RPC's [`getEvents`](/docs/data/apis/rpc/api-reference/methods/getEvents) method returns it too, and [How readers find your events](/docs/build/guides/events/publish#find-events) explains how to filter by contract and topics.
-
-[`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli

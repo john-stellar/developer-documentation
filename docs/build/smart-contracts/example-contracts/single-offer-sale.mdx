@@ -5,28 +5,24 @@ og:description: "Write a smart contract that allows a seller to set up an offer 
 description: Make a standing offer to sell a token in exchange for another token.
 ---
 
-The [single offer sale example] demonstrates how to write a contract that allows a seller to set up an offer to sell token A for token B to multiple buyers. The comments in the [source code] explain how the contract should be used.
+The [single offer sale example](https://github.com/stellar/soroban-examples/tree/main/single_offer) demonstrates how to write a contract that allows a seller to set up an offer to sell token A for token B to multiple buyers. The comments in the [source code](https://github.com/stellar/soroban-examples/tree/main/single_offer/src/lib.rs) explain how the contract should be used.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
 The seller sets a price and funds the contract with the token they sell; any number of buyers then trade the other token for it, at that price, until the seller withdraws what is left. Each trade pays the seller in the same call, so a seller who can't receive the token they are paid in stops every trade ([When the seller can't receive](#seller-cannot-receive)).
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[single offer sale example]: https://github.com/stellar/soroban-examples/tree/main/single_offer
-[source code]: https://github.com/stellar/soroban-examples/tree/main/single_offer/src/lib.rs
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `soroban-examples` repository:
 
-[setup]: /docs/build/smart-contracts/getting-started/setup
 
 ```sh
 git clone https://github.com/stellar/soroban-examples
 cd soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `single_offer` directory, and use `cargo test`.
 
@@ -260,9 +256,8 @@ A trade makes three transfers, in this order: the buy token from the buyer to th
 
 ### Tests
 
-Open the [`single_offer/src/test.rs`] file to follow along.
+Open the [`single_offer/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/single_offer/src/test.rs) file to follow along.
 
-[`single_offer/src/test.rs`]: https://github.com/stellar/soroban-examples/tree/main/single_offer/src/test.rs
 
 ```rust title="single_offer/src/test.rs"
 // Try trading 20 buy_token for at least 11 sell_token - that wouldn't

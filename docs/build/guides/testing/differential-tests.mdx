@@ -13,17 +13,17 @@ This strategy can be used in the context of unit and integration tests, or in th
 
 <Tip>
 
-All contracts built with the Rust Soroban SDK have a form of differential testing built-in and enabled by default. See [Differential Testing with Test Snapshots].
+All contracts built with the Rust Soroban SDK have a form of differential testing built-in and enabled by default. See [Differential Testing with Test Snapshots](/docs/build/guides/testing/differential-tests-with-test-snapshots).
 
 </Tip>
 
 ## How to Write Differential Tests
 
-To experiment with writing a differential test, open a contract that you've deployed, or checkout an example from the [soroban-examples] repository and deploy it.
+To experiment with writing a differential test, open a contract that you've deployed, or checkout an example from the [soroban-examples](https://github.com/stellar/soroban-examples) repository and deploy it.
 
 Assuming the contract has been deployed, and changes are being made to the local copy. We need to check that unchanged behavior in the contract hasn't changed compared to what is deployed.
 
-1. Use the [stellar contract fetch] command to fetch the contract that's already deployed. The contract already deployed will be used as a baseline that the local copy is expected to behave like.
+1. Use the [stellar contract fetch](/docs/tools/cli/stellar-cli#stellar-contract-fetch) command to fetch the contract that's already deployed. The contract already deployed will be used as a baseline that the local copy is expected to behave like.
 
    ```shell
    stellar contract fetch --id C... --out-file contract.wasm
@@ -37,7 +37,7 @@ Assuming the contract has been deployed, and changes are being made to the local
    }
    ```
 
-3. Write a test that runs the same logic for the deployed contract and the local contract, comparing the result. Assuming the [increment example] is in use, the test would look something like the following.
+3. Write a test that runs the same logic for the deployed contract and the local contract, comparing the result. Assuming the [increment example](https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs) is in use, the test would look something like the following.
 
    ```rust
    #![cfg(test)]
@@ -83,7 +83,7 @@ Assuming the contract has been deployed, and changes are being made to the local
 
 4. Run the test to compare the baseline and local observable outcomes.
 
-This test uses the same patterns used in [unit tests] and [integration tests]:
+This test uses the same patterns used in [unit tests](/docs/build/guides/testing/unit-tests) and [integration tests](/docs/build/guides/testing/integration-tests):
 
 1. Create an environment, the `Env`.
 2. Import the Wasm contract to compare with.
@@ -98,10 +98,4 @@ Differential tests work best when less assumptions are made. Rather than asserti
 </Tip>
 
 [Getting Started]: ../../smart-contracts/getting-started
-[soroban-examples]: https://github.com/stellar/soroban-examples
-[increment example]: https://github.com/stellar/soroban-examples/blob/main/increment/src/lib.rs
-[Differential Testing with Test Snapshots]: ./differential-tests-with-test-snapshots
-[stellar contract fetch]: ../../../tools/cli/stellar-cli#stellar-contract-fetch
-[integration tests]: ./integration-tests
-[unit tests]: ./unit-tests
 [stellar/rs-soroban-sdk#1360]: https://github.com/stellar/rs-soroban-sdk/issues/1360

@@ -5,18 +5,14 @@ og:description: "A basic contract account implementing the `FastAggregateVerify`
 description: A contract account with BLS signature verification.
 ---
 
-The [BLS signature example] illustrates how to implement BLS signature verification inside a contract account.
+The [BLS signature example](https://github.com/stellar/soroban-examples/tree/main/bls_signature) illustrates how to implement BLS signature verification inside a contract account.
 
-This example is based off of the [Complex Account example]. Although the main goal is to illustrate the practical use of the BLS12-381 functionalities in a relevant setting.
+This example is based off of the [Complex Account example](/docs/build/smart-contracts/example-contracts/complex-account). Although the main goal is to illustrate the practical use of the BLS12-381 functionalities in a relevant setting.
 
-It is good to have an understanding of how a contract account works, so walk through the [Simple Account example] first, but it is not required.
+It is good to have an understanding of how a contract account works, so walk through the [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account) first, but it is not required.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[BLS signature example]: https://github.com/stellar/soroban-examples/tree/main/bls_signature
-[Complex Account example]: ./complex-account
-[Simple Account example]: ./simple-account
 
 ## Background on BLS Signature
 
@@ -64,15 +60,14 @@ Implementing a production-safe signature scheme requires deep understanding of t
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `main` branch of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `main` branch of `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```
 git clone -b main https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `bls_signature` directory, and use `cargo test`.
 
@@ -289,9 +284,8 @@ To perform the signature verification, we construct two vectors `Vec<G1Affine>` 
 
 ### Tests
 
-Open the [`bls_signature/src/test.rs`] file to follow along.
+Open the [`bls_signature/src/test.rs`](https://github.com/stellar/soroban-examples/tree/main/bls_signature/src/test.rs) file to follow along.
 
-[`bls_signature/src/test.rs`]: https://github.com/stellar/soroban-examples/tree/main/bls_signature/src/test.rs
 
 ```rust title="bls_signature/src/test.rs"
 #[test]

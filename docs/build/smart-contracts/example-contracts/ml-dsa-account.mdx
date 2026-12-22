@@ -7,9 +7,8 @@ description: A minimal contract account secured by a single post-quantum ML-DSA-
 
 This example implements a post-quantum [contract account](/docs/learn/glossary#contract-account): each `require_auth` call delegates to one ML-DSA-65 public key. ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204, and Protocol 30 ([CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)) added host functions to verify it. The contract is the [Simple Account example](/docs/build/smart-contracts/example-contracts/simple-account) with Ed25519 swapped for ML-DSA-65, so read that one first if you haven't.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
 
 <Danger>
 
@@ -32,14 +31,14 @@ The Stellar SDKs, the Stellar CLI, and most wallets don't create ML-DSA keys or 
 
 ## Run the Example
 
-1. Finish the [Setup] checklist to install the Stellar CLI, Rust target, and required environment variables. Building this contract needs Stellar CLI 30 or later.
+1. Finish the [Setup](/docs/build/smart-contracts/getting-started/setup) checklist to install the Stellar CLI, Rust target, and required environment variables. Building this contract needs Stellar CLI 30 or later.
 2. Clone the `soroban-examples` repository at the `main` branch:
 
 ```sh
 git clone -b main https://github.com/stellar/soroban-examples
 ```
 
-3. If you prefer not to install anything locally, launch the repo in [GitHub Codespaces][open-in-github-codespaces].
+3. If you prefer not to install anything locally, launch the repo in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 Run the tests from the `ml_dsa_account` directory:
 
@@ -58,7 +57,6 @@ test test::test_signature_with_non_empty_context ... ok
 test test::test_valid_signature ... ok
 ```
 
-[setup]: /docs/build/smart-contracts/getting-started/setup
 
 ## How it Works
 

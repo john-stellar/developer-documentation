@@ -12,7 +12,7 @@ The term "custom token" has been deprecated in favor of "contract token". View t
 
 ## Stellar Asset Contract (SAC)
 
-The Stellar Asset Contract (SAC) is an implementation of [CAP-46-6 Smart Contract Standardized Asset] and [SEP-41 Token Interface] for Stellar [assets].
+The Stellar Asset Contract (SAC) is an implementation of [CAP-46-6 Smart Contract Standardized Asset](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-06.md) and [SEP-41 Token Interface](/docs/tokens/token-interface) for Stellar [assets](/docs/learn/fundamentals/stellar-data-structures/assets).
 
 See examples of how to use the SAC in the [Tokens How-To Guides](/docs/build/guides/tokens).
 
@@ -42,7 +42,7 @@ And for example, when transferring from a Stellar contract to a Stellar account,
 
 In both those examples it is a single asset that is transferring from the account to the contract and back again. No bridging is required and no intermediary tokens are needed. An asset on Stellar and its Stellar Asset Contract represent the same asset. The SAC for an asset is simply an API for interacting with the asset.
 
-The SAC implements the [SEP-41 Token Interface], which is similar to the widely used ERC-20 token standard. Contracts that depend on only the SEP-41 portion of the SAC's interface, are also compatible with any contract token that implements SEP-41.
+The SAC implements the [SEP-41 Token Interface](/docs/tokens/token-interface), which is similar to the widely used ERC-20 token standard. Contracts that depend on only the SEP-41 portion of the SAC's interface, are also compatible with any contract token that implements SEP-41.
 
 Some functionality available on the Stellar network in transaction operations, such as the order book, do not have any functions exposed on the Stellar Asset Contract in the current protocol.
 
@@ -50,16 +50,14 @@ Some functionality available on the Stellar network in transaction operations, s
 
 Every Stellar asset on Stellar has reserved a contract address that the Stellar Asset Contract can be deployed to. Anyone can initiate the deploy and the Stellar asset issuer does not need to be involved.
 
-It can be deployed using the [Stellar CLI] as shown [here](../tools/cli/cookbook/deploy-stellar-asset-contract).
+It can be deployed using the [Stellar CLI](/docs/tools/cli/stellar-cli) as shown [here](/docs/tools/cli/cookbook/deploy-stellar-asset-contract).
 
-Or the [Stellar SDK] can be used as shown [here](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#xdr-usage) by calling `InvokeHostFunctionOp` with `HOST_FUNCTION_TYPE_CREATE_CONTRACT` and a `CONTRACT_ID_PREIMAGE_FROM_ASSET` contract ID preimage. The resulting token will have a deterministic identifier, which will be the sha256 hash of the `HashIDPreimage::ENVELOPE_TYPE_CONTRACT_ID` XDR. See [Contract ID derivation](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#contract-id-derivation) for the exact formula.
+Or the [Stellar SDK](/docs/tools/sdks) can be used as shown [here](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#xdr-usage) by calling `InvokeHostFunctionOp` with `HOST_FUNCTION_TYPE_CREATE_CONTRACT` and a `CONTRACT_ID_PREIMAGE_FROM_ASSET` contract ID preimage. The resulting token will have a deterministic identifier, which will be the sha256 hash of the `HashIDPreimage::ENVELOPE_TYPE_CONTRACT_ID` XDR. See [Contract ID derivation](/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction#contract-id-derivation) for the exact formula.
 
 Anyone can deploy the instances of Stellar Asset Contract. Note, that the initialization of the Stellar Asset Contracts happens automatically during the deployment. The asset issuer becomes the _initial_ administrator once the contract has been deployed; administrative authority is mutable and can be transferred afterwards with the SAC's `set_admin` function.
 
 A deployed SAC can be identified on-chain from its contract instance: its `SCContractInstance.executable` is `CONTRACT_EXECUTABLE_STELLAR_ASSET` rather than a Wasm hash. Once a contract is verified as a SAC this way, its built-in `name()` and `symbol()` methods report the wrapped asset's identity — there is no generic SEP-41 `asset()`/`issuer()` accessor to rely on. Note that a contract-address hash and the current `admin` value are not, by themselves, proof of an asset's provenance: verify the executable first, since the administrator may have been changed via `set_admin`.
 
-[stellar cli]: ../tools/cli/stellar-cli
-[stellar sdk]: /docs/tools/sdks
 
 ## Interacting with classic Stellar assets {#interacting-with-classic-stellar-assets}
 
@@ -92,7 +90,7 @@ The admin can only revoke authorization from an `Address`, if the issuer of the 
 
 ### Creating trustlines from a contract {#creating-trustlines-from-a-contract}
 
-As of Yardstick, Protocol 26 ([CAP-73]), the SAC's `trust` function allows a contract to create an asset's trustline for a `G...` address as part of a contract invocation. Before Yardstick, Protocol 26, a missing trustline could only be created with a separate `changeTrust` operation, so any contract function touching a trustline balance would fail until the account holder set up the trustline in a separate transaction.
+As of Yardstick, Protocol 26 ([CAP-73](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0073.md)), the SAC's `trust` function allows a contract to create an asset's trustline for a `G...` address as part of a contract invocation. Before Yardstick, Protocol 26, a missing trustline could only be created with a separate `changeTrust` operation, so any contract function touching a trustline balance would fail until the account holder set up the trustline in a separate transaction.
 
 The `trust` function is useful any time a contract distributes an asset to accounts that may not hold it yet: for example, an airdrop or payout contract calling `trust` before `mint` or `transfer`, or bridging and chain abstraction flows that deliver assets to freshly created accounts. See [setting a custom SAC admin](/docs/build/guides/tokens/custom-sac-admin) for a worked example of a contract calling `trust` before minting to a recipient. For a payout to a recipient who can't receive the asset, see [Pay out from a contract](/docs/build/guides/tokens/pay-out-from-a-contract).
 
@@ -105,7 +103,7 @@ A few things to keep in mind:
 
 ### Sending to a muxed address {#sending-to-a-muxed-address}
 
-As of Whisk, Protocol 23 ([CAP-67]), the `to` argument of the SAC's `transfer` function is a `MuxedAddress` rather than an `Address`. A `MuxedAddress` is either a plain address or an `M...` [muxed account](../build/guides/transactions/pooled-accounts-muxed-accounts-memos) address, which pairs a `G...` account with a 64-bit multiplexing id. As of Bell, Protocol 30 ([CAP-84]), it can also be a `W...` muxed contract address, which pairs a `C...` contract with a 64-bit multiplexing id. This is how a contract payment identifies one user of a pooled account, the way a memo does for a classic payment: a transaction that invokes a contract must set `MEMO_NONE`, so before Whisk there was no way to tag a SAC payment at all.
+As of Whisk, Protocol 23 ([CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md)), the `to` argument of the SAC's `transfer` function is a `MuxedAddress` rather than an `Address`. A `MuxedAddress` is either a plain address or an `M...` [muxed account](/docs/build/guides/transactions/pooled-accounts-muxed-accounts-memos) address, which pairs a `G...` account with a 64-bit multiplexing id. As of Bell, Protocol 30 ([CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md)), it can also be a `W...` muxed contract address, which pairs a `C...` contract with a 64-bit multiplexing id. This is how a contract payment identifies one user of a pooled account, the way a memo does for a classic payment: a transaction that invokes a contract must set `MEMO_NONE`, so before Whisk there was no way to tag a SAC payment at all.
 
 `transfer` is the only SAC function that accepts a `MuxedAddress`. `approve`, `balance`, `transfer_from`, `burn`, `burn_from`, `mint`, `clawback`, `set_authorized` and `trust` all still take an `Address`.
 
@@ -153,10 +151,10 @@ Privileged mutators require authorization from a specific privileged identity, k
 
 ## Contract Interface
 
-The [`token` module] of the Rust SDK contains two traits, and corresponding client structs, for interacting with SACs.
+The [`token` module](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/index.html) of the Rust SDK contains two traits, and corresponding client structs, for interacting with SACs.
 
-1. The [`TokenInterface` trait] and [`TokenClient` struct] can be used to invoke the "basic subset" of the SAC functionality. They implement the common [SEP-41 Token Interface], and include functions like `transfer`, `burn`, `allowance`, etc.
-2. The [`StellarAssetInterface` trait] and [`StellarAssetClient` struct] can be used to invoke the "extended subset" of SAC functionality. They _extend_ the common SEP-41 token interface with administrative functionality. In addition to all the `TokenInterface` functions, these traits contain admin functions like `set_admin`, `clawback`, `set_authorized`, etc.
+1. The [`TokenInterface` trait](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/trait.TokenInterface.html) and [`TokenClient` struct](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.TokenClient.html) can be used to invoke the "basic subset" of the SAC functionality. They implement the common [SEP-41 Token Interface](/docs/tokens/token-interface), and include functions like `transfer`, `burn`, `allowance`, etc.
+2. The [`StellarAssetInterface` trait](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/trait.StellarAssetInterface.html) and [`StellarAssetClient` struct](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.StellarAssetClient.html) can be used to invoke the "extended subset" of SAC functionality. They _extend_ the common SEP-41 token interface with administrative functionality. In addition to all the `TokenInterface` functions, these traits contain admin functions like `set_admin`, `clawback`, `set_authorized`, etc.
 
 ```rust
 pub trait StellarAssetInterface {
@@ -327,15 +325,3 @@ Code 1 is reserved and not used by the Stellar Asset Contract. The table lists c
 | `#15` `TooManyAccountSubentries`<br />`account has reached maximum number of sub-entries` | `trust`, for an account that already has the maximum number of subentries | The account removes a subentry it no longer needs, such as an unused trustline, before `trust` |
 
 Source: https://github.com/stellar/rs-soroban-env/blob/v30.0.1/soroban-env-host/src/builtin_contracts/contract_error.rs
-
-[assets]: ../learn/fundamentals/stellar-data-structures/assets
-[`token` module]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/index.html
-[`TokenInterface` trait]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/trait.TokenInterface.html
-[`TokenClient` struct]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.TokenClient.html
-[`StellarAssetInterface` trait]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/trait.StellarAssetInterface.html
-[`StellarAssetClient` struct]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.StellarAssetClient.html
-[cap-46-6 smart contract standardized asset]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-06.md
-[sep-41 token interface]: ./token-interface
-[CAP-67]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md
-[CAP-73]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0073.md
-[CAP-84]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md

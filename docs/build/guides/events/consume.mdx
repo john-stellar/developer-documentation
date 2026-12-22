@@ -3,13 +3,13 @@ title: Consume previously ingested events
 description: Consume ingested events without querying the RPC again
 ---
 
-Once events have been ingested into a database, for instance as done in the [ingest guide], they can be consumed without having the need to query again Stellar RPC. In the following, we will show how we can consume these events.
+Once events have been ingested into a database, for instance as done in the [ingest guide](/docs/build/guides/events/ingest), they can be consumed without having the need to query again Stellar RPC. In the following, we will show how we can consume these events.
 
 Let's get started!
 
 ## First, get some events in a DB
 
-Continuing right where we left in the [ingest guide], we will use the ORM models to add a few more events.
+Continuing right where we left in the [ingest guide](/docs/build/guides/events/ingest), we will use the ORM models to add a few more events.
 
 Remember that events published by Soroban are XDR encoded. We can use the Stellar SDK to convert back and forth between values and XDR representation.
 
@@ -39,7 +39,7 @@ new Address("GAFYGBHKVFP36EOIRGG74V42F3ORAA2ZWBXNULMNDXAMMXQH5MCIGXXI")
 // 'AAAAEgAAAAAAAAAAC4ME6qlfvxHIiY3+V5ou3RADWbBu2i2NHcDGXgfrBIM='
 ```
 
-Now we can make some events with the Prisma `StellarEvent` model from the [ingest guide] and send them to the database. The model needs an `id` and a `type` for each event:
+Now we can make some events with the Prisma `StellarEvent` model from the [ingest guide](/docs/build/guides/events/ingest) and send them to the database. The model needs an `id` and a `type` for each event:
 
 ```javascript
 import { PrismaClient } from "@prisma/client";
@@ -101,7 +101,7 @@ stellar_sdk.scval.to_address("GAFYGBHKVFP36EOIRGG74V42F3ORAA2ZWBXNULMNDXAMMXQH5M
 # 'AAAAEgAAAAAAAAAAC4ME6qlfvxHIiY3+V5ou3RADWbBu2i2NHcDGXgfrBIM='
 ```
 
-Now we can make some events with the `Event` model from the [ingest guide] and send them to the database. The later Python snippets use the same `engine`, which the [ingest guide] created on the `events.db` file:
+Now we can make some events with the `Event` model from the [ingest guide](/docs/build/guides/events/ingest) and send them to the database. The later Python snippets use the same `engine`, which the [ingest guide](/docs/build/guides/events/ingest) created on the `events.db` file:
 
 ```python
 from sqlalchemy.orm import sessionmaker
@@ -190,7 +190,7 @@ func printTestData() {
 }
 ```
 
-Now we can make some events with the GORM `StellarEvent` model and the `openDB` function from the [ingest guide], and send them to the database. GORM writes a slice of records in one transaction:
+Now we can make some events with the GORM `StellarEvent` model and the `openDB` function from the [ingest guide](/docs/build/guides/events/ingest), and send them to the database. GORM writes a slice of records in one transaction:
 
 ```go
 db, err := openDB()
@@ -255,7 +255,7 @@ static void printTestData() throws IOException {
 }
 ```
 
-Now we can make some events with the `StellarEvent` table, the `openDB` method, and the `contractId` constant from the [ingest guide], and send them to the database in one transaction. The `addEvent` helper adds one event to the batch. Open the database with `Connection db = openDB();`, then call `addTestEvents(db)`. The later Java snippets use the same `db`:
+Now we can make some events with the `StellarEvent` table, the `openDB` method, and the `contractId` constant from the [ingest guide](/docs/build/guides/events/ingest), and send them to the database in one transaction. The `addEvent` helper adds one event to the batch. Open the database with `Connection db = openDB();`, then call `addTestEvents(db)`. The later Java snippets use the same `db`:
 
 ```java
 import java.sql.Connection;
@@ -309,7 +309,7 @@ static void addTestEvents(Connection db) throws SQLException {
 
 <Info>
 
-Here, we are storing the topics and the value as base64-encoded XDR, as the [ingest guide] does, and decoding them when we read them. We could have instead decided to decode them before storing them, so that queries can filter on their values. A decoded value no longer records its exact type (for example, an `i32` and a `u32` decode to the same number), so if you need the exact type, store the XDR as well.
+Here, we are storing the topics and the value as base64-encoded XDR, as the [ingest guide](/docs/build/guides/events/ingest) does, and decoding them when we read them. We could have instead decided to decode them before storing them, so that queries can filter on their values. A decoded value no longer records its exact type (for example, an `i32` and a `u32` decode to the same number), so if you need the exact type, store the XDR as well.
 
 </Info>
 
@@ -716,5 +716,3 @@ For instance, if you use events for bookkeeping purposes on a payment applicatio
 There is a large body of technical literature around this topic and there is no one solution fits all. It might be enough for your application to add a column in the database to mark a message as processed, though you would need to account for network issues happening while you process a given event. Using SQLAlchemy with a database like PostgreSQL could help as if done properly operations can be made atomic. i.e. you can ensure that a certain chain of actions has been performed before committing a transaction to the database.
 
 While researching this topic, you could search for _message brokers_ like RabbitMQ of Kafka---to cite widely used solutions.
-
-[ingest guide]: /docs/build/guides/events/ingest

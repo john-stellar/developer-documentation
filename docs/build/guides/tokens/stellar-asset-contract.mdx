@@ -3,7 +3,7 @@ title: Use a token from a contract
 description: Call any token from a Stellar smart contract, receive and pull tokens, handle a transfer that fails, and test with accounts and trustlines.
 ---
 
-When interacting with assets in a smart contract, the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) is not different from any other token that implements the Stellar [SEP-41 Token Interface]. This guide shows how a contract calls a token, which amounts it passes, how it receives tokens and pulls them from a user, what happens when a transfer fails, and how to test it.
+When interacting with assets in a smart contract, the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) is not different from any other token that implements the Stellar [SEP-41 Token Interface](/docs/tokens/token-interface). This guide shows how a contract calls a token, which amounts it passes, how it receives tokens and pulls them from a user, what happens when a transfer fails, and how to test it.
 
 ## Contract Code
 
@@ -47,15 +47,14 @@ stellar contract id asset \
     --asset [asset:issuer]
 ```
 
-E.g. for USDC, it would be `--asset USDC:G...` For the native asset, XLM, `--asset native`. See the [deploy SAC] guide for more details.
+E.g. for USDC, it would be `--asset USDC:G...` For the native asset, XLM, `--asset native`. See the [deploy SAC](/docs/tools/cli/cookbook/deploy-stellar-asset-contract) guide for more details.
 
-[deploy SAC]: /docs/tools/cli/cookbook/deploy-stellar-asset-contract
 
 <Info>
 
 **Clients**
 
-A client created by [`token::TokenClient`] implements the functions defined by any contract that implements the [SEP-41 Token Interface]. But with [CAP-46-6 smart contract standardized asset], the Stellar Asset Contract exposes additional functions such as `mint`. To access the additional functions, another client needs to be used: [`token::StellarAssetClient`]. This client implements every function of CAP-46-6 except `init_asset`, which the host calls when it deploys the contract, the SEP-41 functions included.
+A client created by [`token::TokenClient`](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.TokenClient.html) implements the functions defined by any contract that implements the [SEP-41 Token Interface](/docs/tokens/token-interface). But with [CAP-46-6 smart contract standardized asset](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-06.md), the Stellar Asset Contract exposes additional functions such as `mint`. To access the additional functions, another client needs to be used: [`token::StellarAssetClient`](https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.StellarAssetClient.html). This client implements every function of CAP-46-6 except `init_asset`, which the host calls when it deploys the contract, the SEP-41 functions included.
 
 ```rust
 let client = token::StellarAssetClient::new(&env, &id);
@@ -211,8 +210,3 @@ See the full examples that utilize the token contract in various ways for more d
 
 - [Timelock](/docs/build/smart-contracts/example-contracts/timelock) and [single offer](/docs/build/smart-contracts/example-contracts/single-offer-sale) move token via `transfer` to and from the contract
 - [Atomic swap](/docs/build/smart-contracts/example-contracts/atomic-swap) uses `transfer` to transfer token on behalf of the user
-
-[sep-41 token interface]: /docs/tokens/token-interface
-[cap-46-6 smart contract standardized asset]: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-06.md
-[`token::tokenclient`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.TokenClient.html
-[`token::stellarassetclient`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/token/struct.StellarAssetClient.html

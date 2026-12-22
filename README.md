@@ -3,7 +3,7 @@
 [![Apache 2.0 licensed](https://img.shields.io/badge/license-apache%202.0-blue.svg)](LICENSE)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/stellar/stellar-docs)
 
-Welcome to the official home repository for [Documentation][docs] for the [Stellar network][stellar].
+Welcome to the official home repository for [Documentation](https://developers.stellar.org/docs) for the [Stellar network](https://stellar.org).
 
 ## Table of Contents <!-- omit in toc -->
 
@@ -21,14 +21,14 @@ Welcome to the official home repository for [Documentation][docs] for the [Stell
 
 Contributions are more than welcome! Thank you! 🎉
 
-Before diving in, please read our [Stellar Contribution Guide][contrib] for
+Before diving in, please read our [Stellar Contribution Guide](https://github.com/stellar/.github/blob/master/CONTRIBUTING.md) for
 details on contributing to Stellar's various repositories. Please take special
-note of the [code of conduct][coc]. Then read this repo's
+note of the [code of conduct](https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md). Then read this repo's
 [CONTRIBUTING.md](CONTRIBUTING.md) for how we work and the conventions we hold
 the content to.
 
-Our documentation site is built with [Mintlify][mintlify]. The content is
-written in [MDX][mdx], which is Markdown with components mixed in. Even if
+Our documentation site is built with [Mintlify](https://www.mintlify.com/docs). The content is
+written in [MDX](https://mdxjs.com), which is Markdown with components mixed in. Even if
 you're unfamiliar with Markdown, do not fear! It's easy to learn, and you can
 always help fix typos, spelling, and broken links, too.
 
@@ -62,7 +62,7 @@ If you have questions, feel free to ask in the [Stellar Developer Discord](https
 
 ## Quick Start
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/stellar-docs&amp;editor=web)
 
 ### Prerequisites
 
@@ -82,7 +82,7 @@ pnpm install
 pnpm start
 ```
 
-`pnpm start` runs the Mintlify development server ([`mint dev`][mint-cli]) at
+`pnpm start` runs the Mintlify development server ([`mint dev`](https://www.mintlify.com/docs/cli/commands)) at
 `http://localhost:3000`, and reloads as you save changes. The first run takes a
 little longer, because it downloads Mintlify's preview client.
 
@@ -140,16 +140,16 @@ If you're unfamiliar with Markdown, there are **loads** of good tutorials and
 cheat sheets out there. Check out some of these resources to get a handle on the
 basics:
 
-- [CommonMark cheat sheet and tutorial][commonmark]
-- [Interactive markdown tutorial][tutorial]
-- [The markdown guide][guide]
+- [CommonMark cheat sheet and tutorial](https://commonmark.org/help/)
+- [Interactive markdown tutorial](https://www.markdowntutorial.com/)
+- [The markdown guide](https://www.markdownguide.org/)
 
 ### Mintlify Components
 
 Pages use Mintlify's built-in components, such as callouts (`<Note>`, `<Tip>`,
 `<Warning>`), `<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Steps>`, and
 `<Card>`. No imports are needed. The [Mintlify components
-documentation][mintlify-components] covers every component and its options.
+documentation](https://www.mintlify.com/docs/components/callouts) covers every component and its options.
 
 **Leave a blank line after every opening component tag and before every closing
 one.** Without it, a closing tag right after a list can get swallowed into the
@@ -203,20 +203,6 @@ print(f"Public Key: {pair.public_key}")
 
 Code groups with the same tab titles stay in sync across a page, so a reader
 who picks Python sees Python everywhere. See Mintlify's [code block
-documentation][mintlify-code] for titles, line highlighting, and other options.
+documentation](https://www.mintlify.com/docs/create/code) for titles, line highlighting, and other options.
 
 **Remember that this is a community; we build together! 🫱🏻‍🫲🏽 Our code of conduct is [here](https://stellar.org/community/code-of-conduct) and our Privacy Policy is [here](https://stellar.org/privacy-policy).**
-
-[docs]: https://developers.stellar.org/docs
-[stellar]: https://stellar.org
-[contrib]: https://github.com/stellar/.github/blob/master/CONTRIBUTING.md
-[coc]: https://github.com/stellar/.github/blob/master/CODE_OF_CONDUCT.md
-[mintlify]: https://www.mintlify.com/docs
-[mint-cli]: https://www.mintlify.com/docs/cli/commands
-[mintlify-components]: https://www.mintlify.com/docs/components/callouts
-[mintlify-code]: https://www.mintlify.com/docs/create/code
-[mdx]: https://mdxjs.com
-[commonmark]: https://commonmark.org/help/
-[tutorial]: https://www.markdowntutorial.com/
-[guide]: https://www.markdownguide.org/
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/stellar-docs&editor=web

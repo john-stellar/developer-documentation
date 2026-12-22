@@ -5,40 +5,35 @@ og:description: "Employ logging to debug your smart contracts."
 description: Debug a smart contract with logs.
 ---
 
-The [logging example] demonstrates how to log for the purpose of debugging.
+The [logging example](https://github.com/stellar/soroban-examples/tree/v23.0.0/logging) demonstrates how to log for the purpose of debugging.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-Logs in contracts are diagnostic events. They're visible in tests, in the simulation results that Stellar RPC returns, and in transaction results from RPC nodes that record diagnostic events. The [`stellar-cli`] prints them when you invoke a contract. Logs are only compiled into the contract if the `debug-assertions` Rust compiler option is enabled.
+Logs in contracts are diagnostic events. They're visible in tests, in the simulation results that Stellar RPC returns, and in transaction results from RPC nodes that record diagnostic events. The [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) prints them when you invoke a contract. Logs are only compiled into the contract if the `debug-assertions` Rust compiler option is enabled.
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[logging example]: https://github.com/stellar/soroban-examples/tree/v23.0.0/logging
 
 <Tip>
 
-Logs are not a substitute for step-through debugging. Rust tests for Soroban can be step-through debugged in your Rust-enabled IDE. See [testing] for more details.
+Logs are not a substitute for step-through debugging. Rust tests for Soroban can be step-through debugged in your Rust-enabled IDE. See [testing](/docs/build/smart-contracts/getting-started/hello-world#run-the-tests) for more details.
 
 </Tip>
 <Warning>
 
-Logs are not meant for dapps and other applications. See the [events example] for how to produce structured events.
+Logs are not meant for dapps and other applications. See the [events example](/docs/build/smart-contracts/example-contracts/events) for how to produce structured events.
 
 </Warning>
 
-[testing]: ../getting-started/hello-world#run-the-tests
-[events example]: ./events
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```sh
 git clone -b v23.0.0 https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `logging` directory, and use `cargo test`.
 
@@ -84,7 +79,7 @@ Ref: https://github.com/stellar/soroban-examples/tree/v23.0.0/logging
 
 ## How it Works
 
-The [`log!`] macro records a string and its arguments as they are, without formatting them. Any logs that occur during execution are printed to stderr by [`stellar-cli`] and available for tests to assert on or print.
+The [`log!`](https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.log.html) macro records a string and its arguments as they are, without formatting them. Any logs that occur during execution are printed to stderr by [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) and available for tests to assert on or print.
 
 Logs are only outputted if the contract is built with the `debug-assertions` compiler option enabled. This makes them efficient to leave in code permanently since a regular `release` build will omit them.
 
@@ -112,7 +107,7 @@ To build with logs use the `--profile release-with-logs` option.
 
 ### Using the `log!` Macro
 
-The [`log!`] macro records the format string and a list of arguments. The arguments are not substituted into the `{}` in the format string.
+The [`log!`](https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.log.html) macro records the format string and a list of arguments. The arguments are not substituted into the `{}` in the format string.
 
 ```rust
 log!(&env, "Hello {}", value);
@@ -237,7 +232,7 @@ target/wasm32v1-none/release-with-logs/soroban_logging_contract.wasm
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can deploy the contract and invoke its functions. Specify the `-v` option to enable verbose logs.
+If you have [`stellar-cli`](/docs/build/smart-contracts/getting-started/setup#install-the-stellar-cli) installed, you can deploy the contract and invoke its functions. Specify the `-v` option to enable verbose logs.
 
 ### Deploy
 
@@ -302,6 +297,3 @@ The output should include the following line.
 ```
 📔 CAAA... - Success - Log: {"vec":[{"string":"Hello {}"},{"symbol":"friend"}]}
 ```
-
-[`log!`]: https://docs.rs/soroban-sdk/latest/soroban_sdk/macro.log.html
-[`stellar-cli`]: ../getting-started/setup#install-the-stellar-cli

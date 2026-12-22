@@ -5,7 +5,7 @@ og:description: "Use the Token Interface to construct a smart contract token tha
 description: Write a SEP-41 compliant token contract.
 ---
 
-The [token example] demonstrates how to write a token contract that implements the [Token Interface].
+The [token example](https://github.com/stellar/soroban-examples/tree/main/token) demonstrates how to write a token contract that implements the [Token Interface](/docs/tokens/token-interface).
 
 <Tip>
 
@@ -13,29 +13,26 @@ This example shows how to build a token from scratch using only the `soroban-sdk
 
 </Tip>
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[token example]: https://github.com/stellar/soroban-examples/tree/main/token
-[token interface]: ../../../tokens/token-interface
 
 <Info>
 
 **Whisk Changes**
 
-With the release of Whisk, Protocol 23, the [token interface] has seen some changes to incorporate the `MuxedAddress` type into the `transfer` function. Please see the [Rust SDK documentation](https://docs.rs/soroban-token-sdk/latest/soroban_token_sdk/_migrating/v23_token_transfer/index.html) for more details.
+With the release of Whisk, Protocol 23, the [token interface](/docs/tokens/token-interface) has seen some changes to incorporate the `MuxedAddress` type into the `transfer` function. Please see the [Rust SDK documentation](https://docs.rs/soroban-token-sdk/latest/soroban_token_sdk/_migrating/v23_token_transfer/index.html) for more details.
 
 </Info>
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `soroban-examples` repository:
 
 ```sh
 git clone https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `token` directory, and use `cargo test`.
 
@@ -56,13 +53,12 @@ test test::test_burn ... ok
 test test::test ... ok
 ```
 
-[setup]: ../getting-started/setup
 
 ## Code
 
 <Note>
 
-The source code for this [token example] is broken into several smaller modules. This is a common design pattern for more complex smart contracts.
+The source code for this [token example](https://github.com/stellar/soroban-examples/tree/main/token) is broken into several smaller modules. This is a common design pattern for more complex smart contracts.
 
 </Note>
 <Tabs>
@@ -491,13 +487,12 @@ Ref: https://github.com/stellar/soroban-examples/tree/main/token
 
 ## How it Works
 
-Tokens created on a smart contract platform can take many different forms, include a variety of different functionalities, and meet very different needs or use-cases. While each token can fulfill a unique niche, there are some "normal" features that almost all tokens will need to make use of (e.g., payments, transfers, balance queries, etc.). In an effort to minimize repetition and streamline token deployments, Soroban implements the [Token Interface], which provides a uniform, predictable interface for developers and users.
+Tokens created on a smart contract platform can take many different forms, include a variety of different functionalities, and meet very different needs or use-cases. While each token can fulfill a unique niche, there are some "normal" features that almost all tokens will need to make use of (e.g., payments, transfers, balance queries, etc.). In an effort to minimize repetition and streamline token deployments, Soroban implements the [Token Interface](/docs/tokens/token-interface), which provides a uniform, predictable interface for developers and users.
 
-Creating a Soroban token compatible contract from an existing Stellar asset is very easy, it requires deploying the built-in [Stellar Asset Contract].
+Creating a Soroban token compatible contract from an existing Stellar asset is very easy, it requires deploying the built-in [Stellar Asset Contract](/docs/tokens/stellar-asset-contract).
 
 This example contract, however, demonstrates how a smart contract token might be constructed that doesn't take advantage of the Stellar Asset Contract, but does still satisfy the commonly used Token Interface to maximize interoperability.
 
-[stellar asset contract]: ../../../tokens/stellar-asset-contract
 
 ### Separation of Functionality
 
@@ -560,7 +555,7 @@ ledger 34560: after balance(), TTL 518400 (below the threshold: extended to 30 d
 
 ### Standardized Interface, Customized Behavior
 
-This example contract follows the standardized [Token Interface], which the [Stellar Asset Contract] (SAC) also implements. This gives wallets, users, developers, etc. a predictable interface to interact with the token. The example doesn't include all of the SAC's admin functions, such as `clawback` and `set_authorized`. Even though we are implementing the same _interface_ of functions, that doesn't mean we have to implement the same _behavior_ inside those functions. While this example contract doesn't actually modify the behavior of the interface functions, that possibility remains open to the contract developer.
+This example contract follows the standardized [Token Interface](/docs/tokens/token-interface), which the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract) (SAC) also implements. This gives wallets, users, developers, etc. a predictable interface to interact with the token. The example doesn't include all of the SAC's admin functions, such as `clawback` and `set_authorized`. Even though we are implementing the same _interface_ of functions, that doesn't mean we have to implement the same _behavior_ inside those functions. While this example contract doesn't actually modify the behavior of the interface functions, that possibility remains open to the contract developer.
 
 By way of example, perhaps you have a token for a creative project, and the artist wants to have a small royalty paid every time their token transfers hands:
 
@@ -944,7 +939,7 @@ target/wasm32v1-none/release/soroban_token_contract.wasm
 
 ## Run the Contract
 
-If you have [`stellar-cli`] installed, you can deploy the contract and invoke its functions.
+If you have [`stellar-cli`](/docs/tools/cli/stellar-cli) installed, you can deploy the contract and invoke its functions.
 
 ### Deploy
 
@@ -1079,5 +1074,3 @@ These calls fail, with the Stellar CLI 30.0.1 on testnet:
 | `mint` with `--source-account bob` | `❌ error: Missing signing key for account G…`, with `alice`'s address. Nothing is sent | `mint` calls `require_auth` on the admin, and only `alice`'s key can sign for it |
 | `transfer --from bob --to_muxed alice --amount 5000000`, while `bob` holds 2500000 | `❌ error: transaction simulation failed: HostError: Error(WasmVm, InvalidAction)` | `spend_balance` in `balance.rs` panics with "insufficient balance". The panic's text is not in the error |
 | `transfer` with `--amount -1` | The same error | `check_nonnegative_amount` in `contract.rs` panics on a negative amount |
-
-[`stellar-cli`]: ../../../tools/cli/stellar-cli

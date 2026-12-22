@@ -3,9 +3,9 @@ title: Asset Management
 description: Issue a Stellar Asset, deploy it's contract, and mint, burn, freeze, and clawback.
 ---
 
-The [stellar-cli] can be used to issue and administer assets on the Stellar network.
+The [stellar-cli](/docs/tools/cli/stellar-cli) can be used to issue and administer assets on the Stellar network.
 
-The following guide assumes that the [stellar-cli] has been configured to use testnet, or a local test network. To use testnet, run the following command.
+The following guide assumes that the [stellar-cli](/docs/tools/cli/stellar-cli) has been configured to use testnet, or a local test network. To use testnet, run the following command.
 
 ```bash
 stellar network use testnet
@@ -13,7 +13,7 @@ stellar network use testnet
 
 ### Asset Issuance
 
-To create a Stellar Asset using the [stellar-cli] several steps take place:
+To create a Stellar Asset using the [stellar-cli](/docs/tools/cli/stellar-cli) several steps take place:
 
 - An issuer account must exist.
 - An asset code selected.
@@ -55,7 +55,7 @@ stellar tx new set-options \
   --set-clawback-enabled
 ```
 
-For other options, see the manual for the [stellar tx new set-options] command.
+For other options, see the manual for the [stellar tx new set-options](/docs/tools/cli/stellar-cli#stellar-tx-new-set-options) command.
 
 To view the tx before sending, use the `--build-only` option and pipe the transaction through the tx edit command:
 
@@ -284,6 +284,3 @@ Check the balance after the clawback.
 ```bash
 stellar contract invoke --id mycontract -- balance --id user
 ```
-
-[stellar-cli]: /docs/tools/cli/stellar-cli
-[stellar tx new set-options]: /docs/tools/cli/stellar-cli#stellar-tx-new-set-options

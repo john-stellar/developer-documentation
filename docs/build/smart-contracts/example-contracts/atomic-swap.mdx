@@ -5,26 +5,23 @@ og:description: "Swap two tokens between two authorized parties atomically using
 description: Swap tokens atomically between authorized users.
 ---
 
-The [atomic swap example] swaps two tokens between two authorized parties atomically while following the limits they set.
+The [atomic swap example](https://github.com/stellar/soroban-examples/tree/v23.0.0/atomic_swap) swaps two tokens between two authorized parties atomically while following the limits they set.
 
 This example demonstrates advanced usage of Soroban auth framework and assumes the reader is familiar with the [auth example](/docs/build/smart-contracts/example-contracts/auth) and with Soroban token usage.
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
-[atomic swap example]: https://github.com/stellar/soroban-examples/tree/v23.0.0/atomic_swap
 
 ## Run the Example
 
-First go through the [Setup] process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
+First go through the [Setup](/docs/build/smart-contracts/getting-started/setup) process to get your development environment configured, then clone the `v23.0.0` tag of `soroban-examples` repository:
 
-[setup]: ../getting-started/setup
 
 ```sh
 git clone -b v23.0.0 https://github.com/stellar/soroban-examples
 ```
 
-Or, skip the development environment setup and open this example in [GitHub Codespaces][open-in-github-codespaces].
+Or, skip the development environment setup and open this example in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 To run the tests for the example, navigate to the `atomic_swap` directory, and use `cargo test`.
 
@@ -173,9 +170,8 @@ The swap itself is implemented via two token moves: from `a` to `b` and from `b`
 
 ### Tests
 
-Open the [`atomic_swap/src/test.rs`] file to follow along.
+Open the [`atomic_swap/src/test.rs`](https://github.com/stellar/soroban-examples/tree/v23.0.0/atomic_swap/src/test.rs) file to follow along.
 
-[`atomic_swap/src/test.rs`]: https://github.com/stellar/soroban-examples/tree/v23.0.0/atomic_swap/src/test.rs
 
 Refer to another examples for the general information on the test setup.
 

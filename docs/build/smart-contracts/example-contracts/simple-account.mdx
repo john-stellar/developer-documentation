@@ -18,20 +18,19 @@ Simulation works for contract accounts and returns the authorization entry the a
 
 </Warning>
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)][open-in-github-codespaces]
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web)
 
-[open-in-github-codespaces]: https://github.com/codespaces/new?repo=stellar/soroban-examples&editor=web
 
 ## Run the Example
 
-1. Finish the [Setup] checklist to install the Stellar CLI, Rust target, and required environment variables.
+1. Finish the [Setup](/docs/build/smart-contracts/getting-started/setup) checklist to install the Stellar CLI, Rust target, and required environment variables.
 2. Clone the `soroban-examples` repository at the `main` branch:
 
 ```sh
 git clone -b main https://github.com/stellar/soroban-examples
 ```
 
-3. If you prefer not to install anything locally, launch the repo in [GitHub Codespaces][open-in-github-codespaces].
+3. If you prefer not to install anything locally, launch the repo in [GitHub Codespaces](https://github.com/codespaces/new?repo=stellar/soroban-examples&amp;editor=web).
 
 Run the tests from the `simple_account` directory:
 
@@ -47,7 +46,6 @@ running 1 test
 test test::test_account ... ok
 ```
 
-[setup]: ../getting-started/setup
 
 ## How it Works
 
@@ -152,9 +150,8 @@ The compiled file appears at `target/wasm32v1-none/release/soroban_simple_accoun
 
 ## Further Reading
 
-- [Complex account example] – adds multisig support and spend limits.
+- [Complex account example](/docs/build/smart-contracts/example-contracts/complex-account) – adds multisig support and spend limits.
 - [BLS signature contract](./bls-signature) – demonstrates custom signature schemes inside `__check_auth`.
 - [ML-DSA Account example](/docs/build/smart-contracts/example-contracts/ml-dsa-account) – the same account with a post-quantum ML-DSA-65 key.
 
-[Complex account example]: ./complex-account
 [simple account example]: https://github.com/stellar/soroban-examples/tree/main/simple_account

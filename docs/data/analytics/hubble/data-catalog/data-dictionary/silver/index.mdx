@@ -7,7 +7,7 @@ description: "Decoded, transformed, and filtered data. Silver tables join, flatt
 
 These tables are best used for a more curated experience while still needing to search and filter for specific use cases such as information on a specific contract.
 
-One example is getting relevant Stellar events to calculate circulating supply by using the `token_transfers_raw` table. In theory you can get the same information from the bronze `history_contract_events` table but the `token_transfers_raw` table has already processed, filtered, and flattened the events relevant to SEP-41 events and classic operations.
+One example is getting relevant Stellar events to calculate circulating supply by using the `token_transfers_raw` table. In theory you can get the same information from the bronze `history_contract_events` table but the `token_transfers_raw` table has already processed, filtered, and flattened the events relevant to SEP-41 events and native operations.
 
 ## Slowly Changing Dimensions (SCD Type 2)
 

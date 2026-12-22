@@ -28,7 +28,7 @@ Endpoints without mappings do not have a direct replacement in the RPC API. To b
 | [`GET /ledgers/{seq}`] | [`getLedgers`] (with filter for sequence) | Use a [`getLedgers`] view with full history, filtered by ledger sequence | [Ledgers](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#ledgers) |
 | [`GET /ledgers/{seq}/transactions`] | [`getTransactions`] (with filter for ledger sequence) | Use [`getTransactions`] with ledger sequence filtering to retrieve transactions for a specific ledger | [Transactions](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#transactions) |
 | [`GET /ledgers/{seq}/operations`] | [`getTransactions`] | Use [`getTransactions`] for the given ledger, then parse the transaction's XDR for individual operations. | [Operations](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#operations) |
-| [`GET /ledgers/{seq}/payments`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] (CAP-67 asset events, available since Protocol 23 on nodes that emit classic events) and parse [`getTransactions`] meta XDR to tie those events back to individual operations. | [Payments](/docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#list-all-payments) |
+| [`GET /ledgers/{seq}/payments`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] (CAP-67 asset events, available since Protocol 23 on nodes that emit native operation events) and parse [`getTransactions`] meta XDR to tie those events back to individual operations. | [Payments](/docs/data/analytics/hubble/analyst-guide/queries-for-horizon-like-data#list-all-payments) |
 | [`GET /ledgers/{seq}/effects`] | [`getEvents`] [`getTransactions`] ⚠️ | Use [`getEvents`] for the effects CAP-67 models (asset movement and trustline authorization), and parse [`getTransactions`] meta XDR for every other effect type. | [Effects](../analytics/hubble/analyst-guide/queries-for-horizon-like-data#effects) |
 | [`POST /transactions`] | [`sendTransaction`] | Not applicable | Not applicable |
 | [`POST /transactions_async`] | [`sendTransaction`] | Not applicable | Not applicable |
@@ -69,9 +69,9 @@ The [`getTransactions`] method can be used to retrieve events batched by transac
 
 The [`getEvents`] method is not a direct replacement for Horizon's endpoints.
 
-Since [CAP-67] shipped in Protocol 23, the method can return events from classic operations as well as from contracts. Those unified asset events are emitted as `transfer`, `mint`, `burn`, `clawback`, `fee`, and `set_authorized`, so a single stream can cover the movement of assets and changes to trustline authorization.
+Since [CAP-67] shipped in Protocol 23, the method can return events from native operations as well as from contracts. Those unified asset events are emitted as `transfer`, `mint`, `burn`, `clawback`, `fee`, and `set_authorized`, so a single stream can cover the movement of assets and changes to trustline authorization.
 
-Classic events are not on by default. They are only present if the Stellar Core instance backing the RPC runs with `EMIT_CLASSIC_EVENTS=true`. If you also need to cover ledgers from Protocol 22 and earlier, that additionally requires `BACKFILL_STELLAR_ASSET_EVENTS=true`. If you run your own RPC, set what your history range needs before relying on this mapping. If you use a provider, confirm with them. See [Events](../../learn/fundamentals/stellar-data-structures/events) for more detail.
+Native operation events are not on by default. They are only present if the Stellar Core instance backing the RPC runs with `EMIT_CLASSIC_EVENTS=true`. If you also need to cover ledgers from Protocol 22 and earlier, that additionally requires `BACKFILL_STELLAR_ASSET_EVENTS=true`. If you run your own RPC, set what your history range needs before relying on this mapping. If you use a provider, confirm with them. See [Events](/docs/learn/fundamentals/stellar-data-structures/events) for more detail.
 
 That is still narrower than Horizon's effects. Anything CAP-67 does not model, such as signer updates, data entry changes, sequence number bumps, and offer management, has to come from the meta XDR of the transaction. The [`getTransactions`] method returns that meta XDR (field `resultMetaXdr`), which also contains events from contracts.
 
@@ -224,7 +224,7 @@ Pass `"xdrFormat": "json"` to read an entry without an SDK, as the responses abo
 
 ### Amounts Are Raw Integers
 
-Every classic amount on the ledger is a signed 64-bit integer of stroops. Horizon divides it by ten million and returns a string with seven decimal places. RPC returns the stroop count itself. It is a JSON string, not a JSON number, because a 64-bit integer does not fit a JSON number safely. Divide it in your own code, and use a big-number type so you do not lose precision. See [Amount precision](/docs/learn/fundamentals/stellar-data-structures/assets#amount-precision).
+Every amount used in native Stellar operations is a signed 64-bit integer of stroops. Horizon divides it by ten million and returns a string with seven decimal places. RPC returns the stroop count itself. It is a JSON string, not a JSON number, because a 64-bit integer does not fit a JSON number safely. Divide it in your own code, and use a big-number type so you do not lose precision. See [Amount precision](/docs/learn/fundamentals/stellar-data-structures/assets#amount-precision).
 
 ### A Missing Entry Is Not an Error
 

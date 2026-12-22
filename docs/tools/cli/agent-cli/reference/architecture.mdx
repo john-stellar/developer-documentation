@@ -118,11 +118,11 @@ This composition allows execution across air-gapped environments (Build online â
 The `--id` flag across `stellar token` commands uses a single resolver that accepts four identifier formats:
 
 - `native` (Native XLM)
-- `CODE:ISSUER` (Classic Stellar Asset)
+- `CODE:ISSUER` (Issued asset)
 - `C...` (Soroban Contract Address)
 - Saved contract alias
 
-Classic assets (`CODE:ISSUER`) automatically resolve to their corresponding Stellar Asset Contract (SAC). If the SAC is not yet deployed onchain, the CLI returns `sac_not_deployed` and prompts deployment via `stellar contract asset deploy`.
+issued assets (`CODE:ISSUER`) automatically resolve to their corresponding Stellar Asset Contract (SAC). If the SAC is not yet deployed onchain, the CLI returns `sac_not_deployed` and prompts deployment via `stellar contract asset deploy`.
 
 ## Dynamic Contract Interface Generation
 

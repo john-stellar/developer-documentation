@@ -3,7 +3,7 @@ title: Add support for smart contracts
 description: Considerations for integrating with Stellar’s smart contracts specifically for wallets and exchanges
 ---
 
-Protocol 20 [upgraded Stellar](https://stellar.org/blog/developers/protocol-20-preparing-smart-contracts-to-stellar) to support smart contracts, adding a new way to interact with the network. This one-pager highlights key considerations for integrating with Stellar’s smart contracts specifically for wallets and exchanges that already support Stellar’s “classic” operations. It quickly outlines what changes to expect, provides links to detailed documentation, and is a starting point for adapting existing Stellar Classic processes to the new smart contract environment.
+Protocol 20 [upgraded Stellar](https://stellar.org/blog/developers/protocol-20-preparing-smart-contracts-to-stellar) to support smart contracts, adding a new way to interact with the network. This one-pager highlights key considerations for integrating with Stellar’s smart contracts specifically for wallets and exchanges that already support Stellar’s native operations. It quickly outlines what changes to expect, provides links to detailed documentation, and is a starting point for adapting existing native Stellar processes to the new smart contract environment.
 
 ## 1. Infrastructure
 
@@ -19,7 +19,7 @@ You can set up an RPC environment by hosting your own node or using a third-part
 
 ### Ingesting Smart Contract Events
 
-Horizon offers an effects endpoint that describes state changes executed by classic operations. Similarly, contracts emit [events](../../../learn/fundamentals/stellar-data-structures/events) that describe changes to their state, which can be fetched via RPC's API. Off-chain solutions can [monitor and ingest these events](../../../build/guides/events/ingest) (for token transfers or protocol updates) and remain in sync with on-chain data. Each event is defined by the contract and is subject to standards applied to the implementation. Depending on the requirements for retention, a solution might have to handle ingestion directly or use a [third-party service](/docs/data/indexers) for a longer-term history.
+Horizon offers an effects endpoint that describes state changes executed by native operations. Similarly, contracts emit [events](/docs/learn/fundamentals/stellar-data-structures/events) that describe changes to their state, which can be fetched via RPC's API. Off-chain solutions can [monitor and ingest these events](/docs/build/guides/events/ingest) (for token transfers or protocol updates) and remain in sync with on-chain data. Each event is defined by the contract and is subject to standards applied to the implementation. Depending on the requirements for retention, a solution might have to handle ingestion directly or use a [third-party service](/docs/data/indexers) for a longer-term history.
 
 ### Simulating Transaction
 

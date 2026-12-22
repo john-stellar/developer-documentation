@@ -74,7 +74,7 @@ When the contract converts an amount into whole units, or between two tokens, re
 
 ## Receive tokens {#receive}
 
-A contract that receives tokens runs no code: the token interface and the Stellar Asset Contract define no function that the token calls in the recipient. A classic payment operation can't send to a contract address, since its destination is always an account; a contract receives XLM or an issued asset through a call to the Stellar Asset Contract, such as `transfer`.
+A contract that receives tokens runs no code: the token interface and the Stellar Asset Contract define no function that the token calls in the recipient. A native payment operation can't send to a contract address, since its destination is always an account; a contract receives XLM or an issued asset through a call to the Stellar Asset Contract, such as `transfer`.
 
 Anyone can transfer tokens to a contract's address. One case differs: when the asset's issuer requires authorization, the Stellar Asset Contract rejects a transfer to a contract address that never held the asset, with `#11`, until the asset's admin calls `set_authorized` for it; the vault's `deposit` fails the same way ([Balance Authorization Required](/docs/tokens/stellar-asset-contract#balance-authorization-required)). Otherwise the contract's balance rises and none of its functions runs. Keep the contract's own record of what it received, as the vault's `total_deposits` does, and use it in place of the contract's token balance, because a transfer the contract never saw changes that balance. The record can also stand above the balance: the asset's admin can claw tokens back from the contract's balance when the issuer enabled clawback before the balance existed. So compare the record with the balance before you pay out, to see a shortfall early. The record is also right only for a token that delivers the full `amount`, as the Stellar Asset Contract does. If a token can take a fee on transfer, record the difference between the vault's balance before and after.
 
@@ -150,7 +150,7 @@ fn test() {
 
 Two defaults of the SDK's test host hide cases in which a transfer fails on the network:
 
-- **`Address::generate` returns a contract address.** A contract address holds an issued asset with no trustline, so a test whose recipients come from `Address::generate` never meets a missing trustline. Make each recipient a classic account.
+- **`Address::generate` returns a contract address.** A contract address holds an issued asset with no trustline, so a test whose recipients come from `Address::generate` never meets a missing trustline. Make each recipient a native account.
 - **The base reserve is 0.** With it, any amount of XLM sent to an account that does not exist creates the account, even one stroop. Set the network's [base reserve](/docs/learn/fundamentals/lumens#base-reserves), in stroops, with `env.ledger().set_base_reserve`.
 
 The two tests that show these defaults print (soroban-sdk 30.0.0):
@@ -167,7 +167,7 @@ test test::default_base_reserve_lets_any_xlm_payout_create_an_account ... test h
 account created: true, balance Some(1)
 ```
 
-A test creates a classic account, and a trustline for it, by writing their ledger entries with `env.host().add_ledger_entry`. The account:
+A test creates a native account, and a trustline for it, by writing their ledger entries with `env.host().add_ledger_entry`. The account:
 
 ```rust
 fn write_account(env: &Env, account: xdr::AccountEntry) {
@@ -180,7 +180,7 @@ fn write_account(env: &Env, account: xdr::AccountEntry) {
     env.host().add_ledger_entry(&key, &entry, None).unwrap();
 }
 
-/// Writes a classic account entry holding `balance` stroops of XLM, with no trustlines.
+/// Writes a native account entry holding `balance` stroops of XLM, with no trustlines.
 fn create_account(env: &Env, id: &xdr::AccountId, balance: i64) -> Address {
     write_account(
         env,

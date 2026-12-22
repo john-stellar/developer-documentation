@@ -3,7 +3,7 @@ title: "Send to and receive payments from Contract Accounts"
 description: "Learn to send payments to and receive payments from Contract Accounts on the Stellar network."
 ---
 
-Payments between Contract Accounts (C addresses) and Classic Accounts (G addresses) are supported on a protocol level, but there are differences in the implementations that are required to support them. This guide will cover implementations for applications that use classic G accounts and want to support transacting with Contract Accounts.
+Payments between contract accounts (C addresses) and native Stellar accounts (G addresses) are supported on a protocol level, but there are differences in the implementations that are required to support them. This guide will cover implementations for applications that use native G-accounts and want to support transacting with Contract Accounts.
 
 ## Receiving payments from Contract Accounts (C to G)
 
@@ -142,7 +142,7 @@ To monitor these payments, the method '[getEvents](../../../data/apis/rpc/api-re
 
 **To a G address**
 
-When the receiver is a normal G address, the value portion of the event is just the amount received. This holds for a call to the asset contract's `transfer` and for a classic payment in a transaction with no memo. When a classic payment to an account that is not muxed is in a transaction whose memo is not `MEMO_NONE`, the event carries the memo as `to_muxed_id`, in an object like the one under the next heading: a `u64` for an ID memo, a `string` for a text memo, and `bytes` for a hash or return memo.
+When the receiver is a normal G address, the value portion of the event is just the amount received. This holds for a call to the asset contract's `transfer` and for a native payment in a transaction with no memo. When a native payment to an account that is not muxed is in a transaction whose memo is not `MEMO_NONE`, the event carries the memo as `to_muxed_id`, in an object like the one under the next heading: a `u64` for an ID memo, a `string` for a text memo, and `bytes` for a hash or return memo.
 
 ```json
 {
@@ -221,7 +221,7 @@ The same applies when the receiving party provides a W address. See [Sending to 
 
 ## Sending payments to Contract Accounts (G to C)
 
-A classic payment operation can't send to a contract address: its destination is an account. A contract receives XLM or an issued asset through a call to the asset's [Stellar Asset Contract](/docs/tokens/stellar-asset-contract), `transfer(from, to, amount)`. A transaction that calls a contract holds no other operation, so the transfer goes in a transaction of its own.
+A native payment operation can't send to a contract address: its destination is an account. A contract receives XLM or an issued asset through a call to the asset's [Stellar Asset Contract](/docs/tokens/stellar-asset-contract), `transfer(from, to, amount)`. A transaction that calls a contract holds no other operation, so the transfer goes in a transaction of its own.
 
 ### Before you send {#before-you-send}
 

@@ -641,7 +641,7 @@ public class SendPaymentJavaExample {
       long maxFee = 100_000L; // stroops per operation (0.01 XLM): pick your own cap
       long fee = Math.min(rpc.getFeeStats().getInclusionFee().getP90(), maxFee);
 
-      // Build classic payment: 10 XLM, memo id, 180s timeout
+      // Build native payment: 10 XLM, memo id, 180s timeout
       Transaction tx = new TransactionBuilder(source, Network.TESTNET)
           .setBaseFee(fee)
           .addOperation(PaymentOperation.builder().destination(recipient.getAccountId()).asset(new AssetTypeNative())

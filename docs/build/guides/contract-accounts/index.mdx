@@ -10,10 +10,10 @@ Use a contract account when:
 - You need custom authentication in the contract (passkeys/WebAuthn, hardware keys, or other signer checks).
 - You need on chain rules such as spend caps, allow lists, or timelocks.
 
-Stay with a classic account when:
+Stay with a native account when:
 
 - You want the simplest path: one private key, fund the account, no extra contract code or infrastructure.
-- You must interoperate with systems/tools that expect memos (for example, some exchanges identify deposits by the memo on a classic payment). A contract account pays by calling the Stellar Asset Contract, and that transaction can't carry a memo, so an exchange that only watches classic payments with memos doesn't credit it. Since Protocol 23, the asset contract's `transfer` function takes a [muxed address](/docs/tokens/stellar-asset-contract#sending-to-a-muxed-address), whose ID does the job of the memo, but the exchange has to [read it from there](/docs/build/guides/transactions/send-and-receive-c-accounts).
+- You must interoperate with systems/tools that expect memos (for example, some exchanges identify deposits by the memo on a native payment). A contract account pays by calling the Stellar Asset Contract, and that transaction can't carry a memo, so an exchange that only watches native payments with memos doesn't credit it. Since Protocol 23, the asset contract's `transfer` function takes a [muxed address](/docs/tokens/stellar-asset-contract#sending-to-a-muxed-address), whose ID does the job of the memo, but the exchange has to [read it from there](/docs/build/guides/transactions/send-and-receive-c-accounts).
 
 Signer types, and where to start:
 

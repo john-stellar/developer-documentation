@@ -240,7 +240,7 @@ For an earlier ledger, or one far enough ahead that replaying every ledger in be
 - **Trusted hash.** Catchup checks that the ledger headers it downloads form an unbroken chain, and that every ledger it replays reproduces its header's hash. The chain itself comes from the archive though. Given the ledger's hash from a source you trust, such as the `hash` Stellar RPC's `getLedgers` returns for it, pass it with `--trusted-hash` and catchup refuses history that doesn't lead to it.
 - **Appending.** If the file given to `--metadata-output-stream` already exists, Stellar Core appends to it. Delete it before a fresh run.
 - **Ordering.** Replayed meta isn't necessarily byte for byte identical to meta from another run, or another node. The order of ledger entry changes within a contract call can differ from run to run.
-- **Other settings.** A few other settings change what goes into the meta, like `EMIT_CLASSIC_EVENTS`, which adds events for classic operations. The [example config](https://github.com/stellar/stellar-core/blob/master/docs/stellar-core_example.cfg) documents them.
+- **Other settings.** A few other settings change what goes into the meta, like `EMIT_CLASSIC_EVENTS`, which adds events for native operations. The [example config](https://github.com/stellar/stellar-core/blob/master/docs/stellar-core_example.cfg) documents them.
 - **Cleanup.** Everything catchup wrote is in the `replay` directory. Delete it when done.
 
 ## Summary

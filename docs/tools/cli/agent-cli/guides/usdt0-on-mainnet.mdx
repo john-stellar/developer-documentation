@@ -38,11 +38,11 @@ Read [Acquire USDT0](#acquire-usdt0) before you buy any. It covers which route t
 
 ## Addresses
 
-USDT0 is a classic Stellar asset with a Stellar Asset Contract. Its supply is unified with USDT on other chains, minted and burned on Stellar by a LayerZero OFT contract. It is live on mainnet only. [USDT0 on Stellar](/launch/usdt0) is the source of truth for these values.
+USDT0 is an issued asset with a Stellar Asset Contract. Its supply is unified with USDT on other chains, minted and burned on Stellar by a LayerZero OFT contract. It is live on mainnet only. [USDT0 on Stellar](/launch/usdt0) is the source of truth for these values.
 
 | Thing | Value |
 | --- | --- |
-| Classic asset | `USDT0:GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q` |
+| Issued asset | `USDT0:GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q` |
 | Token contract (SAC) | `CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF` |
 | OFT contract | `CBOWOLFSDM5PZXNFIVDMP5NZ7U2GSIHED6H6R446QOHF266XINKUMMF6` |
 | LayerZero endpoint ID | `30600` |
@@ -66,7 +66,7 @@ stellar network add mainnet \
 stellar network health --network mainnet
 ```
 
-`network health` only proves the endpoint answers. In testing, one endpoint reported healthy and landed classic transactions while every Soroban submission timed out. Validate a new endpoint with one small Soroban write, such as a `stellar token approve`, before you rely on it.
+`network health` only proves the endpoint answers. In testing, one endpoint reported healthy and landed native transactions while every Soroban submission timed out. Validate a new endpoint with one small Soroban write, such as a `stellar token approve`, before you rely on it.
 
 There is no friendbot on mainnet, so fund a new account from an existing one. An account needs 1 XLM to exist plus 0.5 XLM per trustline, so an account holding only USDT0 needs at least 1.5 XLM plus fees:
 
@@ -97,7 +97,7 @@ stellar tx new create-account --source <FUNDED_IDENTITY> --destination <NEW_ADDR
    stellar token balance --id USDT0:GATISXX6… --account <IDENTITY> --network mainnet
    ```
 
-4. Send it with a classic payment. At 7 decimals, 1 USDT0 is `10000000`, and the destination needs its own trustline:
+4. Send it with a native payment. At 7 decimals, 1 USDT0 is `10000000`, and the destination needs its own trustline:
 
    ```bash
    stellar tx new payment --source <IDENTITY> --destination <DEST> \
@@ -105,7 +105,7 @@ stellar tx new create-account --source <FUNDED_IDENTITY> --destination <NEW_ADDR
      --amount 10000000 --network mainnet
    ```
 
-   Prefer this over `stellar token transfer` for USDT0. The classic payment costs 100 stroops, while `token transfer` pays Soroban resource fees of about 14,000 stroops for the same transfer.
+   Prefer this over `stellar token transfer` for USDT0. The native payment costs 100 stroops, while `token transfer` pays Soroban resource fees of about 14,000 stroops for the same transfer.
 
 ## Acquire USDT0
 

@@ -134,7 +134,7 @@ Get Id of builtin Soroban Asset Contract. Deprecated, use `stellar contract id a
 
 ###### **Options:**
 
-- `--asset <ASSET>` — ID of the Stellar classic asset to wrap, e.g. "native", "USDC:G...5", "USDC:alias"
+- `--asset <ASSET>` — ID of the Stellar asset to wrap, e.g. "native", "USDC:G...5", "USDC:alias"
 
 ###### **RPC Options:**
 
@@ -155,7 +155,7 @@ Deploy builtin Soroban Asset Contract
 
 ###### **Options:**
 
-- `--asset <ASSET>` — ID of the Stellar classic asset to wrap, e.g. "USDC:G...5"
+- `--asset <ASSET>` — ID of the Stellar asset to wrap, e.g. "USDC:G...5"
 - `--alias <ALIAS>` — The alias that will be used to save the assets's id. Whenever used, `--alias` will always overwrite the existing contract id configuration without asking for confirmation
 
 ###### **RPC Options:**
@@ -625,7 +625,7 @@ Derive the contract id for a builtin Stellar Asset Contract
 
 ###### **Options:**
 
-- `--asset <ASSET>` — ID of the Stellar classic asset to wrap, e.g. "native", "USDC:G...5", "USDC:alias"
+- `--asset <ASSET>` — ID of the Stellar asset to wrap, e.g. "native", "USDC:G...5", "USDC:alias"
 
 ###### **RPC Options:**
 
@@ -1983,7 +1983,7 @@ Transfer tokens from one account to another
 
 ###### **Options:**
 
-- `--id <ID>` — The token to transfer from: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to transfer from: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--from <FROM>` — Account to transfer tokens from. Signs and authorizes the transfer, so it must be an identity or secret key you control
 - `--to <TO>` — Account or contract to transfer the tokens to. Accepts a `G…`/`M…` account, a `C…` contract address, or an alias
 - `--amount <AMOUNT>` — Amount to transfer, in the token's smallest unit (stroops for a Stellar Asset Contract)
@@ -2023,7 +2023,7 @@ Transfer tokens on an owner's behalf using a granted allowance
 
 ###### **Options:**
 
-- `--id <ID>` — The token to transfer from: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to transfer from: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--spender <SPENDER>` — Spender drawing on its allowance. Signs and authorizes the transfer, so it must be an identity or secret key you control
 - `--from <FROM>` — Owner whose tokens are moved. Must have granted `--spender` an allowance. Accepts a `G…`/`M…` account, a `C…` contract address, or an alias
 - `--to <TO>` — Account or contract to transfer the tokens to. Accepts a `G…`/`M…` account, a `C…` contract address, or an alias
@@ -2064,7 +2064,7 @@ Burn tokens from an account, destroying them
 
 ###### **Options:**
 
-- `--id <ID>` — The token to burn: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to burn: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--from <FROM>` — Account whose tokens are destroyed. Signs and authorizes the burn, so it must be an identity or secret key you control
 - `--amount <AMOUNT>` — Amount to burn, in the token's smallest unit (stroops for a Stellar Asset Contract)
 - `--output <OUTPUT>` — Format of the output
@@ -2103,7 +2103,7 @@ Burn tokens from an owner's account using a granted allowance
 
 ###### **Options:**
 
-- `--id <ID>` — The token to burn from: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to burn from: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--spender <SPENDER>` — Spender drawing on its allowance. Signs and authorizes the burn, so it must be an identity or secret key you control
 - `--from <FROM>` — Owner whose tokens are destroyed. Must have granted `--spender` an allowance. Accepts a `G…`/`M…` account, a `C…` contract address, or an alias
 - `--amount <AMOUNT>` — Amount to burn, in the token's smallest unit (stroops for a Stellar Asset Contract)
@@ -2143,7 +2143,7 @@ Read the token balance of an account or contract
 
 ###### **Options:**
 
-- `--id <ID>` — The token to query: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to query: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--account <ACCOUNT>` — Account or contract whose balance to read
 - `--decimal` — Format the balance as a decimal using the token's `decimals`, instead of the raw smallest unit (stroops for a Stellar Asset Contract)
 - `--output <OUTPUT>` — Format of the output
@@ -2174,7 +2174,7 @@ Read the token's name (SEP-41 metadata)
 
 ###### **Options:**
 
-- `--id <ID>` — The token to query: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to query: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--output <OUTPUT>` — Format of the output
 
   Default value: `text`
@@ -2203,7 +2203,7 @@ Read the token's symbol (SEP-41 metadata)
 
 ###### **Options:**
 
-- `--id <ID>` — The token to query: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to query: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--output <OUTPUT>` — Format of the output
 
   Default value: `text`
@@ -2232,7 +2232,7 @@ Read the token's decimals (SEP-41 metadata)
 
 ###### **Options:**
 
-- `--id <ID>` — The token to query: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to query: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--output <OUTPUT>` — Format of the output
 
   Default value: `text`
@@ -2261,7 +2261,7 @@ Approve an allowance for a spender to transfer on your behalf
 
 ###### **Options:**
 
-- `--id <ID>` — The token to approve an allowance on: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to approve an allowance on: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--from <FROM>` — Account granting the allowance. Signs and authorizes the approval, so it must be an identity or secret key you control
 - `--spender <SPENDER>` — Account or contract allowed to spend on `--from`'s behalf. Accepts a `G…`/`M…` account, a `C…` contract address, or an alias
 - `--amount <AMOUNT>` — Allowance to grant, in the token's smallest unit (stroops for a Stellar Asset Contract). Replaces any existing allowance
@@ -2302,7 +2302,7 @@ Read the allowance a spender has on an owner's behalf
 
 ###### **Options:**
 
-- `--id <ID>` — The token to query: a contract id or alias, `native`, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to query: a contract id or alias, `native`, or an issued asset as `CODE:ISSUER`
 - `--from <FROM>` — Account or contract that granted the allowance (the owner of the funds)
 - `--spender <SPENDER>` — Account or contract allowed to spend on `--from`'s behalf
 - `--decimal` — Format the allowance as a decimal using the token's `decimals`, instead of the raw smallest unit (stroops for a Stellar Asset Contract)
@@ -2336,7 +2336,7 @@ Calls the token's Stellar Asset Contract `mint` function. A non-SAC contract wit
 
 ###### **Options:**
 
-- `--id <ID>` — The token to mint: a contract id or alias, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to mint: a contract id or alias, or an issued asset as `CODE:ISSUER`
 - `--to <TO>` — Account or contract to mint the tokens to. Accepts a `G…` account, a `C…` contract address, or an alias
 - `--amount <AMOUNT>` — Amount to mint, in the token's smallest unit (stroops for a Stellar Asset Contract)
 - `--output <OUTPUT>` — Format of the output
@@ -2383,7 +2383,7 @@ Calls the token's Stellar Asset Contract `clawback` function. A non-SAC contract
 
 ###### **Options:**
 
-- `--id <ID>` — The token to claw back: a contract id or alias, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to claw back: a contract id or alias, or an issued asset as `CODE:ISSUER`
 - `--from <FROM>` — Account or contract to claw the tokens back from. Accepts a `G…` account, a `C…` contract address, or an alias
 - `--amount <AMOUNT>` — Amount to claw back, in the token's smallest unit (stroops for a Stellar Asset Contract)
 - `--output <OUTPUT>` — Format of the output
@@ -2430,7 +2430,7 @@ Calls the token's Stellar Asset Contract `set_admin` function. A non-SAC contrac
 
 ###### **Options:**
 
-- `--id <ID>` — The token to re-administer: a contract id or alias, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token to re-administer: a contract id or alias, or an issued asset as `CODE:ISSUER`
 - `--new-admin <NEW_ADMIN>` — The new administrator to hand control to. Accepts a `G…` account, a `C…` contract address, or an alias
 - `--output <OUTPUT>` — Format of the output
 
@@ -2476,7 +2476,7 @@ Calls the token's Stellar Asset Contract `set_authorized` function. A non-SAC co
 
 ###### **Options:**
 
-- `--id <ID>` — The token whose authorization to set: a contract id or alias, or a classic asset as `CODE:ISSUER`
+- `--id <ID>` — The token whose authorization to set: a contract id or alias, or an issued asset as `CODE:ISSUER`
 - `--account <ACCOUNT>` — Account or contract whose authorization to set. Accepts a `G…` account, a `C…` contract address, or an alias
 - `--authorize <AUTHORIZE>` — Whether the account is authorized (`true`) to hold and transact the token, or deauthorized/frozen (`false`)
 

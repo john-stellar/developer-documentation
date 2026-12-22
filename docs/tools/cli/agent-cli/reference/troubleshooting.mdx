@@ -92,10 +92,10 @@ stellar token transfer --id native --from <FUNDED_IDENTITY> --to <AGENT_IDENTITY
 Error(Contract, #13): [trustline entry is missing for account, <ADDRESS>]
 ```
 
-Releases before `stellar-cli` 30.1.0 print only the first line, and show the message only with `-v`, as part of a diagnostic event. This is the classic-asset error: a `CODE:ISSUER` token, or its Stellar Asset Contract. Two distinct causes produce this same message, and the text does not say which one you have:
+Releases before `stellar-cli` 30.1.0 print only the first line, and show the message only with `-v`, as part of a diagnostic event. This is the issued-asset error: a `CODE:ISSUER` token, or its Stellar Asset Contract. Two distinct causes produce this same message, and the text does not say which one you have:
 
 - The destination account exists but has no trustline for this asset.
-- The destination account does not exist on the network at all. A classic-asset query returns `#13` in this case too, so this code alone does not tell you which one you have.
+- The destination account does not exist on the network at all. An issued-asset query returns `#13` in this case too, so this code alone does not tell you which one you have.
 
 Fix, for a missing trustline:
 
@@ -120,7 +120,7 @@ As with `#13`, releases before 30.1.0 show the message only with `-v`. The accou
 
 A native transfer of a positive amount does not return `#6` when the destination account does not exist. Since Protocol 26, it creates the account. If the amount is below the minimum balance of a new account (1 XLM), it fails with `Error(Contract, #14)` instead.
 
-Do not confuse this with `#13` above. For a classic asset, a balance read of a missing account, or a transfer to one, reports a missing trustline (`#13`), because trustlines are asset-specific sub-entries of an account. Only `trust` reports `#6` there. The native asset has no trustline concept, so a balance read of a missing account reports `#6` instead.
+Do not confuse this with `#13` above. For an issued asset, a balance read of a missing account, or a transfer to one, reports a missing trustline (`#13`), because trustlines are asset-specific sub-entries of an account. Only `trust` reports `#6` there. The native asset has no trustline concept, so a balance read of a missing account reports `#6` instead.
 
 Fix:
 
@@ -140,7 +140,7 @@ stellar keys fund <NAME> --network testnet
 
 {/* prettier-ignore-end */}
 
-The Stellar Asset Contract for this classic asset has not been deployed on the target network yet. `stellar token` commands need the SAC to exist before they can call it.
+The Stellar Asset Contract for this issued asset has not been deployed on the target network yet. `stellar token` commands need the SAC to exist before they can call it.
 
 Fix, the CLI's own suggested command:
 

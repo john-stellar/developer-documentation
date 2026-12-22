@@ -323,7 +323,7 @@ stellar tx encode --input json < bump.json \
   | stellar tx send --network <NETWORK>
 ```
 
-`tx sign` recognizes the fee bump and logs `Signing fee bump transaction`. The result carries `"fee_bump": true`, the inner transaction's `fee_charged` is `0`, and the agent's XLM balance stays at zero. Measured on testnet: a sponsored agent holding `0.0000000` XLM submitted both a classic asset payment and a Soroban `transfer_from` this way, with the treasury as `fee_account` on both. Classic here means a `CODE:ISSUER` asset. Native XLM is the one thing this agent can never send.
+`tx sign` recognizes the fee bump and logs `Signing fee bump transaction`. The result carries `"fee_bump": true`, the inner transaction's `fee_charged` is `0`, and the agent's XLM balance stays at zero. Measured on testnet: a sponsored agent holding `0.0000000` XLM submitted both an issued-asset payment and a Soroban `transfer_from` this way, with the treasury as `fee_account` on both. Here, an issued asset means a `CODE:ISSUER` asset. Native XLM is the one thing this agent can never send.
 
 Soroban works too, which is how a zero-XLM agent spends an allowance. `token transfer-from` cannot stop before submitting, so build the draw with `contract invoke` instead. `contract invoke --build-only` writes an unsimulated envelope with no resource fee and no authorization entries, so pipe it through `tx simulate` before signing:
 

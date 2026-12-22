@@ -85,7 +85,7 @@ Every token transfer event includes comprehensive metadata to provide context ab
 | `ledgerSequence` | `uint32` | The ledger number where this event occurred. This provides chronological ordering across the entire network. |
 | `txHash` | `string` | The transaction hash that generated this event. This allows you to trace events back to their originating transaction. |
 | `operationIndex` | `uint32*` | The one-based index of the operation within the transaction that caused this event as defined by [SEP-35](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md). This field is `nil` for transaction-level events like fees. |
-| `contractAddress` | `string` | The contract address associated with the asset/token being moved. For classic operations or Stellar Asset Contract Events, this field will be the contractId of the underlying classic asset. This enables integration with Stellar's smart contract ecosystem. |
+| `contractAddress` | `string` | The contract address associated with the asset/token being moved. For native operations or Stellar Asset Contract Events, this field will be the contractId of the underlying Stellar asset. This enables integration with Stellar's smart contract ecosystem. |
 
 <Note>
 
@@ -99,9 +99,9 @@ Please refer to [this](https://github.com/stellar/stellar-protocol/blob/master/c
 
 <Note>
 
-The `contractAddress` field is particularly important for DeFi applications as it provides the bridge between classic Stellar assets and their smart contract representations.
+The `contractAddress` field is particularly important for DeFi applications as it provides the bridge between Stellar assets and their smart contract representations.
 
-For events from classic transactions and SAC events from smart contract transactions, the `contractAddress` field reflects the SAC address for the asset.
+For events from native transactions and SAC events from smart contract transactions, the `contractAddress` field reflects the SAC address for the asset.
 
 </Note>
 

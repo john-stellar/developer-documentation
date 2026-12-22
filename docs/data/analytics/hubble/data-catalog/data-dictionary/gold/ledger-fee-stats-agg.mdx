@@ -20,25 +20,25 @@ description: "Reference documentation for the Ledger Fee Stats Agg table in Hubb
 | --- | --- | --- | --- | --- | --- |
 | day_agg | Day when the ledger fee stats were aggregated. | DATE |  | Yes |  |
 | ledger_sequence | The unique ledger sequence number. This is the grain of the table -- one row per ledger. | INTEGER |  | Yes |  |
-| total_fee_charged | Sum of fee_charged across all transactions (Classic + Soroban) in the ledger. This is the total fees actually paid. | INTEGER |  | Yes |  |
-| max_fee_charged | Maximum fee_charged across all transactions (Classic + Soroban) in the ledger. | INTEGER |  | Yes |  |
-| txn_count | Total number of transactions (Classic + Soroban) in the ledger. | INTEGER |  | Yes |  |
-| failed_txn_count | Number of failed transactions (Classic + Soroban) in the ledger. Failed transactions are still included in all fee aggregates because inclusion_fee_charged and non_refundable_resource_fee_charged are charged regardless of transaction success. | INTEGER |  | No |  |
+| total_fee_charged | Sum of fee_charged across all transactions (native Stellar + Soroban) in the ledger. This is the total fees actually paid. | INTEGER |  | Yes |  |
+| max_fee_charged | Maximum fee_charged across all transactions (native Stellar + Soroban) in the ledger. | INTEGER |  | Yes |  |
+| txn_count | Total number of transactions (native Stellar + Soroban) in the ledger. | INTEGER |  | Yes |  |
+| failed_txn_count | Number of failed transactions (native Stellar + Soroban) in the ledger. Failed transactions are still included in all fee aggregates because inclusion_fee_charged and non_refundable_resource_fee_charged are charged regardless of transaction success. | INTEGER |  | No |  |
 | total_effective_txn_operation_count | Total number of effective operations across all transactions in the ledger. Uses effective_txn_operation_count, which adds 1 for fee-bump transactions to account for the extra inner transaction. | INTEGER |  | Yes |  |
 | total_raw_txn_operation_count | Total number of raw operations (txn_operation_count) across all transactions in the ledger. Unlike effective operation count, this does NOT include fee-bump transactions. | INTEGER |  | Yes |  |
-| classic_txn_count | Number of Classic transactions in the ledger. Classic transactions have resource_fee = 0. | INTEGER |  | No |  |
-| classic_failed_txn_count | Number of failed Classic transactions in the ledger. | INTEGER |  | No |  |
-| classic_total_effective_operation_count | Total number of effective operations across Classic transactions in the ledger. Adds 1 for fee-bump transactions. | INTEGER |  | No |  |
-| classic_total_raw_operation_count | Total number of raw operations across Classic transactions in the ledger. Does NOT include fee-bump transactions. | INTEGER |  | No |  |
-| classic_sum_fee_charged | Sum of fee_charged across Classic transactions. For Classic txns, fee_charged is the inclusion fee (no resource_fee component). | INTEGER |  | No |  |
-| classic_max_fee_charged | Maximum fee_charged across Classic transactions in the ledger. | INTEGER |  | No |  |
-| classic_sum_max_fee | Sum of COALESCE(new_max_fee, max_fee) across Classic transactions. Represents total willingness-to-pay. | INTEGER |  | No |  |
-| classic_max_max_fee | Maximum of COALESCE(new_max_fee, max_fee) across Classic transactions in the ledger. | INTEGER |  | No |  |
-| classic_max_inclusion_fee_per_op | Maximum inclusion fee per operation (fee_charged / effective_txn_operation_count) across Classic transactions. Fee-bump txns add 1 to the operation count. | FLOAT |  | No |  |
-| classic_min_inclusion_fee_per_op | Minimum inclusion fee per operation across Classic transactions in the ledger. | FLOAT |  | No |  |
-| classic_surge_txn_count | Number of Classic transactions in the ledger where fee_charged exceeded the base fee (100 stroops per operation), indicating surge pricing. | INTEGER |  | No |  |
-| classic_surge_operation_count | Total operations in Classic transactions that experienced surge pricing in the ledger. | INTEGER |  | No |  |
-| classic_is_surge_ledger | True if any Classic transaction in the ledger experienced surge pricing. | BOOLEAN |  | No |  |
+| classic_txn_count | Number of native transactions in the ledger. Native transactions have resource_fee = 0. | INTEGER |  | No |  |
+| classic_failed_txn_count | Number of failed native transactions in the ledger. | INTEGER |  | No |  |
+| classic_total_effective_operation_count | Total number of effective operations across native transactions in the ledger. Adds 1 for fee-bump transactions. | INTEGER |  | No |  |
+| classic_total_raw_operation_count | Total number of raw operations across native transactions in the ledger. Does NOT include fee-bump transactions. | INTEGER |  | No |  |
+| classic_sum_fee_charged | Sum of fee_charged across native transactions. For native txns, fee_charged is the inclusion fee (no resource_fee component). | INTEGER |  | No |  |
+| classic_max_fee_charged | Maximum fee_charged across native transactions in the ledger. | INTEGER |  | No |  |
+| classic_sum_max_fee | Sum of COALESCE(new_max_fee, max_fee) across native transactions. Represents total willingness-to-pay. | INTEGER |  | No |  |
+| classic_max_max_fee | Maximum of COALESCE(new_max_fee, max_fee) across native transactions in the ledger. | INTEGER |  | No |  |
+| classic_max_inclusion_fee_per_op | Maximum inclusion fee per operation (fee_charged / effective_txn_operation_count) across native transactions. Fee-bump txns add 1 to the operation count. | FLOAT |  | No |  |
+| classic_min_inclusion_fee_per_op | Minimum inclusion fee per operation across native transactions in the ledger. | FLOAT |  | No |  |
+| classic_surge_txn_count | Number of native transactions in the ledger where fee_charged exceeded the base fee (100 stroops per operation), indicating surge pricing. | INTEGER |  | No |  |
+| classic_surge_operation_count | Total operations in native transactions that experienced surge pricing in the ledger. | INTEGER |  | No |  |
+| classic_is_surge_ledger | True if any native transaction in the ledger experienced surge pricing. | BOOLEAN |  | No |  |
 | soroban_txn_count | Number of Soroban transactions in the ledger. Soroban transactions have resource_fee > 0. | INTEGER |  | No |  |
 | soroban_failed_txn_count | Number of failed Soroban transactions in the ledger. Even failed Soroban transactions are charged inclusion_fee_charged and non_refundable_resource_fee_charged, so they are included in all fee aggregates. | INTEGER |  | No |  |
 | soroban_total_effective_operation_count | Total number of effective operations across Soroban transactions in the ledger. Adds 1 for fee-bump transactions. | INTEGER |  | No |  |

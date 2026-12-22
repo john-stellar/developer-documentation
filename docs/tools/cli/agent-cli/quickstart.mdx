@@ -132,7 +132,7 @@ stellar token balance --id native --account agent-1 --network testnet --decimal
 
 Nothing checks the amount for you. `--amount 1` sends 0.0000001 XLM, and `--amount 0` moves nothing but still charges the fee. Both exit 0 and report `tx_success`. The balance check is what catches this: `agent-1` should fall by 1 XLM plus the fee.
 
-`token transfer` pays Soroban resource fees, roughly 9,500 to 14,500 stroops on testnet against 100 for a classic payment, and takes no fee flag. When you need a capped fee or an unsigned envelope, use the classic path, which also rejects `--amount 0`:
+`token transfer` pays Soroban resource fees, roughly 9,500 to 14,500 stroops on testnet against 100 for a native payment, and takes no fee flag. When you need a capped fee or an unsigned envelope, use the native operation path, which also rejects `--amount 0`:
 
 ```bash
 stellar tx new payment --source agent-1 --destination <ADDRESS> --amount 10000000 \

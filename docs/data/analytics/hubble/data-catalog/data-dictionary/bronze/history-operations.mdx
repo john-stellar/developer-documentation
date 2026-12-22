@@ -126,10 +126,10 @@ description: "Reference documentation for the History Operations table in Hubble
 | details.reserve_b_min_amount | The minimum amount of reserve b that can be withdrawn from the pool | float |  | No |  |
 | details.reserve_b_withdraw_amount | The amount of reserve b that ended up actually withdrawn from the pool | float |  | No |  |
 | details.shares | The number of shares withdrawn from the pool. It is not possible to withdraw only asset a or asset b; equal value must be withdrawn from the pool | float |  | No |  |
-| details.asset_balance_changes | The balance changes applied to an account or contract from an invoke host function. An asset must be a classic asset transferred through the [SAC](https://soroban.stellar.org/docs/tokens/stellar-asset-contract) to be included. | record |  | No |  |
+| details.asset_balance_changes | The balance changes applied to an account or contract from an invoke host function. An asset must be a Stellar asset transferred through the [SAC](https://soroban.stellar.org/docs/tokens/stellar-asset-contract) to be included. | record |  | No |  |
 | details.asset_balance_changes.amount | The amount of token minted, transferred or burned using the SAC contract | float |  | No |  |
 | details.asset_balance_changes.asset_code | The 4 or 12 character code representation of the asset transferred using SAC contract | string |  | No |  |
-| details.asset_balance_changes.asset_issuer | The wallet address of the account that issued the asset. This asset is a classic asset even though it is sent through SAC contract | string |  | No |  |
+| details.asset_balance_changes.asset_issuer | The wallet address of the account that issued the asset. This asset is an issued asset even though it is sent through SAC contract | string |  | No |  |
 | details.asset_balance_changes.asset_type | The identifier for type of asset code, can be a alphanumeric with 4 characters, 12 characters or the native asset to the network, XLM | string | <ul><li>credit_alphanum4</li><li>credit_alphanum12</li><li>native</li></ul> | No |  |
 | details.asset_balance_changes.from | The originating wallet address or contract id from where the funds were sent | string |  | No |  |
 | details.asset_balance_changes.to | The destination wallet address or contract id where the funds go | string |  | No |  |

@@ -11,7 +11,7 @@ SEP-50 has the status Draft, at version 0.2.0, created on 2025-03-10 and updated
 
 soroban-sdk declares no trait or client for non-fungible tokens. Its `token` module holds `TokenInterface`, the interface of a fungible token, and `StellarAssetInterface`, the [Stellar Asset Contract](/docs/tokens/stellar-asset-contract)'s. A non-fungible token contract writes SEP-50's functions itself, or takes them from a library ([below](#library)).
 
-SEP-50 also names the route through classic assets: non-divisible assets with unique metadata, as [SEP-39](https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0039.md) describes, with either one asset per NFT or one asset per collection. Among the limits it lists for that route, one asset per NFT means issuing a new asset for each token, and one asset per collection makes the tokens of a collection interchangeable.
+SEP-50 also names the route through issued assets: non-divisible assets with unique metadata, as [SEP-39](https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0039.md) describes, with either one asset per NFT or one asset per collection. Among the limits it lists for that route, one asset per NFT means issuing a new asset for each token, and one asset per collection makes the tokens of a collection interchangeable.
 
 ## Functions {#functions}
 

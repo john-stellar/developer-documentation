@@ -847,7 +847,7 @@ func bid(soroban bool) (int64, error) {
   return min(int64(feeStats.InclusionFee.P90), maxFee), nil
 }
 
-// Build and sign a classic transaction
+// Build and sign a native transaction
 func buildTx(source txnbuild.Account, fee int64, timeout int64, signer *keypair.Full, ops ...txnbuild.Operation) (*txnbuild.Transaction, error) {
   tx, err := txnbuild.NewTransaction(txnbuild.TransactionParams{
     SourceAccount:        source,
@@ -1337,7 +1337,7 @@ public final class AutomateResetData {
     return Math.min(feeStats.getInclusionFee().getP90(), maxFee);
   }
 
-  // Build and sign a classic transaction
+  // Build and sign a native transaction
   private static Transaction buildTx(
       TransactionBuilderAccount source, long fee, long timeout, KeyPair signer, Operation... ops) {
     TransactionBuilder builder = new TransactionBuilder(source, network)

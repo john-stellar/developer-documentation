@@ -61,18 +61,18 @@ A deployed SAC can be identified on-chain from its contract instance: its `SCCon
 [stellar cli]: ../tools/cli/stellar-cli
 [stellar sdk]: /docs/tools/sdks
 
-## Interacting with classic Stellar assets {#interacting-with-classic-stellar-assets}
+## Interacting with Stellar assets {#interacting-with-classic-stellar-assets}
 
 The Stellar Asset Contract is the only way for contracts to interact with Stellar assets, either the native XLM asset, or those issued by Stellar accounts.
 
 The issuer of the asset will be the initial administrator of the deployed contract (administrative authority can later be moved with `set_admin`). Because the Native Stellar token doesn't have an issuer, it will not have an administrator either. It also cannot be burned.
 
-After the contract has been deployed, users can use their classic account (for lumens) or trustline (for other assets) balance. There are some differences depending on if you are using a classic account `Address` vs a contract `Address` (corresponding either to a regular contract or to a custom account contract). The following section references some issuer and trustline flags from Stellar classic, which you can learn more about [here](./control-asset-access#controlling-access-to-an-asset-with-flags).
+After the contract has been deployed, users can use their native account (for lumens) or trustline (for other assets) balance. There are some differences depending on if you are using a native account `Address` vs a contract `Address` (corresponding either to a regular contract or to a custom account contract). The following section references some issuer and trustline flags from native Stellar, which you can learn more about [here](/docs/tokens/control-asset-access#controlling-access-to-an-asset-with-flags).
 
 - Using an account `Address` (`G...`)
   - The balance must exist in a trustline (or an account for the native balance). This means the contract will not store the balance in ContractData. If the trustline or account is missing, any function that tries to interact with that balance will fail (as of Yardstick, Protocol 26, a contract can create the missing trustline itself by first calling the SAC's [`trust` function](#creating-trustlines-from-a-contract)).
   - Native XLM has one exception. As of Yardstick, Protocol 26, a transfer of XLM to a missing account creates the account if the amount is at least twice the [base reserve](/docs/learn/fundamentals/lumens#base-reserves). A smaller positive amount fails with error `#14`, and an amount of zero fails with error `#6`.
-  - Classic trustline semantics will be followed.
+  - Native Stellar trustline semantics will be followed.
     - Transfers will only succeed if the corresponding trustline(s) have the `AUTHORIZED_FLAG` set.
     - A trustline balance can only be clawed back using the `clawback` contract function if the trustline has `TRUSTLINE_CLAWBACK_ENABLED_FLAG` set.
     - Transfers to the issuer account will burn the token, while transfers from the issuer account will mint.
@@ -84,7 +84,7 @@ After the contract has been deployed, users can use their classic account (for l
 
 ### Balance Authorization Required {#balance-authorization-required}
 
-In the contract `Address` case, if the issuer has `AUTH_REQUIRED_FLAG` set, then the specified contract `Address` will need to be explicitly authorized with `set_authorized` before it can receive a balance. This logic lines up with how trustlines interact with the `AUTH_REQUIRED_FLAG` issuer flag, allowing asset issuers to have the same control in Soroban as they do in Stellar classic. Read more about `AUTH_REQUIRED_FLAG` [here](/docs/tokens/control-asset-access#authorization-required-0x1).
+In the contract `Address` case, if the issuer has `AUTH_REQUIRED_FLAG` set, then the specified contract `Address` will need to be explicitly authorized with `set_authorized` before it can receive a balance. This logic lines up with how trustlines interact with the `AUTH_REQUIRED_FLAG` issuer flag, allowing asset issuers to have the same control in Soroban as they do in native Stellar. Read more about `AUTH_REQUIRED_FLAG` [here](/docs/tokens/control-asset-access#authorization-required-0x1).
 
 ### Revoking Authorization {#revoking-authorization}
 
@@ -105,7 +105,7 @@ A few things to keep in mind:
 
 ### Sending to a muxed address {#sending-to-a-muxed-address}
 
-As of Whisk, Protocol 23 ([CAP-67]), the `to` argument of the SAC's `transfer` function is a `MuxedAddress` rather than an `Address`. A `MuxedAddress` is either a plain address or an `M...` [muxed account](../build/guides/transactions/pooled-accounts-muxed-accounts-memos) address, which pairs a `G...` account with a 64-bit multiplexing id. As of Bell, Protocol 30 ([CAP-84]), it can also be a `W...` muxed contract address, which pairs a `C...` contract with a 64-bit multiplexing id. This is how a contract payment identifies one user of a pooled account, the way a memo does for a classic payment: a transaction that invokes a contract must set `MEMO_NONE`, so before Whisk there was no way to tag a SAC payment at all.
+As of Whisk, Protocol 23 ([CAP-67]), the `to` argument of the SAC's `transfer` function is a `MuxedAddress` rather than an `Address`. A `MuxedAddress` is either a plain address or an `M...` [muxed account](/docs/build/guides/transactions/pooled-accounts-muxed-accounts-memos) address, which pairs a `G...` account with a 64-bit multiplexing id. As of Bell, Protocol 30 ([CAP-84]), it can also be a `W...` muxed contract address, which pairs a `C...` contract with a 64-bit multiplexing id. This is how a contract payment identifies one user of a pooled account, the way a memo does for a native payment: a transaction that invokes a contract must set `MEMO_NONE`, so before Whisk there was no way to tag a SAC payment at all.
 
 `transfer` is the only SAC function that accepts a `MuxedAddress`. `approve`, `balance`, `transfer_from`, `burn`, `burn_from`, `mint`, `clawback`, `set_authorized` and `trust` all still take an `Address`.
 

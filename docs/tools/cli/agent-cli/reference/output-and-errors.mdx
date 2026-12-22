@@ -93,14 +93,14 @@ Known `type` values, from the `token` command source:
 
 | `type` | Meaning |
 | --- | --- |
-| `sac_not_deployed` | The Stellar Asset Contract for this classic asset has not been deployed yet. The error carries a hint pointing at `stellar contract asset deploy --asset <ASSET> --source-account <IDENTITY>`. `--source-account` is required on that command; the hint does not run without it. |
+| `sac_not_deployed` | The Stellar Asset Contract for this issued asset has not been deployed yet. The error carries a hint pointing at `stellar contract asset deploy --asset <ASSET> --source-account <IDENTITY>`. `--source-account` is required on that command; the hint does not run without it. |
 | `contract_not_found` | The `--id` is a valid `C…` address, but no contract exists there on the target network. Check the network first. |
 | `config` | A resolution or configuration problem, such as an unknown alias or a mistyped `C…` address. Both return `message: "contract not found: <ID>"`. |
 | `invalid_asset` | The `--id` has the `CODE:ISSUER` form, but the asset is not valid, for example because the issuer is not a valid address. |
 | `network` | Reserved for network-level failures. In testing, those returned `invoke`, so do not key retry logic on this value. |
 | `invalid_address` | A `--from`, `--to`, `--spender`, or `--account` value is not a valid address. `--account` is the one that matters for reads: an unknown alias returns `address alias '<NAME>' not found`. |
 | `unsupported` | The command does not accept a muxed (`M…`) address in that argument. |
-| `invoke` | The contract call itself failed during simulation or submission. For a failed simulation, the `message` field holds the host error, such as `Error(Contract, #13)`, without a diagnostic event log. From `stellar-cli` 30.1.0, it also holds one line for each error event, with its message, such as `"trustline entry is missing for account"`. Three you will meet often: `Error(Contract, #13)`, for a classic asset with no trustline or no account at all; `Error(Contract, #6)`, for a native balance read of, a transfer from, or a transfer of 0 to an account that does not exist; and `Error(Contract, #14)`, for a native transfer that is too small to create a destination account that does not exist. All are `invoke`, so you cannot branch on `type` alone to tell them apart. |
+| `invoke` | The contract call itself failed during simulation or submission. For a failed simulation, the `message` field holds the host error, such as `Error(Contract, #13)`, without a diagnostic event log. From `stellar-cli` 30.1.0, it also holds one line for each error event, with its message, such as `"trustline entry is missing for account"`. Three you will meet often: `Error(Contract, #13)`, for an issued asset with no trustline or no account at all; `Error(Contract, #6)`, for a native balance read of, a transfer from, or a transfer of 0 to an account that does not exist; and `Error(Contract, #14)`, for a native transfer that is too small to create a destination account that does not exist. All are `invoke`, so you cannot branch on `type` alone to tell them apart. |
 | `decimals_too_large` | The token reports more than 38 decimals, so the command can't format the amount. Leave out `--decimal` to get the raw value. |
 | `invalid_fee` | The `STELLAR_FEE` or `STELLAR_INCLUSION_FEE` environment variable is not a whole number of stroops, zero or more. |
 | `internal` | An unexpected CLI-internal error. |
@@ -275,7 +275,7 @@ TX=$(stellar token transfer --id native --from agent-1 --to <ADDRESS> --amount 1
 
 `#6` `"account entry is missing"` comes only from a native query and means the account does not exist **on the network you queried**. It says nothing about any other network. A live, funded mainnet account queried against testnet returns `#6` byte-identically to an address that has never existed anywhere; this was measured against a mainnet account holding 4.3800772 XLM.
 
-`#13` `"trustline entry is missing for account"` comes from a classic-asset query and is ambiguous in a second way: a funded account with no trustline and a nonexistent account both produce it.
+`#13` `"trustline entry is missing for account"` comes from an issued-asset query and is ambiguous in a second way: a funded account with no trustline and a nonexistent account both produce it.
 
 To disambiguate `#13`, query the native balance of the same address, and pass `--network` explicitly, because an unset network resolves to testnet silently:
 

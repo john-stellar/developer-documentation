@@ -83,7 +83,7 @@ $ stellar token balance --id nonexistent_bad_id --account agent-1 --network test
 
 Check the error type before trusting a balance of zero as real.
 
-A balance read against an account that does not exist on the network at all fails differently from one against an existing account with no trustline. The first is `Error(Contract, #6)`, `"account entry is missing"`. The second, for a classic asset, is `Error(Contract, #13)`, `"trustline entry is missing for account"`. Both arrive as `type:"invoke"`, and only the message text tells them apart.
+A balance read against an account that does not exist on the network at all fails differently from one against an existing account with no trustline. The first is `Error(Contract, #6)`, `"account entry is missing"`. The second, for an issued asset, is `Error(Contract, #13)`, `"trustline entry is missing for account"`. Both arrive as `type:"invoke"`, and only the message text tells them apart.
 
 ## Related pages
 
